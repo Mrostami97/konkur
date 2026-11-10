@@ -4,7 +4,7 @@ import test from "node:test";
 import { checkAudit, guardFailures, loadFeatureState, parseAudit } from "../check-security-audit.mjs";
 
 const policy = JSON.parse(await readFile(new URL("../security-audit-exceptions.json", import.meta.url), "utf8"));
-const now = new Date("2026-10-06T12:00:00Z");
+const now = new Date("2026-11-10T12:00:00Z");
 const cleanState = {
   minioVersion: "8.0.7",
   sources: [{ path: "apps/api/src/modules/ingestion/object-storage.service.ts", text: 'import { Client } from "minio"; class Storage { get() { return this.client.getObject("bucket", "key"); } }' }],
@@ -20,6 +20,8 @@ const paths = {
   "decode-uri-component": "apps/api > minio@8.0.7 > query-string@7.1.3 > decode-uri-component@0.2.2",
   "stream-json": "apps/api > minio@8.0.7 > stream-json@1.9.1",
   deepmerge: "contracts > jest@29.7.0 > jest-cli@29.7.0 > jest-config@29.7.0 > deepmerge@4.3.1",
+  glob: "apps/api > @nestjs/cli@10.4.9 > glob@10.5.0",
+  minimatch: "apps/web > eslint-config-next@15.5.28 > @typescript-eslint/parser@7.18.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9",
 };
 function record(exception = policy.exceptions[0], changes = {}) {
   return { github_advisory_id: exception.advisoryId, module_name: exception.moduleName, severity: exception.severity, findings: [{ version: exception.versions[0], paths: [paths[exception.moduleName]] }], ...changes };
@@ -28,11 +30,11 @@ function check(feed, changes = {}, nextPolicy = policy) {
   return checkAudit(feed, nextPolicy, { now, auditStatus: Object.keys(feed.advisories).length ? 1 : 0, featureState: cleanState, ...changes });
 }
 
-test("accepts a clean full audit and the eight exact reviewed unused-feature exceptions", () => {
+test("accepts a clean full audit and the ten exact reviewed unused-feature exceptions", () => {
   assert.equal(check(audit()).passed, true);
   const result = check(audit(policy.exceptions.map((exception) => record(exception))));
   assert.equal(result.passed, true);
-  assert.equal(result.accepted.length, 8);
+  assert.equal(result.accepted.length, 10);
 });
 test("deepmerge is accepted only through build and test tooling and only while application code does not import it", () => {
   const exception = policy.exceptions.find((item) => item.moduleName === "deepmerge");
@@ -61,7 +63,8 @@ test("Windows dependency path separators normalize without broadening allowed co
   assert.equal(check(audit([known])).passed, true);
 });
 test("exceptions expire at the start of the stated day and cannot be permanent", () => {
-  assert.equal(check(audit([record()]), { now: new Date("2026-11-01T00:00:00Z") }).passed, false);
+  assert.equal(check(audit([record()]), { now: new Date("2026-12-09T23:59:59Z") }).passed, true);
+  assert.equal(check(audit([record()]), { now: new Date("2026-12-10T00:00:00Z") }).passed, false);
   const permanent = structuredClone(policy);
   permanent.exceptions[0].expiresOn = "2027-10-02";
   assert.throws(() => check(audit([record()]), {}, permanent), /31 days/);
@@ -87,7 +90,7 @@ test("invalid, duplicated or unsupported policy entries cannot become broad exce
     (next) => { next.exceptions[0].guard = "anything"; },
     (next) => { next.exceptions[0].severity = "high"; },
     (next) => { next.exceptions[0].expiresOn = "2026-02-30"; },
-    (next) => { next.reviewedOn = "2026-10-07"; },
+    (next) => { next.reviewedOn = "2026-11-11"; },
   ]) { const next = structuredClone(policy); mutate(next); assert.throws(() => check(audit([record()]), {}, next)); }
 });
 test("new file sniffing, SSE, decoder and stream operations invalidate their exceptions", () => {
@@ -144,5 +147,55 @@ test("a high advisory remains visible and requires verified local remediation", 
     { findings: [{ version: "3.0.3", paths: ["apps/api > new-parser@1.0.0 > braces@3.0.3"] }] },
   ]) assert.equal(check(audit([{ ...locallyPatchedBraces, ...changes }]), { featureState: state }).passed, false);
   assert.equal(check(audit([locallyPatchedBraces]), { featureState: { ...state, bracesRemediation: { verified: false, failures: ["missing patch"] } } }).passed, false);
-  assert.equal(check(audit([locallyPatchedBraces]), { featureState: state, now: new Date("2026-11-01T00:00:00Z") }).passed, false);
+  assert.equal(check(audit([locallyPatchedBraces]), { featureState: state, now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+});
+
+test("glob and minimatch are accepted only through the build and lint toolchain, and only while application code imports neither", () => {
+  const glob = policy.exceptions.find((item) => item.moduleName === "glob");
+  const minimatch = policy.exceptions.find((item) => item.moduleName === "minimatch");
+  assert.equal(check(audit([record(glob), record(minimatch)])).passed, true);
+  const throughCli = record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > @nestjs/cli@10.4.9 > glob@10.5.0 > minimatch@9.0.9"] }] });
+  assert.equal(check(audit([throughCli])).passed, true);
+  for (const changed of [
+    record(glob, { findings: [{ version: "10.5.0", paths: ["apps/api > some-runtime@1.0.0 > glob@10.5.0"] }] }),
+    record(glob, { findings: [{ version: "10.5.0", paths: ["apps/web > @nestjs/cli@10.4.9 > glob@10.5.0"] }] }),
+    record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > some-runtime@1.0.0 > minimatch@9.0.9"] }] }),
+    record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > some-runtime@1.0.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9"] }] }),
+    record(minimatch, { findings: [{ version: "9.0.10", paths: [paths.minimatch] }] }),
+  ]) assert.equal(check(audit([changed])).passed, false);
+  for (const text of ['import { glob } from "glob";', 'const { minimatch } = require("minimatch");']) {
+    const imported = { ...cleanState, sources: [...cleanState.sources, { path: "apps/api/src/x.ts", text }] };
+    assert.equal(check(audit([record(glob)]), { featureState: imported }).passed, false, text);
+  }
+});
+
+const locallyPatchedDecoder = {
+  github_advisory_id: "GHSA-qr28-fpjm-wq7f", module_name: "decode-uri-component", severity: "high",
+  findings: [{ version: "0.2.2", paths: ["apps/api > minio@8.0.7 > query-string@7.1.3 > decode-uri-component@0.2.2"] }],
+};
+test("the decoder's high advisory is closed only by the verified local backport, never by an exception", async () => {
+  // Without proof of the patch the advisory fails, as any high does.
+  assert.equal(check(audit([locallyPatchedDecoder])).passed, false);
+  const state = await loadFeatureState();
+  assert.equal(state.decoderRemediation.verified, true, state.decoderRemediation.failures.join("; "));
+  const result = check(audit([locallyPatchedDecoder]), { featureState: state });
+  assert.equal(result.passed, true);
+  assert.equal(result.accepted.length, 0);
+  assert.equal(result.remediated.length, 1);
+  assert.equal(result.remediated[0].severity, "high");
+  for (const changes of [
+    { severity: "critical" }, { module_name: "other" },
+    { findings: [{ version: "0.2.1", paths: locallyPatchedDecoder.findings[0].paths }] },
+    { findings: [{ version: "0.2.2", paths: ["apps/api > new-router@1.0.0 > query-string@7.1.3 > decode-uri-component@0.2.2"] }] },
+    { findings: [{ version: "0.2.2", paths: ["apps/web > minio@8.0.7 > query-string@7.1.3 > decode-uri-component@0.2.2"] }] },
+  ]) assert.equal(check(audit([{ ...locallyPatchedDecoder, ...changes }]), { featureState: state }).passed, false);
+  // An unverifiable patch fails the gate even when the feed no longer lists the advisory.
+  const broken = { ...state, decoderRemediation: { verified: false, failures: ["patch SHA256 differs"] } };
+  assert.equal(check(audit([locallyPatchedDecoder]), { featureState: broken }).passed, false);
+  assert.equal(check(audit(), { featureState: broken }).passed, false);
+  assert.equal(check(audit([locallyPatchedDecoder]), { featureState: state, now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+  // The policy file cannot carry a high exception for it either.
+  const excepted = structuredClone(policy);
+  excepted.exceptions.push({ ...excepted.exceptions[3], advisoryId: "GHSA-qr28-fpjm-wq7f", severity: "high" });
+  assert.throws(() => check(audit([locallyPatchedDecoder]), {}, excepted), /low or moderate/);
 });

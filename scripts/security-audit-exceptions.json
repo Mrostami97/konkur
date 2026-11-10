@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-10-06",
+  "reviewedOn": "2026-11-10",
   "exceptions": [
     {
       "advisoryId": "GHSA-5v7r-6r5c-r473",
@@ -10,7 +10,7 @@
         "20.4.1"
       ],
       "guard": "unused-file-type",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "Nest 10 pins file-type 20.4.1, but application source does not import this parser or use Nest FileTypeValidator. The affected ASF parser is not called. Reassess before introducing file sniffing or migrating Nest.",
       "source": "https://github.com/sindresorhus/file-type/security/advisories/GHSA-5v7r-6r5c-r473"
     },
@@ -22,7 +22,7 @@
         "20.4.1"
       ],
       "guard": "unused-file-type",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "The affected ZIP identification parser is not called by application source or Nest FileTypeValidator. Upload security currently uses bounded archive parsing and explicit media validation. A forced ESM major override is not a compatible Nest 10 update.",
       "source": "https://github.com/sindresorhus/file-type/security/advisories/GHSA-j47w-4g3g-c36v"
     },
@@ -34,7 +34,7 @@
         "10.4.22"
       ],
       "guard": "unused-sse",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "The affected SSE message id/type serialization has no endpoint in this application: no Sse decorator, SseStream or EventSource use is present. The supported vendor fix requires a coordinated Nest 11/Express 5 migration.",
       "source": "https://github.com/nestjs/nest/security/advisories/GHSA-36xv-jgw5-4q75"
     },
@@ -46,8 +46,8 @@
         "0.2.2"
       ],
       "guard": "unused-minio-decoder",
-      "expiresOn": "2026-11-01",
-      "reason": "MinIO 8.0.7 uses query-string.stringify; the affected decoder is on parsing paths. The only MinIO application wrapper invokes a reviewed finite set of storage operations and does not expose query parsing or arbitrary SDK methods.",
+      "expiresOn": "2026-12-10",
+      "reason": "MinIO 8.0.7 calls only query-string.stringify (client.js, helpers.js); the decoder is reached from query-string parsing, which nothing here calls. The installed 0.2.2 also carries the local backport of the 0.5.1 linear decoder (patches/decode-uri-component@0.2.2.patch), verified by the gate.",
       "source": "https://github.com/advisories/GHSA-vcc3-ghjq-m6fr"
     },
     {
@@ -58,7 +58,7 @@
         "1.9.1"
       ],
       "guard": "unused-stream-json-filters",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "MinIO 8.0.7 loads a JSONL Parser in its notification subsystem, not the affected Pick/Ignore/Filter/Replace classes. The application neither imports stream-json nor calls listenBucketNotification; a major 3 substitution is not a reviewed SDK-compatible update.",
       "source": "https://github.com/advisories/GHSA-528h-pc64-c93x"
     },
@@ -70,7 +70,7 @@
         "1.9.1"
       ],
       "guard": "unused-stream-json-filters",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "The re-scan is in the JSONC parser and verifier. MinIO 8.0.7 requires only stream-json/jsonl/Parser (notification.js), which splits lines and calls JSON.parse; the application neither imports stream-json nor calls listenBucketNotification.",
       "source": "https://github.com/advisories/GHSA-hqr4-qq8f-hg3x"
     },
@@ -82,7 +82,7 @@
         "1.9.1"
       ],
       "guard": "unused-stream-json-filters",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "The prototype pollution is in Assembler. The only module MinIO 8.0.7 loads is jsonl/Parser, which builds values with JSON.parse and never uses Assembler; the application neither imports stream-json nor calls listenBucketNotification.",
       "source": "https://github.com/advisories/GHSA-mjw6-4jj6-33hc"
     },
@@ -94,9 +94,33 @@
         "4.3.1"
       ],
       "guard": "unused-deepmerge",
-      "expiresOn": "2026-11-01",
+      "expiresOn": "2026-12-10",
       "reason": "No patched deepmerge exists. It is reached only through build and test tooling (Nest CLI fork-ts-checker and Jest config), which merges repository-owned configuration, never request data. Application source does not import deepmerge.",
       "source": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4"
+    },
+    {
+      "advisoryId": "GHSA-3g3m-2fjr-6pw4",
+      "moduleName": "glob",
+      "severity": "moderate",
+      "versions": [
+        "10.5.0"
+      ],
+      "guard": "tooling-only-glob",
+      "expiresOn": "2026-12-10",
+      "reason": "glob 10.5.0 is reached only through @nestjs/cli, a devDependency that builds the API and is absent from the production image (pnpm deploy --prod; start is node dist/main.js). The flaw needs a caller that bounds a walk with an AbortSignal; the CLI passes none, and application source does not import glob. The fixed line is glob 14, a major the Nest 10 CLI does not support.",
+      "source": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    {
+      "advisoryId": "GHSA-g3hv-75wg-m249",
+      "moduleName": "minimatch",
+      "severity": "moderate",
+      "versions": [
+        "9.0.9"
+      ],
+      "guard": "tooling-only-glob",
+      "expiresOn": "2026-12-10",
+      "reason": "minimatch 9.0.9 is reached only through the Nest CLI glob and the typescript-eslint 7.18.0 lint toolchain, none of it in the production image. The amplification needs an attacker-supplied pattern and optimizationLevel 2 or more; these tools match repository-owned patterns at the default level, and application source does not import minimatch. The fix is minimatch 11, a major these tools do not accept.",
+      "source": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
     }
   ]
 }

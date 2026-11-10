@@ -3,10 +3,17 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { bracesRemediation, isReviewedBracesFinding, verifyBracesRemediation } from "./check-braces-remediation.mjs";
+import { decoderRemediation, isReviewedDecoderFinding, verifyDecoderRemediation } from "./check-decoder-remediation.mjs";
 
 const severityLevels = ["info", "low", "moderate", "high", "critical"];
 const advisoryPattern = /^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$/;
-const guards = new Set(["unused-file-type", "unused-sse", "unused-minio-decoder", "unused-stream-json-filters", "unused-deepmerge"]);
+const guards = new Set(["unused-file-type", "unused-sse", "unused-minio-decoder", "unused-stream-json-filters", "unused-deepmerge", "tooling-only-glob"]);
+// High advisories are never excepted. Each is closed by a local backport whose
+// patch, lock identity, installed code and exploit regression are verified here.
+const localRemediations = [
+  { remediation: bracesRemediation, isReviewedFinding: isReviewedBracesFinding, proofKey: "bracesRemediation", label: "braces" },
+  { remediation: decoderRemediation, isReviewedFinding: isReviewedDecoderFinding, proofKey: "decoderRemediation", label: "decode-uri-component" },
+];
 const storageFile = "apps/api/src/modules/ingestion/object-storage.service.ts";
 // listObjects (full backup) was reviewed against 8.0.7: it builds its query with its own uriEscape and
 // parses XML with fast-xml-parser, so neither query-string decoding nor stream-json is reached.
@@ -50,11 +57,20 @@ function reviewExceptions(policy, now) {
   return entries;
 }
 const reviewedDeepmergeParents = new Set(["jest-config@29.7.0", "fork-ts-checker-webpack-plugin@9.0.2"]);
+// The lint toolchain that carries minimatch 9: typescript-eslint 7.18.0 and the packages that load its parser.
+const reviewedLintPackages = /^(?:@typescript-eslint\/(?:eslint-plugin|parser|type-utils|utils|typescript-estree)@7\.18\.0|eslint-config-next@15\.5\.28|eslint-import-resolver-typescript@3\.10\.1|eslint-plugin-import@2\.32\.0|eslint-module-utils@2\.14\.0)$/;
 function reviewedDependencyPath(moduleName, value) {
   const parts = value.replaceAll("\\", "/").split(" > ");
   const root = parts.shift();
   // deepmerge only arrives through build and test tooling, in the API and the contracts package.
   if (moduleName === "deepmerge") return (root === "apps/api" || root === "contracts") && parts.pop() === "deepmerge@4.3.1" && reviewedDeepmergeParents.has(parts.at(-1));
+  // glob 10 and minimatch 9 arrive only through the Nest CLI (build) and the lint toolchain; neither is in the production image.
+  if (moduleName === "glob") return root === "apps/api" && parts.join(" > ") === "@nestjs/cli@10.4.9 > glob@10.5.0";
+  if (moduleName === "minimatch") {
+    if (parts.pop() !== "minimatch@9.0.9") return false;
+    if (parts.at(-1) === "glob@10.5.0") return root === "apps/api" && parts.join(" > ") === "@nestjs/cli@10.4.9 > glob@10.5.0";
+    return ["apps/api", "apps/web", "contracts"].includes(root) && parts.at(-1) === "@typescript-eslint/typescript-estree@7.18.0" && parts.every((part) => reviewedLintPackages.test(part));
+  }
   if (root !== "apps/api") return false;
   if (moduleName === "file-type") return parts.pop() === "file-type@20.4.1" && parts.length > 0 && parts.every((part) => reviewedNestPackages.has(part));
   if (moduleName === "@nestjs/core") return parts.pop() === "@nestjs/core@10.4.22" && parts.every((part) => reviewedNestPackages.has(part));
@@ -76,7 +92,7 @@ export async function loadFeatureState(root = repoRoot) {
   for (const directory of ["apps/api/src", "apps/web/src", "contracts/src"]) await scan(path.join(root, directory));
   const require = createRequire(path.join(root, "apps/api/package.json"));
   const minioVersion = require("minio/package.json").version;
-  return { sources, minioVersion, bracesRemediation: await verifyBracesRemediation(root) };
+  return { sources, minioVersion, bracesRemediation: await verifyBracesRemediation(root), decoderRemediation: await verifyDecoderRemediation(root) };
 }
 export function guardFailures(guard, state) {
   requireValid(object(state) && Array.isArray(state.sources) && state.sources.length > 0, "Feature inspection is unavailable");
@@ -89,6 +105,7 @@ export function guardFailures(guard, state) {
     if (guard === "unused-sse" && /\b(?:Sse|SseStream|EventSource)\b|text\/event-stream/.test(text)) failures.push(`${source.path}: SSE use invalidates the Nest exception`);
     if (guard === "unused-minio-decoder" && imports(["query-string", "decode-uri-component"]).test(text)) failures.push(`${source.path}: direct decoder/query-string use invalidates the exception`);
     if (guard === "unused-deepmerge" && imports(["deepmerge"]).test(text)) failures.push(`${source.path}: deepmerge use in application code requires a patched-library review`);
+    if (guard === "tooling-only-glob" && imports(["glob", "minimatch", "fast-glob", "globby"]).test(text)) failures.push(`${source.path}: glob or minimatch use in application code requires a patched-library review`);
     if (guard === "unused-stream-json-filters" && (imports(["stream-json"]).test(text) || /\blistenBucketNotification\b/.test(text))) failures.push(`${source.path}: JSON stream or notification use requires a patched-library review`);
     if (guard.startsWith("unused-minio") || guard === "unused-stream-json-filters") {
       if (imports(["minio"]).test(text) && source.path !== storageFile) failures.push(`${source.path}: new MinIO callsite requires a dependency review`);
@@ -126,15 +143,20 @@ export function checkAudit(feed, policy, { auditStatus, now = new Date(), featur
   const failures = [];
   const accepted = [];
   const remediated = [];
-  const patchProof = featureState?.bracesRemediation;
-  if (patchProof && patchProof.verified !== true) failures.push(`Local braces remediation could not be verified: ${(patchProof.failures ?? []).join("; ")}`);
+  // A patch that is declared but cannot be verified fails the gate even when its advisory is not in the feed.
+  for (const { proofKey, label } of localRemediations) {
+    const proof = featureState?.[proofKey];
+    if (proof && proof.verified !== true) failures.push(`Local ${label} remediation could not be verified: ${(proof.failures ?? []).join("; ")}`);
+  }
   const checkedGuards = new Map();
   for (const record of records) {
     const id = record.github_advisory_id;
-    if (id === bracesRemediation.advisoryId) {
-      if (!isReviewedBracesFinding(record) || patchProof?.verified !== true || patchProof.patchSha256 !== bracesRemediation.patchSha256 || now.getTime() >= day(bracesRemediation.expiresOn)) {
+    const local = localRemediations.find((item) => item.remediation.advisoryId === id);
+    if (local) {
+      const proof = featureState?.[local.proofKey];
+      if (!local.isReviewedFinding(record) || proof?.verified !== true || proof.patchSha256 !== local.remediation.patchSha256 || now.getTime() >= day(local.remediation.expiresOn)) {
         failures.push(`${id}: high advisory requires the exact verified local patch, reviewed consumer paths and an unexpired review`);
-      } else remediated.push({ advisoryId: id, severity: record.severity, source: bracesRemediation.source, expiresOn: bracesRemediation.expiresOn });
+      } else remediated.push({ advisoryId: id, severity: record.severity, source: local.remediation.source, expiresOn: local.remediation.expiresOn });
       continue;
     }
     const exception = exceptions.get(id);

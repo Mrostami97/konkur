@@ -63,3 +63,34 @@ public/private response verification remain rollout gates; fixture success
 does not assert a live deployment. Off-server encrypted database/media backup
 retention and independently verified alternate SSH access remain operational
 requirements before stronger host restrictions.
+
+## Review of 2026-11-10
+
+The eight unused-feature exceptions lapsed on 2026-11-01 and the gate stopped
+every deployment from 2026-10-29, when three new advisories appeared. Each
+exception was re-checked against the source by the gate's own guards (no
+file-type use, no SSE, the single reviewed MinIO wrapper at SDK 8.0.7 with
+only its reviewed operations, no stream-json or deepmerge import) and renewed
+to 2026-12-10, the 31-day maximum the policy allows.
+
+- GHSA-qr28-fpjm-wq7f (decode-uri-component, HIGH, quadratic fallback decoder)
+  is not excepted. The fix exists only in 0.5.1, and every release from 0.4.0
+  is ESM-only, which query-string 7 (through MinIO 8.0.7) cannot require. The
+  0.5.1 decoder is backported into the installed 0.2.2 by
+  `patches/decode-uri-component@0.2.2.patch`; over 4,034 fixed and generated
+  inputs it returns exactly what 0.5.1 returns once 0.2.2's plus-is-space step
+  is applied. `scripts/check-decoder-remediation.mjs` requires the patch
+  digest, lock identity, the consumer's resolution, the installed file hash
+  and a timed run of the published exploit input. The same backport closes the
+  recursion of GHSA-vcc3-ghjq-m6fr. MinIO still calls only `stringify`, so the
+  decoder was not reachable before either.
+- GHSA-3g3m-2fjr-6pw4 (glob 10.5.0) and GHSA-g3hv-75wg-m249 (minimatch 9.0.9),
+  both moderate, are excepted under the new `tooling-only-glob` guard: they
+  arrive only through the Nest CLI and the typescript-eslint toolchain, which
+  are absent from the production image, and application source imports
+  neither. Their fixed lines are majors those tools do not accept.
+- braces: npm's latest is still 3.0.3; the local backport was re-verified and
+  its review renewed to 2026-12-10.
+
+Still owed: the Nest 11 / Express 5 migration and a MinIO SDK that drops
+query-string 7 and stream-json 1, which would retire most of these entries.
