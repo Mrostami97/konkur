@@ -63,6 +63,7 @@ import { BackupModule } from "./modules/backup/backup.module";
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(noStoreByDefault).forRoutes("*");
+    // Express 5 (path-to-regexp 8) needs a named wildcard; the braces make it match the root path too.
+    consumer.apply(noStoreByDefault).forRoutes("{*splat}");
   }
 }
