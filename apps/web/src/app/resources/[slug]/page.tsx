@@ -5,19 +5,26 @@ import { ContentBlocks } from "../../../components/ContentBlocks";
 import { ResourceAccess } from "../../../components/ResourceAccess";
 import { ResourceStudyActions } from "../../../components/ResourceStudyActions";
 import {
-  PublicBreadcrumbs,
   PublicServiceError,
   PublicSourceList,
   accessModeLabel,
   degreeLabel,
   formatPublicDate,
   resourceKindLabel,
+  sectionNumberStyle,
   type PublicResourceRecord,
 } from "../../../components/PublicContent";
+import { NextSteps, readingNextSteps } from "../../../components/reading/NextSteps";
+import { ReadingHero } from "../../../components/reading/ReadingHero";
 import { StructuredData } from "../../../components/StructuredData";
+import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
+import { findSubject } from "../../../content/editorial";
 import { apiGetPublic } from "../../../lib/api";
+import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { canonicalHref } from "../../../lib/merged-pages";
-import { absoluteUrl, pageMetadata } from "../../../lib/seo";
+import { parseResourceDescription, splitResourceTitle } from "../../../lib/resource-description";
+import { absoluteUrl, pageMetadata, SITE_URL } from "../../../lib/seo";
+import "../resources.css";
 
 async function loadResource(slug: string) {
   try {
@@ -39,7 +46,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   });
   // The summary is the short search snippet; the description is the page's
   // full public text, often several paragraphs for a sold handout.
-  return pageMetadata({ title: resource.title, description: resource.summary, path: `/resources/${resource.slug}` });
+  return pageMetadata({ title: splitResourceTitle(resource.title).name, description: resource.summary, path: `/resources/${resource.slug}` });
 }
 
 export default async function ResourcePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
@@ -49,13 +56,36 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   if (!result.resource) notFound();
   const resource = result.resource;
   const path = `/resources/${resource.slug}`;
-  const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "منابع", href: "/resources" }, { name: resource.title }];
+  const { name, tagline } = splitResourceTitle(resource.title);
+  const about = parseResourceDescription(resource.description);
+  const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "منابع", href: "/resources" }, { name }];
   const relatedGuides = resource.catalogProfile?.relatedGuideSlugs ?? [];
+  const relatedSubjects = resource.subjectCodes.flatMap((code) => {
+    const subject = findSubject(code);
+    return subject ? [subject] : [];
+  });
+  const lead = relatedSubjects[0];
+  // One name, no "reviewer" line (owner, 2026-10-24).
+  const writer = resource.authorProfile ?? resource.reviewerProfile;
+  // A handout's "source" is often the handout itself; a link back to this very
+  // site says nothing, so only outside sources are listed.
+  const outsideSources = (resource.sources ?? []).filter((item) => !(item.source.deepUrl ?? item.source.canonicalUrl).startsWith(SITE_URL));
+  // A plain paragraph between two titled parts reads on under the part before it.
+  const sections: { title: string; text: string }[] = [];
+  for (const part of about.sections) {
+    const previous = sections[sections.length - 1];
+    if (!part.title && previous) previous.text = `${previous.text}\n${part.text}`;
+    else sections.push({ ...part });
+  }
+  const publishedAt = formatPublicDate(resource.publishedAt);
+  const reviewedAt = formatPublicDate(resource.reviewedAt);
+  const faqSchema = faqSchemaFromPairs(about.faq, absoluteUrl(path));
   const schemas = [
     {
       "@context": "https://schema.org",
       "@type": "LearningResource",
-      name: resource.title,
+      name,
+      ...(tagline ? { alternativeHeadline: tagline } : {}),
       description: resource.summary,
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
@@ -72,99 +102,124 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.href ?? path) })),
     },
+    ...(faqSchema ? [faqSchema] : []),
+  ];
+  const toc = [
+    ...sections.flatMap((section, index) => (section.title ? [{ id: `part-${index + 1}`, title: section.title }] : [])),
+    ...(about.faq.length > 0 ? [{ id: "faq", title: "پرسش‌های پرتکرار" }] : []),
   ];
 
   return (
-    <main className="editorial-shell">
+    <main className="rd-page rs-page">
       <StructuredData data={schemas} />
-      <PublicBreadcrumbs items={breadcrumbs} />
-      <div className="editorial-layout">
-        <article className="editorial-article">
-          <header className="editorial-hero">
-            <div className="editorial-kickers">
-              <span className="eyebrow">{resourceKindLabel(resource.kind)}</span>
-              <span>{accessModeLabel(resource.accessMode)}</span>
-              {resource.taxonomyDegrees.map((degree) => <span key={degree}>{degreeLabel(degree)}</span>)}
-            </div>
-            <h1>{resource.title}</h1>
-            <p className="editorial-deck">{resource.summary}</p>
-            <div className="editorial-byline">
-              <div>
-                {(() => {
-                  // One name, no "reviewer" line (owner, 2026-10-24).
-                  const writer = resource.authorProfile ?? resource.reviewerProfile;
-                  return writer ? <span>تهیهٔ <Link href={`/authors/${writer.slug}`}>{writer.displayName}</Link></span> : null;
-                })()}
-              </div>
-              <div className="editorial-dates">
-                {resource.publishedAt && <span>انتشار {formatPublicDate(resource.publishedAt)}</span>}
-                {resource.reviewedAt && <span>آخرین بررسی {formatPublicDate(resource.reviewedAt)}</span>}
-              </div>
-            </div>
-          </header>
+      <ReadingHero
+        tone={lead ? SUBJECT_TONE[lead.slug] ?? "teal" : "teal"}
+        crumbs={breadcrumbs}
+        chips={[
+          resourceKindLabel(resource.kind),
+          accessModeLabel(resource.accessMode),
+          ...resource.taxonomyDegrees.map((degree) => degreeLabel(degree)),
+        ]}
+        title={name}
+        deck={resource.summary}
+        meta={[
+          ...(writer ? [<span key="writer"><Glyph name="note" />تهیهٔ <Link href={`/authors/${writer.slug}`}><b>{writer.displayName}</b></Link></span>] : []),
+          ...(publishedAt ? [<span key="published"><Glyph name="calendar" />انتشار <b>{publishedAt}</b></span>] : []),
+          ...(reviewedAt && reviewedAt !== publishedAt ? [<span key="reviewed"><Glyph name="shield" />آخرین بررسی <b>{reviewedAt}</b></span>] : []),
+        ]}
+        art={lead ? <SubjectGlyph slug={lead.slug} /> : <Glyph name="book" />}
+      >
+        {tagline && <p className="rs-tagline">{tagline}</p>}
+      </ReadingHero>
 
+      <div className="rd-wrap rd-layout">
+        <article className="rd-main">
           <ResourceAccess initial={{ slug: resource.slug, accessMode: resource.accessMode, hostingMode: resource.hostingMode, canAccess: resource.canAccess, externalUrl: resource.externalUrl, courses: resource.courses, sample: resource.sample, sampleFor: resource.sampleFor }} />
           <ResourceStudyActions slug={resource.slug} />
 
-          {resource.description && (
-            <section className="editorial-body" aria-label="دربارهٔ این منبع">
+          {(about.intro || sections.length > 0) && (
+            <div className="editorial-body rs-about" aria-label="دربارهٔ این منبع">
               {/* Public, server-rendered: lines starting with «•» or «۱.» become lists. */}
-              <ContentBlocks blocks={[{ type: "text", text: resource.description }]} />
+              {about.intro && <ContentBlocks blocks={[{ type: "text", text: about.intro }]} />}
+              {sections.map((section, index) => (
+                <section key={`${section.title}-${index}`} id={`part-${index + 1}`} style={sectionNumberStyle(index + 1)}>
+                  {section.title && <h2>{section.title}</h2>}
+                  <ContentBlocks blocks={[{ type: "text", text: section.text }]} />
+                </section>
+              ))}
+            </div>
+          )}
+
+          {about.faq.length > 0 && (
+            <section className="rd-block rs-faq" id="faq" aria-labelledby="resource-faq-title">
+              <div className="rd-block-head">
+                <span className="eyebrow">قبل از تهیه</span>
+                <h2 id="resource-faq-title">پرسش‌های پرتکرار</h2>
+              </div>
+              <div className="rs-faq-list">
+                {about.faq.map((item, index) => (
+                  <details key={item.question} open={index === 0}>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
             </section>
           )}
 
           {resource.catalogProfile && (
-            <section className="surface-card" aria-labelledby="resource-fit-title">
-              <div className="section-heading"><div><span className="eyebrow">تناسب منبع</span><h2 id="resource-fit-title">قبل از شروع، این مشخصات را ببین</h2></div></div>
-              <div className="responsive-table">
-                <table>
-                  <tbody>
-                    <tr><th>نوع یادگیری</th><td>{resource.catalogProfile.learningType ?? "ثبت نشده"}</td></tr>
-                    <tr><th>سطح شروع</th><td>{resource.catalogProfile.startLevel ?? "ثبت نشده"}</td></tr>
-                    <tr><th>پوشش</th><td>{resource.catalogProfile.coverage ?? "ثبت نشده"}</td></tr>
-                    <tr><th>حجم</th><td>{resource.catalogProfile.volume ?? "ثبت نشده"}</td></tr>
-                    <tr><th>نمونه</th><td>{resource.catalogProfile.sampleLabel ?? "ثبت نشده"}</td></tr>
-                    <tr><th>هزینه</th><td>{resource.catalogProfile.costLabel ?? accessModeLabel(resource.accessMode)}</td></tr>
-                  </tbody>
-                </table>
+            <section className="rd-block" aria-labelledby="resource-fit-title">
+              <div className="rd-block-head"><span className="eyebrow">تناسب منبع</span><h2 id="resource-fit-title">قبل از شروع، این مشخصات را ببین</h2></div>
+              <dl className="rs-facts">
+                {([
+                  ["نوع یادگیری", resource.catalogProfile.learningType],
+                  ["سطح شروع", resource.catalogProfile.startLevel],
+                  ["پوشش", resource.catalogProfile.coverage],
+                  ["حجم", resource.catalogProfile.volume],
+                  ["نمونه", resource.catalogProfile.sampleLabel],
+                  ["هزینه", resource.catalogProfile.costLabel ?? accessModeLabel(resource.accessMode)],
+                ] as const).flatMap(([label, value]) => (value ? [<div key={label}><dt>{label}</dt><dd>{value}</dd></div>] : []))}
+              </dl>
+            </section>
+          )}
+
+          {(relatedSubjects.length > 0 || relatedGuides.length > 0) && (
+            <section className="rd-block" aria-labelledby="resource-next-step-title">
+              <div className="rd-block-head">
+                <span className="eyebrow">قدم بعد</span>
+                <h2 id="resource-next-step-title">این منبع کجای مسیر مطالعه است؟</h2>
+                <p>صفحهٔ درس، سرفصل و ترتیب خواندن را نشان می‌دهد؛ راهنما کمک می‌کند منبع را با برنامه‌ات جور کنی.</p>
+              </div>
+              <div className="rs-links">
+                {relatedSubjects.map((subject) => <Link href={`/subjects/${subject.slug}`} key={subject.slug}><SubjectGlyph slug={subject.slug} />صفحهٔ درس {subject.shortTitle}</Link>)}
+                {relatedSubjects.map((subject) => <Link href={`/questions/subjects/${subject.slug}`} key={`bank-${subject.slug}`}><Glyph name="target" />تست‌های {subject.shortTitle}</Link>)}
+                {relatedGuides.map((slug) => <Link href={canonicalHref(`/guides/${slug}`)} key={slug}><Glyph name="compass" />راهنمای انتخاب منبع</Link>)}
               </div>
             </section>
           )}
 
-          {(resource.subjectCodes.length > 0 || relatedGuides.length > 0) && (
-            <section className="surface-card" aria-labelledby="resource-next-step-title">
-              <div className="section-heading"><div><span className="eyebrow">قدم بعد</span><h2 id="resource-next-step-title">این منبع را در یک مسیر ببین</h2><p>هاب درس، پیش‌نیاز و ترتیب یادگیری را نشان می‌دهد؛ راهنما کمک می‌کند منبع را متناسب با برنامه انتخاب کنی.</p></div></div>
-              <div className="cluster">
-                {resource.subjectCodes.map((code) => <Link className="button button-secondary" href={`/subjects/${code}`} key={code}>هاب درس {findSubjectTitle(code)} ←</Link>)}
-                {relatedGuides.map((slug) => <Link className="button button-secondary" href={canonicalHref(`/guides/${slug}`)} key={slug}>راهنمای برنامه‌ریزی منبع ←</Link>)}
-              </div>
-            </section>
-          )}
-
-          <PublicSourceList sources={resource.sources ?? []} />
+          <PublicSourceList sources={outsideSources} />
+          <NextSteps
+            lead="جزوه را که خواندی، با تست و کلاس همان درس جلو برو."
+            steps={readingNextSteps(lead ? { slug: lead.slug, shortTitle: lead.shortTitle } : undefined)}
+          />
         </article>
-        <aside className="editorial-aside" aria-label="اطلاعات منبع">
-          <div className="surface-card toc-card">
-            <strong>وضعیت انتشار</strong>
-            <p>{resourceKindLabel(resource.kind)}</p>
-            <p>{accessModeLabel(resource.accessMode)}</p>
-            <Link className="text-link" href="/editorial-policy">روش بررسی محتوا ←</Link>
-          </div>
-          <div className="surface-card telegram-card">
-            <span className="telegram-icon" aria-hidden="true">↗</span><strong>کانال رسمی</strong><p>نسخه‌های تازه و اصلاحیه‌ها در @kunkurcomputer اعلام می‌شوند.</p><a className="button button-primary" href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در کانال</a>
+
+        <aside className="rd-aside" aria-label="راهنمای صفحه">
+          {toc.length > 1 && (
+            <div className="rd-toc">
+              <strong>در این صفحه</strong>
+              <nav aria-label="فهرست مطالب">{toc.map((item) => <a key={item.id} href={`#${item.id}`}>{item.title}</a>)}</nav>
+            </div>
+          )}
+          <div className="rd-side-cta">
+            <strong>کانال رسمی کنکور کامپیوتر</strong>
+            <p>نسخه‌های تازه و اصلاحیه‌های جزوه‌ها در کانال اعلام می‌شوند.</p>
+            <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
+            <Link href="/resources">همهٔ جزوه‌ها و منابع</Link>
           </div>
         </aside>
       </div>
     </main>
   );
-}
-
-function findSubjectTitle(code: string) {
-  const labels: Record<string, string> = {
-    "data-structures-algorithms": "داده‌ساختار و الگوریتم",
-    "data-structures": "ساختمان داده",
-    algorithms: "طراحی الگوریتم",
-    automata: "نظریه زبان‌ها و ماشین‌ها",
-  };
-  return labels[code] ?? code;
 }

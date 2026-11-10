@@ -33,6 +33,20 @@ export function articleModifiedTime(publishedTime?: string | null, reviewedAt?: 
     : undefined;
 }
 
+/**
+ * The <title> of a page. The root layout appends « | کنکور کامپیوتر » to every
+ * title, which pushed half the site's titles (111 of 237 indexed pages,
+ * measured 2026-11-10) past what a search result shows, so the words that
+ * matter were cut for the sake of a brand name Google already prints above
+ * the result. A title that is long on its own stands alone; a short one keeps
+ * the brand.
+ */
+const TITLE_WITH_BRAND_MAX = 62;
+export function documentTitle(title: string): NonNullable<Metadata["title"]> {
+  const withBrand = `${title} | ${SITE_NAME}`;
+  return withBrand.length > TITLE_WITH_BRAND_MAX ? { absolute: title } : title;
+}
+
 export function pageMetadata({
   title,
   description,
@@ -54,7 +68,7 @@ export function pageMetadata({
   const image = absoluteUrl("/brand/konkurcom-logo.png");
   const genuineModifiedTime = articleModifiedTime(publishedTime, modifiedTime);
   return {
-    title,
+    title: documentTitle(title),
     description,
     alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: true } : undefined,

@@ -37,7 +37,6 @@
 .al-body { padding-bottom: clamp(3rem, 7vw, 5rem); }
 .al-toolbar {
   position: relative;
-  top: 4.75rem;
   z-index: 5;
   display: grid;
   gap: 0.75rem;
@@ -167,7 +166,8 @@
 .al-result + .al-grid { margin-top: 1rem; }
 
 @media (min-width: 861px) {
-  .al-toolbar { position: sticky; }
+  /* "top" only while sticky: on a relative box it pushed the toolbar down over the next block. */
+  .al-toolbar { position: sticky; top: 4.75rem; }
 }
 @media (max-width: 860px) {
   .al-featured { grid-template-columns: minmax(0, 1fr); }

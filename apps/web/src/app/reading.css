@@ -184,7 +184,9 @@
   line-height: 1.6;
 }
 .rd-page .editorial-body h2::before {
-  content: counter(rd-section, persian);
+  /* The number comes from the markup (--rd-n): sections are content-visibility: auto, whose style
+     containment restarts a CSS counter in every section, so each heading read "۱". */
+  content: var(--rd-n, counter(rd-section, persian));
   display: grid;
   place-items: center;
   flex: none;

@@ -64,10 +64,21 @@ interface PublicContributor {
   taughtCourses: TaughtCourse[];
 }
 
+/**
+ * A profile created by the seed carries a note to the editor in place of a
+ * bio («… برای تکمیل و تأیید پیش از انتشار عمومی»). It is not a bio: shown as
+ * one, it was the page's text, its search snippet and its Person description.
+ */
+function publicBio(value: string | null) {
+  const bio = value?.trim();
+  return bio && !/پیش از انتشار عمومی|در انتظار (?:تکمیل|تأیید)/.test(bio) ? bio : null;
+}
+
 async function loadContributor(slug: string) {
   try {
+    const contributor = await apiGetPublic<PublicContributor>(`/contributors/${encodeURIComponent(slug)}`);
     return {
-      contributor: await apiGetPublic<PublicContributor>(`/contributors/${encodeURIComponent(slug)}`),
+      contributor: contributor ? { ...contributor, shortBio: publicBio(contributor.shortBio) } : contributor,
       unavailable: false,
     };
   } catch {
@@ -88,7 +99,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
     title: `${result.contributor.displayName}؛ نویسندهٔ کنکور کامپیوتر`,
     description:
       result.contributor.shortBio ??
-      `پروفایل و فهرست مطالب منتشرشدهٔ ${result.contributor.displayName} در کنکور کامپیوتر.`,
+      `${result.contributor.displayName}${result.contributor.roleTitle ? `، ${result.contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`,
     path: `/authors/${result.contributor.slug}`,
   });
 }

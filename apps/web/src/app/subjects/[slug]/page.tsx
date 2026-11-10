@@ -254,18 +254,28 @@ function getPhase11Content(slug: string): Phase11SubjectContent | null {
     : null;
 }
 
+/**
+ * The search snippet of a subject page. A subject's own description is one
+ * short line (about 55 characters), which left most of the snippet to chance;
+ * this adds what the page actually holds.
+ */
+function subjectSnippet(title: string, description?: string | null) {
+  const lead = description?.trim().replace(/[.؛،s]+$/, "");
+  return `${lead ? `${lead}. ` : ""}سرفصل ۱۴۰۶، ضریب و جایگاه ${title} در کنکور ارشد و دکتری کامپیوتر، با منابع و تست‌های کنکور با پاسخ تشریحی.`;
+}
+
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const result = await loadSubject(params.slug);
   if (result.subject) {
     return pageMetadata({
       title: `${result.subject.title} برای کنکور کامپیوتر`,
-      description: result.subject.description ?? `مباحث، پیش‌نیازها و محتوای منتشرشدهٔ درس ${result.subject.title}.`,
+      description: subjectSnippet(result.subject.title, result.subject.description),
       path: `/subjects/${result.subject.slug}`,
     });
   }
   const legacy = findSubject(params.slug);
-  if (legacy) return pageMetadata({ title: `${legacy.title} برای کنکور کامپیوتر`, description: legacy.description, path: `/subjects/${legacy.slug}` });
+  if (legacy) return pageMetadata({ title: `${legacy.title} برای کنکور کامپیوتر`, description: subjectSnippet(legacy.title, legacy.description), path: `/subjects/${legacy.slug}` });
   return pageMetadata({ title: "درس در دسترس نیست", description: "این درس پیدا نشد یا سرویس نقشهٔ دانش موقتاً در دسترس نیست.", path: `/subjects/${params.slug}`, noIndex: true });
 }
 

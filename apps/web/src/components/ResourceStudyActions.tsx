@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "../lib/api";
 
@@ -77,24 +76,15 @@ export function ResourceStudyActions({ slug }: { slug: string }) {
     }
   }
 
-  if (authState === "loading") return <section className="surface-card loading-state">در حال بررسی فهرست مطالعه…</section>;
-  if (authState === "unavailable") return null;
-  if (authState === "guest") {
-    return (
-      <section className="surface-card" aria-labelledby="resource-study-actions-title">
-        <span className="eyebrow">فهرست مطالعه</span>
-        <h2 id="resource-study-actions-title">این منبع را برای بعد نگه دار</h2>
-        <p className="muted-copy">برای ذخیرهٔ منبع یا افزودن آن به برنامهٔ شخصی وارد حساب شو.</p>
-        <Link className="button button-secondary" href="/login">ورود به حساب ←</Link>
-      </section>
-    );
-  }
+  // Only a signed-in student has a study list. A guest already has the access
+  // box above (buy, sample, sign in); a second card asking them to sign in, and
+  // a "checking…" card while we find out, only pushed the description down.
+  if (authState !== "member") return null;
 
   return (
-    <section className="surface-card" aria-labelledby="resource-study-actions-title">
-      <span className="eyebrow">فهرست مطالعه</span>
-      <h2 id="resource-study-actions-title">این منبع را به مسیرت وصل کن</h2>
-      <p className="muted-copy">ذخیره‌کردن یعنی نگه‌داشتن برای مراجعهٔ بعد؛ افزودن به برنامه، آن را به یک اقدام واقعی تبدیل می‌کند.</p>
+    <section className="surface-card rs-study" aria-labelledby="resource-study-actions-title">
+      <h2 id="resource-study-actions-title">این جزوه را به برنامه‌ات وصل کن</h2>
+      <p className="muted-copy">ذخیره کن تا بعداً سراغش بیایی، یا یک‌راست در برنامهٔ مطالعه‌ات بگذار.</p>
       <div className="cluster">
         <button className="button button-secondary" type="button" onClick={toggleSaved} disabled={busy !== null} aria-pressed={saved}>
           {busy === "save" ? "در حال ثبت…" : saved ? "حذف از ذخیره‌شده‌ها" : "ذخیره برای بعد"}

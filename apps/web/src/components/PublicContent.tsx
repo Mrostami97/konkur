@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ContentBlocks, RichText } from "./ContentBlocks";
 import { StructuredData } from "./StructuredData";
 import { EmptyState } from "./ui";
@@ -254,6 +254,15 @@ export function splitPublicContentBlocks(blocks: PublicContentBlock[]) {
   return { intro, sections };
 }
 
+/**
+ * The number an article section's heading shows, handed to CSS as a custom
+ * property. A CSS counter cannot do it: each section is content-visibility:
+ * auto, and that containment restarts counters inside every section.
+ */
+export function sectionNumberStyle(number: number | undefined): CSSProperties | undefined {
+  return number ? ({ "--rd-n": `"${toPersianDigits(number)}"` } as CSSProperties) : undefined;
+}
+
 function ProfileLine({ profile, prefix }: { profile: PublicProfileReference; prefix: string }) {
   return (
     <span>
@@ -313,6 +322,8 @@ export function PublicArticleView({
   const collectionName = article.contentType === "GUIDE" ? "راهنماها" : lessonNote ? LESSON_NOTES_LABEL : "مقاله‌ها";
   const collectionPath = article.contentType === "GUIDE" ? "/guides" : lessonNote ? LESSON_NOTES_PATH : "/articles";
   const { intro, sections } = splitPublicContentBlocks(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
+  // Main (level 2) sections are numbered in the markup; see sectionNumberStyle.
+  const mainSectionNumbers = new Map(sections.filter((section) => section.level <= 2).map((section, index) => [section.id, index + 1]));
   const publishedAt = formatPublicDate(article.publishedAt);
   const reviewedAt = formatPublicDate(article.reviewedAt ?? article.sourceValidatedAt ?? article.updatedAt);
   const reviewDueAt = formatPublicDate(article.reviewDueAt);
@@ -410,7 +421,7 @@ export function PublicArticleView({
             <div className="editorial-body">
               {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} />}
               {sections.map((section) => (
-                <section id={section.id} key={section.id}>
+                <section id={section.id} key={section.id} style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
                   <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} />
                 </section>
               ))}

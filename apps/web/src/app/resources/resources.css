@@ -1,0 +1,188 @@
+/* The resource library (/resources) and a resource's own page (/resources/<slug>).
+   The detail page is a reading page (reading.css); only what a handout adds
+   to one is styled here: the access box, the parts of its description and
+   its questions and answers. */
+
+/* ------------------------------------------------------------ the library */
+
+.rs { background: var(--paper); padding-bottom: clamp(3rem, 7vw, 5rem); }
+.rs-wrap { width: min(76rem, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+
+.rs-hero {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 45% 80% at 0% 0%, rgba(25, 194, 166, 0.14), transparent 70%),
+    var(--surface);
+}
+.rs-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; color: var(--ink-500); font-size: var(--text-sm); }
+.rs-crumbs a { color: var(--ink-700); text-decoration: none; }
+.rs-crumbs a:hover { color: var(--accent); }
+.rs-kicker { display: inline-flex; align-items: center; gap: 0.55rem; margin: 1.1rem 0 0; color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.rs-kicker::before { width: 1.1rem; height: 2px; border-radius: 2px; background: currentColor; content: ""; }
+.rs-hero h1 { margin: 0.5rem 0 0; color: var(--ink); font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: var(--weight-heavy); line-height: 1.4; }
+.rs-lede { max-width: 44rem; margin: 0.7rem 0 0; color: var(--ink-700); font-size: 1rem; line-height: 2; }
+.rs-facts-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.rs-facts-row span { padding: 0.3rem 0.9rem; border-radius: var(--radius-pill); color: var(--accent-hover); background: var(--accent-soft); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.rs-facts-row b { font-weight: var(--weight-heavy); }
+
+.rs-body { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
+.rs-notice { margin: 0; padding: 0.9rem 1.1rem; border: 1px solid var(--warning-line); border-radius: var(--radius-lg); color: var(--warning-ink); background: var(--warning-soft); font-size: var(--text-sm); }
+
+.rs-filters { display: grid; gap: 0.6rem; }
+.rs-chips { display: flex; gap: 0.45rem; overflow-x: auto; padding-block: 2px; scrollbar-width: none; }
+.rs-chips::-webkit-scrollbar { display: none; }
+.rs-chips a, .rs-clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--ink-700);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+.rs-chips a:hover, .rs-clear:hover { border-color: var(--accent); color: var(--ink); }
+.rs-chips a[aria-current] { border-color: var(--ink-900); color: #fff; background: var(--ink-900); }
+.rs-clear { justify-self: start; color: var(--accent-hover); }
+
+.rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.rs-card {
+  --t: var(--tone-teal);
+  --t-soft: var(--tone-teal-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.15rem 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  transition: transform var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease);
+}
+.rs-card[data-tone="blue"] { --t: var(--tone-blue); --t-soft: var(--tone-blue-soft); }
+.rs-card[data-tone="violet"] { --t: var(--tone-violet); --t-soft: var(--tone-violet-soft); }
+.rs-card[data-tone="rose"] { --t: var(--tone-rose); --t-soft: var(--tone-rose-soft); }
+.rs-card[data-tone="amber"] { --t: var(--tone-amber); --t-soft: var(--tone-amber-soft); }
+.rs-card:hover { color: var(--ink); border-color: color-mix(in srgb, var(--t) 40%, var(--line)); transform: translateY(-3px); box-shadow: var(--elev-3); }
+.rs-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.rs-card-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); color: var(--t); background: var(--t-soft); }
+.rs-card-icon svg { width: 1.45rem; height: 1.45rem; }
+.rs-badge { padding: 0.2rem 0.7rem; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+.rs-badge[data-access="free"], .rs-badge[data-access="member"] { color: var(--success); background: var(--success-soft); }
+.rs-badge[data-access="paid"] { color: var(--warning-ink); background: var(--warning-soft); }
+.rs-card-kind { margin-top: 0.35rem; color: var(--t); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+.rs-card h2 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-bold); line-height: 1.75; }
+.rs-card:hover h2 { color: var(--t); }
+.rs-card p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-sm); line-height: 1.9; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.rs-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--line); color: var(--t); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.rs-card-foot small { color: var(--ink-400); font-size: var(--text-xs); font-weight: var(--weight-regular, 400); }
+
+.rs-empty { display: grid; justify-items: center; gap: 0.5rem; padding: 2rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); text-align: center; }
+.rs-empty strong { color: var(--ink); font-size: var(--text-md); }
+.rs-empty p { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.9; }
+.rs-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.5rem; }
+
+.rs-panel { display: grid; gap: 1rem; padding: clamp(1.15rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.rs-panel-head h2 { margin: 0; color: var(--ink); font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: var(--weight-heavy); }
+.rs-panel-head p { margin: 0.35rem 0 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.9; }
+.rs-criteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.rs-criteria li { display: flex; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--radius-md); background: var(--paper); }
+.rs-criteria li > span { display: grid; flex: none; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--accent); background: var(--accent-soft); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
+.rs-criteria strong { color: var(--ink); font-size: var(--text-sm); }
+.rs-criteria p { margin: 0.15rem 0 0; color: var(--ink-700); font-size: var(--text-sm); line-height: 1.9; }
+
+.rs-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(1.15rem, 3vw, 1.75rem); border-radius: var(--radius-lg); color: #fff; background: var(--surface-ink); }
+.rs-cta h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: var(--weight-heavy); }
+.rs-cta p { max-width: 36rem; margin: 0.35rem 0 0; color: var(--on-ink-muted); font-size: var(--text-sm); line-height: 1.9; }
+.rs-cta-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.rs-cta .button-secondary { border-color: rgba(255, 255, 255, 0.24); color: #fff; background: transparent; }
+.rs-cta .button-secondary:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 560px) {
+  .rs-cta-actions, .rs-cta-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-card { transition: none; }
+  .rs-card:hover { transform: none; }
+}
+
+/* --------------------------------------------------- a resource's own page */
+
+.rs-tagline { max-width: 42rem; margin: 0.9rem 0 0; color: var(--accent-on-ink); font-size: 0.95rem; font-weight: 700; line-height: 1.9; }
+.rs-page .rd-meta a { color: inherit; text-decoration: none; }
+.rs-page .rd-meta a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The access box: price, the button that matters, then the quiet lines. */
+.rs-page .answer-first p { font-size: 0.98rem; }
+.rs-page .answer-first p b { color: var(--ink); font-size: 1.15rem; font-weight: 900; }
+.rs-page .answer-first .resource-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem; margin-top: 0.9rem; }
+.rs-page .answer-first > .button { margin-top: 0.8rem; }
+.rs-page .answer-first .resource-with-courses { margin-top: 0.8rem; color: var(--ink-700); font-size: 0.9rem; line-height: 1.9; }
+.rs-page .answer-first .resource-with-courses a { color: var(--accent); font-weight: 700; }
+
+/* The description: titled parts, each under its numbered heading. */
+.rs-about > .cb > :last-child,
+.rs-about section > .cb > :last-child { margin-bottom: 0; }
+.rs-about > .cb + section { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px dashed var(--rd-line); }
+.rs-about section { scroll-margin-top: 9rem; }
+
+/* Questions and answers: one row per question, opening in place. */
+.rs-faq { scroll-margin-top: 9rem; }
+.rs-faq-list { display: grid; gap: 0.6rem; }
+.rs-faq details { border: 1px solid var(--rd-line); border-radius: var(--radius-lg); background: var(--surface); transition: border-color 0.15s ease; }
+.rs-faq details[open] { border-color: var(--accent-line); background: var(--rd-soft); }
+.rs-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.8;
+  list-style: none;
+  cursor: pointer;
+}
+.rs-faq summary::-webkit-details-marker { display: none; }
+.rs-faq summary::after {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline: 0.3rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s ease;
+  content: "";
+}
+.rs-faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.rs-faq details p { margin: 0; padding: 0 1rem 1rem; color: var(--ink-800); font-size: 0.96rem; line-height: 2.05; }
+
+.rs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; margin: 0; }
+.rs-facts div { padding: 0.8rem 1rem; border-radius: var(--radius-md); background: var(--rd-soft); }
+.rs-facts dt { color: var(--rd-muted); font-size: 0.78rem; font-weight: 700; }
+.rs-facts dd { margin: 0.2rem 0 0; color: var(--ink); font-size: 0.94rem; font-weight: 700; line-height: 1.8; }
+
+.rs-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.rs-links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; padding: 0 1.1rem; border: 1px solid var(--rd-line); border-radius: var(--radius-md); color: var(--ink); background: var(--surface); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.rs-links a:hover { border-color: var(--accent); color: var(--accent); }
+.rs-links svg { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+
+@media (max-width: 560px) {
+  .rs-page .answer-first .resource-actions > *, .rs-page .answer-first > .button, .rs-links a { width: 100%; justify-content: center; }
+  .rs-faq summary { padding-inline: 0.85rem; font-size: 0.95rem; }
+  .rs-faq details p { padding-inline: 0.85rem; }
+}
+
+/* A long list of short lines (chapters, who it suits) sits in two columns on a wide screen. */
+@media (min-width: 900px) {
+  .rs-about ul.cb-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

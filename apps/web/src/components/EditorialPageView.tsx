@@ -3,7 +3,7 @@ import { editorialDateIso, findSubject, type EditorialPage } from "../content/ed
 import { absoluteUrl, articleModifiedTime, OWNER_PROFILE_SLUG, personReference } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { StructuredData } from "./StructuredData";
-import { RelatedContentGrid, type RelatedPublicItem } from "./PublicContent";
+import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "./PublicContent";
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
@@ -120,7 +120,7 @@ export function EditorialPageView({
 
           <div className="editorial-body">
             {page.sections.map((section, index) => (
-              <section id={`section-${index + 1}`} key={section.title}>
+              <section id={`section-${index + 1}`} key={section.title} style={sectionNumberStyle(index + 1)}>
                 <h2>{section.title}</h2>
                 {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
@@ -137,7 +137,7 @@ export function EditorialPageView({
               </section>
             ))}
             {faq.length > 0 && (
-              <section id="faq" className="editorial-faq">
+              <section id="faq" className="editorial-faq" style={sectionNumberStyle(page.sections.length + 1)}>
                 <h2>پرسش‌های رایج</h2>
                 {faq.map((item) => (
                   <div key={item.question}>

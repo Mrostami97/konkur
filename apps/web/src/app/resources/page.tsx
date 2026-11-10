@@ -1,211 +1,225 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  accessModeLabel,
   formatPublicDate,
   resourceKindLabel,
   type PublicResourceRecord,
 } from "../../components/PublicContent";
-import { EmptyState, PageHeader } from "../../components/ui";
+import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon";
 import { findSubject, subjects } from "../../content/editorial";
 import { apiGetPublic } from "../../lib/api";
+import { toPersianDigits } from "../../lib/format";
+import { splitResourceTitle } from "../../lib/resource-description";
 import { pageMetadata } from "../../lib/seo";
+import "./resources.css";
 
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "منابع رایگان کنکور کامپیوتر",
-    description: "دسترسی منظم به تحلیل‌ها، نمونه تدریس، پاسخ‌ها و راهنماهای رایگان کانال رسمی کنکور کامپیوتر.",
+    title: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
+    description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم عامل؛ رایگان یا با نمونهٔ رایگان.",
     path: "/resources",
     noIndex: Object.keys(searchParams).length > 0,
   });
 }
-const collections = [
-  { icon: "▶", title: "نمونه تدریس و ویدئو", description: "ویدئوهای آموزشی و حل مسئله از آرشیو رسمی.", href: "https://t.me/kunkurcomputer" },
-  { icon: "PDF", title: "جزوه و فایل‌های رایگان", description: "فایل‌هایی که با اجازهٔ صاحب محتوا منتشر شده‌اند.", href: "https://t.me/kunkurcomputer" },
-  { icon: "✓", title: "تحلیل سؤال و پاسخ", description: "پاسخ‌ها و نکته‌هایی که به مبحث مرتبط می‌شوند.", href: "https://t.me/kunkurcomputer" },
-  { icon: "↗", title: "خبر و اطلاعیه", description: "آخرین خبرهای آزمون و آپدیت‌های کنکور کامپیوتر.", href: "https://t.me/kunkurcomputer" },
+
+/** Query keys the API filters by. Only subject and kind have controls here; the rest still work in a link. */
+const FILTER_KEYS = ["degree", "field", "subject", "topic", "kind", "reviewedFrom", "reviewedTo"] as const;
+
+/** How a reader gets the resource, in the words a student uses. */
+const ACCESS: Record<string, { label: string; tone: "free" | "member" | "paid" }> = {
+  PUBLIC: { label: "رایگان", tone: "free" },
+  ACCOUNT: { label: "رایگان با عضویت", tone: "member" },
+  ENTITLEMENT: { label: "ویژهٔ خریداران", tone: "paid" },
+};
+
+/** Subject names as handout titles spell them, for a resource filed under no subject. */
+const TITLE_SUBJECTS: [RegExp, string][] = [
+  [/داده\s?‌?ساختار|ساختمان داده|الگوریتم/, "data-structures-algorithms"],
+  [/نظریه\S* زبان|ماشین‌ها|اتوماتا/, "automata"],
+  [/سیستم\s?‌?(?:های )?عامل/, "operating-systems"],
+  [/مدار(?:های)? منطقی/, "digital-logic"],
+  [/معماری کامپیوتر/, "computer-architecture"],
+  [/هوش مصنوعی/, "artificial-intelligence"],
+  [/گسسته/, "discrete-math"],
 ];
 
-const fieldOptions = [
-  { value: "computer-engineering", label: "مهندسی کامپیوتر" },
-  { value: "information-technology", label: "مهندسی فناوری اطلاعات" },
-  { value: "computer-science", label: "علوم کامپیوتر" },
-];
-
-const kindOptions = [
-  "NOTE",
-  "VIDEO",
-  "PDF",
-  "EXTERNAL_LINK",
-  "OFFICIAL_NOTICE",
-  "ACADEMIC_SYLLABUS",
-  "OLYMPIAD_PROBLEM_SET",
-  "OLYMPIAD_SOLUTION",
-  "TELEGRAM_POST",
-];
+function subjectOf(resource: PublicResourceRecord) {
+  const filed = resource.subjectCodes.map((code) => findSubject(code)).find(Boolean);
+  if (filed) return filed;
+  const slug = TITLE_SUBJECTS.find(([pattern]) => pattern.test(resource.title))?.[1];
+  return slug ? findSubject(slug) : undefined;
+}
 
 function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function publicResourceQuery(searchParams: Record<string, string | string[] | undefined>) {
+function resourceQuery(params: Record<string, string | undefined>) {
   const query = new URLSearchParams();
-  for (const key of ["degree", "field", "subject", "topic", "kind", "reviewedFrom", "reviewedTo"]) {
-    const value = firstParam(searchParams[key]);
+  for (const key of FILTER_KEYS) {
+    const value = params[key];
     if (value?.trim()) query.set(key, value.trim());
   }
   const serialized = query.toString();
   return serialized ? `/resources?${serialized}` : "/resources";
 }
 
+async function loadResources(path: string) {
+  try {
+    return (await apiGetPublic<PublicResourceRecord[]>(path)) ?? [];
+  } catch {
+    return null;
+  }
+}
+
+const CRITERIA = [
+  { title: "سطح شروع", text: "منبعی بردار که اولین فصلش را بتوانی دنبال کنی؛ پایه، متوسط یا مرور." },
+  { title: "پوشش", text: "فصل‌ها را با سرفصل رشتهٔ خودت مقایسه کن، نه با تعداد صفحه‌ها." },
+  { title: "حجم", text: "حجمی انتخاب کن که تا موعد مرور واقعاً تمام شود." },
+  { title: "نمونه", text: "قبل از تصمیم، بیان مدرس و سطح تمرین را با نمونهٔ رایگان بسنج." },
+  { title: "هزینه", text: "هزینه را کنار زمان و شکاف آموزشی‌ات بسنج، نه جدا از آن‌ها." },
+];
+
 export default async function ResourcesPage({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const searchParams = await pendingSearchParams;
-  const requestedSubject = firstParam(searchParams.subject);
-  const subject = requestedSubject ? findSubject(requestedSubject) : undefined;
-  let unavailable = false;
-  let resources: PublicResourceRecord[] = [];
-  try {
-    resources = (await apiGetPublic<PublicResourceRecord[]>(publicResourceQuery(searchParams))) ?? [];
-  } catch {
-    unavailable = true;
-  }
-  const visibleResources = resources;
-  const hasFilters = ["degree", "field", "subject", "topic", "kind", "reviewedFrom", "reviewedTo"]
-    .some((key) => Boolean(firstParam(searchParams[key])?.trim()));
+  const active = Object.fromEntries(FILTER_KEYS.map((key) => [key, firstParam(searchParams[key])?.trim() || undefined])) as Record<(typeof FILTER_KEYS)[number], string | undefined>;
+  const hasFilters = FILTER_KEYS.some((key) => active[key]);
+  const subject = active.subject ? findSubject(active.subject) : undefined;
+
+  const [everything, filtered] = await Promise.all([
+    loadResources("/resources"),
+    hasFilters ? loadResources(resourceQuery(active)) : Promise.resolve(null),
+  ]);
+  const unavailable = everything === null || (hasFilters && filtered === null);
+  const all = everything ?? [];
+  const visible = hasFilters ? filtered ?? [] : all;
+
+  // A filter is offered only when it can change the list: two kinds, two subjects.
+  const kinds = [...new Set(all.map((resource) => resource.kind))];
+  const filedSubjects = subjects.filter((item) => all.some((resource) => resource.subjectCodes.includes(item.slug)));
+  const freeCount = all.filter((resource) => resource.accessMode !== "ENTITLEMENT").length;
+  const hrefWith = (change: Partial<Record<(typeof FILTER_KEYS)[number], string | undefined>>) => resourceQuery({ ...active, ...change });
 
   return (
-    <main className="page-container">
-      <PageHeader
-        eyebrow="کتابخانهٔ منابع"
-        title={subject ? `منابع ${subject.shortTitle}` : "جزوه‌ها و منابع کنکور کامپیوتر"}
-        description={subject
-          ? `جزوه‌ها و منابعی که برای ${subject.title} پیشنهاد می‌کنیم.`
-          : "جزوه‌ها، حل تست‌ها و منابعی که خودمان خوانده‌ایم و به دردت می‌خورند؛ هر کدام با این‌که رایگان است یا نه."}
-        action={subject ? <Link className="button button-secondary" href="/resources">همهٔ منابع ←</Link> : undefined}
-      />
-      {unavailable && (
-        <aside className="official-disclaimer"><strong>نسخهٔ آفلاین</strong><p>فهرست ساختاریافته فعلاً در دسترس نیست؛ مسیرهای پایهٔ کانال رسمی همچنان قابل استفاده‌اند.</p></aside>
-      )}
-      <section className="surface-card" aria-labelledby="resource-filters-title">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">فیلتر دقیق</span>
-            <h2 id="resource-filters-title">منبع درس‌ات را پیدا کن</h2>
-            <p>درس و نوع منبع را انتخاب کن.</p>
-          </div>
+    <main className="rs">
+      <header className="rs-hero">
+        <div className="rs-wrap">
+          <nav className="rs-crumbs" aria-label="مسیر صفحه">
+            <Link href="/">خانه</Link>
+            <span aria-hidden="true">/</span>
+            {subject ? <Link href="/resources">منابع</Link> : <span aria-current="page">منابع</span>}
+            {subject && <><span aria-hidden="true">/</span><span aria-current="page">{subject.shortTitle}</span></>}
+          </nav>
+          <p className="rs-kicker">کتابخانهٔ منابع</p>
+          <h1>{subject ? `جزوه‌ها و منابع ${subject.shortTitle}` : "جزوه‌ها و منابع کنکور کامپیوتر"}</h1>
+          <p className="rs-lede">
+            {subject
+              ? `جزوه‌ها و منابعی که برای ${subject.title} در کنکور ارشد و دکتری پیشنهاد می‌کنیم.`
+              : "جزوه‌های درس‌نامه و حل تست که خودمان نوشته‌ایم و سر کلاس درس داده‌ایم. روی هر کارت نوشته رایگان است یا نه؛ جزوه‌های فروشی هم یک فصل نمونهٔ رایگان دارند."}
+          </p>
+          {all.length > 0 && !hasFilters && (
+            <div className="rs-facts-row">
+              <span><b>{toPersianDigits(all.length)}</b> جزوه و منبع</span>
+              {freeCount > 0 && <span><b>{toPersianDigits(freeCount)}</b> رایگان</span>}
+            </div>
+          )}
         </div>
-        <form action="/resources" method="get" className="field-grid field-grid-two">
-          <label className="field-group">
-            <span>مقطع</span>
-            <select className="field-input" name="degree" defaultValue={firstParam(searchParams.degree) ?? ""}>
-              <option value="">همهٔ مقاطع</option>
-              <option value="MASTER">ارشد</option>
-              <option value="PHD">دکتری</option>
-            </select>
-          </label>
-          <label className="field-group">
-            <span>رشته</span>
-            <select className="field-input" name="field" defaultValue={firstParam(searchParams.field) ?? ""}>
-              <option value="">همهٔ رشته‌ها</option>
-              {fieldOptions.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}
-            </select>
-          </label>
-          <label className="field-group">
-            <span>درس</span>
-            <select className="field-input" name="subject" defaultValue={requestedSubject ?? ""}>
-              <option value="">همهٔ درس‌ها</option>
-              {subjects.map((item) => <option value={item.slug} key={item.slug}>{item.shortTitle}</option>)}
-            </select>
-          </label>
-          <label className="field-group">
-            <span>کد مبحث</span>
-            <input className="field-input" type="text" name="topic" defaultValue={firstParam(searchParams.topic) ?? ""} placeholder="مثلاً quick-sort" dir="ltr" />
-          </label>
-          <label className="field-group">
-            <span>نوع منبع</span>
-            <select className="field-input" name="kind" defaultValue={firstParam(searchParams.kind) ?? ""}>
-              <option value="">همهٔ نوع‌ها</option>
-              {kindOptions.map((kind) => <option value={kind} key={kind}>{resourceKindLabel(kind)}</option>)}
-            </select>
-          </label>
-          <label className="field-group">
-            <span>بررسی‌شده از تاریخ</span>
-            <input className="field-input" type="date" name="reviewedFrom" defaultValue={firstParam(searchParams.reviewedFrom) ?? ""} />
-          </label>
-          <label className="field-group">
-            <span>بررسی‌شده تا تاریخ</span>
-            <input className="field-input" type="date" name="reviewedTo" defaultValue={firstParam(searchParams.reviewedTo) ?? ""} />
-          </label>
-          <div className="cluster">
-            <button className="button button-primary" type="submit">اعمال فیلترها</button>
-            {hasFilters && <Link className="button button-secondary" href="/resources">پاک‌کردن فیلترها</Link>}
+      </header>
+
+      <div className="rs-wrap rs-body">
+        {unavailable && (
+          <p className="rs-notice" role="status">فهرست منابع الان باز نمی‌شود. چند دقیقهٔ دیگر دوباره سر بزن.</p>
+        )}
+
+        {(kinds.length > 1 || filedSubjects.length > 1 || hasFilters) && (
+          <nav className="rs-filters" aria-label="فیلتر منابع">
+            {filedSubjects.length > 1 && (
+              <div className="rs-chips" role="group" aria-label="درس">
+                <Link href={hrefWith({ subject: undefined })} aria-current={!active.subject ? "true" : undefined}>همهٔ درس‌ها</Link>
+                {filedSubjects.map((item) => (
+                  <Link href={hrefWith({ subject: item.slug })} key={item.slug} aria-current={active.subject === item.slug ? "true" : undefined}>{item.shortTitle}</Link>
+                ))}
+              </div>
+            )}
+            {kinds.length > 1 && (
+              <div className="rs-chips" role="group" aria-label="نوع منبع">
+                <Link href={hrefWith({ kind: undefined })} aria-current={!active.kind ? "true" : undefined}>همهٔ نوع‌ها</Link>
+                {kinds.map((kind) => (
+                  <Link href={hrefWith({ kind })} key={kind} aria-current={active.kind === kind ? "true" : undefined}>{resourceKindLabel(kind)}</Link>
+                ))}
+              </div>
+            )}
+            {hasFilters && <Link className="rs-clear" href="/resources">نمایش همهٔ منابع</Link>}
+          </nav>
+        )}
+
+        {visible.length > 0 && (
+          <section aria-label="فهرست منابع">
+            <div className="rs-grid">
+              {visible.map((resource) => {
+                const { name } = splitResourceTitle(resource.title);
+                const of = subjectOf(resource);
+                const access = ACCESS[resource.accessMode] ?? { label: resource.accessMode, tone: "member" as const };
+                return (
+                  <Link className="rs-card" href={`/resources/${resource.slug}`} key={resource.slug} data-tone={of ? SUBJECT_TONE[of.slug] ?? "teal" : "teal"}>
+                    <span className="rs-card-top">
+                      <span className="rs-card-icon" aria-hidden="true">{of ? <SubjectGlyph slug={of.slug} /> : <Glyph name={resource.kind === "VIDEO" ? "play" : "doc"} />}</span>
+                      <span className="rs-badge" data-access={access.tone}>{access.label}</span>
+                    </span>
+                    <span className="rs-card-kind">{resource.catalogProfile?.learningType ?? resourceKindLabel(resource.kind)}{of ? ` · ${of.shortTitle}` : ""}</span>
+                    <h2>{name}</h2>
+                    <p>{resource.summary}</p>
+                    <span className="rs-card-foot">
+                      {resource.reviewedAt ? <small>به‌روزرسانی {formatPublicDate(resource.reviewedAt)}</small> : <small />}
+                      <span>دیدن جزوه ←</span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {visible.length === 0 && !unavailable && (
+          <div className="rs-empty">
+            <strong>{subject ? `هنوز جزوه‌ای برای ${subject.shortTitle} نگذاشته‌ایم` : hasFilters ? "با این انتخاب منبعی پیدا نشد" : "هنوز منبعی منتشر نشده است"}</strong>
+            <p>{subject ? "تا آن موقع تست‌های همین درس و جلسه‌های رایگان کلاس‌ها را ببین." : "همهٔ جزوه‌ها را ببین یا از جلسه‌های رایگان کلاس‌ها شروع کن."}</p>
+            <div className="rs-empty-actions">
+              {hasFilters && <Link className="button button-primary" href="/resources">همهٔ جزوه‌ها</Link>}
+              {subject && <Link className="button button-secondary" href={`/questions/subjects/${subject.slug}`}>تست‌های {subject.shortTitle}</Link>}
+              <Link className="button button-secondary" href="/free-videos">جلسه‌های رایگان</Link>
+            </div>
           </div>
-        </form>
-      </section>
-      {visibleResources.length > 0 && (
-        <section aria-labelledby="published-resources-title">
-          <div className="section-heading"><div><span className="eyebrow">منابع</span><h2 id="published-resources-title">همهٔ منابع</h2><p>روی هر منبع بزن تا جزئیات و دریافتش را ببینی.</p></div></div>
-          <div className="resource-grid">
-            {visibleResources.map((resource) => (
-              <Link className="resource-card" href={`/resources/${resource.slug}`} key={resource.slug}>
-                <span aria-hidden="true">{resource.kind === "VIDEO" ? "▶" : "◫"}</span>
-                <h3>{resource.title}</h3>
-                <p>{resource.summary}</p>
-                <strong>{resource.catalogProfile?.learningType ?? resourceKindLabel(resource.kind)} · {accessModeLabel(resource.accessMode)}</strong>
-                {resource.reviewedAt && <small>بررسی {formatPublicDate(resource.reviewedAt)}</small>}
-              </Link>
+        )}
+
+        <section className="rs-panel" aria-labelledby="resource-comparison-title">
+          <div className="rs-panel-head">
+            <h2 id="resource-comparison-title">پنج معیار قبل از انتخاب منبع</h2>
+            <p>مشهور بودن یا رایگان بودن کافی نیست؛ منبع باید با وضعیت خودت جور باشد.</p>
+          </div>
+          <ol className="rs-criteria">
+            {CRITERIA.map((item, index) => (
+              <li key={item.title}>
+                <span aria-hidden="true">{toPersianDigits(index + 1)}</span>
+                <div><strong>{item.title}</strong><p>{item.text}</p></div>
+              </li>
             ))}
+          </ol>
+          <Link className="text-link" href="/articles/how-to-choose-study-resources">راهنمای کامل انتخاب منبع ←</Link>
+        </section>
+
+        <section className="rs-cta">
+          <div>
+            <h2>کلاس‌ها را هم ببین</h2>
+            <p>از هر دوره چند جلسه رایگان روی خود سایت باز است؛ ببین و خودت قضاوت کن تدریس به کارت می‌آید یا نه.</p>
+          </div>
+          <div className="rs-cta-actions">
+            <Link className="button button-primary" href="/free-videos">جلسه‌های رایگان</Link>
+            <Link className="button button-secondary" href="/questions/subjects">بانک تست</Link>
           </div>
         </section>
-      )}
-      {hasFilters && visibleResources.length === 0 && !unavailable && !subject && (
-        <EmptyState
-          title="با این فیلترها منبعی پیدا نکردیم"
-          description="فیلترها را ساده‌تر کن؛ نتیجهٔ خالی با لینک یا محتوای تأییدنشده پر نمی‌شود."
-          action={<Link className="button button-secondary" href="/resources">پاک‌کردن فیلترها</Link>}
-        />
-      )}
-      {subject && visibleResources.length === 0 && !unavailable && (
-        <EmptyState
-          title={`هنوز منبعی برای ${subject.shortTitle} نگذاشته‌ایم`}
-          description="تا آن موقع جلسه‌های رایگان کلاس‌ها را ببین."
-          action={<a className="button button-secondary" href="/free-videos">جلسه‌های رایگان</a>}
-        />
-      )}
-      <section aria-labelledby="telegram-resources-title">
-        <div className="section-heading"><div><span className="eyebrow">کانال رسمی</span><h2 id="telegram-resources-title">مسیرهای پایهٔ آرشیو @kunkurcomputer</h2></div></div>
-        <div className="resource-grid">
-          {collections.map((item) => (
-            <a className="resource-card" href={item.href} target="_blank" rel="noreferrer" key={item.title}>
-              <span>{item.icon}</span><h3>{item.title}</h3><p>{item.description}</p><strong>بازکردن در تلگرام ←</strong>
-            </a>
-          ))}
-        </div>
-      </section>
-      <section className="surface-card" aria-labelledby="resource-comparison-title">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">مقایسهٔ بی‌طرف</span>
-            <h2 id="resource-comparison-title">پنج معیار قبل از انتخاب منبع</h2>
-            <p>مشهوربودن یا رایگان‌بودن به‌تنهایی معیار کافی نیست؛ منبع باید با وضعیت واقعی تو جور باشد.</p>
-          </div>
-        </div>
-        <div className="responsive-table">
-          <table>
-            <thead><tr><th>معیار</th><th>چه چیزی ثبت می‌شود؟</th><th>قاعدهٔ تصمیم</th></tr></thead>
-            <tbody>
-              <tr><td>سطح شروع</td><td>پایه، متوسط یا مرور</td><td>منبعی بردار که اولین فصلش برایت قابل دنبال‌کردن باشد.</td></tr>
-              <tr><td>پوشش</td><td>فصل‌ها و مباحث مشخص</td><td>پوشش را با سرفصل مسیر خودت مقایسه کن، نه با تعداد صفحات.</td></tr>
-              <tr><td>حجم</td><td>مدت ویدئو یا تعداد صفحه</td><td>حجمی انتخاب کن که تا موعد مرور واقعاً تمام شود.</td></tr>
-              <tr><td>نمونه</td><td>نمونهٔ مجاز یا لینک اصلی</td><td>قبل از تصمیم، بیان مدرس و سطح تمرین را با نمونه بسنج.</td></tr>
-              <tr><td>هزینه</td><td>رایگان، عضویت یا نیازمند تهیه</td><td>هزینه را کنار زمان و شکاف آموزشی بسنج؛ نه جدا از آن‌ها.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <Link className="text-link" href="/articles/how-to-choose-study-resources">راهنمای کامل انتخاب منبع ←</Link>
-      </section>
-      <section className="surface-card resource-process"><div><span className="eyebrow">جلسه‌های رایگان</span><h2>کلاس‌ها را هم ببین</h2><p>جلسه‌های رایگان دوره‌ها روی خود سایت است؛ چند جلسه ببین و خودت قضاوت کن تدریس به کارت می‌آید یا نه.</p></div><Link className="button button-secondary" href="/free-videos">جلسه‌های رایگان دوره‌ها</Link></section>
+      </div>
     </main>
   );
 }
