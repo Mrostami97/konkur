@@ -4,7 +4,9 @@ import { readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-// No patched npm release exists as of 2026-11-10 (npm latest is still 3.0.3; re-reviewed then). This is a reviewed local
+// No patched npm release exists as of 2026-11-10 (npm latest is still 3.0.3; re-reviewed then).
+// GitHub withdrew the advisory on 2026-10-23, so the feed no longer reports it;
+// the backport stays because it costs nothing and bounds a real recursion. This is a reviewed local
 // backport of upstream PR #72, not an audit exception or a renamed package.
 // Only the depth fix is backported; unrelated changes since npm 3.0.3 are omitted.
 export const bracesRemediation = Object.freeze({
@@ -25,7 +27,8 @@ const fileHashes = Object.freeze({
   "lib/stringify.js": "645f13c68af685148e9fe8eca449ee2ebb88eee0f27de7b2125fbfc175b1584d",
   "lib/utils.js": "b5a7596aa67730412b3c029ef09e84e6b67b8e445cffd35d1d295549c89066c7",
 });
-const consumers = ["micromatch@4.0.8", "chokidar@3.6.0"];
+// chokidar 3.6.0 came with the Nest 10 CLI, which the API no longer uses.
+const consumers = ["micromatch@4.0.8"];
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 function requireValid(condition, message) { if (!condition) throw new Error(message); }
 function nestedAst(depth) {
@@ -67,7 +70,7 @@ export async function verifyBracesRemediation(root) {
     const identities = [...snapshots.matchAll(/^  braces@([^:]+):$/gm)].map((match) => match[1]);
     requireValid(identities.length === 1 && identities[0] === `3.0.3(patch_hash=${bracesRemediation.lockHash})`, "lockfile contains an unreviewed braces snapshot");
     const references = [...snapshots.matchAll(/^      braces: (.+)$/gm)].map((match) => match[1]);
-    requireValid(references.length === 2 && references.every((value) => value === identities[0]), "lockfile contains an unreviewed or unpatched braces consumer");
+    requireValid(references.length === consumers.length && references.every((value) => value === identities[0]), "lockfile contains an unreviewed or unpatched braces consumer");
     const checkedDirectories = new Set();
     for (const consumer of consumers) {
       const consumerName = consumer.split("@")[0];
@@ -93,6 +96,6 @@ export function isReviewedBracesFinding(record) {
   return record.github_advisory_id === bracesRemediation.advisoryId && record.module_name === "braces" && record.severity === "high"
     && record.findings.every((finding) => finding.version === "3.0.3" && finding.paths.every((value) => {
       const parts = value.replaceAll("\\", "/").split(" > ");
-      return ["apps/api", "apps/web", "contracts"].includes(parts[0]) && parts.at(-1) === "braces@3.0.3" && ["micromatch@4.0.8", "chokidar@3.6.0"].includes(parts.at(-2));
+      return ["apps/api", "apps/web", "contracts"].includes(parts[0]) && parts.at(-1) === "braces@3.0.3" && consumers.includes(parts.at(-2));
     }));
 }

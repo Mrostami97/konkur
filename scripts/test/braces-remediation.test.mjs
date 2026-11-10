@@ -64,7 +64,7 @@ test("patch, declaration, snapshot, installed version and code tampering fail cl
     await cp(path.dirname(require.resolve("braces")), ownBraces, { recursive: true });
     const bracesRequire = createRequire(require.resolve("braces"));
     await symlink(path.dirname(bracesRequire.resolve("fill-range/package.json")), path.join(store, "fill-range"), "junction");
-    for (const consumer of ["micromatch@4.0.8", "chokidar@3.6.0"]) {
+    for (const consumer of ["micromatch@4.0.8"]) {
       const consumerModules = path.join(fixture, "node_modules", ".pnpm", consumer, "node_modules");
       await mkdir(path.join(consumerModules, consumer.split("@")[0]), { recursive: true });
       await writeFile(path.join(consumerModules, consumer.split("@")[0], "index.js"), "");
