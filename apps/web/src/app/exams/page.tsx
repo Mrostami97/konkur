@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { ComingSoon } from "../../components/ComingSoon";
 import { ExamCatalog, type CatalogExam } from "./ExamCatalog";
 import "./exams.css";
 import { EmptyState } from "../../components/ui";
+import { Glyph, type GlyphName } from "../../components/SubjectIcon";
 import { toPersianDigits } from "../../lib/format";
 import { pageMetadata } from "../../lib/seo";
 
@@ -23,13 +25,20 @@ async function loadExams() {
 export async function generateMetadata(): Promise<Metadata> {
   const exams = await loadExams();
   return pageMetadata({
-    title: "آزمون‌های آمادگی کنکور کامپیوتر",
-    description: "فهرست آزمون‌های منتشرشده برای سنجش آمادگی ارشد و دکتری کامپیوتر در کنکور کامپیوتر.",
+    title: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
+    description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های خود کنکور: زمان‌دار، با ترتیب و بخش‌های دفترچه، کارنامه با درصد به روش کنکور، تراز و رتبه بین شرکت‌کننده‌ها.",
     path: "/exams",
     // Until an exam is published this is a "coming soon" page, not one to rank.
     noIndex: exams === null || exams.length === 0,
   });
 }
+
+/** What an exam here gives, beyond a list of questions. */
+const PROMISES: { icon: GlyphName; title: string; text: string }[] = [
+  { icon: "pace", title: "مثل جلسهٔ کنکور", text: "زمان‌دار، با همان ترتیب و همان بخش‌های دفترچه." },
+  { icon: "trophy", title: "کارنامهٔ واقعی", text: "درصد به روش کنکور، تراز و رتبه بین شرکت‌کننده‌ها." },
+  { icon: "hint", title: "تحلیل بعد از آزمون", text: "زمانی که گذاشتی، سؤال‌های آسانِ ازدست‌رفته و راه‌حل هر سؤال." },
+];
 
 export default async function ExamsPage() {
   const exams = await loadExams();
@@ -41,8 +50,8 @@ export default async function ExamsPage() {
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">سنجش آمادگی</p>
-          <h1>آزمون‌ها</h1>
-          <p className="pg-lede">با آزمون‌های واقعی، آمادگی‌ات را بسنج و قدم بعدی را دقیق‌تر انتخاب کن.</p>
+          <h1>آزمون آزمایشی و شبیه‌ساز کنکور کامپیوتر</h1>
+          <p className="pg-lede">با سؤال‌های خود کنکور و زیر زمان واقعی آزمون بده؛ بعد ببین کجا ایستاده‌ای و قدم بعدی‌ات چیست.</p>
           {exams && exams.length > 0 && (
             <dl className="xc-hero-stats">
               <div><dt>آزمون</dt><dd className="tnum">{toPersianDigits(exams.length)}</dd></div>
@@ -50,15 +59,21 @@ export default async function ExamsPage() {
               {years > 0 && <div><dt>سال کنکور</dt><dd className="tnum">{toPersianDigits(years)}</dd></div>}
             </dl>
           )}
-          {exams && exams.length > 0 && (
-            <ul className="xc-promise">
-              <li>زمان‌دار، با همان ترتیب و بخش‌های دفترچه</li>
-              <li>کارنامه با درصد به روش کنکور، تراز و رتبه بین شرکت‌کننده‌ها</li>
-              <li>تحلیل زمان، سؤال‌های طلایی از دست‌رفته و راه‌حل هر سؤال</li>
-            </ul>
-          )}
         </div>
       </div>
+
+      {exams && exams.length > 0 && (
+        <div className="pg-shell">
+          <ul className="xc-promise">
+            {PROMISES.map((item) => (
+              <li key={item.title}>
+                <span className="xc-promise-icon" aria-hidden="true"><Glyph name={item.icon} /></span>
+                <div><strong>{item.title}</strong><p>{item.text}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <section className="pg-shell pg-sec">
         {!exams ? (
@@ -81,6 +96,21 @@ export default async function ExamsPage() {
           <ExamCatalog exams={exams} />
         )}
       </section>
+
+      {exams && exams.length > 0 && (
+        <section className="pg-shell xc-own-wrap">
+          <div className="xc-own">
+          <div>
+            <h2>آزمون خودت را بساز</h2>
+            <p>هنوز همهٔ درس‌ها را نخوانده‌ای؟ از همان فصل‌هایی که خوانده‌ای، با تست‌های کنکور، یک آزمون زمان‌دار بساز.</p>
+          </div>
+          <div className="xc-own-actions">
+            <Link className="button button-primary" href="/questions/build">ساختن آزمون شخصی</Link>
+            <Link className="button button-secondary" href="/questions/subjects">بانک تست، فصل‌به‌فصل</Link>
+          </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -323,11 +323,10 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
   // the page ends on its citations whichever renderer draws the rest.
   const extras = (
     <>
+      {/* Nothing filed yet: no panel. An empty "topics" box only told the reader the page is unfinished. */}
+      {subject.topics.length > 0 && (
       <section className="syllabus-panel" aria-labelledby="topics-title">
-        <div className="section-heading"><div><h2 id="topics-title">مباحث {subject.title}</h2><p>ترتیب و توضیح هر مبحث مستقیماً از نقشهٔ دانش سایت خوانده می‌شود.</p></div></div>
-        {subject.topics.length === 0 ? (
-          <div className="empty-state"><strong>هنوز مبحثی برای این درس ثبت نشده است.</strong></div>
-        ) : (
+        <div className="section-heading"><div><h2 id="topics-title">مباحث {subject.title}</h2><p>هر مبحث صفحهٔ خودش را دارد، با توضیح و ترتیب خواندن.</p></div></div>
           <div className="article-grid">
             {subject.topics.map((topic, index) => (
               <Link className="article-card" href={`/topics/${topic.slug}`} key={topic.code}>
@@ -338,8 +337,8 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
               </Link>
             ))}
           </div>
-        )}
       </section>
+      )}
       <LearnBlock title={subject.title} learning={learning} />
       <RelatedContentGrid
         title="آموزش و محتوای مرتبط"

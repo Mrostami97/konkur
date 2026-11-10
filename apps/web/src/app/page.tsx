@@ -5,6 +5,7 @@ import { CourseCard } from "../components/CourseCard";
 import { contentTypeLabel, formatPublicDate, publicArticlePath, type PublicArticleRecord } from "../components/PublicContent";
 import { StructuredData } from "../components/StructuredData";
 import { Icon3D, type Icon3DName } from "../components/Icon3D";
+import { Glyph, SUBJECT_TONE, SubjectGlyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
@@ -12,6 +13,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
 import { absoluteUrl, pageMetadata, SITE_NAME } from "../lib/seo";
+import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
 import { HeroSearch, type HeroEntry } from "./HeroSearch";
 import { SHELVES, shelvesOf } from "./articles/shelves";
@@ -57,7 +59,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
   {
     title: "خودت را بسنج",
     body: "با تست‌های کنکور و آزمون زمان‌دار تمرین کن، بعد با درصدهایت رتبه‌ات را تخمین بزن.",
-    href: "/questions",
+    href: "/questions/subjects",
     link: "بانک سؤال",
     icon: "target",
   },
@@ -71,6 +73,17 @@ const TOOLS: HeroEntry[] = [
   { title: "تخمین رتبه با درصدهایت", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "نتیجهٔ شاگردها، کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
+
+/** The free tools, each a page of its own. */
+const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
+  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "درصدهایت را بده و ببین کارنامه‌های واقعی با همین درصدها چه رتبه‌ای آورده‌اند." },
+  { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
+  { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "از هر درس در کنکورهای قبل چند تست آمده و وقتت را کجا بگذاری." },
+  { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را زیر زمان واقعی بزن و کارنامه به روش کنکور بگیر." },
+];
+
+/** GET /questions/counts: questions and worked solutions per subject. */
+interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
 
 /** What the search box suggests trying while it is empty. */
 const SEARCH_EXAMPLES = ["درخت AVL", "ضرایب ۱۴۰۶", "الگوریتم دایکسترا", "برنامهٔ شش‌ماهه", "نظریه زبان‌ها", "تخمین رتبه"];
@@ -112,11 +125,20 @@ interface Reading {
 }
 
 export default async function HomePage() {
-  const [published, courses, products] = await Promise.all([
+  const [published, courses, products, bank] = await Promise.all([
     safe<PublicArticleRecord[]>("/articles"),
     safe<CatalogCourse[]>("/courses"),
     safe<CatalogProduct[]>("/products"),
+    safe<BankCounts>("/questions/counts"),
   ]);
+
+  // The bank, counted: only subjects that have a chapter tree and questions.
+  const bankSubjects = subjects
+    .filter((subject) => SYLLABUS[subject.slug] && (bank?.subjects[subject.slug] ?? 0) > 0)
+    .map((subject) => ({ slug: subject.slug, title: subject.title, count: bank!.subjects[subject.slug] }))
+    .sort((a, b) => b.count - a.count);
+  const bankTotal = bankSubjects.reduce((sum, subject) => sum + subject.count, 0);
+  const bankSolved = bankSubjects.reduce((sum, subject) => sum + (bank?.solved?.[subject.slug] ?? 0), 0);
 
   const fromPublished: Reading[] = (published ?? [])
     .filter((article) => article.contentType !== "GUIDE")
@@ -225,8 +247,43 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* The bank: the site's own count of konkur questions, by subject. */}
+      {bankTotal > 0 && (
+        <section className="hc-sec hb-sec" aria-labelledby="hb-title">
+          <div className="h-wrap hb">
+            <div className="hb-copy">
+              <p className="hc-eyebrow">بانک تست</p>
+              <h2 id="hb-title">
+                <span className="hb-num tnum">{toPersianDigits(bankTotal.toLocaleString("en-US")).replace(/,/g, "٬")}</span> تست کنکور،
+                <br />
+                فصل‌به‌فصل و با پاسخ تشریحی
+              </h2>
+              <p className="hb-lede">تست‌های کنکور ارشد و دکتری کامپیوتر به ترتیب سرفصل ۱۴۰۶. تست را بزن، جواب و راه‌حلش را همان‌جا ببین و هر فصل را جدا تمرین کن.</p>
+              <ul className="hb-points">
+                {bankSolved > 0 && <li><Glyph name="hint" /><span><b className="tnum">{toPersianDigits(bankSolved.toLocaleString("en-US")).replace(/,/g, "٬")}</b> تست با پاسخ تشریحی گام‌به‌گام</span></li>}
+                <li><Glyph name="list" /><span>هر درس فصل‌به‌فصل، با سهم هر فصل در کنکورهای اخیر</span></li>
+                <li><Glyph name="target" /><span>آزمون زمان‌دار از همان فصل‌هایی که خوانده‌ای</span></li>
+              </ul>
+              <div className="hx-actions">
+                <Link href="/questions/subjects" className="hx-btn hx-btn-primary">ورود به بانک تست</Link>
+                <Link href="/questions?sample=1" className="hx-btn hx-btn-ghost">تست‌های رایگان</Link>
+              </div>
+            </div>
+            <div className="hb-grid">
+              {bankSubjects.slice(0, 8).map((subject) => (
+                <Link href={`/questions/subjects/${subject.slug}`} className="hb-tile" data-tone={SUBJECT_TONE[subject.slug] ?? "teal"} key={subject.slug}>
+                  <span className="hb-tile-icon" aria-hidden="true"><SubjectGlyph slug={subject.slug} /></span>
+                  <strong>{subject.title}</strong>
+                  <small className="tnum">{toPersianDigits(subject.count.toLocaleString("en-US")).replace(/,/g, "٬")} تست</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* The path in three steps, one link each. */}
-      <section className="hc-sec hc-sec-paper" aria-labelledby="hc-steps-title">
+      <section className="hc-sec" aria-labelledby="hc-steps-title">
         <div className="h-wrap">
           <header className="hc-head">
             <p className="hc-eyebrow">مسیر کنکور</p>
@@ -277,9 +334,29 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The free tools, one card each. */}
+      <section className="hc-sec" aria-labelledby="ht-title">
+        <div className="h-wrap">
+          <header className="hc-head">
+            <p className="hc-eyebrow">ابزارهای رایگان</p>
+            <h2 id="ht-title">قبل از تصمیم، عدد و سند ببین</h2>
+          </header>
+          <div className="ht-grid">
+            {FREE_TOOLS.map((tool) => (
+              <Link href={tool.href} className="ht-card" data-tone={tool.tone} key={tool.href}>
+                <span className="ht-icon" aria-hidden="true"><Glyph name={tool.icon} /></span>
+                <h3>{tool.title}</h3>
+                <p>{tool.text}</p>
+                <span className="ht-go">باز کردن ←</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Practical reading; the newest published articles first. */}
       {reading.length > 0 && (
-        <section className="hc-sec" aria-labelledby="hc-reading-title">
+        <section className="hc-sec hc-sec-paper" aria-labelledby="hc-reading-title">
           <div className="h-wrap">
             <header className="hx-head">
               <div>

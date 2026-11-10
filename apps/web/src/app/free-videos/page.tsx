@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
 import { FreeVideoCard, type FreeVideo } from "../../components/FreeVideoCard";
 import { StructuredData } from "../../components/StructuredData";
-import { SubjectGlyph, SUBJECT_TONE } from "../../components/SubjectIcon";
+import { Glyph, SubjectGlyph, SUBJECT_TONE } from "../../components/SubjectIcon";
 import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
@@ -144,10 +144,15 @@ export default async function FreeVideosPage() {
                 <p>از هر دوره چند جلسه بدون خرید باز است؛ همین‌جا در سایت ببین و بعد تصمیم بگیر.</p>
               </div>
             </header>
-            <div className="lp-chips">
+            <div className="lp-samples">
               {samples.map((course) => (
-                <Link href={`/courses/${course.slug}`} key={course.slug} className="h-chip-soft">
-                  {course.title} · {toPersianDigits(course.previewCount ?? 0)} جلسهٔ رایگان
+                <Link href={`/courses/${course.slug}`} key={course.slug} className="lp-sample">
+                  <span className="lp-sample-play" aria-hidden="true"><Glyph name="play" /></span>
+                  <span className="lp-sample-body">
+                    <strong>{course.title}</strong>
+                    <small><b>{toPersianDigits(course.previewCount ?? 0)}</b> جلسهٔ رایگان، بدون ثبت‌نام</small>
+                  </span>
+                  <span className="lp-sample-go">تماشا ←</span>
                 </Link>
               ))}
             </div>

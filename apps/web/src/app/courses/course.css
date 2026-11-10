@@ -235,3 +235,10 @@
   .ls-done { grid-template-columns: minmax(0, 1fr); }
   .ls-nav { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A chapter's topics, when its title carried them after a colon. */
+.cr-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; padding: 0; padding-inline-start: 2.9rem; list-style: none; }
+.cr-topics li { padding: 0.2rem 0.7rem; border: 1px solid var(--line-soft); border-radius: var(--radius-pill); color: var(--ink-700); background: var(--surface-sunken); font-size: var(--text-sm); line-height: 1.8; }
+@media (max-width: 560px) {
+  .cr-topics { padding-inline-start: 0; }
+}

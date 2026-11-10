@@ -8,6 +8,7 @@ import { toPersianDigits } from "../../../../lib/format";
 import type { SyllabusChapter } from "../../../../lib/syllabus";
 import { startPractice } from "../../start-practice";
 import type { ReadingLink } from "../../../../content/article-topics";
+import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../../components/SubjectIcon";
 
 /** GET /questions/chapter-stats: per syllabus topic, questions, worked solutions and questions per exam year. */
 export interface ChapterStats {
@@ -124,74 +125,63 @@ export function SubjectBank({
 
   return (
     <main className="qb">
-      <header className="qb-top">
-        <div className="qb-wrap">
-          <p className="qb-kicker">
-            <Link href="/questions">بانک سؤال</Link> › <Link href="/questions/subjects">فصل‌به‌فصل</Link>
-          </p>
-          <h1>بانک سؤال {title}</h1>
-          <p>
-            تست‌های کنکور ارشد و دکتری {title} به ترتیب فصل‌های سرفصل ۱۴۰۶. هر فصل را که خواندی، تست‌هایش را تمرین کن یا از همان فصل آزمون بده.
-          </p>
+      <header className="qb-top" data-tone={SUBJECT_TONE[code] ?? "teal"}>
+        <div className="qb-wrap qb-top-grid">
+          <div className="qb-top-copy">
+            <p className="qb-kicker">
+              <Link href="/questions">بانک سؤال</Link> › <Link href="/questions/subjects">فصل‌به‌فصل</Link>
+            </p>
+            <div className="qb-top-title">
+              <span className="qb-top-icon" aria-hidden="true"><SubjectGlyph slug={code} /></span>
+              <h1>بانک سؤال {title}</h1>
+            </div>
+            <p>
+              تست‌های کنکور ارشد و دکتری {title} به ترتیب فصل‌های سرفصل ۱۴۰۶. هر فصل را که خواندی، تست‌هایش را تمرین کن یا از همان فصل آزمون بده.
+            </p>
+            {stats && subjectTotal > 0 && (
+              <div className="qb-top-actions">
+                <Link className="ds-btn ds-btn-primary" href={`/questions?subject=${encodeURIComponent(code)}`}><Glyph name="list" />همهٔ تست‌های این درس</Link>
+                <Link className="ds-btn ds-btn-secondary" href={`/questions/build?subject=${encodeURIComponent(code)}`}><Glyph name="target" />آزمون از چند فصل</Link>
+              </div>
+            )}
+          </div>
+          {stats && subjectTotal > 0 && (
+            <dl className="qb-board" aria-label="خلاصهٔ بانک این درس">
+              <div>
+                <dt>تست کنکور</dt>
+                <dd className="tnum">{fa(subjectTotal)}</dd>
+              </div>
+              <div>
+                <dt>با پاسخ تشریحی</dt>
+                <dd className="tnum">
+                  {fa(subjectSolved)}
+                  <span className="qb-ring" style={{ ["--p" as string]: percent(subjectSolved, subjectTotal) }} aria-hidden="true">
+                    <b>{fa(percent(subjectSolved, subjectTotal))}٪</b>
+                  </span>
+                </dd>
+              </div>
+              {recentYears.length > 0 ? (
+                <div>
+                  <dt>تست در {fa(recentYears.length)} سال اخیر ({fa(recentYears[0])}–{fa(recentYears[recentYears.length - 1])})</dt>
+                  <dd className="tnum">{fa(subjectRecent)}</dd>
+                </div>
+              ) : stats.years.length > 0 ? (
+                <div>
+                  <dt>سال کنکور، از {fa(stats.years[0])}</dt>
+                  <dd className="tnum">{fa(stats.years.length)}</dd>
+                </div>
+              ) : null}
+            </dl>
+          )}
         </div>
       </header>
 
-      <div className="qb-wrap sb-chapters">
-        {stats && subjectTotal > 0 && (
-          <section className="sb-summary" aria-label="خلاصهٔ بانک این درس">
-            <div className="sb-stat">
-              <strong className="tnum">{fa(subjectTotal)}</strong>
-              <span>تست کنکور</span>
-            </div>
-            <div className="sb-stat">
-              <strong className="tnum">{fa(subjectSolved)}</strong>
-              <span>با پاسخ تشریحی</span>
-            </div>
-            {recentYears.length > 0 && (
-              <div className="sb-stat">
-                <strong className="tnum">{fa(subjectRecent)}</strong>
-                <span>
-                  تست در {fa(recentYears.length)} سال اخیر ({fa(recentYears[0])}–{fa(recentYears[recentYears.length - 1])})
-                </span>
-              </div>
-            )}
-            {stats.years.length > 0 && (
-              <div className="sb-stat">
-                <strong className="tnum">{fa(stats.years.length)}</strong>
-                <span>سال کنکور، از {fa(stats.years[0])}</span>
-              </div>
-            )}
-          </section>
-        )}
-
+      <div className="qb-wrap sb-layout">
+        <div className="sb-chapters">
         {suggestion && (
           <p className="sb-suggest">
             <span>پیشنهاد برای ادامه:</span> <a href={`#${suggestion.row.chapter.code}`}>{suggestion.row.chapter.title}</a>؛ {suggestion.why}
           </p>
-        )}
-
-        {frequent.length > 0 && (
-          <section className="sb-hot" aria-labelledby="sb-hot-title">
-            <h2 id="sb-hot-title">پرتکرارترین‌ها در {freqLabel}</h2>
-            <div className="sb-hot-row">
-              {frequent.map((row) => (
-                <a key={row.chapter.code} href={`#${row.chapter.code}`} className="sb-chip">
-                  {row.chapter.title}
-                  <small className="tnum">{fa(row.freq)} تست</small>
-                </a>
-              ))}
-            </div>
-            {hotTopics.length > 0 && (
-              <ul className="sb-hot-topics">
-                {hotTopics.map((t) => (
-                  <li key={t.code}>
-                    <Link href={`/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`}>{t.title}</Link>
-                    <small className="tnum">{fa(t.recent)} تست{hasRecent ? " اخیر" : ""} · {t.chapter}</small>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
         )}
 
         {stats && subjectTotal === 0 && (
@@ -306,6 +296,32 @@ export function SubjectBank({
           );
         })}
 
+        </div>
+
+        <aside className="sb-side" aria-label="راهنمای این درس">
+        {frequent.length > 0 && (
+          <section className="sb-hot" aria-labelledby="sb-hot-title">
+            <h2 id="sb-hot-title">پرتکرارترین‌ها در {freqLabel}</h2>
+            <div className="sb-hot-row">
+              {frequent.map((row) => (
+                <a key={row.chapter.code} href={`#${row.chapter.code}`} className="sb-chip">
+                  {row.chapter.title}
+                  <small className="tnum">{fa(row.freq)} تست</small>
+                </a>
+              ))}
+            </div>
+            {hotTopics.length > 0 && (
+              <ul className="sb-hot-topics">
+                {hotTopics.map((t) => (
+                  <li key={t.code}>
+                    <Link href={`/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`}>{t.title}</Link>
+                    <small className="tnum">{fa(t.recent)} تست{hasRecent ? " اخیر" : ""} · {t.chapter}</small>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
         <nav className="sb-more" aria-label="ادامهٔ مطالعهٔ این درس">
           <Link href={`/subjects/${code}`}>درس‌نامه، منابع و تست‌های نمونهٔ رایگان {title} ←</Link>
           {solutions.map((link) => (
@@ -314,6 +330,7 @@ export function SubjectBank({
           <Link href={`/questions/build?subject=${encodeURIComponent(code)}`}>آزمون‌ساز: آزمون دلخواه از چند فصل ←</Link>
           <Link href="/questions/subjects">بانک فصل‌به‌فصل درس‌های دیگر ←</Link>
         </nav>
+        </aside>
       </div>
     </main>
   );

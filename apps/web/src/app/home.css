@@ -431,8 +431,77 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 .hx-read:hover h3 { color: var(--accent-hover); }
 .hx-read p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-sm); line-height: 1.9; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .hx-read small { margin-top: auto; padding-top: 0.35rem; color: var(--ink-400); font-size: var(--text-xs); }
+/* ----------------------------------------------------------------- bank */
+/* The bank's own count beside its largest subjects, each a way in. */
+.hb-sec { background: linear-gradient(180deg, var(--paper), var(--surface)); border-block: 1px solid var(--line-soft); }
+.hb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+.hb-copy { min-width: 0; }
+.hb-copy h2 { margin: 0.5rem 0 0; color: var(--ink); font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: var(--weight-heavy); line-height: 1.45; }
+.hb-num { background: linear-gradient(90deg, #19c2a6, #086ef6); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.25em; }
+.hb-lede { max-width: 34rem; margin: 0.9rem 0 0; color: var(--ink-700); font-size: var(--text-read); line-height: 2; }
+.hb-points { display: grid; gap: 0.55rem; margin: 1.15rem 0 1.5rem; padding: 0; list-style: none; }
+.hb-points li { display: flex; align-items: center; gap: 0.65rem; color: var(--ink-800); font-size: var(--text-md); line-height: 1.8; }
+.hb-points svg { flex: none; width: 1.9rem; height: 1.9rem; padding: 0.4rem; border-radius: var(--radius-sm); color: var(--accent); background: var(--accent-soft); }
+.hb-points b { color: var(--ink); font-weight: var(--weight-heavy); }
+.hb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.hb-tile {
+  --t: var(--tone-teal);
+  --t-soft: var(--tone-teal-soft);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.05rem 0.8rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  transition: transform var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease);
+}
+.hb-tile[data-tone="blue"], .ht-card[data-tone="blue"] { --t: var(--tone-blue); --t-soft: var(--tone-blue-soft); }
+.hb-tile[data-tone="violet"], .ht-card[data-tone="violet"] { --t: var(--tone-violet); --t-soft: var(--tone-violet-soft); }
+.hb-tile[data-tone="rose"] { --t: var(--tone-rose); --t-soft: var(--tone-rose-soft); }
+.hb-tile[data-tone="amber"], .ht-card[data-tone="amber"] { --t: var(--tone-amber); --t-soft: var(--tone-amber-soft); }
+.hb-tile:hover { color: var(--ink); border-color: color-mix(in srgb, var(--t) 45%, var(--line)); transform: translateY(-2px); box-shadow: var(--elev-2); }
+.hb-tile-icon { display: grid; grid-row: span 2; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--radius-md); color: var(--t); background: var(--t-soft); }
+.hb-tile-icon svg { width: 1.35rem; height: 1.35rem; }
+.hb-tile strong { overflow: hidden; font-size: var(--text-base); font-weight: var(--weight-bold); line-height: 1.7; text-overflow: ellipsis; white-space: nowrap; }
+.hb-tile:hover strong { color: var(--t); }
+.hb-tile small { color: var(--ink-500); font-size: var(--text-sm); }
+
+/* ---------------------------------------------------------------- tools */
+.ht-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.ht-card {
+  --t: var(--tone-teal);
+  --t-soft: var(--tone-teal-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.4rem 1.35rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  transition: transform var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease);
+}
+.ht-card::before { position: absolute; inset-inline-end: -2.5rem; inset-block-start: -2.5rem; width: 7rem; height: 7rem; border-radius: 50%; background: var(--t-soft); opacity: 0.7; transition: transform var(--motion-slow) var(--ease); content: ""; }
+.ht-card:hover { color: var(--ink); border-color: color-mix(in srgb, var(--t) 40%, var(--line)); transform: translateY(-3px); box-shadow: var(--elev-3); }
+.ht-card:hover::before { transform: scale(1.5); }
+.ht-card > * { position: relative; }
+.ht-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 0.4rem; border-radius: var(--radius-md); color: #fff; background: var(--t); }
+.ht-icon svg { width: 1.5rem; height: 1.5rem; }
+.ht-card h3 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-heavy); }
+.ht-card p { margin: 0; color: var(--ink-500); font-size: var(--text-base); line-height: 1.95; }
+.ht-go { margin-top: auto; padding-top: 0.5rem; color: var(--t); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+
 /* ----------------------------------------------------------- responsive */
 @media (max-width: 1000px) {
+  .hb { grid-template-columns: minmax(0, 1fr); }
+  .ht-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hx-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hx-art { width: min(100%, 26rem); }
   .hx-teacher-inner { grid-template-columns: minmax(0, 1fr); }
@@ -441,6 +510,11 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
   .hx-steps, .hx-reading { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
+  .ht-grid { grid-template-columns: minmax(0, 1fr); }
+  .ht-card { padding: 1.15rem 1.15rem 1rem; }
+  .hb-tile { padding: 0.7rem 0.75rem; gap: 0.05rem 0.6rem; }
+  .hb-tile-icon { width: 2.25rem; height: 2.25rem; }
+  .hb-tile strong { font-size: var(--text-sm); }
   .hs-box { border-radius: var(--radius-lg); }
   .hs-box button { padding: 0 1rem; border-radius: var(--radius-md); }
   .hs-example { font-size: var(--text-sm); }
@@ -456,5 +530,5 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
   .hs-example b { animation: none; }
   .hx-pill-dot, .hx-art-node { animation: none; }
   .hx-art-pulse { display: none; }
-  .hx-step:hover, .hx-read:hover { transform: none; }
+  .hx-step:hover, .hx-read:hover, .hb-tile:hover, .ht-card:hover { transform: none; }
 }

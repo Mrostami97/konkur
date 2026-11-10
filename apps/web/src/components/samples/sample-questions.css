@@ -45,3 +45,18 @@
   .sq-card { padding: 0.9rem; }
   .sq-link { margin-inline-start: 0; }
 }
+
+/* A phone: the block, the list and the card each kept their own side padding,
+   which left the question 270px of a 375px screen. The block goes edge to
+   edge of the column and the number sits on the source's line. */
+@media (max-width: 640px) {
+  .rd-page .sq-block { padding-inline: 0.75rem; }
+  .sq-card { gap: 0.7rem; padding: 0.85rem 0.8rem; }
+  .sq-head { flex-wrap: nowrap; gap: 0.5rem; }
+  .sq-index { flex: none; width: 1.8rem; height: 1.8rem; }
+  .sq-source { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sq-link { flex: none; margin-inline-start: auto; }
+  .sq-stem { line-height: 1.95; }
+  .sq-options button { padding-inline: 0.6rem; }
+  .sq-solution-body { margin-inline-start: 0.5rem; padding-inline: 0.75rem; }
+}

@@ -85,6 +85,21 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
 
 const ACCESS_LABEL = { PUBLIC: "دورهٔ رایگان", ACCOUNT: "ویژهٔ اعضا", ENTITLEMENT: "دورهٔ تخصصی" } as const;
 
+/**
+ * A chapter title is often typed as «نام فصل: مبحث؛ مبحث؛ …», the whole
+ * syllabus of the chapter in one heading eight lines tall on a phone. The
+ * name is the heading; the rest is the chapter's list of topics.
+ */
+const CHAPTER_NAME_MAX = 48;
+function splitChapter(title: string) {
+  const at = title.search(/[:：]/);
+  if (at < 2 || at > CHAPTER_NAME_MAX) return { name: title, topics: [] as string[] };
+  const topics = title.slice(at + 1).split(/[؛;]/).map((part) => part.trim().replace(/[.،]$/, "")).filter(Boolean);
+  return topics.length >= 2 ? { name: title.slice(0, at).trim(), topics } : { name: title, topics: [] as string[] };
+}
+const chapterName = (title: string) => splitChapter(title).name;
+const chapterTopics = (title: string) => splitChapter(title).topics;
+
 export default async function CoursePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   const courseResult = await loadCourse(params.slug);
@@ -195,13 +210,16 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                   <div className="cr-module-head">
                     <span className="cr-module-n" aria-hidden="true">{toPersianDigits(moduleIndex + 1)}</span>
                     <div>
-                      <h3>{module.title}</h3>
-                      <small>{toPersianDigits(module.lessons.length)} درس</small>
+                      <h3>{chapterName(module.title)}</h3>
+                      <small>{module.lessons.length > 0 ? `${toPersianDigits(module.lessons.length)} درس` : "درس‌های این فصل در راه است"}</small>
                     </div>
                   </div>
-                  {module.lessons.length === 0 ? (
-                    <p className="cr-empty">درسی در این فصل منتشر نشده است.</p>
-                  ) : (
+                  {chapterTopics(module.title).length > 0 && (
+                    <ul className="cr-topics" aria-label="مبحث‌های این فصل">
+                      {chapterTopics(module.title).map((topic) => <li key={topic}>{topic}</li>)}
+                    </ul>
+                  )}
+                  {module.lessons.length === 0 ? null : (
                     <ul className="cr-lessons">
                       {module.lessons.map((lesson) => {
                         lessonNumber += 1;

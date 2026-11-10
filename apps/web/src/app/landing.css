@@ -172,3 +172,32 @@
    size of a portrait. The rank badge still overlaps its lower edge. */
 .lp-result-photo:has(.lp-result-initial) { aspect-ratio: 16 / 6; border-bottom: 1px solid var(--line-soft); background: var(--paper); }
 .lp-result-photo:has(.lp-result-initial) .lp-result-initial { color: var(--ink-300); font-size: 2.25rem; }
+
+/* The courses' free lessons (/free-videos): one row per course. */
+.lp-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0.75rem; }
+.lp-sample { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); background: var(--surface); text-decoration: none; transition: border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease); }
+.lp-sample:hover { color: var(--ink); border-color: var(--accent-line); box-shadow: var(--elev-2); }
+.lp-sample-play { display: grid; flex: none; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: #fff; background: var(--accent); }
+.lp-sample:hover .lp-sample-play { background: var(--accent-hover); }
+.lp-sample-play svg { width: 1.5rem; height: 1.5rem; }
+.lp-sample-body { display: grid; flex: 1; gap: 0.1rem; min-width: 0; }
+.lp-sample-body strong { font-size: var(--text-md); font-weight: var(--weight-bold); line-height: 1.75; }
+.lp-sample-body small { color: var(--ink-500); font-size: var(--text-sm); }
+.lp-sample-body small b { color: var(--accent-hover); font-weight: var(--weight-heavy); }
+.lp-sample-go { flex: none; color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+@media (max-width: 560px) {
+  .lp-sample-go { display: none; }
+}
+
+/* A result without a photo: the rank leads the card on its own column,
+   instead of an empty picture with a letter in it. */
+.lp-result:has(.lp-result-initial) { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
+.lp-result-photo:has(.lp-result-initial) { display: grid; place-items: center; aspect-ratio: auto; border-bottom: 0; border-inline-end: 1px solid var(--line-soft); background: var(--accent-soft); }
+.lp-result-photo:has(.lp-result-initial) .lp-result-initial { display: none; }
+.lp-result-photo:has(.lp-result-initial) .lp-result-rank { position: static; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: var(--accent-hover); }
+.lp-result-photo:has(.lp-result-initial) .lp-result-rank small { color: var(--ink-700); font-size: 0.75rem; }
+.lp-result-photo:has(.lp-result-initial) .lp-result-rank b { font-size: 1.7rem; }
+.lp-rank-top .lp-result-photo:has(.lp-result-initial) { background: var(--warning-soft); }
+.lp-rank-top .lp-result-photo:has(.lp-result-initial) .lp-result-rank { background: none; color: var(--warning-ink); }
+.lp-result:has(.lp-result-initial) .lp-result-body { padding: 1rem 1.1rem; }
+.lp-result-meta { font-size: 0.85rem; line-height: 1.85; }

@@ -320,6 +320,9 @@
 @media (max-width: 860px) {
   /* Room for the fixed mobile tab bar. */
   .ft { padding-bottom: calc(var(--sp-6) + 4.5rem); }
+  /* Footer links were 23px tall: too small to tap without hitting the neighbour. */
+  .ft-col { gap: 0.1rem; }
+  .ft-col a { padding-block: 0.45rem; font-size: var(--text-base); }
 }
 
 /* ---------------------------------------------------------- mobile tab bar */
@@ -327,10 +330,13 @@
    filled accent chip rather than a floating orange disc. */
 @media (max-width: 860px) {
   .mobile-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 25; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.15rem; padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,0.97); }
-  .mobile-nav a { display: grid; justify-items: center; gap: 0.1rem; min-height: 3rem; padding: 0.3rem 0.1rem; border-radius: var(--radius-md); color: var(--ink-500); }
-  .mobile-nav a small { font-size: 0.66rem; font-weight: var(--weight-medium); }
+  .mobile-nav a { position: relative; display: grid; justify-items: center; gap: 0.1rem; min-height: 3rem; padding: 0.3rem 0.1rem; border-radius: var(--radius-md); color: var(--ink-500); }
+  .mobile-nav a small { font-size: 0.72rem; font-weight: var(--weight-medium); }
   .mobile-nav a:hover { color: var(--ink); }
   .mobile-nav a[aria-current="page"] { color: var(--accent); }
+  .mobile-nav a[aria-current="page"] small { font-weight: var(--weight-heavy); }
+  /* Where you are: a short bar on the tab's top edge. The emphasised middle tab is tinted on every page, so colour alone did not say it. */
+  .mobile-nav a[aria-current="page"]::before { position: absolute; top: -0.4rem; width: 1.75rem; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); content: ""; }
   .mobile-nav .mobile-nav-main { color: var(--accent); background: var(--accent-soft); }
 }
 .mobile-nav svg { width: 1.3rem; height: 1.3rem; }
@@ -351,12 +357,34 @@
 /* page opener */
 /* page opener: a title block on the page, ruled off from the content --
    not a tinted banner, which pushed every list half a screen down. */
-.pg-hero-wrap { border-bottom: 1px solid var(--line); background: var(--surface); }
+.pg-hero-wrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  /* The same light wash as the article library, the resource library and the
+     bank, so every listing page opens the same way. Colour only: no height. */
+  background:
+    radial-gradient(ellipse 45% 90% at 0% 0%, rgba(25, 194, 166, 0.14), transparent 70%),
+    radial-gradient(ellipse 35% 70% at 100% 100%, rgba(8, 110, 246, 0.07), transparent 70%),
+    var(--surface);
+}
+.pg-hero-wrap::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent 50%);
+  mask-image: linear-gradient(to right, #000, transparent 50%);
+  opacity: 0.45;
+  content: "";
+  pointer-events: none;
+}
+.pg-hero-wrap > * { position: relative; }
 .pg-hero { padding-block: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.25rem, 2.5vw, 1.75rem); }
-.pg-eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; color: var(--accent); font-size: var(--text-xs); font-weight: var(--weight-semibold); }
+.pg-eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .pg-eyebrow::before { width: 1.1rem; height: 2px; border-radius: 2px; background: currentColor; content: ""; }
 .pg-hero h1 { margin: var(--sp-2) 0 0; font-size: clamp(1.75rem, 3.2vw, 2.375rem); line-height: 1.3; font-weight: var(--weight-heavy); color: var(--ink); max-width: 26ch; text-wrap: balance; }
-.pg-lede { margin: var(--sp-3) 0 0; max-width: 60ch; color: var(--muted); line-height: 1.9; font-size: var(--text-base); }
+.pg-lede { margin: var(--sp-3) 0 0; max-width: 60ch; color: var(--ink-700); line-height: 2; font-size: var(--text-md); }
 
 /* section heading with an optional trailing link */
 .pg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-6); }
