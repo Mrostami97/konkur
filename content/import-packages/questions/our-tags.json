@@ -16290,6 +16290,375 @@
    "topic": "ترتیب گرفتن قفل‌ها",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش جایگشت‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0032",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط بازگشتی",
+   "topic": "حل رابطهٔ بازگشتی ناهمگن",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش کاتالان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0034",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "منطق گزاره‌ها",
+   "topic": "ارزش‌گذاری جمله‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "درجهٔ رأس‌ها و میانگین درجه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "چندجمله‌ای رنگی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0037",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "مجموعه‌ها و روابط",
+   "topic": "شمارش روابط هم‌ارزی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1386-421-q0038",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "توابع مولد",
+   "topic": "تابع مولد دنباله",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش جدول‌های یانگ (کاتالان)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0032",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "منطق گزاره‌ها",
+   "topic": "اعتبار استدلال",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "مجموعه‌ها و توابع",
+   "topic": "تصویر اجتماع و اشتراک",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0034",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ اعداد",
+   "topic": "همنهشتی و قضیهٔ فرما",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط ترتیب",
+   "topic": "زنجیرهای ماکسیمال",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط بازگشتی",
+   "topic": "دترمینان ماتریس سه‌قطری",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0037",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش جایگشت‌های خودوارون",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0038",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "گراف‌های مسطح و دوبخشی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "انتخاب با فاصلهٔ کمینه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "ورشکستگی قمارباز",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "مؤلفه‌ها، جنگل و تعداد رأس‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "منطق محمولات",
+   "topic": "سورها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0037",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "کوتاه‌ترین مسیر",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0038",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "یکریختی گراف‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "درخت‌های فراگیر نایکریخت",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط بازگشتی",
+   "topic": "دترمینان ماتریس سه‌قطری",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0034",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ اعداد",
+   "topic": "باقیماندهٔ جمع شمارهٔ صفحه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "نامساوی فاکتوریل و مرتبهٔ رشد",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "توابع مولد",
+   "topic": "تابع مولد رابطهٔ بازگشتی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0037",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش توابع پوشا",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "همبندی و گراف‌های اویلری",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0032",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "منطق محمولات",
+   "topic": "سورها و استدلال",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "توابع مولد",
+   "topic": "پیچش دنباله‌ها و کسرهای جزئی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0034",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش سه‌تایی‌ها با شرط بیشینه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ اعداد",
+   "topic": "تابع تعداد مقسوم‌علیه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط ترتیب",
+   "topic": "مجموعه‌های مرتب جزئی و کران بالا",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0031",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط ترتیب",
+   "topic": "رابطه‌های خوش‌بنیان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0032",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "نظریهٔ گراف",
+   "topic": "خودریختی گراف‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش کاشی‌کاری رنگی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0034",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "شمارش توابع یک‌به‌یک با محدودیت",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0035",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "روابط ترتیب",
+   "topic": "کران بالا، سوپریمم و مشبکه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0036",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "مجموعه‌ها و روابط",
+   "topic": "رابطهٔ هم‌ارزی و افراز",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1388-C-q0032",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "رابطه‌ها و تابع‌ها",
+   "topic": "درستی عبارت‌های پایه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }

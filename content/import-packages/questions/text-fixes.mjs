@@ -748,6 +748,26 @@ C-Generator: $C_0=G_0+P_0C_{in}$، $C_1=G_1+P_1G_0+P_1P_2C_{in}$، …، $C_i=G_
   ["kunkurcomputer-q-1277-1395-b1-042", { options: { 1: "13" } }],
   // IT 1405 q43: option 1 is ۱٫۲ in the booklet; the bank typed ۱/۲.
   ["kunkurcomputer-q-1276-1405-254A-043", { options: { 1: "۱٫۲" } }],
+  // IT 1387 q36: the matrix was only described; typed from the booklet.
+  ["kunkurcomputer-q-1276-1387-b0-036", {
+    stem: [["ماتریس اصلی: درایه‌های قطر اصلی و دو قطر مجاور برابر۲ و سایر درایه‌ها صفر هستند؛ مطابق تصویر اصل.", String.raw`$\begin{bmatrix}2&2&0&0&\cdots&0&0\\2&2&2&0&\cdots&0&0\\0&2&2&2&\cdots&0&0\\\vdots&&\ddots&\ddots&\ddots&&\vdots\\0&0&\cdots&2&2&2&0\\0&0&\cdots&0&2&2&2\\0&0&\cdots&0&0&2&2\end{bmatrix}$`]],
+    dropFigures: true,
+  }],
+  // IT 1387 q32: the typed options match the crops, so the option images (a repeat) are left out.
+  ["kunkurcomputer-q-1276-1387-b0-032", { options: {"1":"$\\forall x[p(x)]\\vee\\forall y[q(y)]$؛ نتیجه: $\\forall x[p(x)\\vee q(x)]$","2":"$p\\to(q\\to r)$؛ $p\\vee s$؛ $t\\to q$؛ $\\neg s$؛ نتیجه: $\\neg r\\to\\neg t$","3":"$p\\wedge q$؛ $p\\to(r\\wedge q)$؛ $r\\to(s\\vee t)$؛ $\\neg s$؛ نتیجه: $t$","4":"$p$؛ $p\\to r$؛ $p\\to(q\\vee\\neg r)$؛ $\\neg s\\vee\\neg q$؛ نتیجه: $s$"} }],
+  // IT 1390 q33: the booklet's first sequence runs to infinity; the bank typed ^{m}.
+  ["kunkurcomputer-q-1276-1390-351B-033", { stem: [["(a_n)_{n=0}^{m}", "(a_n)_{n=0}^{\\infty}"]], dropFigures: true }],
+  // IT 1391 q33: the booklet says a 5×2 field and 1×2 tiles; the lines were also broken mid-sentence.
+  ["kunkurcomputer-q-1276-1391-349A-033", {
+    stem: [["$2 \\times 5$", "$5\\times2$"], ["$2 \\times 1$", "$1\\times2$"], ["مختلف\n\nسبز", "مختلف سبز"], ["می‌گوییم\n\nکه", "می‌گوییم که"]],
+  }],
+  // IT 1388 q31, q32, q36 and IT 1390 q31, q32, q36: the attached crop only repeats the typed stem and options.
+  ["kunkurcomputer-q-1276-1388-C-031", { dropFigures: true }],
+  ["kunkurcomputer-q-1276-1388-C-032", { dropFigures: true }],
+  ["kunkurcomputer-q-1276-1388-C-036", { dropFigures: true }],
+  ["kunkurcomputer-q-1276-1390-351B-031", { dropFigures: true }],
+  ["kunkurcomputer-q-1276-1390-351B-032", { dropFigures: true }],
+  ["kunkurcomputer-q-1276-1390-351B-036", { dropFigures: true }],
   // CE 1393 q73: the process table was only in the crop.
   ["kunkurcomputer-q-1277-1393-b1-073", { table: { headers: ["فرایند", "زمان ورود", "زمان پردازش"], rows: [["A", "0", "$t_A=3$"], ["B", "1", "$t_B$"], ["C", "2", "$t_C$"]] } }],
   // CE 1401 q119: the three tables were only in the crop.
