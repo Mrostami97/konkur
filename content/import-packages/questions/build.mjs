@@ -457,6 +457,11 @@ for (const examYear of examYears) {
     if (keyFix) {
       if (q.correct !== keyFix.from) throw new Error(`${externalId}: key fix expects bank key ${keyFix.from}, found ${q.correct}`);
       Object.assign(q, { correct: keyFix.to, accepted: [keyFix.to], initialKey: Boolean(keyFix.initial) || q.initialKey });
+      // `ours`: the official key is wrong and our worked answer replaces it, shown as ours (owner, 2026-10-30).
+      if (keyFix.ours) {
+        if (!SOLUTIONS[externalId] || SOLUTIONS[externalId].answer !== keyFix.to) throw new Error(`${externalId}: an ours key fix needs a solution reaching option ${keyFix.to}`);
+        Object.assign(q, { keyVerified: true, initialKey: false, keySource: "authored", officialKey: keyFix.from });
+      }
     }
     // No official key: our worked answer (solutions.mjs `ourKey`) becomes the key, marked as ours.
     const ourKey = SOLUTIONS[externalId]?.ourKey;
@@ -558,7 +563,9 @@ for (const examYear of examYears) {
       ...(q.initialKey ? ["کلید اولیه؛ کلید نهایی هنوز اعمال نشده"] : []),
       ...(settledInitial ? ["کلید اولیه؛ حل تشریحی همین گزینه را تأیید می‌کند"] : []),
       ...(curated?.solution?.length ? ["راه‌حل تشریحی: نوشتهٔ Claude و هم‌خوان با کلید؛ بازبینی مالک لازم است"] : []),
-      ...(q.keySource === "authored" ? ["کلید رسمی در دسترس نیست؛ پاسخ تألیفی با بازبینی مستقل جای کلید است"] : []),
+      ...(q.officialKey
+        ? [`کلید رسمی گزینهٔ ${q.officialKey} است و غلط است؛ پاسخ کنکور کامپیوتر جای آن نشسته`]
+        : q.keySource === "authored" ? ["کلید رسمی در دسترس نیست؛ پاسخ تألیفی با بازبینی مستقل جای کلید است"] : []),
       ...(keyless ? ["کلید ندارد؛ تا حل‌شدن در صف بازبینی می‌ماند (گزینهٔ ۱ فقط جای خالی است)"] : []),
       ...(q.deleted ? ["در کلید نهایی حذف شده"] : []),
       ...(noOption ? ["جواب درست در هیچ‌کدام از گزینه‌ها نیست؛ کلید رسمی فقط برای ارجاع نگه داشته شده"] : []),

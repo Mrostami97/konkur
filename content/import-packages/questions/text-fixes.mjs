@@ -729,6 +729,23 @@ C-Generator: $C_0=G_0+P_0C_{in}$، $C_1=G_1+P_1G_0+P_1P_2C_{in}$، …، $C_i=G_
   ["kunkurcomputer-q-1276-1396-259C-035", { options: { 3: "$2^{75}-3^{23}$", 4: "$3^{23}\\times2^{29}$" } }],
   // IT 1394 q35: the booklet asks for a_13, not a_17.
   ["kunkurcomputer-q-1276-1394-351C-035", { stem: [["a_{17}", "a_{13}"]] }],
+  // CS 1403 q89: the booklet's alpha is 000011 (four zeros); the bank typed 00011.
+  ["kunkurcomputer-q-1209-1403-259A-089", { stem: [["$\\alpha=00011$", "$\\alpha=000011$"]] }],
+  // CS 1392 q60: the booklet's option 3 is n%=p (printed «n٪=p»); the bank typed n/=p.
+  ["kunkurcomputer-q-1209-1392-370C-060", { options: { 3: String.raw`خط (۱۱) به $\texttt{n\%=p}$ تغییر کند.` } }],
+  // Wrong-key questions brought in on 2026-11-11 (wrong-keys-review.md), checked against their crops.
+  // IT 1394 q91: the program came in as spaced lines; typed as one block, and its crop only repeated it.
+  ["kunkurcomputer-q-1276-1394-351C-091", {
+    stem: [["\n\nProcess P0\n\nwhile (true) {\n\nwait(S0);\n\nprint '0';\n\nrelease(S1);\n\nrelease(S2);\n\n}\n\nProcess P1\n\nwait(S1);\n\nrelease(S0);\n\nProcess P2\n\nwait(S2);\n\nrelease(S0);\n\n", "\n" + code(["Process P0", "while (true) {", "    wait(S0);", "    print '0';", "    release(S1);", "    release(S2);", "}", "", "Process P1", "wait(S1);", "release(S0);", "", "Process P2", "wait(S2);", "release(S0);"]) + "\n"]],
+    dropFigures: true,
+  }],
+  // IT 1391 q79 and PhD 2247 1402 q9: the crop only repeats the typed code and formulas.
+  ["kunkurcomputer-q-1276-1391-349A-079", { dropFigures: true }],
+  ["kunkurcomputer-q-2247-1402-b0-009", { dropFigures: true }],
+  // PhD 2312 1395 q5: the booklet says «یال» (edge); the bank typed «بال».
+  ["kunkurcomputer-q-2312-1395-b0-005", { stem: [["اگر e یک بال از T باشد", "اگر e یک یال از T باشد"]] }],
+  // CE 1395 q42: the booklet's option 1 is ۱۳; the bank typed 12.
+  ["kunkurcomputer-q-1277-1395-b1-042", { options: { 1: "13" } }],
   // CE 1393 q73: the process table was only in the crop.
   ["kunkurcomputer-q-1277-1393-b1-073", { table: { headers: ["فرایند", "زمان ورود", "زمان پردازش"], rows: [["A", "0", "$t_A=3$"], ["B", "1", "$t_B$"], ["C", "2", "$t_C$"]] } }],
   // CE 1401 q119: the three tables were only in the crop.

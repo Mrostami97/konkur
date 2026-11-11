@@ -374,3 +374,25 @@ The owner's bank has no key for these reviewed questions, so they stay in the re
 | kunkurcomputer-q-1277-1393-b2-078 | CE 1393 q78 | 2 | the three series pass NMOS (gates c, d, a) all take external gate signals, so a high level loses one threshold only: y reaches V_DD − V_tn; with a = 1, c = d = 1 and b = 0 the NMOS chain passes a full 0. The swing is 0 to V_DD − V_tn, option 1; V_DD − 2V_tn would need one transistor's output to drive another's gate |
 
 Text fix (2026-10-24): kunkurcomputer-q-1277-1394-b1-047 (CE 1394 q47, untagged, added by us): the booklet's array is ⟨3,1,2,4,5,8,7,6,9⟩; the bank typed (2,1,3,4,5,8,7,6,9).
+
+## Wrong official keys settled (2026-11-11; owner chose both groups, 2026-10-30)
+
+Every question of wrong-keys-review.md was checked again against its booklet crop and solved again. Group A
+questions now carry our answer as the key (key-fixes.mjs `ours: true`, shown as «پاسخ کنکور کامپیوتر») and a
+solution that names the official key and why it fails; group B questions carry `noCorrectOption` (scored for
+nobody). Changes found on this pass:
+
+- kunkurcomputer-q-1209-1403-259A-089 (CS 1403 q89): the booklet's α is 000011 (four zeros); the bank typed
+  00011. With the booklet's string the PDA accepts α, so the official key (option 1) is right. Text fixed; it
+  is solved with the official key and left out of the wrong-key list.
+- kunkurcomputer-q-1209-1392-370C-060 (CS 1392 q60): option 3 is «n%=p» in the booklet (printed «n٪=p»); the
+  bank typed n/=p. Still no option fixes the program (group B).
+- kunkurcomputer-q-2312-1395-b0-005 (PhD 2312 1395 q5): «یک بال از T» → «یک یال از T».
+- kunkurcomputer-q-1277-1395-b1-042 (CE 1395 q42): option 1 is ۱۳ in the booklet; the bank typed 12.
+- kunkurcomputer-q-1276-1394-351C-091 (IT 1394 q91): the program is typed as one code block; its crop, which
+  only repeated it, is dropped. The crops of IT 1391 q79 and PhD 2247 1402 q9 are dropped for the same reason.
+- PhD 2356 1400 q10 and PhD 2247 1402 q9 moved from group B to group A: option 1 of 2356 1400 q10 is «۰» (no
+  statement true, which is our answer), and option 3 of 2247 1402 q9 is «n, n» (both problems have expected
+  O(n) algorithms).
+- CS 1396 q217 and CS 1393 q212 are the second copies of q118 and q117 (duplicate-copies.json); the kept
+  copies carry the fix.

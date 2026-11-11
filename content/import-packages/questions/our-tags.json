@@ -16038,6 +16038,258 @@
    "topic": "شمارش ترتیب‌های توپولوژیک",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1397-c9aad6a58096f646-q0016",
+   "exam_track": "phd",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظهٔ نهان",
+   "topic": "نگاشت مجموعه‌انجمنی و میدان‌های آدرس",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1397-c9aad6a58096f646-q0018",
+   "exam_track": "phd",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "روش‌های ورودی/خروجی: برنامه‌ریزی‌شده، وقفه و DMA",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1397-c9aad6a58096f646-q0020",
+   "exam_track": "phd",
+   "course": "معماری کامپیوتر",
+   "chapter": "حساب کامپیوتری",
+   "topic": "ضرب با الگوریتم Booth و روش جمع و شیفت",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1395-ba245241e44aed64-q0005",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "گراف",
+   "topic": "درخت پوشای کمینه و ویژگی دور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1395-ba245241e44aed64-q0018",
+   "exam_track": "phd",
+   "course": "مدار منطقی",
+   "chapter": "گیت‌ها",
+   "topic": "گیت‌های سه‌وضعیتی روی یک خط مشترک",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1400-658A-q0042",
+   "exam_track": "it",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "گراف",
+   "topic": "درخت‌های DFS و BFS",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1397-260E-q0046",
+   "exam_track": "it",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "توابع بازگشتی",
+   "topic": "ردگیری تعداد فراخوانی‌های تابع بازگشتی ترکیب",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1396-259C-q0094",
+   "exam_track": "it",
+   "course": "هوش مصنوعی",
+   "chapter": "جست‌وجوی تخاصمی",
+   "topic": "درخت بازی با گره شانس (expectiminimax)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1394-351C-q0091",
+   "exam_track": "it",
+   "course": "سیستم عامل",
+   "chapter": "همگام‌سازی فرایندها",
+   "topic": "سمافور دودویی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1392-350D-q0047",
+   "exam_track": "it",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "الگوریتم‌های حریصانه",
+   "topic": "کد هافمن",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0074",
+   "exam_track": "it",
+   "course": "هوش مصنوعی",
+   "chapter": "منطق مرتبهٔ اول",
+   "topic": "ترجمهٔ جمله به منطق محمولات",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1389-3057A-q0093",
+   "exam_track": "it",
+   "course": "هوش مصنوعی",
+   "chapter": "منطق مرتبهٔ اول",
+   "topic": "یکسان‌سازی (Unification)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0088",
+   "exam_track": "it",
+   "course": "هوش مصنوعی",
+   "chapter": "عامل‌های حل مسئله",
+   "topic": "فرموله کردن هدف و مسئله",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1387-e4fc23f704dcd879-q0091",
+   "exam_track": "it",
+   "course": "هوش مصنوعی",
+   "chapter": "برنامه‌ریزی",
+   "topic": "طرح جزئی و خطی‌سازی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1405-60be711e6c26b6a7-q0010",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "برنامه‌ریزی پویا و حریصانه",
+   "topic": "مقایسهٔ روش‌ها در مسئله‌های مشهور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1405-a1d82a81df56f660-q0040",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "الگوریتم‌های تقریبی",
+   "topic": "فروشندهٔ دوره‌گرد اقلیدسی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1403-e259220948c9e477-q0002",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "تحلیل حلقه‌ها",
+   "topic": "اجرای حلقهٔ while و خروجی برنامه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1402-7a83e3818d412e93-q0006",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "درخت‌های جست‌وجوی دودویی",
+   "topic": "چرخش و مقایسهٔ مرتبهٔ رشد توابع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1401-8aaaf8fece421b2a-q0041",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "الگوریتم‌های تقریبی",
+   "topic": "ضریب تقریب",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1400-40a79fc4ff382302-q0007",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "مرتبهٔ رشد توابع",
+   "topic": "نمادهای مجانبی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1393-fd6bc4a3a081965a-q0033",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "تقسیم و حل",
+   "topic": "توان‌رسانی سریع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1392-350D-q0104",
+   "exam_track": "it",
+   "course": "معماری کامپیوتر",
+   "chapter": "انتقال ثبات و مسیر داده",
+   "topic": "اجرای دستور در پردازندهٔ پشته‌ای",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1390-351B-q0089",
+   "exam_track": "it",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "تسریع خط لولهٔ محاسباتی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-64e3de2de6db498a-q-0042",
+   "exam_track": "ce",
+   "course": "ریاضیات گسسته",
+   "chapter": "ترکیبیات",
+   "topic": "توزیع اشیای یکسان با کران بالا و پایین",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1396-259C-q0033",
+   "exam_track": "it",
+   "course": "ریاضیات گسسته",
+   "chapter": "مجموعه‌ها و توابع",
+   "topic": "شمارا بودن و کاردینالیتی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1400-8979502a4aefb455-q0010",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "کوتاه‌ترین مسیر و پیمایش گراف",
+   "topic": "بلمن‌فورد، یال برگشتی و دایکسترا",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "phd-1402-7a83e3818d412e93-q0009",
+   "exam_track": "phd",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "درهم‌سازی",
+   "topic": "جست‌وجوی زوج با نسبت معین",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "it-1391-349A-q0079",
+   "exam_track": "it",
+   "course": "سیستم عامل",
+   "chapter": "بن‌بست",
+   "topic": "ترتیب گرفتن قفل‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
