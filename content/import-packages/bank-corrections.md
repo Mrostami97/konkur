@@ -436,3 +436,5 @@ The bank had this section set aside (architecture, operating systems, logic). Ch
   false), q108 (key -128..+126 fits no reading of an 8-bit displacement).
 - CS 1391 (368C): 14 added; nearly every stem/option list retyped from the booklet (fullStem in text-fixes.mjs; q102's
   «۲۵۰ ثانیه» is ۲۵۰ nanoseconds in the booklet). Not added: q103 (option 2 true as worded too).
+- CS 1392 (370C): 12 added; q99/q101/q107/q109 retyped, q100-q102 numbers and formulas, q96/q105 option 4.
+  Not added: q103 (doubtful key), q104 (vague), q110 (key calls FP addition non-commutative; no false option).

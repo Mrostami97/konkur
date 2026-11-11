@@ -17586,6 +17586,114 @@
    "topic": "پرچم‌ها و پرش شرطی بعد از مقایسه",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0096",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "فیلد tag در انواع نگاشت حافظهٔ نهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0097",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "طول ثابت و متغیر دستورالعمل",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0098",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "CPI، فرکانس و مقایسهٔ کارایی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0099",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "شیفت حسابی و ضرب و تقسیم بر ۲",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0100",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "نرخ انتقال حافظهٔ DDR",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0101",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "تبدیل توان ده به توان دو",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0102",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "نمایش ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "طول ثابت و متغیر دستورالعمل",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0106",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مدیریت حافظه",
+   "topic": "آدرس منطقی و فیزیکی در صفحه‌بندی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "حافظه‌های فرار و غیرفرار",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0108",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مدیریت حافظه",
+   "topic": "TLB در صفحه‌بندی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1392-370C-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "میدان‌های آدرس در نگاشت مجموعه‌انجمنی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
