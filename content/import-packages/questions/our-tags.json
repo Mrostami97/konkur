@@ -17145,6 +17145,213 @@
    "topic": "محلیت زمانی و مکانی در حافظهٔ نهان",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0096",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "وقفه و استثنا",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0097",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "مخاطرهٔ داده و توقف در خط لوله",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0098",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مدیریت حافظه",
+   "topic": "TLB در صفحه‌بندی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0099",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مدیریت حافظه",
+   "topic": "جدول صفحهٔ چندسطحی در صفحه‌بندی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0100",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "زمان دسترسی مؤثر در سلسله‌مراتب حافظه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0101",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "CPI میانگین و کلاس‌های دستور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0103",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "حافظهٔ فرار (RAM)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0104",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "حافظهٔ DRAM و تازه‌سازی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0106",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مفاهیم پایه سیستم عامل",
+   "topic": "چندبرنامگی و چندکاربره",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "انتقال با DMA",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0108",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "وقفهٔ زنجیره‌ای (daisy chain)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "CPI میانگین و کلاس‌های دستور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1388-D-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "گذرگاه مشترک آدرس و داده",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0096",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "زمان اجرا با توقف حافظه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0098",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "توان افزونی (excess-64) در جمع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0100",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "زبان اسمبلی و عملیات رجیستر",
+   "topic": "ذخیرهٔ آدرس برگشت و فراخوانی بازگشتی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0101",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "حافظه و گذرگاه‌های داخلی و خارجی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0103",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "شیوه‌های آدرس‌دهی برای آرایه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0104",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "پیش‌بینی پرش و CPI",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "زمان متوسط دسترسی به حافظه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "طول ثابت و متغیر دستورالعمل",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "CPI میانگین و کلاس‌های دستور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1389-3077-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "شمول محتوای حافظه‌های نهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }

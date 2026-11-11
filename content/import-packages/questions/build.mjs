@@ -428,8 +428,11 @@ for (const examYear of examYears) {
     q.stem = String(q.stem ?? "").replace(FIGURE_MARKER, "\n").trim();
     q.options = q.options.map((option) => ({ ...option, text: String(option.text ?? "").replace(FIGURE_MARKER, " ").trim() }));
     // Options typed in text-fixes.mjs count, so a question whose options were never transcribed is not skipped.
-    const optionFix = TEXT_FIXES.get(`kunkurcomputer-q-${code}-${year}-${q.bookletLabel}-${String(q.number).padStart(3, "0")}`)?.options;
-    const reason = skipReason(optionFix ? { ...q, options: fixOptions(q.options, optionFix) } : q);
+    const earlyFix = TEXT_FIXES.get(`kunkurcomputer-q-${code}-${year}-${q.bookletLabel}-${String(q.number).padStart(3, "0")}`);
+    const optionFix = earlyFix?.options;
+    // A stem the bank lost entirely comes from the fix (`stem: [["", text]]`).
+    const typedStem = earlyFix?.stem?.find(([wrong]) => wrong === "")?.[1];
+    const reason = skipReason({ ...q, stem: q.stem || typedStem || "", options: fixOptions(q.options, optionFix) });
     if (reason) {
       summary.skipped[reason] = (summary.skipped[reason] ?? 0) + 1;
       continue;

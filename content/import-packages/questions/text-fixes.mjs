@@ -886,4 +886,34 @@ $$MIPS_{CISC} = \frac{1}{6 \times 10^6 T} \text{ و } MIPS_{RISC} = \frac{1}{10 
     },
   }],
   ["kunkurcomputer-q-1209-1387-b0-107", { stem: [["\n(۱) ۱ (۲) ۲ (۳) ۴ (۵) ۱۰ (۴)", ""]], options: { 1: "۱", 2: "۲", 3: "۴", 4: "۱۰" } }],
+  // CS 1389 (اصول سیستم‌های کامپیوتری), typed from the booklet: q96's options came out with reversed digits, q98's
+  // exponent formula was garbled, q103-q107 were run together into q102's record, and q109 says 10% store, not 15%.
+  ["kunkurcomputer-q-1209-1389-3077-096", { options: { 1: "۱/۰۲۴", 2: "۱/۲۸", 3: "۲/۰۴۸", 4: "۴/۰۹۶" } }],
+  ["kunkurcomputer-q-1209-1389-3077-098", {
+    stem: [[String.raw`عدد
+$$e_1e_2\dots e_n$$ به وسیله عدد $$e = -6^4 + \sum_{i=0}^{6} 2^i e_i$$ نمایش داده می‌شود. دو عدد این چنینی وارد یک جمع‌کننده موازی
+معمولی`, String.raw`عدد $e_6e_5\ldots e_0$ به وسیلهٔ عدد $e=-64+\sum_{i=0}^{6}2^ie_i$ نمایش داده می‌شود. دو عدد این چنینی وارد یک جمع‌کنندهٔ موازی معمولی`]],
+  }],
+  ["kunkurcomputer-q-1209-1389-3077-103", {
+    stem: [["", "کدام یک از روش‌های آدرس‌دهی برای کار با ماتریس‌ها مناسب است؟"]],
+    options: { 1: "relative + displacement addressing", 2: "register direct + displacement addressing", 3: "register indirect + relative addressing", 4: "register indirect + displacement addressing" },
+  }],
+  ["kunkurcomputer-q-1209-1389-3077-104", {
+    stem: [["", "در یک برنامه ۲۵٪ از دستورات پرش‌های شرطی هستند و برای ۳۰٪ از آنها عمل پرش انجام می‌شود. در کامپیوتری که این برنامه را اجرا می‌کند سیستم پیشگویی پرش به صورتی عمل می‌کند که برای پیشگویی غلط دستورات، پنالتی به اندازهٔ ۲ سایکل خواهد داشت. اگر CPI (Clock Per Instruction) در حالت معمولی ۱ باشد در این حالت CPI برنامه چقدر است؟"]],
+    options: { 1: "۱/۰", 2: "۱/۱۵", 3: "۱/۲۵", 4: "۱/۶۰" },
+  }],
+  ["kunkurcomputer-q-1209-1389-3077-105", {
+    stem: [["", "در یک سیستم که miss rate کش برای داده‌ها برابر ۵٪ است و miss penalty برابر ۵۰ نانوثانیه است. میانگین زمان دسترسی به حافظه برای داده‌ها چقدر است؟"]],
+    options: { 1: "۲/۵ ns", 2: "۳/۵ ns", 3: "۱۰ ns", 4: "با این اطلاعات نمی‌توان تعیین نمود." },
+  }],
+  ["kunkurcomputer-q-1209-1389-3077-107", {
+    stem: [["", "بزرگترین ایراد سیستم‌هایی که طول تمام دستورات آنها یکسان است چیست؟"]],
+    options: {
+      1: "کد برخی از دستورات دارای بیت‌های غیر استفاده هستند.",
+      2: "دستورات load و store کند هستند.",
+      3: "محل هر فیلد در کد دستورات متغیر است و دیکود دستورات سخت است.",
+      4: "دستورالعمل‌ها دارای CPI (Clock Per Instruction) بالا هستند.",
+    },
+  }],
+  ["kunkurcomputer-q-1209-1389-3077-109", { stem: [["۱۵٪ store", "۱۰٪ store"], ["(Clock Per Instruction) CPU برنامه", "CPI (Clock Per Instruction) برنامه"]], options: { 1: "۳/۹۵", 2: "۴/۶", 3: "۲۳/۵", 4: "۳۹/۵" } }],
 ]);

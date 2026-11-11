@@ -426,3 +426,7 @@ The bank had this section set aside (architecture, operating systems, logic). Ch
 - Text: CS 1387 q97, q98, q106, q107 options typed from the booklet (the bank ran them into the stem).
 - Not added (skip.txt): CS 1387 q96 (B's hit time misprinted; no option fits 1.2 ns), q101 (key says right shift halves
   only powers of two; it halves every even number), q108 (tag 13 or 19 bits depending on physical or virtual cache).
+- CS 1388: 13 added; not added q102 (doubtful key on polling), q109 (core clock not derivable from the bus rate).
+- CS 1389: 10 added. Text from the booklet: q96 options (digits came out reversed), q98 excess-64 formula, q103-q107
+  (run together into q102's record), q109 «۱۰٪ store» (bank: ۱۵٪, which made the shares sum to 105%).
+  Not added: q97 and q99 (no option fits), q102 (options 2 and 4 both true), q106 (key O(N²) unfounded), q108 (vague).
