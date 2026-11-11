@@ -434,3 +434,5 @@ The bank had this section set aside (architecture, operating systems, logic). Ch
   (cut from the page: outputs/source_fidelity/assets/cs_ours/cs1390_q102_decoder.png), q107 options 2 and 3 swapped.
   Not added: q97 (finitely many floats between 255 and 256; key says infinitely many), q99 (options 1 and 2 both
   false), q108 (key -128..+126 fits no reading of an 8-bit displacement).
+- CS 1391 (368C): 14 added; nearly every stem/option list retyped from the booklet (fullStem in text-fixes.mjs; q102's
+  «۲۵۰ ثانیه» is ۲۵۰ nanoseconds in the booklet). Not added: q103 (option 2 true as worded too).

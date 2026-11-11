@@ -431,7 +431,7 @@ for (const examYear of examYears) {
     const earlyFix = TEXT_FIXES.get(`kunkurcomputer-q-${code}-${year}-${q.bookletLabel}-${String(q.number).padStart(3, "0")}`);
     const optionFix = earlyFix?.options;
     // A stem the bank lost entirely comes from the fix (`stem: [["", text]]`).
-    const typedStem = earlyFix?.stem?.find(([wrong]) => wrong === "")?.[1];
+    const typedStem = earlyFix?.fullStem ?? earlyFix?.stem?.find(([wrong]) => wrong === "")?.[1];
     const reason = skipReason({ ...q, stem: q.stem || typedStem || "", options: fixOptions(q.options, optionFix) });
     if (reason) {
       summary.skipped[reason] = (summary.skipped[reason] ?? 0) + 1;
@@ -452,6 +452,8 @@ for (const examYear of examYears) {
     // The booklet's text where the bank mistyped it (text-fixes.mjs).
     const fix = TEXT_FIXES.get(externalId);
     if (fix) {
+      // `fullStem` replaces a stem the bank garbled beyond piecewise repair.
+      if (fix.fullStem) q.stem = fix.fullStem;
       for (const [wrong, right] of fix.stem ?? []) {
         if (!String(q.stem).includes(wrong)) throw new Error(`${externalId}: text fix «${wrong}» not found`);
         q.stem = String(q.stem).replace(wrong, right);

@@ -17460,6 +17460,132 @@
    "topic": "سیاست جایگزینی در نگاشت مستقیم",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0096",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "کد عمل با طول متغیر",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0097",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "محلیت زمانی در حلقه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0098",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "قانون امدال و تسریع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0099",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "میدان‌های آدرس در نگاشت مستقیم",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0100",
+   "exam_track": "cs",
+   "course": "مدار منطقی",
+   "chapter": "سیستم‌های عددی و کدها",
+   "topic": "کد 2421",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0101",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "وقفهٔ زنجیره‌ای (daisy chain)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0102",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "پهنای باند گذرگاه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0104",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "مدیریت حافظه",
+   "topic": "اندازهٔ صفحه در صفحه‌بندی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "شیوه‌های آدرس‌دهی برای آرایه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0106",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "سرریز و زیرریز در حساب ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "زمان اجرا، CPI و فرکانس",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0108",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "قانون امدال و تسریع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "زبان اسمبلی و عملیات رجیستر",
+   "topic": "پاک کردن یک بیت با شیفت و ماسک",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1391-368C-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "زبان اسمبلی و عملیات رجیستر",
+   "topic": "پرچم‌ها و پرش شرطی بعد از مقایسه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
