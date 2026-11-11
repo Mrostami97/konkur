@@ -19,6 +19,8 @@ export const KEY_FIXES = new Map(
     "kunkurcomputer-q-1277-1390-b2-049": { from: 3, to: 1, ours: true },
     "kunkurcomputer-q-1276-1404-457C-032": { from: 3, to: 4, ours: true },
     "kunkurcomputer-q-1209-1403-259A-084": { from: 1, to: 3, ours: true },
+    // CS 1386 q108: a page fault means the page is not in main memory; the key says cache.
+    "kunkurcomputer-q-1209-1386-309-108": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1403-259A-090": { from: 1, to: 4, ours: true },
     "kunkurcomputer-q-1209-1396-265A-197": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1396-265A-118": { from: 2, to: 4, ours: true },

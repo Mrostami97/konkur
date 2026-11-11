@@ -855,4 +855,35 @@ C-Generator: $C_0=G_0+P_0C_{in}$، $C_1=G_1+P_1G_0+P_1P_2C_{in}$، …، $C_i=G_
   ["kunkurcomputer-q-1209-1395-271F-207", { stem: [["زبان\nمفروض", String.raw`زبان $L=\{w\in\{a,b,c\}^*\mid$ تعداد $a$ کمتر از ۱۲۸ است و تعداد $a$ با تعداد $b$ و با تعداد $c$ برابر است$\}$ مفروض`]] }],
   ["kunkurcomputer-q-1209-1395-271F-210", { stem: [["تعریف شده است:\n", String.raw`تعریف شده است: $L=\{u\circ w\mid u\in\{1\}^*,\ w\in\{0,1\}^*,\ w$ معادل دودویی $|u|$ است$\}$.` + "\n"]] }],
   ["kunkurcomputer-q-1277-1391-b1-059", { options: { 1: String.raw`$D_1=q_1\bar q_0+\bar q_1a,\quad D_0=\bar q_1a+q_0\bar a$` } }],
+  // CS 1387 (اصول سیستم‌های کامپیوتری): the bank ran the options of q97, q98, q106 and q107 into the stem
+  // or lost them; typed from the booklet.
+  ["kunkurcomputer-q-1209-1387-b0-097", {
+    stem: [
+      [String.raw`
+$$S = \frac{n}{1+f * p} \quad (۴) \quad S = \frac{f * p}{1+n} \quad (۲) \quad S = \frac{n}{1+f} \quad (۱)$$`, ""],
+      ["پرشها در برنامهها", "پرش‌ها در برنامه‌ها"],
+      ["پنالتی پرشها", "پنالتی پرش‌ها"],
+    ],
+    options: { 1: String.raw`$S=\frac{n}{1+f}$`, 2: String.raw`$S=\frac{n}{1+p}$`, 3: String.raw`$S=\frac{f\times p}{1+n}$`, 4: String.raw`$S=\frac{n}{1+f\times p}$` },
+  }],
+  ["kunkurcomputer-q-1209-1387-b0-098", {
+    stem: [["می-\nباشد", "می‌باشد"], ["کامپیوتر\nچقدر", "کامپیوتر چقدر"], [String.raw`
+$$MIPS_{CISC} = \frac{1}{6 \times 10^6 T} \text{ و } MIPS_{RISC} = \frac{1}{10 \times 10^6 T} \quad`, ""]],
+    options: {
+      1: String.raw`$MIPS_{RISC}=\frac{1}{10\times10^6\,T}$ و $MIPS_{CISC}=\frac{1}{6\times10^6\,T}$`,
+      2: String.raw`$MIPS_{RISC}=\frac{T}{10\times10^6}$ و $MIPS_{CISC}=\frac{T}{6\times10^6}$`,
+      3: String.raw`$MIPS_{RISC}=10\times10^6\,T$ و $MIPS_{CISC}=6\times10^6\,T$`,
+      4: String.raw`$MIPS_{RISC}=10T$ و $MIPS_{CISC}=6T$`,
+    },
+  }],
+  ["kunkurcomputer-q-1209-1387-b0-106", {
+    stem: [["۲ تا ۲\nتا", "۲ تا ۲ تا"], ["\n1) A = B + C\n2) B = A + D\n3) E = F + G\n4) F = E + C\n(۱) B = A + D (۲) A = B + C (۳) F = E + C (۴) B = F + G\n(۲) B = A + D (۳) A = B + C (۴) F = E + C (۵) B = F + G\n(۳) A = B + C (۴) B = A + D (۵) E = F + G (۶) F = E + C\n(۴) موازی‌سازی این برنامه با کامپیوتر super scaler درجه ۲ امکان‌پذیر نیست.", "\n" + code(["1) A = B + C", "2) B = A + D", "3) E = F + G", "4) F = E + C"])]],
+    options: {
+      1: "۱) $B=A+D$، ۲) $F=E+C$، ۳) $A=B+C$، ۴) $E=F+G$",
+      2: "۱) $B=A+D$، ۲) $A=B+C$، ۳) $F=E+C$، ۴) $E=F+G$",
+      3: "۱) $A=B+C$، ۲) $E=F+G$، ۳) $B=A+D$، ۴) $F=E+C$",
+      4: "موازی‌سازی این برنامه با کامپیوتر super scaler درجه ۲ امکان‌پذیر نیست.",
+    },
+  }],
+  ["kunkurcomputer-q-1209-1387-b0-107", { stem: [["\n(۱) ۱ (۲) ۲ (۳) ۴ (۵) ۱۰ (۴)", ""]], options: { 1: "۱", 2: "۲", 3: "۴", 4: "۱۰" } }],
 ]);

@@ -418,3 +418,11 @@ Left unsolved, with reasons:
 - No correct option: CS 1387 q87 (20 BSTs of exactly 4 levels), CS 1405 q74 (optimal 3-way merge 241),
   CS 1404 q73 (path failure is 1-(1-p)(1-q)), CS 1395 q112 (every grammar derives λ), CS 1394 q111 (S arbitrary).
 - Left unsolved: CE 1391 q68 (instruction count depends on unstated format choices).
+
+## CS «اصول سیستم‌های کامپیوتری» 1386-1392 (2026-11-11)
+
+The bank had this section set aside (architecture, operating systems, logic). Checked against the crops, tagged and solved.
+- Our key (official key wrong): CS 1386 q108 (a page fault means the page is not in main memory; key 1 says cache).
+- Text: CS 1387 q97, q98, q106, q107 options typed from the booklet (the bank ran them into the stem).
+- Not added (skip.txt): CS 1387 q96 (B's hit time misprinted; no option fits 1.2 ns), q101 (key says right shift halves
+  only powers of two; it halves every even number), q108 (tag 13 or 19 bits depending on physical or virtual cache).

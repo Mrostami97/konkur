@@ -237,6 +237,14 @@ function normalise(record) {
   };
 }
 
+/** Options with a text fix applied; a fix may also supply options the bank never split out. */
+function fixOptions(options, fix) {
+  if (!fix) return options;
+  const byNumber = new Map(options.map((option) => [option.number, option]));
+  for (const number of Object.keys(fix).map(Number)) if (!byNumber.has(number)) byNumber.set(number, { number });
+  return [...byNumber.values()].sort((a, b) => a.number - b.number).map((option) => (fix[option.number] ? { ...option, text: fix[option.number] } : option));
+}
+
 /** A booklet crop or figure as a modest JPEG/PNG the importer accepts. */
 async function imageAsset(relPath, mediaKey) {
   const file = path.join(bankRoot, relPath);
@@ -421,7 +429,7 @@ for (const examYear of examYears) {
     q.options = q.options.map((option) => ({ ...option, text: String(option.text ?? "").replace(FIGURE_MARKER, " ").trim() }));
     // Options typed in text-fixes.mjs count, so a question whose options were never transcribed is not skipped.
     const optionFix = TEXT_FIXES.get(`kunkurcomputer-q-${code}-${year}-${q.bookletLabel}-${String(q.number).padStart(3, "0")}`)?.options;
-    const reason = skipReason(optionFix ? { ...q, options: q.options.map((option) => (optionFix[option.number] ? { ...option, text: optionFix[option.number] } : option)) } : q);
+    const reason = skipReason(optionFix ? { ...q, options: fixOptions(q.options, optionFix) } : q);
     if (reason) {
       summary.skipped[reason] = (summary.skipped[reason] ?? 0) + 1;
       continue;
@@ -445,7 +453,7 @@ for (const examYear of examYears) {
         if (!String(q.stem).includes(wrong)) throw new Error(`${externalId}: text fix «${wrong}» not found`);
         q.stem = String(q.stem).replace(wrong, right);
       }
-      if (fix.options) q.options = q.options.map((option) => (fix.options[option.number] ? { ...option, text: fix.options[option.number] } : option));
+      if (fix.options) q.options = fixOptions(q.options, fix.options);
       if (fix.append) q.stem = `${String(q.stem).trim()}\n${fix.append}`;
       if (fix.dropFigures) q.figures = [];
       if (fix.figures) q.figures = [...q.figures, ...fix.figures];

@@ -16902,6 +16902,249 @@
    "topic": "برآوردگر ناریب",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0101",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و گذرگاه",
+   "topic": "انواع حافظه و گذرگاه‌های آدرس و داده",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0102",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "پهنای پردازنده (پردازندهٔ ۶۴ بیتی)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0103",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "سرریز در جمع مکمل ۲",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0104",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "محلیت زمانی و مکانی در حافظهٔ نهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "نمایش ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0106",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "نمایش ممیز شناور و عدد ناهنجار",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "مجموعه دستورالعمل‌ها",
+   "topic": "طول ثابت و متغیر دستورالعمل",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0108",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "حافظهٔ مجازی",
+   "topic": "خطای صفحه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "نمایش ممیز شناور و بیت پنهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "قانون امدال و تسریع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0111",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "سیاست نوشتن write-back در حافظهٔ نهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0112",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "تعداد مراحل خط لوله و توان عملیاتی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0113",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "مخاطرهٔ داده و توقف در خط لوله",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0114",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "محلیت مکانی و ترتیب پیمایش آرایه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1386-309-q0115",
+   "exam_track": "cs",
+   "course": "مدار منطقی",
+   "chapter": "ساده‌سازی توابع",
+   "topic": "جدول درستی با حالت بی‌اهمیت",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0097",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "جریمهٔ پرش و تسریع خط لوله",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0098",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "MIPS، CPI و زمان کلاک",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0099",
+   "exam_track": "cs",
+   "course": "سیستم‌های عامل",
+   "chapter": "حافظهٔ مجازی",
+   "topic": "کاربرد حافظهٔ مجازی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0100",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "وقفهٔ زنجیره‌ای (daisy chain)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0102",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "FLOPS برنامه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0103",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "سرریز و زیرریز در تقسیم ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0104",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "خطا و دقت در حساب ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "تعداد مراحل خط لوله و CPI",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0106",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "پردازش موازی",
+   "topic": "زمان‌بندی دستورها در پردازندهٔ فوق‌اسکالر",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "مقایسه‌گرهای حافظهٔ نهان مجموعه‌انجمنی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "ظرفیت دادهٔ حافظهٔ نهان مجموعه‌انجمنی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1387-2178be6dd50ba94a-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "محلیت زمانی و مکانی در حافظهٔ نهان",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
