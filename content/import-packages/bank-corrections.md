@@ -409,3 +409,12 @@ Left unsolved, with reasons:
 | kunkurcomputer-q-1277-1392-b1-067 | CE 1392 q67 | 4 | the nano scheme needs 2000 x 8 + 150 x 100 = 31000 bits; no reading gives any option |
 | kunkurcomputer-q-2247-1404-b0-040 | PhD 2247 1404 q40 | 1 | option 1 prints «f, i ≠ 1» (meant i = 1) and contradicts its own second line; misprint |
 | kunkurcomputer-q-1276-1405-254A-043 | IT 1405 q43 | 1 | the stated assumption does not fix the node count of B without A's pruning rate |
+
+## Specialized-course leftovers (2026-11-11, second pass)
+
+- CE 1390 q67: the bank showed q66's circuit; the multiplexer is now cut from the booklet page (text-fixes.mjs).
+- Our key (official key wrong, answer among the options): CS 1405 q63 (O(1), key O(n)), IT 1404 q83 (false/true),
+  IT 1405 q39 (O(m·n)), CS 1391 q92 (greedy; all items fit), CS 1393 q101 (k-core in O(n²)).
+- No correct option: CS 1387 q87 (20 BSTs of exactly 4 levels), CS 1405 q74 (optimal 3-way merge 241),
+  CS 1404 q73 (path failure is 1-(1-p)(1-q)), CS 1395 q112 (every grammar derives λ), CS 1394 q111 (S arbitrary).
+- Left unsolved: CE 1391 q68 (instruction count depends on unstated format choices).

@@ -66,5 +66,10 @@ export const KEY_FIXES = new Map(
     "kunkurcomputer-q-1276-1396-259C-033": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-2356-1400-b0-010": { from: 2, to: 1, ours: true },
     "kunkurcomputer-q-2247-1402-b0-009": { from: 1, to: 3, ours: true },
+    "kunkurcomputer-q-1209-1405-257A-063": { from: 2, to: 1, ours: true },
+    "kunkurcomputer-q-1276-1404-457C-083": { from: 4, to: 2, ours: true },
+    "kunkurcomputer-q-1276-1405-254A-039": { from: 2, to: 4, ours: true },
+    "kunkurcomputer-q-1209-1391-368C-092": { from: 1, to: 4, ours: true },
+    "kunkurcomputer-q-1209-1393-370E-101": { from: 4, to: 2, ours: true },
   }),
 );

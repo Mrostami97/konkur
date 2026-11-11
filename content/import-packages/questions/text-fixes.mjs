@@ -768,6 +768,24 @@ C-Generator: $C_0=G_0+P_0C_{in}$، $C_1=G_1+P_1G_0+P_1P_2C_{in}$، …، $C_i=G_
   ["kunkurcomputer-q-1276-1390-351B-031", { dropFigures: true }],
   ["kunkurcomputer-q-1276-1390-351B-032", { dropFigures: true }],
   ["kunkurcomputer-q-1276-1390-351B-036", { dropFigures: true }],
+  // CE 1395 q36: the joint table was only in the crop.
+  ["kunkurcomputer-q-1277-1395-b1-036", {
+    stem: [["[جدول در تصویر منبع]", "(جدول زیر)"]],
+    table: { headers: ["X \\ Y", "1", "2"], rows: [["1", "$\\frac14$", "$\\frac13$"], ["2", "$\\frac16$", "$a$"]] },
+  }],
+  // CE 1398 q46 and CE 1399 q44: the tables were only in the crops; typed from the booklet.
+  ["kunkurcomputer-q-1277-1398-b0-046", {
+    stem: [["[جدول در تصویر منبع]", ""]],
+    table: { headers: ["", "۱", "۲", "۳"], rows: [["اندازهٔ نمونه $n_i$", "3", "4", "5"], ["میانگین نمونه $\\bar x_i$", "6", "8", "5"], ["انحراف معیار نمونه $s_i$", "0.7", "1.0", "1.1"]] },
+  }],
+  ["kunkurcomputer-q-1277-1399-b0-044", {
+    stem: [["مقدار\n\n$$P(Y = 1 | X = 1)$$", "مقدار $$P(Y = 1 | X = 1)$$"]],
+    table: { headers: ["", "$Y=0$", "$Y=1$"], rows: [["$X=0$", "$\\frac12$", "$\\frac14$"], ["$X=1$", "$a$", "$b$"]] },
+  }],
+  // CE 1399 q41: option 1 is 1/3 in the booklet; the bank typed 1/2.
+  ["kunkurcomputer-q-1277-1399-b0-041", { options: { 1: "$\\frac{1}{3}$" } }],
+  // CE 1390 q67: the bank attached q66's circuit; the multiplexer is cut from the booklet page.
+  ["kunkurcomputer-q-1277-1390-b1-067", { dropFigures: true, figures: ["outputs/source_fidelity/assets/ce_ours/ce1390_q0067_mux.png"] }],
   // CE 1393 q73: the process table was only in the crop.
   ["kunkurcomputer-q-1277-1393-b1-073", { table: { headers: ["فرایند", "زمان ورود", "زمان پردازش"], rows: [["A", "0", "$t_A=3$"], ["B", "1", "$t_B$"], ["C", "2", "$t_C$"]] } }],
   // CE 1401 q119: the three tables were only in the crop.

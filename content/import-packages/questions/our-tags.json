@@ -16659,6 +16659,249 @@
    "topic": "درستی عبارت‌های پایه",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-8213fe6c865a93cc-q-0036",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "متغیرهای تصادفی پیوسته",
+   "topic": "توزیع کوشی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-8213fe6c865a93cc-q-0037",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "متغیرهای تصادفی پیوسته",
+   "topic": "ثابت تابع چگالی لاپلاس",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-8213fe6c865a93cc-q-0038",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "قاعدهٔ بیز",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-21365ad449804cea-q-0035",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "احتمال کل و بیز",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-21365ad449804cea-q-0036",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع‌های پیوسته",
+   "topic": "توزیع گاما",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-21365ad449804cea-q-0038",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "آزمون فرض",
+   "topic": "خطای نوع اول",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-64e3de2de6db498a-q-0035",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "پرتاب تاس",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-64e3de2de6db498a-q-0036",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع توأم",
+   "topic": "احتمال شرطی گسسته",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-64e3de2de6db498a-q-0037",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "برآورد درستنمایی بیشینه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-64e3de2de6db498a-q-0038",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "واریانس برآوردگر ناریب",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-0d7f9c6d482bfc6c-q-0031",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "شمارش مسیرهای شبکه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-0d7f9c6d482bfc6c-q-0032",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع‌های گسسته",
+   "topic": "توزیع پواسون",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-0d7f9c6d482bfc6c-q-0033",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "متغیرهای تصادفی",
+   "topic": "تابع توزیع آمیخته",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-0d7f9c6d482bfc6c-q-0034",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "برآوردگر ناریب",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-0d7f9c6d482bfc6c-q-0035",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "مدل رگرسیون خطی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-2dd2bed43c589a91-q-0043",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "امید و واریانس",
+   "topic": "ضریب تغییرات",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-2dd2bed43c589a91-q-0044",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "آزمون فرض",
+   "topic": "مقدار احتمال (p-value)",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-2dd2bed43c589a91-q-0045",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "قاعدهٔ بیز و احتمال پیشین",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-80ceacadef3e68ab-q-0043",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "امید ریاضی",
+   "topic": "امید X² به شرط یک پیشامد",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-80ceacadef3e68ab-q-0044",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "امید ریاضی",
+   "topic": "امید تابعی از متغیر تصادفی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-80ceacadef3e68ab-q-0045",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "فاصلهٔ اطمینان میانگین",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-80ceacadef3e68ab-q-0046",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "آزمون فرض",
+   "topic": "تحلیل واریانس یک‌طرفه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-f383d14836ddf149-q-0041",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع‌های گسسته",
+   "topic": "فرایند پواسون",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-f383d14836ddf149-q-0042",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "احتمال",
+   "topic": "احتمال بازه‌ها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-f383d14836ddf149-q-0043",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع‌های پیوسته",
+   "topic": "خاصیت بی‌حافظگی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-f383d14836ddf149-q-0044",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "توزیع توأم",
+   "topic": "جدول احتمال توأم",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-f383d14836ddf149-q-0045",
+   "exam_track": "ce",
+   "course": "آمار و احتمال مهندسی",
+   "chapter": "برآورد",
+   "topic": "برآوردگر ناریب",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
