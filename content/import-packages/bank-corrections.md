@@ -396,3 +396,16 @@ nobody). Changes found on this pass:
   O(n) algorithms).
 - CS 1396 q217 and CS 1393 q212 are the second copies of q118 and q117 (duplicate-copies.json); the kept
   copies carry the fix.
+
+## Last package leftovers (2026-11-11)
+
+Solved: CE 1390 q69, CE 1392 q51, CE 1402 q68/q70/q71/q72/q74, PhD 2355 1401 q6, 2355 1402 q2/q10, 2354 1404 q37
+(initial keys our solutions reach now stand). Text fix: IT 1405 q43 option 1 is ۱٫۲ (the bank typed ۱/۲).
+Left unsolved, with reasons:
+
+| Question id | Exam | Key | Why |
+|---|---|---|---|
+| kunkurcomputer-q-1277-1391-b2-120 | CE 1391 q120 | 4 | a follows from KB2 too (entailment is monotonic), so options 2, 3 and 4 are all true |
+| kunkurcomputer-q-1277-1392-b1-067 | CE 1392 q67 | 4 | the nano scheme needs 2000 x 8 + 150 x 100 = 31000 bits; no reading gives any option |
+| kunkurcomputer-q-2247-1404-b0-040 | PhD 2247 1404 q40 | 1 | option 1 prints «f, i ≠ 1» (meant i = 1) and contradicts its own second line; misprint |
+| kunkurcomputer-q-1276-1405-254A-043 | IT 1405 q43 | 1 | the stated assumption does not fix the node count of B without A's pruning rate |

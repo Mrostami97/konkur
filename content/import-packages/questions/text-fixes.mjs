@@ -746,6 +746,8 @@ C-Generator: $C_0=G_0+P_0C_{in}$، $C_1=G_1+P_1G_0+P_1P_2C_{in}$، …، $C_i=G_
   ["kunkurcomputer-q-2312-1395-b0-005", { stem: [["اگر e یک بال از T باشد", "اگر e یک یال از T باشد"]] }],
   // CE 1395 q42: the booklet's option 1 is ۱۳; the bank typed 12.
   ["kunkurcomputer-q-1277-1395-b1-042", { options: { 1: "13" } }],
+  // IT 1405 q43: option 1 is ۱٫۲ in the booklet; the bank typed ۱/۲.
+  ["kunkurcomputer-q-1276-1405-254A-043", { options: { 1: "۱٫۲" } }],
   // CE 1393 q73: the process table was only in the crop.
   ["kunkurcomputer-q-1277-1393-b1-073", { table: { headers: ["فرایند", "زمان ورود", "زمان پردازش"], rows: [["A", "0", "$t_A=3$"], ["B", "1", "$t_B$"], ["C", "2", "$t_C$"]] } }],
   // CE 1401 q119: the three tables were only in the crop.
