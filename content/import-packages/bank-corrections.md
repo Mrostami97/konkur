@@ -430,3 +430,7 @@ The bank had this section set aside (architecture, operating systems, logic). Ch
 - CS 1389: 10 added. Text from the booklet: q96 options (digits came out reversed), q98 excess-64 formula, q103-q107
   (run together into q102's record), q109 «۱۰٪ store» (bank: ۱۵٪, which made the shares sum to 105%).
   Not added: q97 and q99 (no option fits), q102 (options 2 and 4 both true), q106 (key O(N²) unfounded), q108 (vague).
+- CS 1390 (372B): 12 added. Text from the booklet: q96 cycle list, q101/q104/q105/q110 options, q102 stem and circuit
+  (cut from the page: outputs/source_fidelity/assets/cs_ours/cs1390_q102_decoder.png), q107 options 2 and 3 swapped.
+  Not added: q97 (finitely many floats between 255 and 256; key says infinitely many), q99 (options 1 and 2 both
+  false), q108 (key -128..+126 fits no reading of an 8-bit displacement).

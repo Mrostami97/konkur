@@ -916,4 +916,43 @@ $$e_1e_2\dots e_n$$ به وسیله عدد $$e = -6^4 + \sum_{i=0}^{6} 2^i e_i$$
     },
   }],
   ["kunkurcomputer-q-1209-1389-3077-109", { stem: [["۱۵٪ store", "۱۰٪ store"], ["(Clock Per Instruction) CPU برنامه", "CPI (Clock Per Instruction) برنامه"]], options: { 1: "۳/۹۵", 2: "۴/۶", 3: "۲۳/۵", 4: "۳۹/۵" } }],
+  // CS 1390 (اصول سیستم‌های کامپیوتری, booklet 372B), typed from the booklet: q96's cycle list was scrambled, q101,
+  // q104, q105 and q110 lost their options, q102 and its decoder circuit were missing (circuit cut from the page),
+  // and q107's options 2 and 3 were swapped.
+  ["kunkurcomputer-q-1209-1390-372B-096", {
+    stem: [
+      ["دستورات load ۵، سایکل، دستورات store ۶، سایکل، دستورات add ۳، سایکل، دستورات mult ۴، سایکل و دستورات jmp ۵، سایکل.", "دستورات load، ۵ سایکل، دستورات store، ۶ سایکل، دستورات add، ۳ سایکل، دستورات mult، ۴ سایکل و دستورات jmp، ۵ سایکل."],
+      ["۵۰٪ دستورات add ۱۰٪ دستورات load ۱۵٪ دستورات store ۱۵٪ دستورات mult", "۵۰٪ دستورات add، ۱۰٪ دستورات load، ۱۵٪ دستورات store، ۱۵٪ دستورات mult"],
+      ["نصف شود. (CPI) clock per instructions", "نصف شود، CPI (clock per instructions)"],
+    ],
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-101", {
+    stem: [["\nXor A, B\nXor B, A\nXor A, B\n(۱) A و B را با هم جمع می‌کند.\n(۲) A و B را تغییر نمی‌دهد.\n(۳) A و B را با هم جابجا می‌کند.", "\n" + code(["xor A, B", "xor B, A", "xor A, B"])]],
+    options: { 1: "A و B را با هم جمع می‌کند.", 2: "A را در B قرار می‌دهد.", 3: "A و B را تغییر نمی‌دهد.", 4: "A و B را با هم جابجا می‌کند." },
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-102", {
+    stem: [["", "مدار زیر چه مداری است؟\n![](cs1390_q102_decoder.png)"]],
+    figures: ["outputs/source_fidelity/assets/cs_ours/cs1390_q102_decoder.png"],
+    options: {
+      1: "مدار تفریق‌کننده",
+      2: "مدار جمع‌کننده",
+      3: "مدار جمع و تفریق‌کننده، A خروجی جمع‌کننده و B خروجی تفریق‌کننده",
+      4: "مدار جمع و تفریق‌کننده، B خروجی جمع‌کننده و A خروجی تفریق‌کننده",
+    },
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-104", {
+    stem: [["", "در یک کش با سایز ۴ کلمه، اگر الگوی دسترسی به حافظه به صورت ۰، ۱، ۲، ۳، ۴، ۰، ۱، ۲، ۳، ۴ (از چپ به راست) باشد، آنگاه اگر ساختار آن direct mapped باشد نرخ hit برابر ........ و اگر ساختار آن fully associative باشد نرخ hit برابر ........ است."]],
+    options: { 1: "۳۰٪ و ۰٪", 2: "۰٪ و ۳۰٪", 3: "۱۰۰٪ و ۰٪", 4: "۰٪ و ۱۰۰٪" },
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-105", {
+    stem: [["", "clock speed یک ماشین که cycle time آن ۲ ns است، چقدر است؟"]],
+    options: { 1: "1 GHz", 2: "5 GHz", 3: "5 MHz", 4: "500 MHz" },
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-107", {
+    options: { 1: "کم می‌شود.", 2: "تغییر نمی‌کند چون به تعداد دستورات بستگی ندارد.", 3: "زیاد می‌شود.", 4: "تغییر نمی‌کند چون مراحل Pipeline مشخص نیست." },
+  }],
+  ["kunkurcomputer-q-1209-1390-372B-110", {
+    stem: [["\n۱) least recently used (۲) least frequently used (۳)\n۳) first in first out (۴) هیچ کدام\n«در سوالهای ۱۱۱ تا ۱۲۵، λ کله پوچ به طول صفر و R عملگر معکوس است.»", ""]],
+    options: { 1: "least recently used", 2: "least frequently used", 3: "first in first out", 4: "هیچ کدام" },
+  }],
 ]);

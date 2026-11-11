@@ -17352,6 +17352,114 @@
    "topic": "شمول محتوای حافظه‌های نهان",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0096",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "CPI میانگین و کلاس‌های دستور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0098",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "وقفه و استثنا",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0100",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "زبان اسمبلی و عملیات رجیستر",
+   "topic": "ضرب در عدد ثابت با شیفت و جمع",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0101",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "زبان اسمبلی و عملیات رجیستر",
+   "topic": "جابه‌جایی دو ثبات با XOR",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0102",
+   "exam_track": "cs",
+   "course": "مدار منطقی",
+   "chapter": "مدارهای ترکیبی",
+   "topic": "پیاده‌سازی تابع با دیکودر",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0103",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "نمایش ممیز شناور",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0104",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "نرخ برخورد در نگاشت مستقیم و کاملاً انجمنی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0105",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "زمان کلاک و فرکانس",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0106",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "ورودی و خروجی",
+   "topic": "ورودی-خروجی نگاشت‌شده در حافظه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0107",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "خط لوله",
+   "topic": "تسریع خط لوله و تعداد دستورها",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0109",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "کارایی کامپیوتر",
+   "topic": "معادلهٔ زمان اجرای برنامه",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "cs-1390-372B-q0110",
+   "exam_track": "cs",
+   "course": "معماری کامپیوتر",
+   "chapter": "حافظه و حافظه نهان",
+   "topic": "سیاست جایگزینی در نگاشت مستقیم",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
