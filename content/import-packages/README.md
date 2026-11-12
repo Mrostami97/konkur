@@ -64,3 +64,20 @@ overlay for that slug. If a live source cannot be matched to a ContentSource
 external id (sources added only in the admin panel), the override is marked
 `importable: false` and `bundle.mjs` leaves the article out of every zip; add any
 new links to such an article by hand in the admin panel.
+
+## Topic budget and topic-test articles
+
+`analysis/topic_stats.mjs <bank build dir>` counts a published bank build by the
+topics of the 1406 syllabus tree and writes `analysis/topic_stats.json` (counts
+only). `lib/topic-budget.mjs` turns it into the «بودجه‌بندی مبحث‌به‌مبحث» section
+of the `*-questions-per-year` articles, the table in the two set budgets, and the
+two articles of `lib/topic-articles.mjs`. Only subjects whose 1277 and 1276
+questions are mostly filed by topic are written about (`TOPIC_SUBJECTS`); every
+table prints how many questions it counts. Rebuild after each bank build that
+changes topics, then rebuild those articles.
+
+`pick-bank-tests.mjs <bank build dir> <slug> <question ids…>` copies chosen
+questions (text, key and worked solution, as published in the bank) into
+`articles/data/<slug>.json` for a «تست‌های یک مبحث با پاسخ تشریحی» article
+(`lib/topic-tests.mjs`, `bankTests`). It refuses a question that was not compared
+with its booklet, has no worked solution, or needs a figure.

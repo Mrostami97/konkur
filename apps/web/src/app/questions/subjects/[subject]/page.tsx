@@ -4,8 +4,21 @@ import { SYLLABUS } from "../../../../lib/syllabus";
 import { SubjectBank, type ChapterStats } from "./SubjectBank";
 import { apiGetPublic } from "../../../../lib/api";
 import { readingByChapter, solutionArticles, type ListedArticle } from "../../../../content/article-topics";
-import { pageMetadata } from "../../../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
+import { StructuredData } from "../../../../components/StructuredData";
+import { toPersianDigits } from "../../../../lib/format";
+import { bankSummary } from "../../bank-summary";
 import "../../questions.css";
+
+const fa = (n: number) => toPersianDigits(n);
+
+async function chapterStats(code: string): Promise<ChapterStats | null> {
+  try {
+    return await apiGetPublic<ChapterStats>(`/questions/chapter-stats?subjectCode=${encodeURIComponent(code)}`, { revalidate: 600 });
+  } catch {
+    return null;
+  }
+}
 
 export function generateStaticParams() {
   return subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ subject: subject.slug }));
@@ -15,10 +28,15 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const { subject } = await params;
   const title = subjects.find((item) => item.slug === subject)?.title;
   if (!title) return { title: "بانک سؤال" };
+  // The description carries the real counts when the API answers; the wording people search with
+  // («سوالات … به تفکیک فصل») is in the title either way.
+  const summary = SYLLABUS[subject] ? bankSummary(await chapterStats(subject), SYLLABUS[subject]) : null;
   return {
     ...pageMetadata({
-      title: `تست‌های کنکور ارشد و دکتری ${title} فصل‌به‌فصل`,
-      description: `تست‌های کنکور ارشد و دکتری ${title} به ترتیب فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
+      title: `سوالات کنکور ارشد ${title} به تفکیک فصل با پاسخ تشریحی`,
+      description: summary
+        ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، با تمرین تست‌به‌تست و آزمون زمان‌دار از هر فصل.`
+        : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
       path: `/questions/subjects/${subject}`,
     }),
     robots: { index: true, follow: true },
@@ -31,12 +49,7 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
   const subject = subjects.find((item) => item.slug === code);
   if (!subject || !SYLLABUS[code]) notFound();
   // Counts are rendered on the server so search engines see them; the student's progress loads in the browser.
-  let stats: ChapterStats | null = null;
-  try {
-    stats = await apiGetPublic<ChapterStats>(`/questions/chapter-stats?subjectCode=${encodeURIComponent(code)}`, { revalidate: 600 });
-  } catch {
-    stats = null;
-  }
+  const stats = await chapterStats(code);
   // What to read for each chapter: the lesson notes and topic-test articles that teach its topics.
   let articles: ListedArticle[] = [];
   try {
@@ -45,14 +58,75 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
   } catch {
     articles = [];
   }
+  const summary = bankSummary(stats, SYLLABUS[code]);
+  // Questions people ask about the bank of a subject, answered from the same counts the page shows.
+  const faq: { question: string; answer: string }[] = [];
+  if (summary) {
+    const [first, second] = summary.chapters;
+    faq.push({
+      question: `بانک سؤال ${subject.title} چند تست دارد؟`,
+      answer: `${fa(summary.total)} تست کنکور ارشد و دکتری، از ${fa(summary.firstYear)} تا ${fa(summary.lastYear)}، که در ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶ چیده شده‌اند.`,
+    });
+    faq.push({
+      question: `کدام فصل ${subject.title} بیشترین تست را دارد؟`,
+      answer: `فصل «${first.title}» با ${fa(first.total)} تست، یعنی ${fa(first.share)}٪ تست‌های این درس${second ? `؛ بعد از آن «${second.title}» با ${fa(second.total)} تست` : ""}. تعداد تست هر فصل در کنکورهای اخیر هم کنار همان فصل آمده است.`,
+    });
+    faq.push({
+      question: `تست‌های ${subject.title} پاسخ تشریحی دارند؟`,
+      answer:
+        summary.solved === summary.total
+          ? `بله، هر ${fa(summary.total)} تست این درس حل تشریحی قدم‌به‌قدم دارد.`
+          : `از ${fa(summary.total)} تست این درس، ${fa(summary.solved)} تست حل تشریحی قدم‌به‌قدم دارد و بقیه با کلید آمده‌اند.`,
+    });
+    faq.push({
+      question: "چطور فقط از یک فصل تست بزنم؟",
+      answer: "زیر هر فصل سه راه هست: دیدن همهٔ تست‌های آن فصل، «تمرین تست‌به‌تست» که بعد از هر تست پاسخ را نشان می‌دهد، و «آزمون زمان‌دار» از همان فصل. برای آزمون از چند فصل با هم، آزمون‌ساز را باز کن.",
+    });
+  }
+  const budget = articles.find((article) => article.slug === `${code}-questions-per-year`);
+  const url = `/questions/subjects/${code}`;
   return (
-    <SubjectBank
-      code={code}
-      title={subject.title}
-      chapters={SYLLABUS[code]}
-      initialStats={stats}
-      reading={readingByChapter(articles, SYLLABUS[code])}
-      solutions={solutionArticles(articles, code)}
-    />
+    <>
+      <StructuredData
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "بانک سؤال فصل‌به‌فصل", item: absoluteUrl("/questions/subjects") },
+              { "@type": "ListItem", position: 3, name: subject.title, item: absoluteUrl(url) },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: `فصل‌های بانک سؤال ${subject.title}`,
+            itemListElement: SYLLABUS[code]
+              .filter((chapter) => !chapter.offSyllabus)
+              .map((chapter, index) => ({ "@type": "ListItem", position: index + 1, name: chapter.title, url: `${absoluteUrl(url)}#${chapter.code}` })),
+          },
+          ...(faq.length
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+                },
+              ]
+            : []),
+        ]}
+      />
+      <SubjectBank
+        code={code}
+        title={subject.title}
+        chapters={SYLLABUS[code]}
+        initialStats={stats}
+        reading={readingByChapter(articles, SYLLABUS[code])}
+        solutions={solutionArticles(articles, code)}
+        faq={faq}
+        budget={budget ? { href: `/articles/${budget.slug}`, title: budget.title } : undefined}
+      />
+    </>
   );
 }

@@ -7,6 +7,7 @@
 // keys). Counts only: no question text is published here.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { TOPIC_SUBJECTS, chapterBankLinks, topTopics, topTopicsLine, topicBudget, topicSectionBlocks } from "./topic-budget.mjs";
 
 const STATS = JSON.parse(readFileSync(fileURLToPath(new URL("../analysis/bank_stats.json", import.meta.url)), "utf8"));
 /** Initial vs final keys, for the years the bank holds both (analysis/keys.mjs). */
@@ -76,7 +77,7 @@ const SOURCES = (claim) => [
   },
 ];
 
-const META = (slug, sourceClaim, tags, subjectCodes = []) => ({
+export const META = (slug, sourceClaim, tags, subjectCodes = []) => ({
   taxonomy: { major: ["کامپیوتر و IT"], tags: [...tags, "ضرایب و بودجه‌بندی", "تحلیل کنکور"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: subjectCodes, topic_codes: [] },
   validity: { exam_year: 1406, time_sensitive: true, source_checked_at: "2026-10-07T00:00:00.000Z", review_due_at: "2026-12-15T00:00:00.000Z" },
   sources: SOURCES(sourceClaim),
@@ -89,7 +90,7 @@ const META = (slug, sourceClaim, tags, subjectCodes = []) => ({
   review_status: "draft",
 });
 
-const PRACTICE_LINKS = [
+export const PRACTICE_LINKS = [
   { label: "شبیه‌ساز کنکورهای سال‌های قبل", href: "/exams" },
   { label: "بانک سؤال کنکور با کلید", href: "/questions" },
   { label: "تعداد تست و ضریب دروس ۱۴۰۶", href: "/articles/questions-and-coefficients" },
@@ -170,6 +171,10 @@ export function subjectBudgetArticle(subject) {
   blocks.push(h2(`${subject} در کنکور ۱۴۰۶`));
   blocks.push(text(`جای ${subject} در ۱۴۰۶: ${meta.in1406}. ضریب هر بسته به کل آن بسته تعلق دارد، نه به تک‌تک درس‌هایش. تعداد تست هر درس در ۱۴۰۶ هنوز اعلام نشده و با دفترچهٔ ثبت‌نام منتشر می‌شود؛ این صفحه بعد از انتشار دفترچه به‌روز می‌شود. ملاک نهایی، دفترچه و اطلاعیه‌های رسمی سازمان سنجش است.`));
 
+  // Chapter and topic counts, for the subjects whose questions are filed by topic (lib/topic-budget.mjs).
+  const topical = TOPIC_SUBJECTS[meta.code] ? topicSectionBlocks(meta.code) : null;
+  if (topical) blocks.push(...topical.blocks);
+
   if (special.length) {
     blocks.push(h2(`تست‌های حذفی و دوکلیدی ${subject}`));
     blocks.push(text("اگر تست‌های سال‌های قبل را با کلید می‌زنی، این سؤال‌ها را جدا حساب کن. «تأثیر مثبت» یعنی در کلید نهایی پاسخ این سؤال فقط به نفع داوطلب حساب شده است."));
@@ -187,6 +192,11 @@ export function subjectBudgetArticle(subject) {
   blocks.push(h2("پرسش‌های پرتکرار"));
   blocks.push(h3(`از ${subject} چند تست در ارشد کامپیوتر می‌آید؟`));
   blocks.push(text(recentLine.length ? `${recentLine.join("؛ ")}. عدد ۱۴۰۶ با دفترچهٔ ثبت‌نام اعلام می‌شود.` : `${subject} در سال‌های اخیر در این دو مجموعه نبود.`));
+  if (topical) {
+    const recent = topTopics(topical.budget, 3, "recent");
+    blocks.push(h3(`کدام مبحث‌های ${subject} بیشترین تست را دارند؟`));
+    blocks.push(text(`در تست‌های مبحث‌بندی‌شدهٔ این درس، ${topTopicsLine(topical.budget)} بالاترند. در پنج سال اخیر (۱۴۰۱ تا ۱۴۰۵) هم ${recent.map((t) => `«${t.title}» با ${fa(t.recent)} تست`).join("، ")} بیشترین تست را داشته‌اند. جدول کامل همهٔ مبحث‌ها در همین صفحه است.`));
+  }
   blocks.push(h3(`${subject} در ۱۴۰۶ ضریب چند دارد؟`));
   blocks.push(text(`${meta.in1406}.`));
   blocks.push(h3("این عددها از کجا آمده‌اند؟"));
@@ -196,6 +206,8 @@ export function subjectBudgetArticle(subject) {
   const links = [
     { label: `صفحهٔ درس ${subject}`, href: `/subjects/${meta.page}` },
     { label: `تست‌های ${subject} در بانک سؤال`, href: `/questions?subject=${meta.code}` },
+    ...(topical ? [{ label: `بانک فصل‌به‌فصل ${subject}`, href: `/questions/subjects/${meta.code}` }, ...chapterBankLinks(topical.budget, meta.code)] : []),
+    ...(topical ? [{ label: "پرتکرارترین مبحث‌های هر درس", href: "/articles/most-tested-topics-master-computer" }] : []),
     ...(meta.course ? [{ label: `دورهٔ ${subject}`, href: meta.course }] : []),
     ...(meta.lessons ?? []).map(([label, s]) => ({ label, href: `/articles/${s}` })),
     { label: "درصد این درس در رتبه‌های مختلف", href: `/articles/${meta.related}` },
@@ -207,15 +219,22 @@ export function subjectBudgetArticle(subject) {
     schema_version: "article.v2",
     external_id: `kunkurcomputer-data-${slug}`,
     content_type: "article",
-    title: `${subject} در کنکور ارشد کامپیوتر و IT چند تست دارد؟ تعداد تست هر سال از ۱۳۸۶ تا ۱۴۰۵`,
+    title: topical ? `بودجه‌بندی ${subject} در کنکور ارشد کامپیوتر: تعداد تست هر سال و مبحث‌به‌مبحث` : `${subject} در کنکور ارشد کامپیوتر و IT چند تست دارد؟ تعداد تست هر سال از ۱۳۸۶ تا ۱۴۰۵`,
     slug,
-    summary: `تعداد تست ${subject} در همهٔ دفترچه‌های ارشد مهندسی کامپیوتر (۱۳۸۹ تا ۱۴۰۵) و IT (۱۳۸۶ تا ۱۴۰۵)، تست‌های حذفی و دوکلیدی، و جای این درس در کنکور ۱۴۰۶.`,
-    quick_answer: quick,
+    summary: topical
+      ? `تعداد تست ${subject} در همهٔ دفترچه‌های ارشد مهندسی کامپیوتر (۱۳۸۹ تا ۱۴۰۵) و IT (۱۳۸۶ تا ۱۴۰۵)، سهم هر فصل و هر مبحث سرفصل ۱۴۰۶ از این تست‌ها، تست‌های حذفی و دوکلیدی، و جای درس در کنکور ۱۴۰۶.`
+      : `تعداد تست ${subject} در همهٔ دفترچه‌های ارشد مهندسی کامپیوتر (۱۳۸۹ تا ۱۴۰۵) و IT (۱۳۸۶ تا ۱۴۰۵)، تست‌های حذفی و دوکلیدی، و جای این درس در کنکور ۱۴۰۶.`,
+    quick_answer: topical ? `${quick} پرتکرارترین مبحث‌ها در تست‌های مبحث‌بندی‌شده: ${topTopicsLine(topical.budget)}.` : quick,
     content_blocks: blocks,
-    seo: {
-      title: `تعداد تست ${subject} ارشد کامپیوتر و IT در هر سال`,
-      description: `${subject} در کنکور ارشد کامپیوتر و IT چند تست دارد؟ شمارش دفترچه‌های ۱۳۸۶ تا ۱۴۰۵، تست‌های حذفی و دوکلیدی و جای درس در ۱۴۰۶.`,
-    },
+    seo: topical
+      ? {
+          title: `بودجه‌بندی ${subject} ارشد کامپیوتر، مبحث‌به‌مبحث`,
+          description: `${subject} در کنکور ارشد کامپیوتر چند تست دارد و از کدام مبحث‌ها؟ شمارش دفترچه‌های ۱۳۸۶ تا ۱۴۰۵، سهم هر فصل و مبحث و جای درس در ۱۴۰۶.`,
+        }
+      : {
+          title: `تعداد تست ${subject} ارشد کامپیوتر و IT در هر سال`,
+          description: `${subject} در کنکور ارشد کامپیوتر و IT چند تست دارد؟ شمارش دفترچه‌های ۱۳۸۶ تا ۱۴۰۵، تست‌های حذفی و دوکلیدی و جای درس در ۱۴۰۶.`,
+        },
     ...META(slug, `تعداد تست ${subject} در هر دفترچه`, [subject, "بودجه‌بندی"], [meta.code]),
   };
 }
@@ -271,11 +290,35 @@ export function trackBudgetArticle(track) {
     : `در ۱۴۰۶ مجموعهٔ ۱۲۷۶ سه بسته دارد: زبان (ضریب ۱)، ریاضیات شامل گسسته و آمار و احتمال (ضریب ۲) و بستهٔ تخصصی شامل مبانی کامپیوتر و برنامه‌سازی، داده‌ساختارها و الگوریتم‌ها، سیستم عامل، شبکه، پایگاه داده و هوش مصنوعی (ضریب ۴). در ${fa(last)}، ${fa(droppedCount)} تست از ${fa(total(track, last))} تست دفترچه مال درس‌هایی بود که در ۱۴۰۶ نیستند: ${dropped.map(([s, n]) => `${s} (${fa(n)})`).join("، ")}. آمار و احتمال و مبانی برنامه‌سازی در ۱۴۰۶ تازه اضافه شده‌اند.`));
   blocks.push(text(`پس بودجه‌بندی ۱۴۰۶ با سال‌های قبل یکی نخواهد بود: تست‌های درس‌های حذف‌شده باید جایی برود. تعداد تست هر درس ۱۴۰۶ با دفترچهٔ ثبت‌نام اعلام می‌شود و این صفحه بعد از آن به‌روز می‌شود. درس‌هایی که در ۱۴۰۶ مانده‌اند و در ${fa(last)} بیشترین تست را داشتند: ${kept.slice(0, 4).map(([s, n]) => `${s} (${fa(n)} تست)`).join("، ")}. ولی تعداد تست به‌تنهایی ارزش یک درس را نمی‌گوید: ضریب بستهٔ تخصصی ۴، ریاضیات ۲ و زبان ۱ است؛ ارزش هر تست را در مقالهٔ «ارزش هر تست در ۱۴۰۶» ببین. ملاک نهایی، اطلاعیه‌های رسمی سازمان سنجش است.`));
 
+  // Inside each subject: its most-tested topics (lib/topic-budget.mjs), for the subjects this set has in 1406.
+  const topical = Object.entries(SUBJECTS).filter(([s, m]) => TOPIC_SUBJECTS[m.code] && !DROPPED[track].includes(s) && !/فقط در مجموعهٔ ۱۲۷۷/.test(track === "it" ? m.in1406 : ""));
+  blocks.push(h2("بودجه‌بندی مبحثی: از هر درس کدام مبحث‌ها؟"));
+  blocks.push(text("تعداد تست هر درس نیمی از بودجه‌بندی است؛ نیم دیگر این است که آن تست‌ها از کدام مبحث‌ها می‌آیند. تست‌های دفترچه‌های ۱۲۷۷ و ۱۲۷۶ را که با تصویر دفترچه مقابله کرده‌ایم زیر مبحث‌های سرفصل ۱۴۰۶ گذاشته‌ایم. جدول زیر برای هر درس، سه مبحثی را نشان می‌دهد که در ۱۴۰۱ تا ۱۴۰۵ بیشترین تست را داشته‌اند؛ عدد داخل پرانتز تعداد تست همان مبحث در این پنج سال است."));
+  blocks.push({
+    type: "table",
+    headers: ["درس", "پرتکرارترین مبحث‌های ۱۴۰۱ تا ۱۴۰۵", "تست مبحث‌بندی‌شده"],
+    rows: topical.map(([s, m]) => {
+      const b = topicBudget(m.code);
+      return [s, topTopics(b, 3, "recent").map((x) => `${x.title} (${fa(x.recent)})`).join("؛ "), fa(b.filed)];
+    }),
+  });
+  blocks.push(text("ستون آخر می‌گوید عددهای هر درس از چند تست بیرون آمده است. جدول کامل همهٔ مبحث‌ها، سهم هر فصل و تغییر آن در سال‌های اخیر در صفحهٔ هر درس است."));
+  blocks.push({
+    type: "link_group",
+    items: [
+      ...topical.map(([s, m]) => ({ label: `بودجه‌بندی مبحث‌به‌مبحث ${s}`, href: `/articles/${m.slug}-questions-per-year` })),
+      { label: "پرتکرارترین مبحث‌های هر درس", href: "/articles/most-tested-topics-master-computer" },
+      { label: "کمترین مبحث برای بیشترین تست", href: "/articles/fewest-topics-most-questions" },
+    ],
+  });
+
   blocks.push(h2("پرسش‌های پرتکرار"));
   blocks.push(h3(`کنکور ارشد ${t.short} چند سؤال دارد؟`));
   blocks.push(text(`در ${fa(last)} دفترچه ${fa(total(track, last))} سؤال داشت. در سال‌های قبل از ${fa(Math.min(...years.map((y) => total(track, y))))} تا ${fa(Math.max(...years.map((y) => total(track, y))))} سؤال بوده است. تعداد سؤال ۱۴۰۶ با دفترچهٔ ثبت‌نام اعلام می‌شود.`));
   blocks.push(h3(`پرتست‌ترین درس ارشد ${t.short} کدام است؟`));
   blocks.push(text(`زبان با ${fa(count(track, last, "زبان"))} تست در ${fa(last)}. بعد از آن ${kept.filter(([s]) => s !== "زبان").slice(0, 2).map(([s, n]) => `${s} با ${fa(n)} تست`).join(" و ")}.`));
+  blocks.push(h3("بودجه‌بندی مبحثی یعنی چه؟"));
+  blocks.push(text("یعنی شمردن تست‌ها نه فقط به تفکیک درس، که به تفکیک فصل و مبحث هر درس. بودجه‌بندی مبحثی این صفحه از شمارش خود سؤال‌های دفترچه‌ها روی سرفصل ۱۴۰۶ است و برای هر درس صفحهٔ جدا دارد."));
   blocks.push(h3("بودجه‌بندی هر درس را جدا کجا ببینم؟"));
   blocks.push(text("برای هر درس ۱۴۰۶ صفحهٔ جدا داریم که تعداد تست آن را در همهٔ سال‌های هر دو مجموعه، با تست‌های حذفی و دوکلیدی‌اش، نشان می‌دهد."));
 

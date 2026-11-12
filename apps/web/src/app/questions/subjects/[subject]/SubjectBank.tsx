@@ -43,6 +43,8 @@ export function SubjectBank({
   initialStats,
   reading = {},
   solutions = [],
+  faq = [],
+  budget,
 }: {
   code: string;
   title: string;
@@ -52,6 +54,10 @@ export function SubjectBank({
   reading?: Record<string, ReadingLink[]>;
   /** The subject's year-by-year solution articles. */
   solutions?: ReadingLink[];
+  /** Questions about this bank, answered on the server from the same counts (also sent as FAQPage data). */
+  faq?: { question: string; answer: string }[];
+  /** The question-budget article of the subject, when it has one. */
+  budget?: { href: string; title: string };
 }) {
   const router = useRouter();
   const [stats, setStats] = useState<ChapterStats | null>(initialStats);
@@ -296,6 +302,18 @@ export function SubjectBank({
           );
         })}
 
+        {faq.length > 0 && (
+          <section className="sb-faq" aria-labelledby="sb-faq-title">
+            <h2 id="sb-faq-title">پرسش‌های پرتکرار</h2>
+            {faq.map((item) => (
+              <details key={item.question}>
+                <summary><h3>{item.question}</h3></summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </section>
+        )}
+
         </div>
 
         <aside className="sb-side" aria-label="راهنمای این درس">
@@ -324,6 +342,7 @@ export function SubjectBank({
         )}
         <nav className="sb-more" aria-label="ادامهٔ مطالعهٔ این درس">
           <Link href={`/subjects/${code}`}>درس‌نامه، منابع و تست‌های نمونهٔ رایگان {title} ←</Link>
+          {budget && <Link href={budget.href}>{budget.title} ←</Link>}
           {solutions.map((link) => (
             <Link key={link.slug} href={`/articles/${link.slug}`}>{link.title} ←</Link>
           ))}
