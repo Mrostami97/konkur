@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const listed = names.length > 1 ? `${names.slice(0, -1).join("، ")} و ${names[names.length - 1]}` : names[0];
   return pageMetadata({
     title: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-    description: `دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر${listed ? `: ${listed}` : ""}؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس و جزوه.`,
+    description: `دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر${listed ? `: ${listed}` : ""}؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس.`,
     path: "/courses",
     // A catalog with nothing in it yet is a "coming soon" page, not one to rank.
     noIndex: result.unavailable || result.courses?.length === 0,
