@@ -73,7 +73,7 @@ const CHOICES: Choice[] = [
     icon: "target",
     tone: "rose",
     items: [
-      { href: "/exams", title: "شبیه‌ساز کنکور", note: "دفترچهٔ سال‌های قبل، زمان‌دار و با نمرهٔ منفی", glyph: "pace" },
+      { href: "/exams", title: "شبیه‌ساز کنکور", note: "سؤال‌های خود کنکور، زمان‌دار و با نمرهٔ منفی", glyph: "pace" },
       { href: "/articles/konkur-1405-computer-engineering-solutions", slug: "konkur-1405-computer-engineering-solutions", title: "پاسخ تشریحی کنکور ۱۴۰۵", note: "حل سؤال به سؤال", glyph: "doc" },
       { href: "/articles/master-computer-answer-keys", slug: "master-computer-answer-keys", title: "کلید کنکورها", note: "پاسخ سؤال‌های ۱۴۰۰ تا ۱۴۰۵", glyph: "checkCircle" },
       { href: "/account", title: "کارنامه‌های من", note: "آزمون‌هایی که داده‌ای", glyph: "trophy" },
