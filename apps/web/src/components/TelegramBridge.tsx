@@ -7,12 +7,18 @@ import { startParamPath } from "../lib/telegram-links";
 
 export interface TelegramWebApp {
   initData: string;
-  initDataUnsafe?: { user?: { first_name?: string }; start_param?: string };
+  initDataUnsafe?: { user?: { first_name?: string; photo_url?: string }; start_param?: string };
   ready(): void;
   expand(): void;
   colorScheme?: "light" | "dark";
   setHeaderColor?(color: string): void;
-  HapticFeedback?: { impactOccurred(style: "light" | "medium"): void };
+  setBackgroundColor?(color: string): void;
+  /** Opens a t.me link inside Telegram (a share sheet, a channel) without leaving the app. */
+  openTelegramLink?(url: string): void;
+  HapticFeedback?: {
+    impactOccurred(style: "light" | "medium"): void;
+    notificationOccurred?(type: "success" | "error" | "warning"): void;
+  };
   BackButton: { show(): void; hide(): void; onClick(handler: () => void): void; offClick(handler: () => void): void };
 }
 
@@ -27,6 +33,9 @@ const SIGNED_IN = "kk-telegram-session";
 const STARTED = "kk-telegram-started";
 const SCRIPT = "https://telegram.org/js/telegram-web-app.js";
 const HOME = "/tg";
+/** Telegram's own bar above the app, coloured like the top of the page under it. */
+const HOME_HEADER = "#0b1a2c";
+const PAGE_HEADER = "#ffffff";
 
 /**
  * The page a deep link (`t.me/<bot>?startapp=…`) asked for, once per launch:
@@ -114,7 +123,6 @@ export function TelegramBridge() {
       if (!webApp) return;
       webApp.ready();
       webApp.expand();
-      webApp.setHeaderColor?.("bg_color");
       setApp(webApp);
       let tried = false;
       try {
@@ -135,6 +143,18 @@ export function TelegramBridge() {
       }
     });
   }, [router]);
+
+  // The site is light whatever Telegram's theme is, so the bar above it is set to match:
+  // the hero's ink on the home, white over every other page.
+  useEffect(() => {
+    if (!app) return;
+    try {
+      app.setHeaderColor?.(pathname === HOME ? HOME_HEADER : PAGE_HEADER);
+      app.setBackgroundColor?.(PAGE_HEADER);
+    } catch {
+      // A Telegram too old for custom colours keeps its own.
+    }
+  }, [app, pathname]);
 
   useEffect(() => {
     if (!app) return;
