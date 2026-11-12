@@ -18,6 +18,8 @@ html[data-tg] body:has(.tg-home) .hd { display: none; }
 .tg-home > :nth-child(3) { animation-delay: 0.12s; }
 .tg-home > :nth-child(4) { animation-delay: 0.18s; }
 .tg-home > :nth-child(n + 5) { animation-delay: 0.24s; }
+/* A sheet is laid over the page, not part of its rise. */
+.tg-home > .tg-sheet-wrap { animation: tg-fade 0.2s ease both; animation-delay: 0s; }
 @keyframes tg-rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -105,10 +107,6 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 }
 .tg-switch button[aria-selected="true"] { color: var(--tg-ink); background: #fff; }
 
-.tg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 0; }
-.tg-facts div { display: grid; gap: 1px; padding: 9px 10px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: rgba(255, 255, 255, 0.08); }
-.tg-facts dt { order: 2; font-size: 0.7rem; line-height: 1.7; opacity: 0.8; }
-.tg-facts dd { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.5; }
 
 /* ------------------------------------------------------------ daily quiz */
 .tgq {
@@ -195,6 +193,112 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tgq-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 6px; }
 .tgq-review { padding: 6px; border: 0; color: var(--ink-500); background: none; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
 
+/* ---------------------------------------------------------- the choices */
+.tg-ask { display: grid; gap: 12px; }
+.tg-ask h1 { margin: 4px 4px 0; color: var(--ink); font-size: 1.32rem; font-weight: 900; line-height: 1.7; }
+
+.tg-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tg-choice {
+  --tone: #0f766e;
+  --tone-a: #ecfdf5;
+  --tone-b: #ccfbf1;
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 3px;
+  min-height: 158px;
+  padding: 14px 14px 13px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 14%, transparent);
+  border-radius: 24px;
+  color: var(--ink);
+  background: linear-gradient(155deg, var(--tone-a), var(--tone-b));
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -22px color-mix(in srgb, var(--tone) 80%, transparent);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.tg-choice:active { transform: scale(0.965); }
+.tg-choice[data-tone="rose"] { --tone: #be123c; --tone-a: #fff1f2; --tone-b: #fecdd3; }
+.tg-choice[data-tone="violet"] { --tone: #6d28d9; --tone-a: #f5f3ff; --tone-b: #ddd6fe; }
+.tg-choice[data-tone="amber"] { --tone: #b45309; --tone-a: #fffbeb; --tone-b: #fde68a; }
+.tg-choice[data-tone="blue"] { --tone: #1d4ed8; --tone-a: #eff6ff; --tone-b: #bfdbfe; }
+/* A soft light behind the picture, so it sits on the tile and not in it. */
+.tg-choice::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -34px;
+  inset-inline-end: -30px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 68%);
+  pointer-events: none;
+}
+.tg-choice-icon { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; display: block; filter: drop-shadow(0 8px 10px rgba(11, 26, 44, 0.18)); transition: transform 0.18s ease; }
+.tg-choice:active .tg-choice-icon { transform: scale(0.92) rotate(-4deg); }
+.tg-choice-icon img { display: block; }
+.tg-choice strong { position: relative; font-size: 1.14rem; font-weight: 900; line-height: 1.6; }
+.tg-choice small { position: relative; color: color-mix(in srgb, var(--tone) 55%, var(--ink)); font-size: 0.76rem; line-height: 1.75; }
+.tg-choice-go { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--tone); background: rgba(255, 255, 255, 0.7); }
+.tg-choice-go svg { width: 15px; height: 15px; }
+
+/* The first choice is the one most students came for: full width, in the site's ink. */
+.tg-choice[data-wide] {
+  grid-column: 1 / -1;
+  min-height: 132px;
+  padding: 18px 18px 16px;
+  border-color: transparent;
+  color: #fff;
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgba(45, 212, 191, 0.5), transparent 60%),
+    linear-gradient(135deg, #0f766e 0%, #0d5f63 55%, #0b3a52 100%);
+  box-shadow: 0 18px 30px -20px rgba(15, 118, 110, 0.9);
+}
+.tg-choice[data-wide]::before { inset-block-start: -40px; inset-inline-end: -26px; width: 170px; height: 170px; background: radial-gradient(circle, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 68%); }
+.tg-choice[data-wide] .tg-choice-icon { inset-block-start: 50%; inset-inline-end: 16px; margin-top: -38px; }
+.tg-choice[data-wide] strong { font-size: 1.42rem; }
+.tg-choice[data-wide] small { max-width: calc(100% - 96px); color: rgba(255, 255, 255, 0.86); font-size: 0.82rem; }
+.tg-choice[data-wide] .tg-choice-go { inset-block-start: 16px; inset-inline-start: 16px; color: #0f766e; background: #fff; }
+
+/* ------------------------------------------------------- the day's quiz */
+.tg-daily {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -24px rgba(11, 26, 44, 0.55);
+  transition: transform 0.12s ease;
+}
+.tg-daily:active { transform: scale(0.985); }
+.tg-daily-ring {
+  --p: 0;
+  flex: none;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--surface) 76%, transparent 78%),
+    conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-sunken) 0);
+}
+.tg-daily-ring b { color: var(--ink); font-size: 1.05rem; font-weight: 900; line-height: 1.1; }
+.tg-daily-ring small { color: var(--ink-500); font-size: 0.6rem; line-height: 1.2; }
+.tg-daily[data-done] .tg-daily-ring { background: radial-gradient(closest-side, var(--surface) 76%, transparent 78%), conic-gradient(var(--success) 100%, var(--success) 0); }
+.tg-daily-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.tg-daily-text strong { color: var(--ink); font-size: 1rem; font-weight: 800; line-height: 1.7; }
+.tg-daily-text small { color: var(--ink-500); font-size: 0.77rem; line-height: 1.8; }
+
 /* -------------------------------------------------------- cards and rows */
 .tg-card {
   display: flex;
@@ -202,7 +306,7 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   color: inherit;
   background: var(--surface);
   text-decoration: none;
@@ -216,79 +320,57 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tg-card-icon svg { width: 22px; height: 22px; }
 .tg-go { flex: none; display: grid; place-items: center; color: var(--ink-400, var(--ink-500)); }
 .tg-go svg { width: 18px; height: 18px; }
-.tg-pill { flex: none; padding: 6px 14px; border-radius: 999px; color: #fff; background: var(--accent); font-size: 0.82rem; font-weight: 700; }
+.tg-pill { flex: none; padding: 7px 15px; border-radius: 999px; color: #fff; background: var(--accent); font-size: 0.82rem; font-weight: 700; }
 .tg-score { flex: none; color: var(--accent); font-size: 1.5rem; font-weight: 900; }
 
 .tg-me { display: grid; gap: 10px; }
-.tg-me-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 10px; }
-.tg-stat { display: grid; gap: 2px; align-content: center; padding: 12px; border: 1px solid var(--line); border-radius: 16px; color: inherit; background: var(--surface); text-decoration: none; }
+.tg-me-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tg-stat { display: grid; gap: 2px; align-content: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; color: inherit; background: var(--surface); text-decoration: none; }
 .tg-stat b { color: var(--ink); font-size: 1.35rem; font-weight: 900; line-height: 1.4; }
-.tg-stat span { color: var(--ink-500); font-size: 0.72rem; line-height: 1.7; }
-.tg-stat-link { justify-items: center; color: var(--accent); background: var(--accent-soft); border-color: transparent; text-align: center; }
-.tg-stat-link svg { width: 22px; height: 22px; }
-.tg-stat-link span { color: var(--accent); font-size: 0.8rem; font-weight: 700; }
+.tg-stat span { color: var(--ink-500); font-size: 0.74rem; line-height: 1.7; }
 
-/* The sections of the site, as an app launcher. */
-.tg-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: var(--tg-radius); background: var(--surface); }
-.tg-app { display: grid; justify-items: center; gap: 7px; color: var(--ink-800); font-size: 0.76rem; font-weight: 600; line-height: 1.6; text-align: center; text-decoration: none; }
-.tg-app-icon {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 19px;
-  background: linear-gradient(160deg, #f1f5f9, #e2e8f0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -10px rgba(11, 26, 44, 0.45);
-  transition: transform 0.14s ease;
+/* A place to go: a picture, a name, a line, an arrow. Used in sheets and in the time helper. */
+.tg-rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
-.tg-app:active .tg-app-icon { transform: scale(0.9); }
-.tg-app:nth-child(4n + 1) .tg-app-icon { background: linear-gradient(160deg, #ecfdf5, #ccfbf1); }
-.tg-app:nth-child(4n + 2) .tg-app-icon { background: linear-gradient(160deg, #fff1f2, #fee2e2); }
-.tg-app:nth-child(4n + 3) .tg-app-icon { background: linear-gradient(160deg, #eff6ff, #dbeafe); }
-.tg-app:nth-child(4n + 4) .tg-app-icon { background: linear-gradient(160deg, #fffbeb, #fef3c7); }
+.tg-row:active { transform: scale(0.985); border-color: var(--accent); }
+.tg-row-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: var(--accent); background: var(--accent-soft); }
+.tg-row-icon svg { width: 21px; height: 21px; }
+.tg-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.tg-row-text strong { color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.75; }
+.tg-row-text small { color: var(--ink-500); font-size: 0.76rem; line-height: 1.75; }
+
+/* «چقدر وقت داری؟» */
+.tg-time { display: grid; gap: 12px; padding: 16px 14px 14px; border: 1px solid var(--line); border-radius: var(--tg-radius); background: linear-gradient(180deg, var(--surface), var(--surface-sunken)); }
+.tg-time-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.tg-time-head h2 { margin: 0 2px; color: var(--ink); font-size: 1.05rem; font-weight: 800; }
+.tg-chips { display: flex; flex: 1 1 100%; padding: 3px; border-radius: 999px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.tg-chips button { flex: 1; padding: 7px 10px; border: 0; border-radius: 999px; color: var(--ink-700); background: transparent; font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
+.tg-chips button[aria-selected="true"] { color: #fff; background: var(--tg-ink); }
+.tg-time .tg-rows { animation: tg-rise 0.28s var(--ease, ease) both; }
 
 .tg-block { display: grid; gap: 10px; }
 .tg-section-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
 .tg-section-head h2 { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 800; }
 .tg-section-head a { color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
-
-/* The bank, one swipe wide. */
-.tg-rail { display: flex; gap: 10px; margin: 0 -14px; padding: 2px 14px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 14px; scrollbar-width: none; }
-.tg-rail::-webkit-scrollbar { display: none; }
-.tg-subject {
-  --tone: #0f766e;
-  --tone-soft: #ccfbf1;
-  flex: 0 0 9.4rem;
-  scroll-snap-align: start;
-  display: grid;
-  gap: 4px;
-  align-content: start;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  color: inherit;
-  background: var(--surface);
-  text-decoration: none;
-  transition: transform 0.12s ease;
-}
-.tg-subject:active { transform: scale(0.97); }
-.tg-subject[data-tone="violet"] { --tone: #6d28d9; --tone-soft: #ede9fe; }
-.tg-subject[data-tone="blue"] { --tone: #1d4ed8; --tone-soft: #dbeafe; }
-.tg-subject[data-tone="amber"] { --tone: #b45309; --tone-soft: #fef3c7; }
-.tg-subject[data-tone="rose"] { --tone: #be123c; --tone-soft: #ffe4e6; }
-.tg-subject-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 13px; color: var(--tone); background: var(--tone-soft); }
-.tg-subject-icon svg { width: 22px; height: 22px; }
-.tg-subject strong { min-height: 3.4em; color: var(--ink); font-size: 0.9rem; line-height: 1.7; }
-.tg-subject small { color: var(--tone); font-size: 0.8rem; font-weight: 700; }
-
-/* Rows in one card. */
 .tg-list { margin: 0; padding: 0 14px; list-style: none; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .tg-list li + li { border-top: 1px solid var(--line); }
-.tg-list a { display: flex; align-items: center; gap: 10px; padding: 13px 0; color: inherit; text-decoration: none; }
-.tg-list a > div { flex: 1; min-width: 0; }
-.tg-list strong { display: block; color: var(--ink); font-size: 0.94rem; line-height: 1.8; }
-.tg-list small { display: block; color: var(--ink-500); font-size: 0.78rem; line-height: 1.8; }
-.tg-fresh small { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.tg-list a { display: block; padding: 12px 0; color: inherit; text-decoration: none; }
+.tg-list strong { display: block; color: var(--ink-800); font-size: 0.9rem; font-weight: 600; line-height: 1.85; }
 
 .tg-foot { display: grid; gap: 14px; margin-top: 4px; }
 .tg-foot-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -299,16 +381,98 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tg-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
 .tg-more a { color: var(--ink-500); font-size: 0.82rem; line-height: 2.2; text-decoration: none; }
 
+/* ----------------------------------------------------------------- sheets */
+.tg-sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  align-items: end;
+  background: rgba(11, 26, 44, 0.5);
+  backdrop-filter: blur(3px);
+  animation: tg-fade 0.2s ease both;
+}
+.tg-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 86dvh;
+  margin: 0 auto;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px 28px 0 0;
+  background: var(--paper, var(--surface));
+  box-shadow: 0 -18px 40px -18px rgba(11, 26, 44, 0.5);
+  outline: none;
+  animation: tg-sheet-up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.tg-sheet[data-kind="quiz"] { max-height: 92dvh; background: var(--surface); }
+.tg-sheet-grip { display: block; width: 42px; height: 5px; margin: 0 auto 12px; border-radius: 999px; background: var(--line-strong, var(--line)); }
+.tg-sheet-head { --tone-b: #ccfbf1; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tg-sheet-head[data-tone="rose"] { --tone-b: #fecdd3; }
+.tg-sheet-head[data-tone="violet"] { --tone-b: #ddd6fe; }
+.tg-sheet-head[data-tone="amber"] { --tone-b: #fde68a; }
+.tg-sheet-head[data-tone="blue"] { --tone-b: #bfdbfe; }
+.tg-sheet-icon { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 19px; background: linear-gradient(155deg, #fff, var(--tone-b)); }
+.tg-sheet-head > div { flex: 1; min-width: 0; }
+.tg-sheet-head h2 { margin: 0; color: var(--ink); font-size: 1.25rem; font-weight: 900; line-height: 1.6; }
+.tg-sheet-head p { margin: 0; color: var(--ink-500); font-size: 0.8rem; line-height: 1.8; }
+.tg-sheet-close { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: var(--ink-500); background: var(--surface-sunken); cursor: pointer; }
+.tg-sheet-close svg { width: 22px; height: 22px; }
+.tg-sheet-close-float { position: absolute; inset-block-start: 18px; inset-inline-end: 14px; z-index: 1; }
+.tg-sheet-sub { margin: 18px 2px 10px; color: var(--ink-700); font-size: 0.9rem; font-weight: 800; }
+
+/* The bank's subjects, inside the «تست بزن» sheet. */
+.tg-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tg-subject {
+  --tone: #0f766e;
+  --tone-soft: #ccfbf1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  min-height: 4.4rem;
+  gap: 2px 10px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: inherit;
+  background: var(--surface);
+  text-decoration: none;
+  transition: transform 0.12s ease;
+}
+.tg-subject:active { transform: scale(0.97); }
+.tg-subject[data-tone="violet"] { --tone: #6d28d9; --tone-soft: #ede9fe; }
+.tg-subject[data-tone="blue"] { --tone: #1d4ed8; --tone-soft: #dbeafe; }
+.tg-subject[data-tone="amber"] { --tone: #b45309; --tone-soft: #fef3c7; }
+.tg-subject[data-tone="rose"] { --tone: #be123c; --tone-soft: #ffe4e6; }
+.tg-subject-icon { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--tone); background: var(--tone-soft); }
+.tg-subject-icon svg { width: 20px; height: 20px; }
+.tg-subject strong { color: var(--ink); font-size: 0.8rem; font-weight: 700; line-height: 1.65; }
+.tg-subject small { color: var(--tone); font-size: 0.74rem; font-weight: 700; }
+
+/* The quiz in its sheet: the sheet is the card. */
+.tg-sheet .tgq { padding: 0 0 4px; border: 0; border-radius: 0; box-shadow: none; }
+.tg-sheet .tgq-head { padding-inline-end: 44px; }
+.tg-sheet .tgq-progress { display: none; }
+
+@keyframes tg-fade {
+  from { opacity: 0; }
+}
+@keyframes tg-sheet-up {
+  from { transform: translateY(24%); opacity: 0.4; }
+}
+
 @media (max-width: 350px) {
-  .tg-apps { gap: 12px 4px; padding-inline: 6px; }
-  .tg-app-icon { width: 54px; height: 54px; }
   .tg-count-main > b { font-size: 3rem; }
-  .tg-me-row { grid-template-columns: 1fr 1fr; }
-  .tg-stat-link { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 8px; }
+  .tg-choice { min-height: 148px; }
+  .tg-choice strong { font-size: 1.04rem; }
+  .tg-subjects { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tg-home > *, .tgq-body, .tgq-result { animation: none; }
+  .tg-home > *, .tgq-body, .tgq-result, .tg-sheet, .tg-sheet-wrap, .tg-time .tg-rows { animation: none; }
 }
 
 /* A right answer settles in; a wrong one shakes its head. */

@@ -22,6 +22,13 @@ const ANSWERS_KEY = "kk-daily-answers";
 const STREAK_KEY = "kk-daily-streak";
 const SHARE_LINK = "https://t.me/kunkurcomputerbot?startapp=daily";
 export const STREAK_EVENT = "kk-daily-streak";
+export const PROGRESS_EVENT = "kk-daily-progress";
+
+/** How far the day's quiz has got on this device. */
+export interface DailyProgress {
+  done: number;
+  right: number;
+}
 
 const fa = (n: number) => toPersianDigits(n);
 
@@ -40,6 +47,14 @@ function write(key: string, value: unknown) {
   } catch {
     // Private mode or storage off: the quiz still works for this visit.
   }
+}
+
+/** Today's answers kept on this device, counted against the day's questions. */
+export function storedProgress(day: string, questions: { id: string; accepted: number[] }[]): DailyProgress {
+  const saved = read<{ day: string; answers: Record<string, number> }>(ANSWERS_KEY);
+  if (saved?.day !== day) return { done: 0, right: 0 };
+  const answered = questions.filter((q) => saved.answers[q.id] !== undefined);
+  return { done: answered.length, right: answered.filter((q) => q.accepted.includes(saved.answers[q.id])).length };
 }
 
 /** The run of days kept on this device, as it stands on `day`. */
@@ -106,6 +121,11 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
     setAnswers(next);
     write(ANSWERS_KEY, { day, answers: next });
     const right = question.accepted.includes(option);
+    const progress: DailyProgress = {
+      done: questions.filter((q) => next[q.id] !== undefined).length,
+      right: questions.filter((q) => next[q.id] !== undefined && q.accepted.includes(next[q.id])).length,
+    };
+    window.dispatchEvent(new CustomEvent(PROGRESS_EVENT, { detail: progress }));
     setOpenSolution(!right);
     haptic(right ? "success" : "error");
     if (Object.keys(next).length >= total) {
