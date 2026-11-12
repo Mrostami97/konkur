@@ -4,6 +4,7 @@ import { qualityTierOf } from "../ingestion/question-payload";
 import { PrismaService } from "../../prisma/prisma.service";
 import { IngestionService } from "../ingestion/ingestion.service";
 import { AccessService } from "../access/access.service";
+import { bankTrialPolicy } from "../access/bank-trial";
 import { AuditService } from "../audit/audit.service";
 import { PracticeService, type Collection } from "./practice.service";
 import { CreateQuestionDto } from "./dto/create-question.dto";
@@ -206,6 +207,27 @@ export class QuestionBankService {
     );
 
     return { items, total, page, pageSize };
+  }
+
+  /**
+   * The free trial of the bank as the site shows it: for a visitor, how many days
+   * signing up opens; for an account, its own window and the days left.
+   */
+  async bankTrial(requester: { id: string } | undefined) {
+    const policy = bankTrialPolicy();
+    if (policy.days <= 0) return { enabled: false as const };
+    if (!requester) return { enabled: true as const, signedIn: false as const, days: policy.days };
+    const window = await this.access.bankTrial(requester.id);
+    if (!window) return { enabled: false as const };
+    return {
+      enabled: true as const,
+      signedIn: true as const,
+      days: window.days,
+      active: window.active,
+      daysLeft: window.daysLeft,
+      startsAt: window.startsAt.toISOString(),
+      endsAt: window.endsAt.toISOString(),
+    };
   }
 
   /**

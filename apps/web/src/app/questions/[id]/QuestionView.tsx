@@ -12,6 +12,7 @@ import { fieldLabel } from "../../account/profile-options";
 import { OUTSIDE_1406_SUBJECTS, topicPlace } from "../../../lib/syllabus";
 import { QuestionCard, examLine, isOpen, type BankQuestion, type CardHandle } from "../QuestionCard";
 import { loadHistories, type History } from "../practice";
+import { trialLockedLine, useBankTrial } from "../BankTrial";
 import { clearPracticeSet, readPracticeSet } from "../practice-set";
 
 /** Where this question sits among its topic's questions, in bank order. */
@@ -142,6 +143,7 @@ export function QuestionView({ id, subjectTitles }: { id: string; subjectTitles:
                       متن، گزینه‌ها و حل این تست با بانک سؤال {title} باز می‌شود. بانک سؤال جدا از دوره‌ها فروخته می‌شود؛
                       تست‌های نمونه برای همه آزادند.
                     </p>
+                    <LockedTrialLine />
                     <div className="qv-locked-actions">
                       <BankOffer subjectCode={question.subjectCode} />
                     </div>
@@ -252,5 +254,22 @@ function BankOffer({ subjectCode }: { subjectCode: string }) {
       )}
       {samples}
     </>
+  );
+}
+
+/** On a locked question: what signing in opens, or that this account's free trial is over. */
+function LockedTrialLine() {
+  const line = trialLockedLine(useBankTrial());
+  if (!line) return null;
+  return (
+    <p className="qv-locked-trial">
+      {line.text}
+      {line.action && (
+        <>
+          {" "}
+          <Link href={line.action.href}>{line.action.label}</Link>
+        </>
+      )}
+    </p>
   );
 }

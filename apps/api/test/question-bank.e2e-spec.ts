@@ -514,6 +514,53 @@ describe("Taxonomy + Question Bank (e2e)", () => {
     expect(authedRes.status).toBe(200);
   });
 
+  it("opens the whole bank to a new account for its free trial, and locks it again when the trial is over", async () => {
+    const before = { days: process.env.BANK_TRIAL_DAYS, launch: process.env.BANK_TRIAL_LAUNCH_AT };
+    process.env.BANK_TRIAL_DAYS = "14";
+    process.env.BANK_TRIAL_LAUNCH_AT = "2020-01-01T00:00:00.000Z";
+    try {
+      const externalId = `trial-${Date.now()}`;
+      const subjectCode = `trial-subject-${externalId}`;
+      const job = await request(app.getHttpServer()).post("/admin/questions").set("Cookie", adminCookie).send(questionDto(externalId, subjectCode, 1405)).expect(201);
+      const items = await request(app.getHttpServer()).get(`/admin/import/${job.body.id}/items`).set("Cookie", adminCookie).expect(200);
+      await request(app.getHttpServer()).post("/admin/import/items/review").set("Cookie", adminCookie).send({ itemIds: [items.body[0].id], decision: "APPROVE" }).expect(201);
+      await request(app.getHttpServer()).post(`/admin/import/${job.body.id}/publish`).set("Cookie", adminCookie).expect(201);
+      const question = await prisma.question.findUniqueOrThrow({ where: { externalId } });
+
+      // A visitor learns how many days signing up opens, and still reads nothing locked.
+      const anonTrial = await request(app.getHttpServer()).get("/questions/trial").expect(200);
+      expect(anonTrial.body).toEqual({ enabled: true, signedIn: false, days: 14 });
+      const anon = await request(app.getHttpServer()).get(`/questions/${question.id}`).expect(200);
+      expect(anon.body.correctOption).toBeUndefined();
+
+      // A new account reads the whole bank, answer and solution included.
+      const phone = randomPhone();
+      await request(app.getHttpServer()).post("/auth/otp/request").send({ phone }).expect(200);
+      const code = otpProvider.sent[otpProvider.sent.length - 1].code;
+      const signedIn = await request(app.getHttpServer()).post("/auth/otp/verify").send({ phone, code }).expect(200);
+      const cookie = signedIn.headers["set-cookie"][0] as string;
+      const trial = await request(app.getHttpServer()).get("/questions/trial").set("Cookie", cookie).expect(200);
+      expect(trial.body).toMatchObject({ enabled: true, signedIn: true, days: 14, active: true, daysLeft: 14 });
+      const open = await request(app.getHttpServer()).get(`/questions/${question.id}`).set("Cookie", cookie).expect(200);
+      expect(open.body.correctOption).toBe(2);
+      expect(open.body.solutionBlocks).toEqual([{ type: "text", text: "directly authored solution" }]);
+      const list = await request(app.getHttpServer()).get(`/questions?subjectCode=${subjectCode}`).set("Cookie", cookie).expect(200);
+      expect(list.body.items[0].stemBlocks).toBeDefined();
+
+      // Fifteen days later the same account is locked out again.
+      const user = await prisma.user.findFirstOrThrow({ where: { phone: { endsWith: phone.slice(-7) } } });
+      await prisma.user.update({ where: { id: user.id }, data: { createdAt: new Date(Date.now() - 15 * 86_400_000) } });
+      const over = await request(app.getHttpServer()).get("/questions/trial").set("Cookie", cookie).expect(200);
+      expect(over.body).toMatchObject({ active: false, daysLeft: 0 });
+      const locked = await request(app.getHttpServer()).get(`/questions/${question.id}`).set("Cookie", cookie).expect(200);
+      expect(locked.body.correctOption).toBeUndefined();
+      expect(locked.body.solutionBlocks).toBeUndefined();
+    } finally {
+      process.env.BANK_TRIAL_DAYS = before.days;
+      process.env.BANK_TRIAL_LAUNCH_AT = before.launch;
+    }
+  });
+
   it("filters the question bank by subject, exam year, and free-text", async () => {
     const suffix = Date.now();
     const subjectCode = `search-subject-${suffix}`;

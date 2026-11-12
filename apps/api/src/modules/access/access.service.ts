@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
+import { bankTrialPolicy, bankTrialWindow, type BankTrialWindow } from "./bank-trial";
 
 export type AccessTx = PrismaService | Prisma.TransactionClient;
 
@@ -118,6 +119,22 @@ export class AccessService {
   }
 
   /**
+   * The account's free trial of the whole bank (./bank-trial.ts), or null when
+   * the trial is turned off or the account does not exist.
+   */
+  async bankTrial(userId: string, tx?: AccessTx, now: Date = new Date()): Promise<BankTrialWindow | null> {
+    const policy = bankTrialPolicy();
+    if (policy.days <= 0) return null;
+    const db = tx ?? this.prisma;
+    const user = await db.user.findUnique({ where: { id: userId }, select: { createdAt: true } });
+    return user ? bankTrialWindow(user.createdAt, policy, now) : null;
+  }
+
+  private async inBankTrial(userId: string, tx?: AccessTx): Promise<boolean> {
+    return Boolean((await this.bankTrial(userId, tx))?.active);
+  }
+
+  /**
    * Question-bank access is SUBJECT-scoped (owner decision): a grant unlocks
    * the bank for one subject, not the whole bank and not per-topic. Reached
    * either through a standalone QUESTION_BANK product or through a Course
@@ -125,6 +142,8 @@ export class AccessService {
    */
   async hasActiveQuestionBankAccess(userId: string, subjectCode: string, tx?: AccessTx): Promise<boolean> {
     if (await this.isAdmin(userId, tx)) return true;
+    // The free trial opens every subject of the bank.
+    if (await this.inBankTrial(userId, tx)) return true;
     return this.hasActiveGrant(userId, { questionBankGrants: { some: { subjectCode } } }, tx);
   }
 
@@ -141,6 +160,7 @@ export class AccessService {
     const distinct = [...new Set(subjectCodes)];
     if (distinct.length === 0) return new Set();
     if (await this.isAdmin(userId, tx)) return new Set(distinct);
+    if (await this.inBankTrial(userId, tx)) return new Set(distinct);
     const db = tx ?? this.prisma;
     const now = new Date();
     const entitlements = await db.entitlement.findMany({
