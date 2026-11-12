@@ -207,7 +207,9 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
   align-content: end;
   gap: 3px;
   min-height: 158px;
-  padding: 14px 14px 13px;
+  /* The top is kept for the picture and the arrow, so a title on two lines or a long note never runs under them. */
+  padding-block: 80px 13px;
+  padding-inline: 14px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--tone) 14%, transparent);
   border-radius: 24px;
@@ -248,7 +250,9 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tg-choice[data-wide] {
   grid-column: 1 / -1;
   min-height: 132px;
-  padding: 18px 18px 16px;
+  /* Text stays clear of the arrow above it and of the picture beside it, however it wraps. */
+  padding-block: 58px 16px;
+  padding-inline: 18px 112px;
   border-color: transparent;
   color: #fff;
   background:
@@ -259,7 +263,7 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tg-choice[data-wide]::before { inset-block-start: -40px; inset-inline-end: -26px; width: 170px; height: 170px; background: radial-gradient(circle, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 68%); }
 .tg-choice[data-wide] .tg-choice-icon { inset-block-start: 50%; inset-inline-end: 16px; margin-top: -38px; }
 .tg-choice[data-wide] strong { font-size: 1.42rem; }
-.tg-choice[data-wide] small { max-width: calc(100% - 96px); color: rgba(255, 255, 255, 0.86); font-size: 0.82rem; }
+.tg-choice[data-wide] small { color: rgba(255, 255, 255, 0.86); font-size: 0.82rem; }
 .tg-choice[data-wide] .tg-choice-go { inset-block-start: 16px; inset-inline-start: 16px; color: #0f766e; background: #fff; }
 
 /* ------------------------------------------------------- the day's quiz */
