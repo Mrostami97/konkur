@@ -595,6 +595,15 @@
 .sb-hot-topics a { color: var(--on-ink-soft); font-size: var(--text-sm); text-decoration: none; }
 .sb-hot-topics a:hover { color: var(--accent-on-ink); }
 .sb-hot-topics small { color: var(--on-ink-subtle); font-size: var(--text-xs); }
+.sb-faq { padding: 1.15rem 1.3rem 0.4rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.sb-faq h2 { margin: 0 0 0.35rem; color: var(--ink); font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.sb-faq details + details { border-top: 1px dashed var(--line); }
+.sb-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; cursor: pointer; list-style: none; }
+.sb-faq summary::-webkit-details-marker { display: none; }
+.sb-faq summary::after { flex: none; color: var(--accent); font-size: 1.3rem; line-height: 1; content: "+"; }
+.sb-faq details[open] summary::after { content: "−"; }
+.sb-faq h3 { margin: 0; color: var(--ink-800); font-size: var(--text-base); font-weight: var(--weight-semibold); line-height: 1.8; }
+.sb-faq p { margin: 0 0 0.9rem; color: var(--ink-800); font-size: var(--text-sm); line-height: 2; }
 .sb-more { display: grid; gap: 0; padding: 0.4rem 1.15rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .sb-more a { padding: 0.7rem 0; color: var(--ink-800); font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.8; text-decoration: none; }
 .sb-more a + a { border-top: 1px dashed var(--line); }

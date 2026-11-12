@@ -49,9 +49,12 @@ async function loadCatalog() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadCatalog();
+  // The subjects that have a course today, read from the course titles («حل تست X: …», «X: …»).
+  const names = [...new Set((result.courses ?? []).map((course) => course.title.split(":")[0].replace(/^حل تست\s+/, "").trim()).filter(Boolean))];
+  const listed = names.length > 1 ? `${names.slice(0, -1).join("، ")} و ${names[names.length - 1]}` : names[0];
   return pageMetadata({
     title: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-    description: "دوره‌های منتشرشدهٔ کنکور کامپیوتر با مسیر یادگیری و دسترسی روشن برای داوطلبان کنکور کامپیوتر.",
+    description: `دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر${listed ? `: ${listed}` : ""}؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس و جزوه.`,
     path: "/courses",
     // A catalog with nothing in it yet is a "coming soon" page, not one to rank.
     noIndex: result.unavailable || result.courses?.length === 0,

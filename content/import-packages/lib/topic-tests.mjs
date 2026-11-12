@@ -3,6 +3,9 @@
 // key checked against the booklets) with a solution that reaches the key. Every
 // solution was worked through independently (by hand or by simulation) and must
 // land on the key; a question whose key could not be reproduced is left out.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 const FA = "۰۱۲۳۴۵۶۷۸۹";
 export const fa = (v) => String(v).replace(/\d/g, (d) => FA[d]);
 const text = (t) => ({ type: "text", text: t });
@@ -14,8 +17,20 @@ const TRACK = { ce: "مهندسی کامپیوتر", it: "فناوری اطلا�
 export const sourceOf = (track, year, n) => `کنکور ارشد ${TRACK[track]} ${fa(year)}، سؤال ${fa(n)}`;
 
 /**
+ * Tests copied out of the bank by pick-bank-tests.mjs (articles/data/<slug>.json), each
+ * with the short name of what it tests, in the same order.
+ */
+export function bankTests(slug, methods) {
+  const { tests } = JSON.parse(readFileSync(fileURLToPath(new URL(`../articles/data/${slug}.json`, import.meta.url)), "utf8"));
+  if (tests.length !== methods.length) throw new Error(`${slug}: ${tests.length} tests but ${methods.length} method names`);
+  return tests.map((t, i) => ({ ...t, method: methods[i] }));
+}
+
+/**
  * spec: { slug, title, summary, quick, seo, intro, methods: string[], tests: [{ track, year, n, method, stem, tables?, options, answer, solution }],
- *         after?: blocks[], faq: [{ q, a }], links, tags, subjectCodes, subjectName, lessonHref? }
+ *         after?: blocks[], faq: [{ q, a }], links, tags, subjectCodes, subjectName, lessonHref?,
+ *         topicCodes?: syllabus topic codes (the chapter of the bank that lists this article),
+ *         frequency?: one paragraph on how often the topic comes, checkedAt?: ISO date }
  */
 export function topicTestsArticle(spec) {
   const { slug, tests } = spec;
@@ -24,6 +39,7 @@ export function topicTestsArticle(spec) {
   const tracks = [...new Set(tests.map((t) => t.track))];
   const blocks = [];
   blocks.push(text(spec.intro));
+  if (spec.frequency) blocks.push(text(spec.frequency));
   blocks.push(text(`این صفحه ${fa(tests.length)} تست واقعی کنکور ارشد ${tracks.map((k) => TRACK[k]).join(" و ")} را از ${fa(years[0])} تا ${fa(years.at(-1))} با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است.`));
   if (spec.methods?.length) {
     blocks.push(h2("پیش از تست‌ها: چه چیزی را باید بلد باشی"));
@@ -59,8 +75,8 @@ export function topicTestsArticle(spec) {
     quick_answer: spec.quick,
     content_blocks: blocks,
     seo: spec.seo,
-    taxonomy: { major: ["کامپیوتر و IT"], tags: [...spec.tags, "حل تست"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: spec.subjectCodes, topic_codes: [] },
-    validity: { exam_year: 1406, time_sensitive: false, source_checked_at: "2026-10-13T00:00:00.000Z" },
+    taxonomy: { major: ["کامپیوتر و IT"], tags: [...spec.tags, "حل تست"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: spec.subjectCodes, topic_codes: spec.topicCodes ?? [] },
+    validity: { exam_year: 1406, time_sensitive: false, source_checked_at: spec.checkedAt ?? "2026-10-13T00:00:00.000Z" },
     sources: [
       {
         source_external_id: "editorial-source-bd8f7cb1262dd65dec24",
