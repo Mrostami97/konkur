@@ -123,6 +123,12 @@ export class QuestionsPublicController {
     return this.practice.mark(req.user!.id, id, dto);
   }
 
+  /** The free trial of the whole bank, for the visitor or the signed-in student; declared before `:id`. */
+  @Get("trial")
+  trial(@Req() req: RequestWithUser) {
+    return this.questionBank.bankTrial(req.user);
+  }
+
   /** Question counts per subject and, for one subject, per syllabus topic; declared before `:id`. */
   @Get("counts")
   counts(@Query("subjectCode") subjectCode?: string) {

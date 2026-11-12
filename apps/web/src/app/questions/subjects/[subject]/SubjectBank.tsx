@@ -9,6 +9,7 @@ import type { SyllabusChapter } from "../../../../lib/syllabus";
 import { startPractice } from "../../start-practice";
 import type { ReadingLink } from "../../../../content/article-topics";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../../components/SubjectIcon";
+import { BankTrialNote, useBankTrial } from "../../BankTrial";
 
 /** GET /questions/chapter-stats: per syllabus topic, questions, worked solutions and questions per exam year. */
 export interface ChapterStats {
@@ -65,6 +66,7 @@ export function SubjectBank({
   const [open, setOpen] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ chapter: string; text: string } | null>(null);
+  const trial = useBankTrial();
 
   useEffect(() => {
     if (!initialStats) apiFetch<ChapterStats>(`/questions/chapter-stats?subjectCode=${encodeURIComponent(code)}`).then(setStats).catch(() => setStats(null));
@@ -184,6 +186,7 @@ export function SubjectBank({
 
       <div className="qb-wrap sb-layout">
         <div className="sb-chapters">
+        <BankTrialNote trial={trial} next={`/questions/subjects/${code}`} />
         {suggestion && (
           <p className="sb-suggest">
             <span>پیشنهاد برای ادامه:</span> <a href={`#${suggestion.row.chapter.code}`}>{suggestion.row.chapter.title}</a>؛ {suggestion.why}

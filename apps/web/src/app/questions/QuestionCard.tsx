@@ -11,6 +11,7 @@ import { fieldLabel } from "../account/profile-options";
 import { topicPlace } from "../../lib/syllabus";
 import type { ReadingLink } from "../../content/article-topics";
 import { CONFIDENCE, HistoryMarks, REASONS, historySentence, type Confidence, type History, type Outcome } from "./practice";
+import { trialLockedLine, type BankTrial } from "./BankTrial";
 
 export interface Block {
   type: string;
@@ -550,14 +551,18 @@ export function LockedRun({
   subjectTitle,
   startAt,
   signedOut,
+  trial = null,
 }: {
   questions: BankQuestion[];
   subjectTitle: (code: string) => string;
   startAt: number;
   /** A signed-out visitor may already own the bank: offer to sign in first. */
   signedOut: boolean;
+  /** The bank's free trial: a visitor is told signing in opens the whole bank. */
+  trial?: BankTrial | null;
 }) {
   const subjects = [...new Set(questions.map((question) => question.subjectCode))];
+  const trialLine = trialLockedLine(trial);
   return (
     <section className="qc-locked" aria-label="تست‌های قفل">
       <span className="qc-locked-icon"><Glyph name="lock" /></span>
@@ -575,10 +580,13 @@ export function LockedRun({
             <Link key={question.id} href={`/questions/${question.id}`}>{examLine(question)}</Link>
           ))}
         </p>
+        {trialLine && <p className="qc-locked-trial">{trialLine.text}</p>}
         <p className="qc-locked-actions">
-          {signedOut && (
+          {trialLine?.action ? (
+            <Link className="ds-btn ds-btn-primary ds-btn-sm" href={trialLine.action.href}>{trialLine.action.label}</Link>
+          ) : signedOut ? (
             <Link className="ds-btn ds-btn-primary ds-btn-sm" href="/login?next=/questions">ورود به حساب</Link>
-          )}
+          ) : null}
           {subjects.length === 1 && (
             <Link className="ds-btn ds-btn-secondary ds-btn-sm" href={`/questions/${questions[0].id}`}>تهیهٔ بانک {subjectTitle(subjects[0])}</Link>
           )}

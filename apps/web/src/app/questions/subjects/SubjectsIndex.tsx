@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { apiFetch } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
+import { BankTrialNote, useBankTrial } from "../BankTrial";
 
 interface Subject { code: string; title: string; chapters: number }
 export interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
@@ -22,6 +23,7 @@ const share = (part: number, whole: number) => (whole ? Math.min(100, Math.round
 export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; initialCounts: BankCounts | null }) {
   const [counts, setCounts] = useState<BankCounts | null>(initialCounts);
   const [summary, setSummary] = useState<Summary | null>(null);
+  const trial = useBankTrial();
 
   useEffect(() => {
     if (!initialCounts) apiFetch<BankCounts>("/questions/counts").then(setCounts).catch(() => setCounts(null));
@@ -82,6 +84,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
       </header>
 
       <div className="qb-wrap sb-index">
+        <BankTrialNote trial={trial} />
         <div className="sb-grid">
           {withQuestions.map((subject) => {
             const count = totals?.[subject.code] ?? 0;

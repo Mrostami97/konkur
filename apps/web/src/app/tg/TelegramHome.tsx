@@ -10,6 +10,7 @@ import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
 import { toPersianDigits } from "../../lib/format";
 import type { MyAttempt } from "../account/data";
 import { PROGRESS_EVENT, STREAK_EVENT, storedProgress, storedStreak, type DailyProgress } from "./DailyQuiz";
+import { BankTrialNote, useBankTrial } from "../questions/BankTrial";
 
 export interface FreshItem {
   href: string;
@@ -226,6 +227,7 @@ export function TelegramHome({
   const [time, setTime] = useState("10");
   const [open, setOpen] = useState<Open>(null);
   const sheet = useRef<HTMLDivElement>(null);
+  const trial = useBankTrial();
 
   const published = (item: Destination) => !item.slug || live.includes(item.slug);
   const hasQuiz = quiz !== null && quizKeys.length > 0;
@@ -423,6 +425,8 @@ export function TelegramHome({
           ))}
         </div>
       </section>
+
+      <BankTrialNote trial={trial} next="/tg" compact />
 
       {hasQuiz && (
         <button type="button" className="tg-daily" data-done={finished || undefined} aria-haspopup="dialog" onClick={() => show({ kind: "quiz" })}>

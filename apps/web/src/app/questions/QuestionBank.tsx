@@ -8,6 +8,7 @@ import { OUTSIDE_1406_SUBJECTS, SYLLABUS, chapterTopicCodes, topicPlace } from "
 import { DataState, Pagination } from "../../components/ds";
 import { Glyph } from "../../components/SubjectIcon";
 import type { ReadingLink } from "../../content/article-topics";
+import { useBankTrial } from "./BankTrial";
 import { LockedRun, QuestionCard, isOpen, type BankQuestion, type CardHandle } from "./QuestionCard";
 import { loadHistories, type History, type Outcome } from "./practice";
 import { LAST_PLACE_KEY, PracticeDesk, type TodayState } from "./PracticeDesk";
@@ -90,6 +91,7 @@ export function QuestionBank({
   /** Today's goal and streak; null until known, and for a visitor. */
   const [today, setToday] = useState<TodayState | null>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const trial = useBankTrial();
   const [active, setActive] = useState(0);
   const [focus, setFocus] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -508,7 +510,7 @@ export function QuestionBank({
             <div className="qb-items">
               {rows.map((row) => {
                 if (row.kind === "locked") {
-                  return <LockedRun key={row.questions[0].id} questions={row.questions} subjectTitle={titleOf} startAt={row.number} signedOut={histories === null} />;
+                  return <LockedRun key={row.questions[0].id} questions={row.questions} subjectTitle={titleOf} startAt={row.number} signedOut={histories === null} trial={trial} />;
                 }
                 const passage = row.question.passage?.externalId;
                 const passageOpen = Boolean(passage && !seenPassages.has(passage));
