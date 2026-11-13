@@ -461,3 +461,7 @@ compilers, programming languages and databases stay out.
   option 2, q78 powers of two; q63's circuit cut from the page (its drawn pulses written as text).
   Not added: q56 (doubtful), q66/q67 (drawn options, not cut yet), q70 (dense drawing, pending), q71 (option 4 drops
   the 2^9 term), q76 (deleted in the final key).
+- CE 1387 shared section (booklet 2): 20 added. Retyped: q63 languages, q64 equations (bars lost), options of
+  q68/q70-q73, q73 powers of two, q77-q79 stray numbers, q79's program. Our key: q57 (leaves ≤ n^h; key log_h k).
+  q71 keeps both accepted options (1 and 4). Not added: q51/q53/q65/q67/q74/q76/q80 (deleted in the final key),
+  q62 (doubtful for arbitrary α, γ), q66 (gate inputs unreadable), q75 (dense drawing, pending).

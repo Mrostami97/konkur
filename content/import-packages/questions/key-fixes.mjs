@@ -25,6 +25,8 @@ export const KEY_FIXES = new Map(
     "kunkurcomputer-q-1277-1385-b2-077": { from: 1, to: 2, ours: true },
     // CE 1385 AI section q60: bit i of a k-bit counter flips 2^k/2^(i-1) times over 2^k increments; the key says Θ(n²).
     "kunkurcomputer-q-1277-1385-b2h-060": { from: 2, to: 3, ours: true },
+    // CE 1387 q57: an n-ary tree of height h has at most n^h leaves; the key's log_h k is no upper bound.
+    "kunkurcomputer-q-1277-1387-b2-057": { from: 3, to: 2, ours: true },
     "kunkurcomputer-q-1209-1403-259A-090": { from: 1, to: 4, ours: true },
     "kunkurcomputer-q-1209-1396-265A-197": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1396-265A-118": { from: 2, to: 4, ours: true },
