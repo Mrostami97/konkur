@@ -1075,4 +1075,28 @@ $$e_1e_2\dots e_n$$ به وسیله عدد $$e = -6^4 + \sum_{i=0}^{6} 2^i e_i$$
     stem: [["\n\n|  پروسس | زمان ورود به سیستم | زمان مورد نیاز پردازش  |\n| --- | --- | --- |\n|  P₁ | ۰ | ۸  |\n|  P₂ | ۳ | ۴  |\n|  P₃ | ۲ | ۹  |\n|  P₄ | ۳ | ۵  |\n\n", "\n"], ["کمترین\n\nمتوسط زمان تکمیل = Turn around time", "کمترین «متوسط زمان تکمیل» (Turn around time)"]],
     table: { headers: ["پروسس", "زمان ورود به سیستم", "زمان مورد نیاز پردازش"], rows: [["$P_1$", "۰", "۸"], ["$P_2$", "۳", "۴"], ["$P_3$", "۲", "۹"], ["$P_4$", "۳", "۵"]] },
     options: { 3: "FCFS (First come first serve)", 4: "گردشی Round Robin با میزان زمانی (Quantum time) ۱" } }],
+  // CE 1385 «دروس تخصصی نرم‌افزار» (booklet 1), algorithm questions typed from the booklet: q38/q41/q43 options were
+  // run together, q44 lost its program.
+  ["kunkurcomputer-q-1277-1385-b1-038", {
+    fullStem: String.raw`کدام یک از عبارات زیر جواب رابطهٔ بازگشتی $T(n)\le T\left(\frac n5\right)+T\left(\frac{7n}{10}\right)+n$ است؟`,
+    options: {
+      1: String.raw`$T(n)\le\sum_{i=0}^{\log_{\frac{10}{7}}n}\left(\frac{7}{10}\right)^in$`,
+      2: String.raw`$T(n)\le\sum_{i=0}^{\log_5 n}\left(\frac{7}{10}\right)^in$`,
+      3: String.raw`$T(n)\le\sum_{i=0}^{\log_{\frac{10}{7}}n}\left(\frac{9}{10}\right)^in$`,
+      4: String.raw`$T(n)\le\sum_{i=0}^{\log_5 n}\left(\frac{9}{10}\right)^in$`,
+    },
+  }],
+  ["kunkurcomputer-q-1277-1385-b1-039", { options: { 3: String.raw`یک الگوریتم تقسیم و حل است که نمونه‌های $n$ تایی را به زیرنمونه‌های $\frac n2$ تایی تبدیل می‌کند و $\theta(\sqrt n)$ زمان نیاز دارد.` } }],
+  ["kunkurcomputer-q-1277-1385-b1-041", {
+    fullStem: String.raw`$T$ درخت فراگیر کمینه برای یک گراف $G=(V,E)$ است. وزن یک یال $e\in E$ را کاهش می‌دهیم. با چه مرتبه‌ای می‌توان درخت فراگیر کمینهٔ گراف جدید را به دست آورد؟`,
+    options: { 1: "$O(|V|)$", 2: "$O(|V|+|E|)$", 3: "$O(|E|\log|V|)$", 4: "$O(|V|\log|E|)$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b1-043", {
+    fullStem: String.raw`تابع $T(n)=2T\left(\lfloor\sqrt n\rfloor\right)+\log n$ را در نظر بگیرید. کدام یک از روابط زیر برای $T(n)$ درست است؟`,
+    options: { 1: "$T(n)=O(\log\log n)$", 2: "$T(n)=O(\log n\,\log\log n)$", 3: "$T(n)=O(n\log\log n)$", 4: "$T(n)=O(n\log n\log n)$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b1-044", {
+    fullStem: String.raw`الگوریتم زیر هزینهٔ ضرب بهینهٔ $n$ ماتریس $M_1\times M_2\times\dots\times M_n$ را که ابعاد $M_i$ برابر $d_{i-1}\times d_i$ است مشخص می‌کند. مجموع تعداد خواندن درایه‌های $C$ در این الگوریتم چند تاست؟` + "\n" + code(["for i := 1 to n do", "    c[i,i] = 0", "for l := 2 to n do", "    for i := 1 to n-l+1 do", "    {   j := i+l-1", "        c[i,j] = min over i <= k < j of (c[i,k] + c[k+1,j] + d[i-1]*d[k]*d[j])", "    }"]),
+    options: { 1: "$\sum_{l=1}^{n}(2l-1)(n-l)$", 2: "$\sum_{l=2}^{n}(2l-1)(n-l)$", 3: "$\sum_{l=2}^{n}2(l-1)(n-l+1)$", 4: "$\sum_{l=2}^{n}2(l-1)(n-l)$" },
+  }],
 ]);

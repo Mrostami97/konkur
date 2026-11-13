@@ -449,3 +449,6 @@ compilers, programming languages and databases stay out.
   Our key: q77 (150 frames still leave a safe order; the key says 50).
   Not added: q50/q64/q65 (deleted in the final key), q56 (two nonregular options), q62/q66/q72/q76 (drawing or
   subscripts unreadable), q69 (gate model unstated), q70 (no option fits), q71 (opcode layout unstated).
+- CE 1385 software section (booklet 1), algorithms part: 5 added (q38, q39, q41, q43, q44; options and q44's program
+  typed from the booklet; q44's sums are printed with index i but run over l). Not added: q40 (the graph has no cycle;
+  key unexplained), q42 (options are star drawings, not cut yet).
