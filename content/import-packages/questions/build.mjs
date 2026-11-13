@@ -436,6 +436,14 @@ for (const examYear of examYears) {
     const optionFix = earlyFix?.options;
     // A stem the bank lost entirely comes from the fix (`stem: [["", text]]`).
     const typedStem = earlyFix?.fullStem ?? earlyFix?.stem?.find(([wrong]) => wrong === "")?.[1];
+    // Option drawings we cut from the booklet ourselves (text-fixes.mjs `optionImages`: {number: path}).
+    // An option that is only a drawing may be missing from the bank's record altogether.
+    if (earlyFix?.optionImages) {
+      q.optionImages = new Map([...q.optionImages, ...Object.entries(earlyFix.optionImages).map(([n, image]) => [Number(n), image])]);
+      const present = new Set(q.options.map((option) => option.number));
+      const missing = [...q.optionImages.keys()].filter((n) => !present.has(n)).map((number) => ({ number, text: "" }));
+      q.options = [...q.options, ...missing].sort((a, b) => a.number - b.number);
+    }
     const reason = skipReason({ ...q, stem: q.stem || typedStem || "", options: fixOptions(q.options, optionFix) });
     if (reason) {
       summary.skipped[reason] = (summary.skipped[reason] ?? 0) + 1;
@@ -536,6 +544,7 @@ for (const examYear of examYears) {
     const optionKeys = new Map();
     for (const [number, image] of q.optionImages) {
       const asset = await imageAsset(image, `opt${number}`);
+      if (!asset && fix?.optionImages?.[number]) throw new Error(`${externalId}: missing option image ${image}`);
       if (asset) {
         addFile(asset);
         optionKeys.set(number, asset.asset.media_key);

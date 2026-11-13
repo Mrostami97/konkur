@@ -18918,6 +18918,78 @@
    "topic": "زمان‌بندی نخ‌ها درون نوبت‌گردشی",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-32b8886497e53d81-q-0121",
+   "exam_track": "ce",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "تقسیم و حل",
+   "topic": "ردیابی فراخوانی‌های بازگشتی تقسیم و حل",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-32b8886497e53d81-q-0145",
+   "exam_track": "ce",
+   "course": "ساختمان داده و طراحی الگوریتم",
+   "chapter": "مباحث دیگر",
+   "topic": "شبکهٔ سوئیچ بنش و جایگشت‌ها",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-1880729fb13407ce-q-0066",
+   "exam_track": "ce",
+   "course": "مدار منطقی",
+   "chapter": "مدارهای ترکیبی",
+   "topic": "مقایسهٔ اعداد علامت‌دار با مقایسه‌گر بدون علامت",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-1880729fb13407ce-q-0067",
+   "exam_track": "ce",
+   "course": "مدار منطقی",
+   "chapter": "مدارهای ترتیبی",
+   "topic": "شکل موج خروجی ماشین میلی",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-1880729fb13407ce-q-0070",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "انتقال ثبات و ریزعملیات",
+   "topic": "ریزعمل شرطی با مالتی‌پلکسر",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-6347755c9a55925c-q-0075",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "انتقال ثبات و ریزعملیات",
+   "topic": "تفریق و مقایسه با رقم نقلی جمع‌کننده",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-19f3a08785d7ab91-q-0066",
+   "exam_track": "ce",
+   "course": "مدار منطقی",
+   "chapter": "مدارهای ترتیبی",
+   "topic": "شمارنده با فلیپ‌فلاپ D و XOR",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
+  },
+  {
+   "question_id": "doc-19f3a08785d7ab91-q-0067",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "انتقال ثبات و مسیر داده",
+   "topic": "مسیر داده با گذرگاه و واحد محاسبه",
+   "key_checked": true,
+   "checked_at": "2026-11-13"
   }
  ]
 }
