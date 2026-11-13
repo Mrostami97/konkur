@@ -465,3 +465,8 @@ compilers, programming languages and databases stay out.
   q68/q70-q73, q73 powers of two, q77-q79 stray numbers, q79's program. Our key: q57 (leaves ≤ n^h; key log_h k).
   q71 keeps both accepted options (1 and 4). Not added: q51/q53/q65/q67/q74/q76/q80 (deleted in the final key),
   q62 (doubtful for arbitrary α, γ), q66 (gate inputs unreadable), q75 (dense drawing, pending).
+- CE 1387 software section (booklet 1), algorithms: 5 added (q32-q36; q34 subscripts, q36 matrix typed as a table).
+  Not added: q31 (deleted in the final key).
+- CE 1387 AI section (booklet 2, b2h): 12 added (DSA q48-q53, AI q54-q60). q48's table and q53's program typed;
+  q48 keeps both accepted options (1 and 3). Our key: q51 (T(2n)=T(n)+2; key T(3n/2)+2).
+  Not added: q57 (SMA* below RBFS in memory is doubtful).
