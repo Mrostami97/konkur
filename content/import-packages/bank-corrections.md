@@ -438,3 +438,14 @@ The bank had this section set aside (architecture, operating systems, logic). Ch
   «۲۵۰ ثانیه» is ۲۵۰ nanoseconds in the booklet). Not added: q103 (option 2 true as worded too).
 - CS 1392 (370C): 12 added; q99/q101/q107/q109 retyped, q100-q102 numbers and formulas, q96/q105 option 4.
   Not added: q103 (doubtful key), q104 (vague), q110 (key calls FP addition non-commutative; no false option).
+
+## CE 1385-1388 specialized sections (2026-11-13)
+
+The bank had these older combined sections set aside («دروس تخصصی مشترک/معماری/نرم‌افزار/هوش مصنوعی»). Only the
+1406-package courses are taken (DSA, automata, logic, architecture, OS, AI); circuits, VLSI, data communication,
+compilers, programming languages and databases stay out.
+- CE 1385 shared section (booklet 2): 19 added. Drawings cut from the page for q60 (DFA) and q67 (D flip-flop);
+  q61/q74/q75/q77/q78 retyped; q55/q79 tables typed as tables; q79 options 3 and 4 were swapped.
+  Our key: q77 (150 frames still leave a safe order; the key says 50).
+  Not added: q50/q64/q65 (deleted in the final key), q56 (two nonregular options), q62/q66/q72/q76 (drawing or
+  subscripts unreadable), q69 (gate model unstated), q70 (no option fits), q71 (opcode layout unstated).
