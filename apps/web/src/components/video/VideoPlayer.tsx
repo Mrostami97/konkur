@@ -456,7 +456,7 @@ export function VideoPlayer({ src, title, className }: { src: string; title?: st
       {/* The logo the sting ends in, kept in the corner while the video plays. */}
       <div className="vp-bug" data-arrive={introPlayed || undefined} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-128.webp" alt="" draggable={false} />
+        <img src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" draggable={false} />
       </div>
 
       <div className="vp-surface" onPointerUp={onSurfacePointer} />
@@ -497,7 +497,7 @@ export function VideoPlayer({ src, title, className }: { src: string; title?: st
       {stage === "ended" && (
         <div className="vp-end">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-128.webp" alt="" width={64} height={64} />
+          <img src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={64} height={64} />
           <button type="button" className="vp-end-replay" onClick={toggle}>
             <Icon name="replay" />
             دوباره ببین

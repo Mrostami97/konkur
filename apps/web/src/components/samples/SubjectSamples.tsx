@@ -106,26 +106,26 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
             <header className="sq-head">
               <span className="sq-index">{toPersianDigits(index + 1)}</span>
               <span className="sq-source">{source(question)}</span>
-              <Link href={`/questions/${question.id}`} className="sq-link">صفحهٔ تست</Link>
+              <Link href={`/questions/${question.id}`} className="sq-link" aria-label={`صفحهٔ کامل تست: ${source(question)}`}>صفحهٔ کامل تست</Link>
             </header>
             {question.passage && (
               <div className="sq-passage">
-                <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} />
+                <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${source(question)}`} />
               </div>
             )}
             <div className="sq-stem">
-              <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks)} assets={question.assets} />
+              <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks)} assets={question.assets} figureAlt={`شکل صورت تست ${source(question)}`} />
             </div>
             <SampleChoice
               accepted={accepted(question)}
               options={question.options.map((option) => ({
                 number: option.number,
-                content: <InlineBlocks blocks={option.blocks} assets={question.assets} />,
+                content: <InlineBlocks blocks={option.blocks} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${source(question)}`} />,
               }))}
               solution={
                 <div className="sq-solution-body">
                   <p className="sq-answer">پاسخ: گزینهٔ {accepted(question).map((n) => toPersianDigits(n)).join(" یا ")}</p>
-                  <ContentBlocks blocks={question.solutionBlocks} assets={question.assets} />
+                  <ContentBlocks blocks={question.solutionBlocks} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${source(question)}`} />
                 </div>
               }
             />

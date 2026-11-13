@@ -35,6 +35,35 @@ export function extractFaqPairs(blocks: readonly Block[]): FaqPair[] {
   return pairs;
 }
 
+/** «پرسش‌های پرتکرار»، «پرسش‌های رایج»، «سؤال‌هایی که احتمالاً داری» -- not «سؤال ۶۸». */
+const FAQ_TITLE = /^(پرسش|سؤال|سوال)‌?(ها|های|هایی)(\s|$)/;
+
+/**
+ * Folds the question headings (level 3, ending in «؟») that follow a
+ * «پرسش‌های پرتکرار» heading into that section, so the page shows one
+ * question-and-answer block -- the same questions its FAQPage data lists --
+ * instead of a separate numbered section per question. A FAQ heading with no
+ * question under it stays an ordinary section.
+ */
+export function groupFaqSections<S extends { level: number; title: string }>(sections: readonly S[]): (S & { faq?: S[] })[] {
+  const result: (S & { faq?: S[] })[] = [];
+  let open: (S & { faq: S[] }) | null = null;
+  for (const section of sections) {
+    if (open && section.level === 3 && QUESTION_END.test(section.title.trim())) {
+      open.faq.push(section);
+      continue;
+    }
+    open = null;
+    if (section.level <= 2 && FAQ_TITLE.test(section.title.trim())) {
+      open = { ...section, faq: [] };
+      result.push(open);
+    } else {
+      result.push(section);
+    }
+  }
+  return result.map((section) => (section.faq && section.faq.length === 0 ? { ...section, faq: undefined } : section));
+}
+
 /** FAQPage schema, or null when the page has fewer than two answered questions. */
 export function faqPageSchema(blocks: readonly Block[], pageUrl: string): Record<string, unknown> | null {
   return faqSchemaFromPairs(extractFaqPairs(blocks), pageUrl);

@@ -14,9 +14,11 @@ interface FooterSubject {
  * mark: the markup must not be altered, so it goes in as raw HTML rather
  * than as JSX (which would rewrite referrerpolicy, style and the code
  * attribute), and the logo must come from trustseal.enamad.ir, never a copy.
+ * The one change is its alt text, empty as issued: without it the link has
+ * no name for search engines or screen readers (found 2026-11-14).
  */
 const ENAMAD_SEAL =
-  "<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8034011&Code=D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8034011&Code=D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq' alt='' style='cursor:pointer' code='D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq'></a>";
+  "<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8034011&Code=D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8034011&Code=D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq' alt='نماد اعتماد الکترونیکی کنکور کامپیوتر' style='cursor:pointer' code='D6ko9wgWRFm7gNOcrh1yVzcWr2aTpeAq'></a>";
 
 const TRUST_LINKS = [
   { href: "/about", label: "دربارهٔ محمد رستمی" },
@@ -53,8 +55,8 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
 
       <div className="ft-grid">
         <div className="ft-brand">
-          <Link href="/" className="ft-logo" aria-label="کنکور کامپیوتر">
-            <Image src="/brand/logo-128.webp" alt="" width={56} height={56} unoptimized />
+          <Link href="/" className="ft-logo" aria-label="کنکور کامپیوتر، صفحهٔ اصلی">
+            <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={56} height={56} unoptimized />
             <span>
               <strong>کنکور کامپیوتر</strong>
               <small dir="ltr">kunkurcomputer.ir</small>

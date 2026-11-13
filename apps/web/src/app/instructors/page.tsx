@@ -38,7 +38,7 @@ export default async function InstructorsPage() {
   const instructors = await loadInstructors();
 
   return (
-    <>
+    <main>
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">مدرسان</p>
@@ -84,6 +84,6 @@ export default async function InstructorsPage() {
           </div>
         )}
       </section>
-    </>
+    </main>
   );
 }

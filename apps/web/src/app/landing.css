@@ -97,7 +97,7 @@
 .lp-note { margin-top: 2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius-lg); background: var(--h-soft); border: 1px solid var(--h-line); }
 .lp-note strong { font-size: 0.9rem; }
 .lp-note p { margin: 0.35rem 0 0; color: var(--h-muted); font-size: 0.85rem; line-height: 1.9; }
-.lp-note a { color: var(--accent); }
+.lp-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
 
 .lp-empty { padding: 3rem 1.5rem; border-radius: var(--radius-lg); background: var(--surface); border: 1px dashed var(--line-strong); text-align: center; }
 .lp-empty h2 { margin: 0; font-size: 1.25rem; }

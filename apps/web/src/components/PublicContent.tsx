@@ -9,8 +9,8 @@ import { ReadingProgress } from "./reading/ReadingProgress";
 import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { findSubject } from "../content/editorial";
-import { faqPageSchema } from "../lib/faq-schema";
-import { absoluteUrl, articleModifiedTime, personReference } from "../lib/seo";
+import { faqPageSchema, groupFaqSections } from "../lib/faq-schema";
+import { absoluteUrl, articleModifiedTime, personReference, SHARE_IMAGE } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { isLessonNote, LESSON_NOTES_LABEL, LESSON_NOTES_PATH } from "../lib/lesson-notes";
 
@@ -255,6 +255,20 @@ export function splitPublicContentBlocks(blocks: PublicContentBlock[]) {
 }
 
 /**
+ * The images an Article's structured data names: its first figure (served at
+ * /api/media/<checksum> on the site's own origin) and the site's share picture,
+ * so every article has the 1200px-wide image Google's guidelines ask for.
+ */
+export function articleImages(article: Pick<PublicArticleRecord, "contentBlocks" | "assets">): string[] {
+  const blocks = Array.isArray(article.contentBlocks) ? article.contentBlocks : [];
+  const figure = blocks.find((block) => (block.type === "image" || block.type === "chart") && typeof block.media_key === "string");
+  const asset = figure ? (article.assets ?? []).find((item) => item.media_key === figure.media_key) : undefined;
+  const own = asset ? [absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`)] : [];
+  return [...own, absoluteUrl(SHARE_IMAGE.url)];
+}
+
+
+/**
  * The number an article section's heading shows, handed to CSS as a custom
  * property. A CSS counter cannot do it: each section is content-visibility:
  * auto, and that containment restarts counters inside every section.
@@ -321,7 +335,12 @@ export function PublicArticleView({
   const lessonNote = isLessonNote(article);
   const collectionName = article.contentType === "GUIDE" ? "راهنماها" : lessonNote ? LESSON_NOTES_LABEL : "مقاله‌ها";
   const collectionPath = article.contentType === "GUIDE" ? "/guides" : lessonNote ? LESSON_NOTES_PATH : "/articles";
-  const { intro, sections } = splitPublicContentBlocks(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
+  const split = splitPublicContentBlocks(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
+  const intro = split.intro;
+  const sections = groupFaqSections(split.sections);
+  // The first question block takes the #faq anchor the FAQPage data points at.
+  const faqSectionId = sections.find((section) => section.faq?.length)?.id;
+  const anchorOf = (section: { id: string }) => (section.id === faqSectionId ? "faq" : section.id);
   // Main (level 2) sections are numbered in the markup; see sectionNumberStyle.
   const mainSectionNumbers = new Map(sections.filter((section) => section.level <= 2).map((section, index) => [section.id, index + 1]));
   const publishedAt = formatPublicDate(article.publishedAt);
@@ -339,6 +358,9 @@ export function PublicArticleView({
     articleSection: collectionName,
     mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
     publisher: { "@id": absoluteUrl("/#organization") },
+    // Google's Article guidelines ask for an image; the article's own first
+    // figure when it has one, else the site's share picture.
+    image: articleImages(article),
   };
   const webPageSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -347,6 +369,8 @@ export function PublicArticleView({
     url: absoluteUrl(path),
     name: article.title,
     mainEntity: { "@id": `${absoluteUrl(path)}#article` },
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
     inLanguage: "fa-IR",
   };
   if (article.publishedAt) articleSchema.datePublished = article.publishedAt;
@@ -366,6 +390,7 @@ export function PublicArticleView({
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(path)}#breadcrumb`,
     itemListElement: breadcrumbItems.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -420,7 +445,17 @@ export function PublicArticleView({
           {article.contentBlocks.length > 0 ? (
             <div className="editorial-body">
               {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} />}
-              {sections.map((section) => (
+              {sections.map((section) => section.faq && section.faq.length > 0 ? (
+                // id="faq" matches the FAQPage data's @id (#faq); each answer has its own anchor.
+                <section id={anchorOf(section)} key={section.id} className="editorial-faq" style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
+                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} />
+                  {section.faq.map((item, index) => (
+                    <div key={item.id} id={`${anchorOf(section)}-${index + 1}`}>
+                      <ContentBlocks blocks={item.blocks} assets={article.assets ?? []} />
+                    </div>
+                  ))}
+                </section>
+              ) : (
                 <section id={section.id} key={section.id} style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
                   <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} />
                 </section>
@@ -462,7 +497,7 @@ export function PublicArticleView({
             <div className="rd-toc">
               <strong>در این صفحه</strong>
               <nav aria-label="فهرست مطالب">
-                {sections.filter((section) => section.level <= 2).map((section) => <a key={section.id} href={`#${section.id}`}><RichText text={section.title} /></a>)}
+                {sections.filter((section) => section.level <= 2).map((section) => <a key={section.id} href={`#${anchorOf(section)}`}><RichText text={section.title} /></a>)}
               </nav>
             </div>
           )}

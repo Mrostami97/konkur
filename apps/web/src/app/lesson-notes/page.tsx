@@ -101,7 +101,7 @@ export default async function LessonNotesPage() {
             درس را انتخاب کن و از اولین مبحث شروع کن.
           </p>
           {shelves.length > 0 && (
-            <nav className="ln-jump" aria-label="درس‌ها">
+            <nav className="ln-jump" aria-label="پرش به درس‌نامه‌های هر درس">
               {shelves.map((shelf) => (
                 <a href={`#${shelf.slug}`} key={shelf.slug} data-tone={SUBJECT_TONE[shelf.slug] ?? "teal"}>
                   <SubjectGlyph slug={shelf.slug} />
