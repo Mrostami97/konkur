@@ -10,7 +10,7 @@ import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { findSubject } from "../content/editorial";
 import { faqPageSchema, groupFaqSections } from "../lib/faq-schema";
-import { absoluteUrl, articleModifiedTime, personReference, SHARE_IMAGE } from "../lib/seo";
+import { absoluteUrl, articleModifiedTime, personReference } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { isLessonNote, LESSON_NOTES_LABEL, LESSON_NOTES_PATH } from "../lib/lesson-notes";
 
@@ -255,16 +255,16 @@ export function splitPublicContentBlocks(blocks: PublicContentBlock[]) {
 }
 
 /**
- * The images an Article's structured data names: its first figure (served at
- * /api/media/<checksum> on the site's own origin) and the site's share picture,
- * so every article has the 1200px-wide image Google's guidelines ask for.
+ * The image an Article's structured data names: its own first figure (served at
+ * /api/media/<checksum> on the site's own origin), or none. The site's logo or
+ * share picture is never offered as an article's representative image
+ * (test/phase18-routing.mjs): Google wants the image to be the article's own.
  */
 export function articleImages(article: Pick<PublicArticleRecord, "contentBlocks" | "assets">): string[] {
   const blocks = Array.isArray(article.contentBlocks) ? article.contentBlocks : [];
   const figure = blocks.find((block) => (block.type === "image" || block.type === "chart") && typeof block.media_key === "string");
   const asset = figure ? (article.assets ?? []).find((item) => item.media_key === figure.media_key) : undefined;
-  const own = asset ? [absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`)] : [];
-  return [...own, absoluteUrl(SHARE_IMAGE.url)];
+  return asset ? [absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`)] : [];
 }
 
 
@@ -358,10 +358,10 @@ export function PublicArticleView({
     articleSection: collectionName,
     mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
     publisher: { "@id": absoluteUrl("/#organization") },
-    // Google's Article guidelines ask for an image; the article's own first
-    // figure when it has one, else the site's share picture.
-    image: articleImages(article),
   };
+  // Google's Article guidelines recommend an image: the article's own first figure, when it has one.
+  const ownImages = articleImages(article);
+  if (ownImages.length > 0) articleSchema.image = ownImages;
   const webPageSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebPage",
