@@ -475,3 +475,7 @@ compilers, programming languages and databases stay out.
 - CE 1388 AI section (booklet 2, b2h): 12 added (DSA q48-q53, AI q55-q60). Our keys: q52 (O(e+n); key O(n²)) and q53
   (statement 3 is the false one; key 1). Not added: q54 (A* trace gives option 1; key 4).
 - CE 1388 shared section: the bank has no key for it (only q60); not started.
+- CE 1388 shared section (booklet 2): the bank has no key for it (only q60). 18 added with our own worked answers
+  (ourKey, shown as «پاسخ کنکور کامپیوتر»); q60 keeps its official key, which our solution matches. Every stem and
+  option set typed from the booklet. Not added: q56 (deleted), q58/q59 (no option or ambiguous), q66-q69/q72/q74-q76/q80
+  (drawings, unstated assumptions or not worked through yet).
