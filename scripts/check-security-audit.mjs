@@ -7,7 +7,7 @@ import { decoderRemediation, isReviewedDecoderFinding, verifyDecoderRemediation 
 
 const severityLevels = ["info", "low", "moderate", "high", "critical"];
 const advisoryPattern = /^GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}$/;
-const guards = new Set(["unused-file-type", "unused-sse", "unused-minio-decoder", "unused-stream-json-filters", "unused-deepmerge", "tooling-only-glob"]);
+const guards = new Set(["unused-minio-decoder", "unused-stream-json-filters", "unused-deepmerge", "tooling-only-glob"]);
 // High advisories are never excepted. Each is closed by a local backport whose
 // patch, lock identity, installed code and exploit regression are verified here.
 const localRemediations = [
@@ -18,7 +18,6 @@ const storageFile = "apps/api/src/modules/ingestion/object-storage.service.ts";
 // listObjects (full backup) was reviewed against 8.0.7: it builds its query with its own uriEscape and
 // parses XML with fast-xml-parser, so neither query-string decoding nor stream-json is reached.
 const storageMethods = new Set(["bucketExists", "makeBucket", "putObject", "fPutObject", "getPartialObject", "statObject", "removeObject", "getObject", "listObjects"]);
-const reviewedNestPackages = new Set(["@nestjs/common@10.4.22", "@nestjs/core@10.4.22", "@nestjs/platform-express@10.4.22", "@nestjs/schedule@4.1.2", "@nestjs/throttler@6.5.0", "@nestjs/testing@10.4.22"]);
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 function object(value) {
@@ -56,24 +55,20 @@ function reviewExceptions(policy, now) {
   }
   return entries;
 }
-const reviewedDeepmergeParents = new Set(["jest-config@29.7.0", "fork-ts-checker-webpack-plugin@9.0.2"]);
+const reviewedDeepmergeParents = new Set(["jest-config@29.7.0"]);
 // The lint toolchain that carries minimatch 9: typescript-eslint 7.18.0 and the packages that load its parser.
 const reviewedLintPackages = /^(?:@typescript-eslint\/(?:eslint-plugin|parser|type-utils|utils|typescript-estree)@7\.18\.0|eslint-config-next@15\.5\.28|eslint-import-resolver-typescript@3\.10\.1|eslint-plugin-import@2\.32\.0|eslint-module-utils@2\.14\.0)$/;
 function reviewedDependencyPath(moduleName, value) {
   const parts = value.replaceAll("\\", "/").split(" > ");
   const root = parts.shift();
-  // deepmerge only arrives through build and test tooling, in the API and the contracts package.
+  // deepmerge only arrives through the test runner, in the API and the contracts package.
   if (moduleName === "deepmerge") return (root === "apps/api" || root === "contracts") && parts.pop() === "deepmerge@4.3.1" && reviewedDeepmergeParents.has(parts.at(-1));
-  // glob 10 and minimatch 9 arrive only through the Nest CLI (build) and the lint toolchain; neither is in the production image.
-  if (moduleName === "glob") return root === "apps/api" && parts.join(" > ") === "@nestjs/cli@10.4.9 > glob@10.5.0";
+  // minimatch 9 arrives only through the lint toolchain, which is not in the production image.
   if (moduleName === "minimatch") {
     if (parts.pop() !== "minimatch@9.0.9") return false;
-    if (parts.at(-1) === "glob@10.5.0") return root === "apps/api" && parts.join(" > ") === "@nestjs/cli@10.4.9 > glob@10.5.0";
     return ["apps/api", "apps/web", "contracts"].includes(root) && parts.at(-1) === "@typescript-eslint/typescript-estree@7.18.0" && parts.every((part) => reviewedLintPackages.test(part));
   }
   if (root !== "apps/api") return false;
-  if (moduleName === "file-type") return parts.pop() === "file-type@20.4.1" && parts.length > 0 && parts.every((part) => reviewedNestPackages.has(part));
-  if (moduleName === "@nestjs/core") return parts.pop() === "@nestjs/core@10.4.22" && parts.every((part) => reviewedNestPackages.has(part));
   if (moduleName === "decode-uri-component") return parts.join(" > ") === "minio@8.0.7 > query-string@7.1.3 > decode-uri-component@0.2.2";
   if (moduleName === "stream-json") return parts.join(" > ") === "minio@8.0.7 > stream-json@1.9.1";
   return false;
@@ -101,8 +96,6 @@ export function guardFailures(guard, state) {
   const imports = (packages) => new RegExp(`["'](?:${packages.join("|")})(?:/[^"']*)?["']`);
   for (const source of state.sources) {
     const text = source.text;
-    if (guard === "unused-file-type" && (/\b(?:FileTypeValidator|fileTypeFromBuffer|fileTypeFromStream|fileTypeStream)\b/.test(text) || imports(["file-type"]).test(text))) failures.push(`${source.path}: file-type parser or validator use requires a patched-library review`);
-    if (guard === "unused-sse" && /\b(?:Sse|SseStream|EventSource)\b|text\/event-stream/.test(text)) failures.push(`${source.path}: SSE use invalidates the Nest exception`);
     if (guard === "unused-minio-decoder" && imports(["query-string", "decode-uri-component"]).test(text)) failures.push(`${source.path}: direct decoder/query-string use invalidates the exception`);
     if (guard === "unused-deepmerge" && imports(["deepmerge"]).test(text)) failures.push(`${source.path}: deepmerge use in application code requires a patched-library review`);
     if (guard === "tooling-only-glob" && imports(["glob", "minimatch", "fast-glob", "globby"]).test(text)) failures.push(`${source.path}: glob or minimatch use in application code requires a patched-library review`);

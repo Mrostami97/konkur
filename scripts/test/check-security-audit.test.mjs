@@ -15,12 +15,9 @@ function audit(records = []) {
   return { advisories: Object.fromEntries(records.map((record, index) => [index + 1, record])), metadata: { totalDependencies: 100, vulnerabilities: counts } };
 }
 const paths = {
-  "file-type": "apps/api > @nestjs/common@10.4.22 > file-type@20.4.1",
-  "@nestjs/core": "apps/api > @nestjs/core@10.4.22",
   "decode-uri-component": "apps/api > minio@8.0.7 > query-string@7.1.3 > decode-uri-component@0.2.2",
   "stream-json": "apps/api > minio@8.0.7 > stream-json@1.9.1",
   deepmerge: "contracts > jest@29.7.0 > jest-cli@29.7.0 > jest-config@29.7.0 > deepmerge@4.3.1",
-  glob: "apps/api > @nestjs/cli@10.4.9 > glob@10.5.0",
   minimatch: "apps/web > eslint-config-next@15.5.28 > @typescript-eslint/parser@7.18.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9",
 };
 function record(exception = policy.exceptions[0], changes = {}) {
@@ -30,13 +27,13 @@ function check(feed, changes = {}, nextPolicy = policy) {
   return checkAudit(feed, nextPolicy, { now, auditStatus: Object.keys(feed.advisories).length ? 1 : 0, featureState: cleanState, ...changes });
 }
 
-test("accepts a clean full audit and the ten exact reviewed unused-feature exceptions", () => {
+test("accepts a clean full audit and the six exact reviewed unused-feature exceptions", () => {
   assert.equal(check(audit()).passed, true);
   const result = check(audit(policy.exceptions.map((exception) => record(exception))));
   assert.equal(result.passed, true);
-  assert.equal(result.accepted.length, 10);
+  assert.equal(result.accepted.length, 6);
 });
-test("deepmerge is accepted only through build and test tooling and only while application code does not import it", () => {
+test("deepmerge is accepted only through the test runner and only while application code does not import it", () => {
   const exception = policy.exceptions.find((item) => item.moduleName === "deepmerge");
   assert.equal(check(audit([record(exception)])).passed, true);
   const runtime = record(exception, { findings: [{ version: "4.3.1", paths: ["apps/api > some-runtime@1.0.0 > deepmerge@4.3.1"] }] });
@@ -54,12 +51,12 @@ test("unknown advisories fail at every severity, including low and info", () => 
 test("an exception cannot mask changed severity, package, version or a new dependency consumer", () => {
   for (const changes of [
     { severity: "high" }, { module_name: "other-module" },
-    { findings: [{ version: "20.4.2", paths: [paths["file-type"]] }] },
-    { findings: [{ version: "20.4.1", paths: ["apps/api > new-parser@1.0.0 > file-type@20.4.1"] }] },
+    { findings: [{ version: "0.2.3", paths: [paths["decode-uri-component"]] }] },
+    { findings: [{ version: "0.2.2", paths: ["apps/api > new-router@1.0.0 > query-string@7.1.3 > decode-uri-component@0.2.2"] }] },
   ]) assert.equal(check(audit([record(undefined, changes)])).passed, false);
 });
 test("Windows dependency path separators normalize without broadening allowed consumers", () => {
-  const known = record(undefined, { findings: [{ version: "20.4.1", paths: [paths["file-type"].replace("apps/api", "apps\\api")] }] });
+  const known = record(undefined, { findings: [{ version: "0.2.2", paths: [paths["decode-uri-component"].replace("apps/api", "apps\\api")] }] });
   assert.equal(check(audit([known])).passed, true);
 });
 test("exceptions expire at the start of the stated day and cannot be permanent", () => {
@@ -93,12 +90,10 @@ test("invalid, duplicated or unsupported policy entries cannot become broad exce
     (next) => { next.reviewedOn = "2026-11-11"; },
   ]) { const next = structuredClone(policy); mutate(next); assert.throws(() => check(audit([record()]), {}, next)); }
 });
-test("new file sniffing, SSE, decoder and stream operations invalidate their exceptions", () => {
+test("new decoder, stream, merge and glob operations invalidate their exceptions", () => {
   const cases = [
-    ["unused-file-type", 'import { FileTypeValidator } from "@nestjs/common";'],
-    ["unused-file-type", 'const parser = await import("file-type");'],
-    ["unused-sse", "@Sse('events') events() {}"],
-    ["unused-sse", 'res.setHeader("Content-Type", "text/event-stream");'],
+    ["unused-deepmerge", 'import merge from "deepmerge";'],
+    ["tooling-only-glob", 'import { minimatch } from "minimatch";'],
     ["unused-minio-decoder", 'import query from "query-string";'],
     ["unused-stream-json-filters", 'import Pick from "stream-json/filters/Pick.js";'],
     ["unused-stream-json-filters", "client.listenBucketNotification('bucket');"],
@@ -129,7 +124,7 @@ test("UTF-8 BOM is supported without tolerating trailing output", () => {
 
 const locallyPatchedBraces = {
   github_advisory_id: "GHSA-vfj7-8cjw-p6xm", module_name: "braces", severity: "high",
-  findings: [{ version: "3.0.3", paths: ["apps/api > @nestjs/cli@10.4.9 > chokidar@3.6.0 > braces@3.0.3", "contracts > jest@29.7.0 > micromatch@4.0.8 > braces@3.0.3"] }],
+  findings: [{ version: "3.0.3", paths: ["apps/api > jest@29.7.0 > micromatch@4.0.8 > braces@3.0.3", "contracts > jest@29.7.0 > micromatch@4.0.8 > braces@3.0.3"] }],
 };
 test("a high advisory remains visible and requires verified local remediation", async () => {
   assert.equal(check(audit([locallyPatchedBraces])).passed, false);
@@ -145,27 +140,28 @@ test("a high advisory remains visible and requires verified local remediation", 
     { github_advisory_id: "GHSA-aaaa-bbbb-cccc" }, { severity: "critical" }, { module_name: "other" },
     { findings: [{ version: "3.0.4", paths: locallyPatchedBraces.findings[0].paths }] },
     { findings: [{ version: "3.0.3", paths: ["apps/api > new-parser@1.0.0 > braces@3.0.3"] }] },
+    // chokidar 3.6.0 left with the Nest 10 CLI; a consumer that returns needs a new review.
+    { findings: [{ version: "3.0.3", paths: ["apps/api > @nestjs/cli@10.4.9 > chokidar@3.6.0 > braces@3.0.3"] }] },
   ]) assert.equal(check(audit([{ ...locallyPatchedBraces, ...changes }]), { featureState: state }).passed, false);
   assert.equal(check(audit([locallyPatchedBraces]), { featureState: { ...state, bracesRemediation: { verified: false, failures: ["missing patch"] } } }).passed, false);
   assert.equal(check(audit([locallyPatchedBraces]), { featureState: state, now: new Date("2026-12-10T00:00:00Z") }).passed, false);
 });
 
-test("glob and minimatch are accepted only through the build and lint toolchain, and only while application code imports neither", () => {
-  const glob = policy.exceptions.find((item) => item.moduleName === "glob");
+test("minimatch is accepted only through the lint toolchain, and only while application code does not import it", () => {
   const minimatch = policy.exceptions.find((item) => item.moduleName === "minimatch");
-  assert.equal(check(audit([record(glob), record(minimatch)])).passed, true);
-  const throughCli = record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > @nestjs/cli@10.4.9 > glob@10.5.0 > minimatch@9.0.9"] }] });
-  assert.equal(check(audit([throughCli])).passed, true);
+  assert.equal(check(audit([record(minimatch)])).passed, true);
+  const throughApi = record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > @typescript-eslint/eslint-plugin@7.18.0 > @typescript-eslint/utils@7.18.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9"] }] });
+  assert.equal(check(audit([throughApi])).passed, true);
   for (const changed of [
-    record(glob, { findings: [{ version: "10.5.0", paths: ["apps/api > some-runtime@1.0.0 > glob@10.5.0"] }] }),
-    record(glob, { findings: [{ version: "10.5.0", paths: ["apps/web > @nestjs/cli@10.4.9 > glob@10.5.0"] }] }),
+    // The Nest 10 CLI path is gone with Nest 11; it must not be accepted if it ever returns.
+    record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > @nestjs/cli@10.4.9 > glob@10.5.0 > minimatch@9.0.9"] }] }),
     record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > some-runtime@1.0.0 > minimatch@9.0.9"] }] }),
     record(minimatch, { findings: [{ version: "9.0.9", paths: ["apps/api > some-runtime@1.0.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9"] }] }),
     record(minimatch, { findings: [{ version: "9.0.10", paths: [paths.minimatch] }] }),
   ]) assert.equal(check(audit([changed])).passed, false);
   for (const text of ['import { glob } from "glob";', 'const { minimatch } = require("minimatch");']) {
     const imported = { ...cleanState, sources: [...cleanState.sources, { path: "apps/api/src/x.ts", text }] };
-    assert.equal(check(audit([record(glob)]), { featureState: imported }).passed, false, text);
+    assert.equal(check(audit([record(minimatch)]), { featureState: imported }).passed, false, text);
   }
 });
 

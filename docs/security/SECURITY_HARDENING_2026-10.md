@@ -94,3 +94,45 @@ to 2026-12-10, the 31-day maximum the policy allows.
 
 Still owed: the Nest 11 / Express 5 migration and a MinIO SDK that drops
 query-string 7 and stream-json 1, which would retire most of these entries.
+
+## Nest 11 / Express 5 migration (2026-11-11)
+
+The API moved from Nest 10.4.22 to Nest 11.2.9 (Express 5, path-to-regexp 8,
+@nestjs/schedule 6, @nestjs/throttler 6.7). The Nest CLI is gone: `build` is
+`tsc -p tsconfig.build.json` after emptying `dist`, which is what `nest build`
+did for this app (no assets, no path aliases, no webpack), and `start:dev`
+runs the source through ts-node in watch mode.
+
+What the upgrade retired from the dependency gate:
+
+- file-type 20.4.1 (GHSA-5v7r-6r5c-r473, GHSA-j47w-4g3g-c36v): Nest 11.2.9
+  ships file-type 21.3.4, past both fixes.
+- @nestjs/core SSE serialization (GHSA-36xv-jgw5-4q75): fixed in 11.1.18.
+- glob 10.5.0 (GHSA-3g3m-2fjr-6pw4): it came only with the Nest CLI.
+- chokidar 3.6.0, the second braces consumer, also came with the CLI; the
+  braces verifier now requires micromatch 4.0.8 as the single consumer. The
+  braces advisory itself was withdrawn by GitHub on 2026-10-23; the backport
+  stays.
+
+Code changes Express 5 required: the global no-store middleware is registered
+for `{*splat}` instead of `*`. Nothing else in the API uses a wildcard or an
+optional route segment, mutates `req.query`, reads `req.body` outside a DTO,
+or calls a removed response method; `res.redirect` already passes the status
+first. Query strings are parsed with Express 5's default "simple" parser:
+the web client never sends bracketed or nested keys, and repeated keys still
+become arrays.
+
+What remains, all outside the production request path or patched:
+
+- decode-uri-component 0.2.2 under MinIO's query-string 7: the HIGH is closed
+  by the verified backport; the older MODERATE stays excepted.
+- stream-json 1.9.1 (three MODERATE advisories): MinIO loads it only for
+  listenBucketNotification, which the application never calls. stream-json 3
+  is ESM-only and MinIO requires `jsonl/Parser.js` at module load, so an
+  override would risk the SDK failing to start for no reachable gain.
+- deepmerge (Jest) and minimatch 9 (typescript-eslint 7): test and lint
+  tooling only.
+
+MinIO 8.0.7 is the newest SDK on npm, so there is nothing to upgrade to; the
+remaining MinIO entries go away only with a new SDK release or a different
+S3 client.
