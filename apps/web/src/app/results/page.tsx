@@ -151,7 +151,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
               <nav className="lp-filters" aria-label="فیلتر سال">
                 <span>سال کنکور:</span>
                 <Link href={filterHref(undefined, subject)} className="lp-filter" aria-current={!year ? "page" : undefined}>
-                  همه
+                  همهٔ سال‌ها
                 </Link>
                 {summary!.years.map((item) => (
                   <Link
@@ -170,7 +170,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
               <nav className="lp-filters" aria-label="فیلتر درس">
                 <span>درس:</span>
                 <Link href={filterHref(year, undefined)} className="lp-filter" aria-current={!subject ? "page" : undefined}>
-                  همه
+                  همهٔ درس‌ها
                 </Link>
                 {subjectFilters.map((item) => (
                   <Link

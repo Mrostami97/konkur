@@ -196,7 +196,7 @@ function AnswerKey({ block }: { block: Block }) {
   );
 }
 
-function renderBlock(block: Block, index: number, assets: Asset[]) {
+function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: string) {
   switch (block.type) {
     case "heading": {
       const level = typeof block.level === "number" ? block.level : 2;
@@ -229,7 +229,7 @@ function renderBlock(block: Block, index: number, assets: Asset[]) {
       return (
         <figure key={index} className="cb-figure">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={url} alt={String(block.alt ?? block.caption ?? "")} loading="lazy" />
+          <img src={url} alt={figureText(block, figureAlt)} loading="lazy" />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       );
@@ -311,7 +311,9 @@ function renderBlock(block: Block, index: number, assets: Asset[]) {
         : [];
       if (items.length === 0) return null;
       return (
-        <nav key={index} aria-label="مسیرهای مرتبط">
+        // A group, not a <nav> landmark: an article can hold several of these, and
+        // several landmarks with one name are indistinguishable to a screen reader.
+        <div key={index} role="group" aria-label="مطالب مرتبط">
           <ul>
             {items.map((item) => (
               <li key={`${item.href}-${item.label}`}>
@@ -319,7 +321,7 @@ function renderBlock(block: Block, index: number, assets: Asset[]) {
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
       );
     }
     default:
@@ -327,8 +329,21 @@ function renderBlock(block: Block, index: number, assets: Asset[]) {
   }
 }
 
-export function ContentBlocks({ blocks, assets = [] }: { blocks: Block[]; assets?: Asset[] }) {
-  return <div className="cb">{blocks.map((block, index) => renderBlock(block, index, assets))}</div>;
+/**
+ * A figure's alt text: its own alt, else its caption, else what the caller says
+ * the figure belongs to («شکل صورت تست …»). A question's figures carry no alt of
+ * their own, and an image without a description is lost to search and to a
+ * screen reader alike.
+ */
+function figureText(block: Block, figureAlt?: string) {
+  for (const value of [block.alt, block.caption, figureAlt]) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+export function ContentBlocks({ blocks, assets = [], figureAlt }: { blocks: Block[]; assets?: Asset[]; figureAlt?: string }) {
+  return <div className="cb">{blocks.map((block, index) => renderBlock(block, index, assets, figureAlt))}</div>;
 }
 
 /**
@@ -336,8 +351,8 @@ export function ContentBlocks({ blocks, assets = [] }: { blocks: Block[]; assets
  * wrapper elements, so it can sit inside a button. Anything that is not
  * text or a formula falls back to the full block renderer.
  */
-export function InlineBlocks({ blocks, assets = [] }: { blocks: Block[]; assets?: Asset[] }) {
-  if (blocks.some((block) => block.type !== "text" && block.type !== "latex")) return <ContentBlocks blocks={blocks} assets={assets} />;
+export function InlineBlocks({ blocks, assets = [], figureAlt }: { blocks: Block[]; assets?: Asset[]; figureAlt?: string }) {
+  if (blocks.some((block) => block.type !== "text" && block.type !== "latex")) return <ContentBlocks blocks={blocks} assets={assets} figureAlt={figureAlt} />;
   return (
     <>
       {blocks.map((block, index) =>

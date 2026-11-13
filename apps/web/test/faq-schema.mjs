@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const source = await readFile(new URL("../src/lib/faq-schema.ts", import.meta.url), "utf8");
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { extractFaqPairs, faqPageSchema } = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
+const { extractFaqPairs, faqPageSchema, groupFaqSections } = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
 
 const h2 = (text) => ({ type: "heading", level: 2, text });
 const h3 = (text) => ({ type: "heading", level: 3, text });
@@ -44,4 +44,27 @@ assert.equal(schema.mainEntity[0].acceptedAnswer.text, "بله. ریاضیات �
 assert.equal(faqPageSchema([h3("فقط یک سؤال؟"), p("یک جواب.")], "https://kunkurcomputer.ir/a"), null, "a single question is not an FAQ page");
 assert.equal(faqPageSchema([h2("یک سؤال؟"), p("H2 is not a FAQ question."), h2("دو؟"), p("x")], "https://kunkurcomputer.ir/a"), null, "only H3 headings count");
 
-console.log("FAQ schema tests passed: question headings, answers, bullets and the two-question minimum were verified.");
+// The article view shows the questions under a FAQ heading as one question-and-answer block.
+const section = (level, title) => ({ id: title, level, title });
+const grouped = groupFaqSections([
+  section(2, "سؤال ۶۸"),
+  section(3, "چرا گزینهٔ ۲؟"),
+  section(2, "پرسش‌های پرتکرار"),
+  section(3, "کنکور ۱۴۰۵ سخت‌تر بود؟"),
+  section(3, "چند کارنامه داریم؟"),
+  section(2, "قدم بعدی"),
+  section(2, "سؤال‌هایی که احتمالاً داری"),
+  section(2, "پرسش‌های رایج"),
+  section(3, "تیتری که سؤال نیست"),
+]);
+assert.deepEqual(grouped.map((item) => [item.title, item.faq?.map((q) => q.title)]), [
+  ["سؤال ۶۸", undefined],
+  ["چرا گزینهٔ ۲؟", undefined],
+  ["پرسش‌های پرتکرار", ["کنکور ۱۴۰۵ سخت‌تر بود؟", "چند کارنامه داریم؟"]],
+  ["قدم بعدی", undefined],
+  ["سؤال‌هایی که احتمالاً داری", undefined],
+  ["پرسش‌های رایج", undefined],
+  ["تیتری که سؤال نیست", undefined],
+], "only question H3s right under a plural FAQ heading are grouped; a numbered «سؤال ۶۸» and an empty FAQ heading stay ordinary sections");
+
+console.log("FAQ schema tests passed: question headings, answers, bullets, the two-question minimum and FAQ grouping were verified.");

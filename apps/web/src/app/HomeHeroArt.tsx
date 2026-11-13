@@ -63,7 +63,7 @@ export function HomeHeroArt() {
           </Link>
         ))}
         <span className="hx-art-core" aria-hidden="true">
-          <Image src="/brand/logo-320.webp" alt="" width={320} height={320} priority unoptimized />
+          <Image src="/brand/logo-320.webp" alt="لوگوی کنکور کامپیوتر" width={320} height={320} priority unoptimized />
         </span>
       </nav>
     </div>

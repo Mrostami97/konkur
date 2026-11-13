@@ -40,6 +40,8 @@ export function SampleChoice({
                   setOpen(true);
                 }}
               >
+                {/* The option's name for a screen reader, even when the option is only a figure. */}
+                <span className="sr-only">گزینهٔ {"۱۲۳۴"[option.number - 1]}: </span>
                 <span className="sq-num" aria-hidden="true">{"۱۲۳۴"[option.number - 1]}</span>
                 <span className="sq-opt">{option.content}</span>
               </button>
@@ -50,7 +52,7 @@ export function SampleChoice({
       {answered && (
         <p className="sq-verdict" data-right={right || undefined} role="status">
           {right ? "درست است." : `جواب گزینهٔ ${accepted.map((n) => "۱۲۳۴"[n - 1]).join(" یا ")} است.`}
-          <button type="button" onClick={() => { setPicked(null); setOpen(false); }}>دوباره</button>
+          <button type="button" onClick={() => { setPicked(null); setOpen(false); }}>دوباره جواب بده</button>
         </p>
       )}
       <details className="sq-solution" open={open} onToggle={(event) => setOpen((event.target as HTMLDetailsElement).open)}>

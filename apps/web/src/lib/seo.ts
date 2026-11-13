@@ -5,6 +5,29 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kunkurcomp
 export const SITE_DESCRIPTION = "کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر؛ راهنما، منابع، برنامه‌ریزی، کارنامه‌ها و تحلیل آزمون‌ها.";
 export const PRIVATE_PAGE_METADATA: Metadata = { robots: { index: false, follow: false } };
 
+/**
+ * The picture a shared link and a search result's large preview show: 1200x630,
+ * the size Google Discover and Telegram/WhatsApp previews ask for. The square
+ * logo it replaced was cut into a strip in every "large image" card.
+ */
+export const SHARE_IMAGE = {
+  url: "/brand/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "کنکور کامپیوتر؛ کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر",
+} as const;
+
+/**
+ * Indexable pages let Google show a large image preview, a full-length snippet
+ * and video previews (Google's max-image-preview/max-snippet/max-video-preview);
+ * without them Discover and rich results fall back to a thumbnail.
+ */
+export const INDEXABLE_ROBOTS: NonNullable<Metadata["robots"]> = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+};
+
 export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -65,13 +88,13 @@ export function pageMetadata({
   modifiedTime?: string | null;
 }): Metadata {
   const url = absoluteUrl(path);
-  const image = absoluteUrl("/brand/konkurcom-logo.png");
+  const image = absoluteUrl(SHARE_IMAGE.url);
   const genuineModifiedTime = articleModifiedTime(publishedTime, modifiedTime);
   return {
     title: documentTitle(title),
     description,
     alternates: { canonical: url },
-    robots: noIndex ? { index: false, follow: true } : undefined,
+    robots: noIndex ? { index: false, follow: true } : INDEXABLE_ROBOTS,
     openGraph: {
       type,
       locale: "fa_IR",
@@ -79,7 +102,7 @@ export function pageMetadata({
       title,
       description,
       url,
-      images: [{ url: image, width: 600, height: 600, alt: SITE_NAME }],
+      images: [{ ...SHARE_IMAGE, url: image }],
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && genuineModifiedTime ? { modifiedTime: genuineModifiedTime } : {}),
     },

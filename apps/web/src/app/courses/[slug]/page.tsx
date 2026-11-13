@@ -179,7 +179,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                 <Link key={person.displayName} href={person.href} className="cr-teacher">
                   {person.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={person.avatarUrl} alt="" width={44} height={44} />
+                    <img src={person.avatarUrl} alt={`تصویر ${person.displayName}`} width={44} height={44} />
                   ) : (
                     <span className="cr-teacher-initial" aria-hidden="true">{person.displayName.slice(0, 1)}</span>
                   )}

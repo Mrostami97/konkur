@@ -366,14 +366,14 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
         <details className="qc-passage" open={passageOpen}>
           <summary>متن مشترک این سؤال</summary>
           <div onClick={onBodyClick}>
-            <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} />
+            <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${examLine(question)}`} />
           </div>
         </details>
       ) : null}
 
       <div className="qc-body" onClick={onBodyClick}>
         <div className="qc-stem" data-long={longStem || undefined}>
-          <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks ?? [])} assets={question.assets} />
+          <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks ?? [])} assets={question.assets} figureAlt={`شکل صورت تست ${examLine(question)}`} />
         </div>
         <div className="qc-options" data-layout={layout} data-shrink={fit.shrink || undefined} ref={optionsRef} role="radiogroup" aria-label="گزینه‌ها">
           {question.options?.map((option) => {
@@ -392,9 +392,10 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
                 onClick={() => setPicked(option.number)}
                 key={option.number}
               >
+                <span className="sr-only">گزینهٔ {toPersianDigits(option.number)}: </span>
                 <span className="qc-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                 <span className="qc-opt-body">
-                  <ContentBlocks blocks={optionBlocks(option.blocks)} assets={question.assets} />
+                  <ContentBlocks blocks={optionBlocks(option.blocks)} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${examLine(question)}`} />
                 </span>
               </button>
             );
@@ -506,7 +507,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
           {tab === "solution" && hasSolution && (
             <div className="qc-panel" role="tabpanel" onClick={onBodyClick}>
               {question.labels?.topic && <p className="qc-about">این تست دربارهٔ: {question.labels.topic}</p>}
-              <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} />
+              <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${examLine(question)}`} />
             </div>
           )}
           {tab === "note" && history && (

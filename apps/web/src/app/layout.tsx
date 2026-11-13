@@ -10,7 +10,7 @@ import { TelegramBridge } from "../components/TelegramBridge";
 import { ServiceWorkerRegistration } from "../components/ServiceWorkerRegistration";
 import { StructuredData } from "../components/StructuredData";
 import { subjects } from "../content/editorial";
-import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
+import { absoluteUrl, INDEXABLE_ROBOTS, OWNER_PERSON_ID, SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
 import "./globals.css";
 import "./design-system.css";
 
@@ -26,8 +26,9 @@ export const metadata: Metadata = {
   authors: [{ name: "کنکور کامپیوتر" }],
   creator: "کنکور کامپیوتر",
   publisher: "کنکور کامپیوتر",
-  openGraph: { type: "website", locale: "fa_IR", siteName: SITE_NAME, title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, url: "/", images: [{ url: "/brand/konkurcom-logo.png", width: 600, height: 600, alt: SITE_NAME }] },
-  twitter: { card: "summary_large_image", title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, images: ["/brand/konkurcom-logo.png"] },
+  robots: INDEXABLE_ROBOTS,
+  openGraph: { type: "website", locale: "fa_IR", siteName: SITE_NAME, title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, url: "/", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, images: [SHARE_IMAGE.url] },
   manifest: "/manifest.json",
   ...(googleSiteVerification || bingSiteVerification
     ? {
@@ -67,7 +68,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <StructuredData data={[
-          { "@context": "https://schema.org", "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "کنکور کامپیوتر", alternateName: "kunkurcomputer", url: absoluteUrl("/"), logo: absoluteUrl("/brand/konkurcom-logo.png"), sameAs: ["https://t.me/kunkurcomputer"] },
+          {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "@id": absoluteUrl("/#organization"),
+            name: "کنکور کامپیوتر",
+            alternateName: "kunkurcomputer",
+            url: absoluteUrl("/"),
+            description: SITE_DESCRIPTION,
+            logo: { "@type": "ImageObject", url: absoluteUrl("/brand/konkurcom-logo.png"), width: 600, height: 600 },
+            image: absoluteUrl(SHARE_IMAGE.url),
+            founder: { "@id": OWNER_PERSON_ID },
+            sameAs: ["https://t.me/kunkurcomputer", "https://t.me/kunkurcomputerbot"],
+          },
           { "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "کنکور کامپیوتر", alternateName: "kunkurcomputer", url: absoluteUrl("/"), inLanguage: "fa-IR", publisher: { "@id": absoluteUrl("/#organization") } },
         ]} />
         <PublicChrome>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { editorialDateIso, findSubject, type EditorialPage } from "../content/editorial";
-import { absoluteUrl, articleModifiedTime, OWNER_PROFILE_SLUG, personReference } from "../lib/seo";
+import { absoluteUrl, articleModifiedTime, OWNER_PROFILE_SLUG, personReference, SHARE_IMAGE } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { StructuredData } from "./StructuredData";
 import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "./PublicContent";
@@ -73,7 +73,9 @@ export function EditorialPageView({
             datePublished: publishedAt,
             ...(modifiedAt ? { dateModified: modifiedAt } : {}),
             mainEntityOfPage: absoluteUrl(path),
-            publisher: { "@type": "Organization", name: "کنکور کامپیوتر", url: absoluteUrl("/") },
+            image: [absoluteUrl(SHARE_IMAGE.url)],
+            isAccessibleForFree: true,
+            publisher: { "@id": absoluteUrl("/#organization") },
             about: [page.degree, page.field, "کنکور تحصیلات تکمیلی"],
           },
           {

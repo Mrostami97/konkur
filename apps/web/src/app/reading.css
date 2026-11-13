@@ -166,7 +166,9 @@
 }
 .rd-page .editorial-body > section { scroll-margin-top: 9rem; }
 /* Common questions: one question per card, under the numbered sections. */
-.rd-page .editorial-faq > div { margin-top: 0.85rem; padding: 1rem 1.15rem; border-radius: var(--radius-lg); background: var(--rd-soft); }
+/* (Each question is a card; the heading's own .cb wrapper in an imported article is not.) */
+.rd-page .editorial-faq > div:not(.cb) { margin-top: 0.85rem; padding: 1rem 1.15rem; border-radius: var(--radius-lg); background: var(--rd-soft); scroll-margin-top: 9rem; }
+.rd-page .editorial-faq > div:not(.cb) .cb > :last-child { margin-bottom: 0; }
 .rd-page .editorial-faq h3 { margin: 0 0 0.4rem; color: var(--ink); font-size: 1.02rem; font-weight: 800; line-height: 1.8; }
 .rd-page .editorial-faq p { margin: 0; }
 .rd-page .editorial-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0.25rem 0 0; font-size: 0.92rem; }
