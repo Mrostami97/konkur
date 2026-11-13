@@ -456,3 +456,8 @@ compilers, programming languages and databases stay out.
   shared section's in the same booklet, so build.mjs labels it b2h (CE 1385-1388 only). q71's options were out of
   order in the bank (booklet order restored). Our key: q60 (bit flips sum to Σ n/2^(i-1); key Θ(n²)).
   Not added: q61 (cross edges, graph type unstated), q66 (switching-network drawing), q67 (probability, out of scope).
+- CE 1386 shared section (booklet 2): 24 added. Retyped from the booklet: mid-sentence breaks, q52/q54 programs (q54's
+  four algorithms go in the stem), q61's grammar (missing in the bank), options of q55/q63/q65/q72, q73 «8×8» and
+  option 2, q78 powers of two; q63's circuit cut from the page (its drawn pulses written as text).
+  Not added: q56 (doubtful), q66/q67 (drawn options, not cut yet), q70 (dense drawing, pending), q71 (option 4 drops
+  the 2^9 term), q76 (deleted in the final key).

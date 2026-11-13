@@ -1138,4 +1138,76 @@ $$e_1e_2\dots e_n$$ به وسیله عدد $$e = -6^4 + \sum_{i=0}^{6} 2^i e_i$$
     },
   }],
   ["kunkurcomputer-q-1277-1385-b2h-072", { options: { 4: "$$f(Y, g(Y), g(m(X), n))$$" } }],
+  // CE 1386 «دروس تخصصی مشترک» (booklet 2), typed from the booklet pages: line breaks in mid-sentence, q52/q54 programs,
+  // q61's grammar (missing in the bank), the options of q55/q63/q65/q72 (empty or garbled), q63's circuit (cut from
+  // the page; its drawn pulse options are described in words), q73 «8×8» and option 2, q78 powers of two.
+  ["kunkurcomputer-q-1277-1386-b2-051", { fullStem: "کدام یک از گزاره‌های زیر در مورد یک درخت ۵تایی کامل با ۹۵ گره صحیح است؟ با فرض این که ریشه گرهٔ اول باشد و در هر عمق گره‌ها به ترتیب از چپ به راست در نظر گرفته شوند." }],
+  ["kunkurcomputer-q-1277-1386-b2-052", {
+    fullStem: "$n$ عدد در آرایهٔ $T$ ذخیره شده‌اند. برای $T$ الگوریتم زیر را اجرا می‌کنیم. اگر $t$ تعداد دفعات اجرای حلقهٔ repeat باشد، کدام یک از گزاره‌های زیر صحیح است، با فرض این که $k=\\lfloor\\lg n\\rfloor$؟\n" + code(["procedure M(T[1..n])", "  for i <- floor(n/2) downto 1 do", "    R <- i", "    repeat", "      j <- R", "      if 2j <= n and T[2j] > T[R] then", "        R <- 2j", "      if 2j+1 <= n and T[2j+1] > T[R] then", "        R <- 2j+1", "      swap T[j], T[R]", "    until j = R"]),
+    options: {
+      1: "$t\\le2\\times2^{k-2}+3\\times2^{k-3}+\\dots+k$",
+      2: "$t\\le3\\times2^{k-2}+4\\times2^{k-3}+\\dots+k$",
+      3: "$t\\le3\\times2^{k-2}+4\\times2^{k-3}+\\dots+(k+1)$",
+      4: "$t\\le2\\times2^{k-1}+3\\times2^{k-2}+\\dots+(k+1)$",
+    },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-053", {
+    fullStem: "کامپیوتری در واحد زمان مسئله‌ای به اندازهٔ ۱۶ را که الگوریتم آن از مرتبهٔ زمانی $n2^n$ است حل می‌کند. اگر سرعت کامپیوتر ۱۳۱۰۷۲ برابر گردد، این کامپیوتر همان مسئله را با چه اندازه‌ای در واحد زمان حل خواهد کرد؟",
+    options: { 1: "$16+17+\\log17$", 2: "$16\\times17\\times\\log17$", 3: "$32$", 4: "$16+\\log131072$" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-054", {
+    fullStem: "در یک درخت جست‌وجوی دودویی $T$ با $n$ گره، فرض کنید هر گرهٔ $x$ دارای کلید $key(x)$ و نیز $size(x)$ است که تعداد عناصر زیردرخت به ریشهٔ $x$ (شامل خود $x$) را نشان می‌دهد. فرض کنید $left[x]$، $right[x]$ و $p[x]$ به ترتیب فرزند چپ، راست و پدر $x$ باشند. می‌خواهیم با دریافت $x$ مرتبهٔ $key(x)$ را به دست آوریم. مرتبهٔ یک عدد، تعداد عددهای کوچک‌تر یا مساوی آن عدد است. کدام یک از الگوریتم‌های زیر درست است؟\nالگوریتم ۱:\n" + code(["r := 0", "y := x", "while y != root[T] do", "  if y = right[p[y]]", "  then r := r + size[left[p[y]]] * 1", "  y := p[y]", "end", "return r"]) + "\nالگوریتم ۲:\n" + code(["r := size[left[x]] + 1", "y := x", "while y != root[T] do", "  if y = right[p[y]]", "  then r := r + size[left[p[y]]] + 1", "  y := p[y]", "end", "return r"]) + "\nالگوریتم ۳:\n" + code(["r := size[left[x]]", "y := x", "while y != root[T] do", "  if y = right[p[y]]", "  then r := r + size[left[y]]", "  y := p[y]", "end", "return r"]) + "\nالگوریتم ۴:\n" + code(["r := 0", "y := x", "while y != root[T] do", "  if y = right[p[y]]", "  then r := r + size[left[y]]", "  y := p[y]", "end", "return r"]),
+    options: { 1: "الگوریتم ۱", 2: "الگوریتم ۲", 3: "الگوریتم ۳", 4: "الگوریتم ۴" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-055", {
+    fullStem: "رابطه‌های بازگشتی زیر برای اعداد صحیح $n>2$ تعریف شده‌اند و داریم $T(0)=T(1)=1$. کدام یک از این روابط جواب چندجمله‌ای (polynomial) ندارد؟",
+    options: { 1: "$T(N)=2T(N-2)+1$", 2: "$T(N)=T(\\lfloor\\frac{7N}{8}\\rfloor)+8N+1$", 3: "$T(N)=3T(\\lfloor\\frac N2\\rfloor)+N^2$", 4: "$T(N)=T(N-1)+N^2$" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-057", {
+    fullStem: "اگر $\\Sigma=\\{a,b,c\\}$ و $L-\\Sigma^*=\\varphi$ باشد، آنگاه $L$ کدام یک از زبان‌های زیر می‌تواند باشد؟\n$\\Sigma^*$ (I)، $a^nb^{n^2}c^n$ (II)، $\\varphi$ (III)، $\\varepsilon$ (IV)",
+    options: { 1: "فقط I", 2: "فقط IV", 3: "فقط I و III", 4: "I، II، III و IV" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-059", { fullStem: "برای تشخیص زبان $L=\\{a^nb^n\\mid n\\ge0\\}$ یک ماشین تورینگ ساخته‌ایم. حداقل هزینهٔ تشخیص $w\\in L$ با این ماشین تورینگ در چه حدی است؟" }],
+  ["kunkurcomputer-q-1277-1386-b2-061", {
+    fullStem: "زبان گرامر G کدام است؟\n" + String.raw`$S\to aAb\mid bBa\mid bCa$` + "\n" + String.raw`$A\to aaAb\mid ab$` + "\n" + String.raw`$B\to bBa\mid a$` + "\n" + String.raw`$C\to aC\mid bC$`,
+    options: {
+      1: String.raw`$a^{2k+2}b^{k+1}\cup b^+a^+,\quad k\ge0$`,
+      2: String.raw`$a^{2k}b^k\cup(ba)^*a,\quad k\ge1$`,
+      3: String.raw`$a^{k+1}b^k\cup b^la^l,\quad l\ge1,\ k\ge2$`,
+      4: String.raw`$a^2a^{2k}b^kb^2\cup b^la^{l+1},\quad k\ge0,\ l\ge1$`,
+    },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-062", { fullStem: "شکل زیر یک شیفت رجیستر را نشان می‌دهد که در هر clock یک بیت محتوای خود را به راست شیفت می‌دهد. اگر مقدار اولیهٔ این شیفت رجیستر ۰۰۰۱ باشد، دورهٔ تناوب این شیفت رجیستر چند clock cycle است؟" }],
+  ["kunkurcomputer-q-1277-1386-b2-063", {
+    fullStem: "در مدار نشان داده شده، شرایط ورودی‌های مدار برای این که در خروجی یک glitch یا Hazard (پالس ناخواسته) اتفاق بیفتد چه می‌باشد؟ نوع پالس، زمان آن و شرایط ورودی را معلوم کنید.\n![](ce1386_q063_hazard.png)",
+    dropFigures: true,
+    figures: ["outputs/source_fidelity/assets/ce_ours/ce1386_q063_hazard.png"],
+    options: {
+      1: "abc از ۰۱۰ به ۰۰۱؛ W یک پالس مثبت (۰ به ۱ و برگشت به ۰) به پهنای 4 ns",
+      2: "abc از ۰۰۰ به ۰۰۱؛ W یک پالس منفی (۱ به ۰ و برگشت به ۱) به پهنای 4 ns",
+      3: "abc از ۰۰۱ به ۰۰۰؛ W یک پالس مثبت به پهنای 4 ns",
+      4: "abc از ۰۰۰ به ۰۰۱؛ W یک پالس مثبت به پهنای 4 ns",
+    },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-064", { options: { 1: "$w=\\overline{a\\bar b\\bar c\\cdot\\bar ac}$" } }],
+  ["kunkurcomputer-q-1277-1386-b2-065", {
+    fullStem: "تابع بولین $f(A,B,C,D,E)=\\bar A\\bar D\\bar E+\\bar B\\bar C\\bar D+\\bar CD\\bar E$ را در نظر بگیرید. پس از رفع تمام Hazardها در این تابع به کدام یک از گزینه‌های زیر خواهیم رسید؟",
+    options: {
+      1: "$\\bar A\\bar D\\bar E+\\bar B\\bar C\\bar D+\\bar CD\\bar E+\\bar A\\bar B\\bar C\\bar E+\\bar B\\bar C\\bar E$",
+      2: "$\\bar A\\bar D\\bar E+\\bar B\\bar C\\bar D+\\bar CD\\bar E$",
+      3: "$\\bar A\\bar D\\bar E+\\bar B\\bar C\\bar D+\\bar CD\\bar E+\\bar A\\bar B\\bar C\\bar E+\\bar A\\bar B\\bar C\\bar E$",
+      4: "$\\bar A\\bar D\\bar E+\\bar B\\bar C\\bar D+\\bar CD\\bar E+\\bar A\\bar C\\bar E+\\bar B\\bar C\\bar E$",
+    },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-068", { fullStem: "از cache دولایه ($L_1$ و $L_2$) استفاده شده است. تأخیر دستیابی به $L_1$ برابر ۱ ns و برای $L_2$ برابر با ۱۰ ns است. زمان دستیابی به حافظهٔ اصلی برای یک بلوک ۱۰۰ ns می‌باشد. اگر درصد خطا (miss) برای $L_1$ و $L_2$ به ترتیب ۱۰٪ و ۵۰٪ باشد، متوسط زمان رجوع به حافظه چقدر است؟" }],
+  ["kunkurcomputer-q-1277-1386-b2-069", { fullStem: "یک معماری خاص را به دو صورت می‌توان پیاده‌سازی کرد. ماشین A دارای سیکل ساعت ۵۰ ns و متوسط زمان اجرای هر دستور آن برای اجرای یک benchmark خاص ۴ سیکل است. ماشین B دارای سیکل ساعت ۶۵ ns است و متوسط زمان اجرای هر دستور (برای همان برنامهٔ قبل) ۲٫۵ سیکل است. کدام ماشین سریع‌تر است و چند برابر؟" }],
+  ["kunkurcomputer-q-1277-1386-b2-072", {
+    fullStem: "سخت‌افزاری قادر به جمع اعداد ۸ بیتی با علامت و بدون علامت است و پرچم‌های (C) نقلی، (S) علامت و (V) سرریز را تولید می‌کند. اگر دو عدد بدون علامت زیر را جمع کنیم، کدام گزینه محتویات صحیح پرچم‌ها را نشان می‌دهد؟\nعدد اول = 11010101\nعدد دوم = 10011111",
+    options: { 1: "VSC = 001", 2: "VSC = 011", 3: "VSC = 101", 4: "VSC = 111" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-073", {
+    fullStem: "به فرض این که یک آرایهٔ $8\\times8$ در حافظه به صورت به ترتیب سطر (row-order) بار شده باشد، کدام یک از سازمان‌های حافظهٔ زیر سریع‌ترین دسترسی به ستون سوم آرایه را ممکن می‌کند؟ حجم حافظهٔ ماشین $2^{16}$ کلمه است که متشکل از ۸ پیمانهٔ حافظهٔ $2^{13}$ کلمه‌ای است. خطوط آدرس با $A_{15}\\ldots A_1A_0$ نشان داده می‌شوند.",
+    options: { 1: "برگ‌برگ‌سازی (interleaving) بر اساس خطوط آدرس $A_5A_4A_3$", 2: "برگ‌برگ‌سازی بر اساس خطوط $A_2A_1A_0$", 3: "برگ‌برگ‌سازی بر اساس خطوط $A_{15}A_{14}A_{13}$", 4: "برگ‌برگ‌سازی بر اساس خطوط $A_{12}A_{11}A_{10}$" },
+  }],
+  ["kunkurcomputer-q-1277-1386-b2-078", { stem: [["۲۲۴ بایت", "$2^{24}$ بایت"], ["۲۱۰ بایت", "$2^{10}$ بایت"]] }],
 ]);
