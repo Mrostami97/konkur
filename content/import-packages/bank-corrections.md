@@ -470,3 +470,8 @@ compilers, programming languages and databases stay out.
 - CE 1387 AI section (booklet 2, b2h): 12 added (DSA q48-q53, AI q54-q60). q48's table and q53's program typed;
   q48 keeps both accepted options (1 and 3). Our key: q51 (T(2n)=T(n)+2; key T(3n/2)+2).
   Not added: q57 (SMA* below RBFS in memory is doubtful).
+- CE 1388 software section (booklet 1), algorithms: 5 added (q32-q36). The bank's q32 record held q33's text; q32 is
+  typed from the booklet. Not added: q31 (heapsort claim doubtful).
+- CE 1388 AI section (booklet 2, b2h): 12 added (DSA q48-q53, AI q55-q60). Our keys: q52 (O(e+n); key O(n²)) and q53
+  (statement 3 is the false one; key 1). Not added: q54 (A* trace gives option 1; key 4).
+- CE 1388 shared section: the bank has no key for it (only q60); not started.

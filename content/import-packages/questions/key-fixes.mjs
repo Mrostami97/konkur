@@ -29,6 +29,10 @@ export const KEY_FIXES = new Map(
     "kunkurcomputer-q-1277-1387-b2-057": { from: 3, to: 2, ours: true },
     // CE 1387 AI section q51: comparing the two medians drops n of the 2n numbers with 2 reads, T(2n)=T(n)+2; the key says T(3n/2)+2.
     "kunkurcomputer-q-1277-1387-b2h-051": { from: 4, to: 1, ours: true },
+    // CE 1388 AI section q52: a unicyclic graph's MST drops the heaviest edge of its one cycle, O(e+n); the key says O(n²).
+    "kunkurcomputer-q-1277-1388-b2h-052": { from: 1, to: 2, ours: true },
+    // CE 1388 AI section q53: statements 1, 2 and 4 hold for BFS of a directed graph; the false one is 3, not 1.
+    "kunkurcomputer-q-1277-1388-b2h-053": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1403-259A-090": { from: 1, to: 4, ours: true },
     "kunkurcomputer-q-1209-1396-265A-197": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1396-265A-118": { from: 2, to: 4, ours: true },
