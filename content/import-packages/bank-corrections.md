@@ -479,3 +479,4 @@ compilers, programming languages and databases stay out.
   (ourKey, shown as «پاسخ کنکور کامپیوتر»); q60 keeps its official key, which our solution matches. Every stem and
   option set typed from the booklet. Not added: q56 (deleted), q58/q59 (no option or ambiguous), q66-q69/q72/q74-q76/q80
   (drawings, unstated assumptions or not worked through yet).
+- CE 1388 shared section q74 and q80 added later (ourKey 3 and 4); 20 added in that section in all.

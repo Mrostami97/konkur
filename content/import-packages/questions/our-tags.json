@@ -18900,6 +18900,24 @@
    "topic": "نخ‌ها، تعویض متن و چندبرنامگی",
    "key_checked": true,
    "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-19f3a08785d7ab91-q-0074",
+   "exam_track": "ce",
+   "course": "معماری کامپیوتر",
+   "chapter": "نمایش داده‌ها و حساب کامپیوتر",
+   "topic": "بازهٔ نمایش در قالب ممیز شناور خاص",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
+  },
+  {
+   "question_id": "doc-19f3a08785d7ab91-q-0080",
+   "exam_track": "ce",
+   "course": "سیستم‌های عامل",
+   "chapter": "زمان‌بندی پردازنده",
+   "topic": "زمان‌بندی نخ‌ها درون نوبت‌گردشی",
+   "key_checked": true,
+   "checked_at": "2026-10-24"
   }
  ]
 }
