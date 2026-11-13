@@ -452,3 +452,7 @@ compilers, programming languages and databases stay out.
 - CE 1385 software section (booklet 1), algorithms part: 5 added (q38, q39, q41, q43, q44; options and q44's program
   typed from the booklet; q44's sums are printed with index i but run over l). Not added: q40 (the graph has no cycle;
   key unexplained), q42 (options are star drawings, not cut yet).
+- CE 1385 AI section (booklet 2, Saturday-morning session): 14 added (DSA q59-65, AI q68-75). Its numbers overlap the
+  shared section's in the same booklet, so build.mjs labels it b2h (CE 1385-1388 only). q71's options were out of
+  order in the bank (booklet order restored). Our key: q60 (bit flips sum to Σ n/2^(i-1); key Θ(n²)).
+  Not added: q61 (cross edges, graph type unstated), q66 (switching-network drawing), q67 (probability, out of scope).

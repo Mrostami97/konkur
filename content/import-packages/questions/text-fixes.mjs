@@ -1099,4 +1099,43 @@ $$e_1e_2\dots e_n$$ به وسیله عدد $$e = -6^4 + \sum_{i=0}^{6} 2^i e_i$$
     fullStem: String.raw`الگوریتم زیر هزینهٔ ضرب بهینهٔ $n$ ماتریس $M_1\times M_2\times\dots\times M_n$ را که ابعاد $M_i$ برابر $d_{i-1}\times d_i$ است مشخص می‌کند. مجموع تعداد خواندن درایه‌های $C$ در این الگوریتم چند تاست؟` + "\n" + code(["for i := 1 to n do", "    c[i,i] = 0", "for l := 2 to n do", "    for i := 1 to n-l+1 do", "    {   j := i+l-1", "        c[i,j] = min over i <= k < j of (c[i,k] + c[k+1,j] + d[i-1]*d[k]*d[j])", "    }"]),
     options: { 1: "$\sum_{l=1}^{n}(2l-1)(n-l)$", 2: "$\sum_{l=2}^{n}(2l-1)(n-l)$", 3: "$\sum_{l=2}^{n}2(l-1)(n-l+1)$", 4: "$\sum_{l=2}^{n}2(l-1)(n-l)$" },
   }],
+  // CE 1385 «دروس تخصصی هوش مصنوعی» (booklet 2), typed from the booklet: q59 program and options, q60/q63/q64 options,
+  // q71's options were out of order in the bank (booklet order restored), OCR leftovers in q62/q65/q68/q70/q72.
+  ["kunkurcomputer-q-1277-1385-b2h-059", {
+    fullStem: "زیربرنامهٔ زیر را در نظر بگیرید:\n" + code(["Procedure Time(x) {", "    if (x < 8) write(\"Massage\")", "    else {", "        Time(floor(x/2))", "        Time(floor(x/4))", "        Time(floor(x/8))", "    }", "}"]) + "\nاگر $t(x)$ تعداد دفعات چاپ پیغام Message روی صفحه برای فراخوانی $\text{Time}(x)$ باشد، کدام یک از موارد زیر صحیح است؟",
+    options: { 1: "$t(9)=4;\ t(16)=5;\ t(36)=8$", 2: "$t(9)=3;\ t(16)=5;\ t(36)=9$", 3: "$t(9)=3;\ t(16)=6;\ t(36)=8$", 4: "$t(9)=4;\ t(16)=6;\ t(36)=9$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-060", {
+    fullStem: "یک شمارندهٔ $k$ بیتی در ابتدا مقدار صفر دارد. این شمارنده را $2^k$ بار و هر بار به مقدار ۱ واحد افزایش می‌دهیم. مجموع تعداد تغییرات بیت‌های این شمارنده (از ۰ به ۱ و برعکس) چند تاست؟",
+    options: { 1: "$\sum_{i=1}^{k}\frac{n}{2^i}$", 2: "$\theta(n^2)$", 3: "$\sum_{i=1}^{k}\frac{n}{2^{i-1}}$", 4: "$\theta(n\log n)$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-062", {
+    fullStem: "فرض کنیم که T یک درخت پوشای مینیمم برای گراف G باشد. اگر مقادیر برخی از یال‌های G کاهش پیدا کنند و گراف حاصل را G' بنامیم، در این صورت:",
+    options: {
+      1: "T در هر حال یک درخت پوشای مینیمم از G' خواهد بود.",
+      2: "اگر یال‌هایی که مقدارشان کاهش پیدا کرده همگی متعلق به T باشند، آنگاه T یک درخت پوشای مینیمم برای G' خواهد بود.",
+      3: "حتی اگر فقط بخشی از یال‌هایی که مقدارشان کاهش یافته متعلق به T باشند، T یک درخت پوشای مینیمم از G' خواهد بود.",
+      4: "T یک درخت پوشای مینیمم از G' خواهد بود اگر یال‌هایی که مقدارشان کاهش پیدا کرده همگی متعلق به T' باشند و نیز کلیهٔ یال‌های متعلق به T کاهش یافته باشند.",
+    },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-063", {
+    fullStem: "توابع $f(n)=4^{\log n}$، $g(n)=(\log n)^{\log n}$ و $h(n)=\log^2n$ را در نظر می‌گیریم. کدام یک از گزاره‌های زیر صحیح است؟",
+    options: { 1: "$f(n)\in O(g(n)),\ f(n)\in\Omega(h(n))$", 2: "$g(n)\in\Omega(h(n)),\ h(n)\in\Omega(f(n))$", 3: "$f(n)\in\theta(h(n)),\ g(n)\in\Omega(f(n))$", 4: "$h(n)\in O(g(n)),\ f(n)\in\theta(g(n))$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-064", {
+    fullStem: "آرایهٔ A تقریباً مرتب شده است، یعنی برای $i=1,2,\dots,n-k$ داریم $A[i]\le A[i+k]$. برای مرتب نمودن تمام $n$ عضو حداقل چه مقدار زمان لازم است؟",
+    options: { 1: "$\theta(n)$", 2: "$\theta(n\cdot k)$", 3: "$O(n\log k)$", 4: "$O(n\log n)$" },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-065", { stem: [["کدام\n\nیک", "کدام یک"]], options: { 2: "یک min-heap بر روی A می‌سازیم. از ریشه شروع می‌کنیم و برای پیدا کردن x به یکی از زیردرخت‌های آن می‌رویم و کار را به صورت بازگشتی دنبال می‌کنیم.", 3: "یک درخت دودویی جستجوی متوازن بر روی عناصر A می‌سازیم و کار جستجو برای پیدا کردن x را از ریشه و سپس یکی از زیردرخت‌های آن دنبال می‌کنیم." } }],
+  ["kunkurcomputer-q-1277-1385-b2h-068", { stem: [["گره\n\nمورد نظر است؟", "گره مورد نظر است."]] }],
+  ["kunkurcomputer-q-1277-1385-b2h-070", { stem: [["شاخه‌هایی\n\nخواهد", "شاخه‌هایی خواهد"]] }],
+  ["kunkurcomputer-q-1277-1385-b2h-071", {
+    options: {
+      1: "$\forall x,\exists y\ \text{mother}(x,y)\wedge(\forall z\ \text{mother}(x,z)\Rightarrow y=z)$",
+      2: "$\forall x\exists y\ \text{mother}(x,y)\wedge(\forall x\neg\text{mother}(x,z))$",
+      3: "$\forall x,y(\text{mother}(x,y))\Rightarrow\neg(\exists z\ \text{mother}(x,z))$",
+      4: "$\forall x,y,z(\text{mother}(x,y)\wedge\text{mother}(x,z))\Rightarrow y=z$",
+    },
+  }],
+  ["kunkurcomputer-q-1277-1385-b2h-072", { options: { 4: "$$f(Y, g(Y), g(m(X), n))$$" } }],
 ]);

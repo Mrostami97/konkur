@@ -23,6 +23,8 @@ export const KEY_FIXES = new Map(
     "kunkurcomputer-q-1209-1386-309-108": { from: 1, to: 3, ours: true },
     // CE 1385 q77: with 250 free frames, 150 for process 4 still leaves a safe order (P2, P3, P1, P4); the key says 50.
     "kunkurcomputer-q-1277-1385-b2-077": { from: 1, to: 2, ours: true },
+    // CE 1385 AI section q60: bit i of a k-bit counter flips 2^k/2^(i-1) times over 2^k increments; the key says Θ(n²).
+    "kunkurcomputer-q-1277-1385-b2h-060": { from: 2, to: 3, ours: true },
     "kunkurcomputer-q-1209-1403-259A-090": { from: 1, to: 4, ours: true },
     "kunkurcomputer-q-1209-1396-265A-197": { from: 1, to: 3, ours: true },
     "kunkurcomputer-q-1209-1396-265A-118": { from: 2, to: 4, ours: true },

@@ -199,7 +199,11 @@ function normalise(record) {
     positiveEffect: Boolean(record.answer_positive_effect),
     year: record.year,
     booklet: Number.isInteger(record.booklet_number) && record.booklet_number > 0 ? record.booklet_number : undefined,
-    bookletLabel: it ? String(record.booklet_code ?? "b0").replace(/[^A-Za-z0-9]/g, "") || "b0" : `b${record.booklet_number ?? 0}`,
+    // CE 1385-1388 printed the AI orientation's own section in booklet 2 with numbers that overlap the shared
+    // section's, so it gets its own label (b2h); later years number every section apart.
+    bookletLabel: it
+      ? String(record.booklet_code ?? "b0").replace(/[^A-Za-z0-9]/g, "") || "b0"
+      : `b${record.booklet_number ?? 0}${record.exam_track === "ce" && record.year <= 1388 && record.subject === "دروس تخصصی هوش مصنوعی" ? "h" : ""}`,
     number: record.question_number,
     section: record.subject,
     subjectName: record.subject_specific,
