@@ -12,6 +12,10 @@ const appDir = fileURLToPath(new URL("..", import.meta.url));
 const canonical = "https://kunkurcomputer.ir";
 let title = "نمونهٔ آزمایش مهاجرت";
 let articlesAvailable = true;
+let topicsAvailable = true;
+let availabilityAvailable = true;
+let topics = [];
+let reportCards = 0;
 let checks = 0;
 const record = (contentType = "ARTICLE") => ({
   slug: contentType === "GUIDE" ? "dependency-guide" : "dependency-smoke",
@@ -39,7 +43,11 @@ const fixture = createServer((request, response) => {
   else if (url.pathname === "/articles/dependency-guide") data = record("GUIDE");
   else if (url.pathname === "/courses") data = [course];
   else if (url.pathname === "/courses/dependency-course") data = course;
-  else if (url.pathname === "/site/availability") data = { courses: 1, paidCourses: 0, questions: 0, exams: 0, freeVideos: 0, resources: 0, consultations: 0, instructors: 0, results: 0, reportCards: 0, programs: 0, smsLogin: false, otpLogin: false };
+  else if (url.pathname === "/topics") { data = topics; if (!topicsAvailable) status = 503; }
+  else if (url.pathname === "/site/availability") {
+    data = { courses: 1, paidCourses: 0, questions: 0, exams: 0, freeVideos: 0, resources: 0, consultations: 0, instructors: 0, results: 0, reportCards, programs: 0, smsLogin: false, otpLogin: false };
+    if (!availabilityAvailable) status = 503;
+  }
   else if (url.pathname === "/achievements/summary") data = { total: 0, years: [] };
   else if (url.pathname === "/report-cards") data = { items: [], page: 1, limit: 12, total: 0, totalPages: 0, cohort: { sampleSize: 0, minimumSampleSize: 5, dataYears: [], aggregate: null, limitations: [] } };
   else if (url.pathname === "/content/search") data = { items: [], page: 1, limit: 12, total: 0, totalPages: 0 };
@@ -137,14 +145,46 @@ try {
   assert.equal(index.response.status, 200);
   assert.match(index.body, /<sitemapindex/);
   const locations = [...index.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  assert.equal(locations.length, 9);
+  assert.equal(locations.length, 7, "the fixture has no published topics or report cards");
+  assert.ok(!locations.includes("/sitemaps/topics.xml"));
+  assert.ok(!locations.includes("/sitemaps/report-cards.xml"));
   for (const route of locations) {
     const sitemap = await read(route);
     assert.equal(sitemap.response.status, 200, route);
     assert.match(sitemap.response.headers.get("content-type"), /application\/xml/);
     assert.match(sitemap.body, /<urlset/);
+    assert.match(sitemap.body, /<loc>/, "advertised maps must contain at least one URL");
     checks++;
   }
+  topics = [{ slug: "fixture-topic" }];
+  reportCards = 1;
+  const populatedIndex = await read("/sitemap.xml");
+  assert.equal(populatedIndex.response.status, 200);
+  assert.equal([...populatedIndex.body.matchAll(/<loc>/g)].length, 9, "new content must restore optional maps without a rebuild");
+  assert.match(populatedIndex.body, /\/sitemaps\/topics.xml/);
+  assert.match(populatedIndex.body, /\/sitemaps\/report-cards.xml/);
+  topics = [];
+  reportCards = 0;
+  assert.equal([...(await read("/sitemap.xml")).body.matchAll(/<loc>/g)].length, 7);
+  for (const source of ["topics", "availability"]) {
+    topicsAvailable = source !== "topics";
+    availabilityAvailable = source !== "availability";
+    const unavailableIndex = await read("/sitemap.xml");
+    assert.equal(unavailableIndex.response.status, 503, `${source} failures must not become a successful truncated index`);
+    assert.equal(unavailableIndex.response.headers.get("retry-after"), "300");
+    assert.equal(unavailableIndex.response.headers.get("cache-control"), "no-store");
+    checks++;
+  }
+  topicsAvailable = true;
+  availabilityAvailable = true;
+  assert.equal((await read("/sitemap.xml")).response.status, 200);
+  const crawlRules = await read("/robots.txt");
+  assert.doesNotMatch(crawlRules.body, /Disallow: \/login(?:\s|$)/);
+  assert.match(crawlRules.body, /Disallow: \/account/);
+  const loginPage = await read("/login");
+  assert.equal(loginPage.response.status, 200);
+  assert.match(loginPage.body, /<meta name="robots" content="noindex, nofollow"/);
+  checks++;
   const articleMap = await read("/sitemaps/articles.xml");
   assert.match(articleMap.body, /\/articles\/dependency-smoke/);
   articlesAvailable = false;
