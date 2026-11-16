@@ -470,3 +470,27 @@ review branch and changes to that workflow file. It sends only the reviewed
 helpers over pinned SSH, checks their digests, bounds setup and execution, and
 returns encrypted diagnostics. It is not triggered by application edits or
 normal pushes to `main`.
+# Search Console crawl-policy repair (2026-11-16)
+
+The public `/login` form retains `noindex, nofollow`, but is no longer blocked
+by robots.txt so Google can read that directive and remove a previously indexed
+bare URL. Authentication and the other private route exclusions are unchanged.
+
+The sitemap index checks published topic and report-card availability at request
+time. Empty optional child maps are omitted and return automatically when their
+first public entry is published. An incomplete upstream read produces HTTP 503,
+`Retry-After: 300`, and `Cache-Control: no-store`, rather than a successful but
+truncated index. `/admissions` is listed only in its dedicated child map.
+
+Before release, run the web unit suite, lint and typecheck; CI also runs the
+public SSR/SEO smoke against its disposable API/database before deployment.
+After release verify `/robots.txt`, the login HTML's noindex, all child-map URLs
+advertised by `/sitemap.xml`, and the absence of empty optional maps. Submit the
+updated sitemap and validate the robots warning in Search Console only after
+the live change is verified. Google report/index updates can take additional
+time; request acceptance is not proof of indexing.
+
+Rollback: revert this repair commit and deploy through the normal main-branch
+workflow. The preceding verified production release is
+`7d8351774709dbe0fb7ddb480ba18994c2de45c2`. No database migration or rollback is
+required for this repair.

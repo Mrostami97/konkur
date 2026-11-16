@@ -30,7 +30,7 @@ assert.equal(sitemapIndex.response.status, 200);
 assert.match(sitemapIndex.response.headers.get("content-type") ?? "", /application\/xml/);
 assert.match(sitemapIndex.body, /<sitemapindex/);
 const sitemapLocations = [...sitemapIndex.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-assert.equal(sitemapLocations.length, 9);
+assert.ok(sitemapLocations.length >= 7 && sitemapLocations.length <= 9);
 assert.equal(new Set(sitemapLocations).size, sitemapLocations.length, "sitemap index entries must be unique");
 
 for (const location of sitemapLocations) {
@@ -38,11 +38,12 @@ for (const location of sitemapLocations) {
   const sitemap = await read(`${url.pathname}${url.search}`);
   assert.equal(sitemap.response.status, 200, `${url.pathname} must be available while the API is healthy`);
   assert.match(sitemap.body, /<urlset/);
+  assert.match(sitemap.body, /<loc>/, `${url.pathname} must not be advertised while empty`);
 }
 
 const pageSitemap = await read("/sitemaps/pages.xml");
 assert.doesNotMatch(pageSitemap.body, /rank-estimate/);
-assert.match(pageSitemap.body, /\/admissions/);
+assert.doesNotMatch(pageSitemap.body, /<loc>[^<]*\/admissions<\/loc>/, "admissions belongs to its dedicated sitemap");
 
 const courseSitemap = await read("/sitemaps/courses.xml");
 assert.equal(courseSitemap.response.status, 200);
@@ -69,6 +70,10 @@ assert.match(robots.body, /Disallow: \/admin/);
 assert.match(robots.body, /Sitemap: .*\/sitemap\.xml/);
 assert.match(robots.body, /Allow: \/universities\//);
 assert.match(robots.body, /Allow: \/programs\//);
+assert.doesNotMatch(robots.body, /Disallow: \/login(?:\s|$)/, "Google must be able to read the login page's noindex directive");
+const login = await read("/login");
+assert.equal(login.response.status, 200);
+assert.match(robotsOf(login.body), /noindex/, "allowing login crawling must never make the form indexable");
 
 const llms = await read("/llms.txt");
 assert.equal(llms.response.status, 200);

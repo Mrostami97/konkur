@@ -4,7 +4,6 @@ import { absoluteUrl } from "../../../lib/seo";
 const publicPages = [
   "/",
   "/about",
-  "/admissions",
   "/budget",
   "/consultations",
   "/corrections",

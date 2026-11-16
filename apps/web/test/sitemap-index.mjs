@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import ts from "typescript";
+
+function loadTs(path, imports = {}) {
+  const source = readFileSync(new URL(path, import.meta.url), "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const module = { exports: {} };
+  const require = (name) => {
+    assert.ok(Object.hasOwn(imports, name), `Unexpected dependency: ${name}`);
+    return imports[name];
+  };
+  vm.runInNewContext(`(function (exports, module, require) { ${outputText}\n})(module.exports, module, require);`, {
+    module, require, Response, process: { env: { NEXT_PUBLIC_SITE_URL: "https://kunkurcomputer.ir" } },
+  });
+  return module.exports;
+}
+
+const seo = loadTs("../src/lib/seo.ts");
+const robots = loadTs("../src/app/robots.ts", { "../lib/seo": seo }).default();
+for (const rule of robots.rules) {
+  assert.ok(rule.disallow.includes("/account"));
+  assert.ok(rule.disallow.includes("/admin"));
+  assert.ok(rule.disallow.includes("/attempts"));
+  assert.ok(!rule.disallow.includes("/login"), "the public login form must be crawlable so its noindex can be read");
+}
+const login = loadTs("../src/app/login/layout.tsx", { "../../lib/seo": seo });
+assert.equal(login.metadata.robots.index, false, "crawl access must not make login indexable");
+assert.equal(login.metadata.robots.follow, false);
+
+let topics = { complete: true, entries: [] };
+let availability = { reportCards: 0 };
+let topicsFail = false;
+let availabilityFail = false;
+const route = loadTs("../src/app/sitemap.xml/route.ts", {
+  "../../lib/seo": seo,
+  "../../lib/public-sitemaps": {
+    topicSitemapEntries: async () => {
+      if (topicsFail) throw new Error("Topics unavailable");
+      return topics;
+    },
+  },
+  "../../lib/api": {
+    apiGetPublic: async (path) => {
+      assert.equal(path, "/site/availability");
+      if (availabilityFail) throw new Error("Availability unavailable");
+      return availability;
+    },
+  },
+});
+assert.equal(route.dynamic, "force-dynamic", "newly published content must not be hidden by a build-time index");
+
+async function indexPaths() {
+  const response = await route.GET();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+  assert.match(response.headers.get("Content-Type"), /application\/xml/);
+  const body = await response.text();
+  assert.match(body, /<sitemapindex/);
+  return [...body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+}
+
+const corePaths = [
+  "/sitemaps/pages.xml", "/sitemaps/guides.xml", "/sitemaps/articles.xml",
+  "/sitemaps/subjects.xml", "/sitemaps/courses.xml", "/sitemaps/resources.xml",
+  "/sitemaps/admissions.xml",
+];
+assert.deepEqual(await indexPaths(), corePaths, "confirmed-empty maps must be omitted without dropping populated sections");
+topics = { complete: true, entries: [{ loc: "https://kunkurcomputer.ir/topics/graphs" }] };
+assert.ok((await indexPaths()).includes("/sitemaps/topics.xml"), "publishing the first topic must restore its map automatically");
+availability = { reportCards: 1 };
+const populated = await indexPaths();
+assert.equal(populated.length, 9);
+assert.ok(populated.includes("/sitemaps/report-cards.xml"));
+assert.equal(new Set(populated).size, populated.length);
+topics = { complete: true, entries: [] };
+const onlyCards = await indexPaths();
+assert.equal(onlyCards.length, 8);
+assert.ok(onlyCards.includes("/sitemaps/report-cards.xml"));
+assert.ok(!onlyCards.includes("/sitemaps/topics.xml"));
+
+async function mustRetry() {
+  const response = await route.GET();
+  assert.equal(response.status, 503, "an outage must not be accepted as an empty content collection");
+  assert.equal(response.headers.get("Retry-After"), "300");
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+}
+topics = { complete: false, entries: [] };
+await mustRetry();
+topics = { complete: true, entries: [] };
+topicsFail = true;
+await mustRetry();
+topicsFail = false;
+availabilityFail = true;
+await mustRetry();
+availabilityFail = false;
+for (const malformed of [null, {}, { reportCards: "0" }]) {
+  availability = malformed;
+  await mustRetry();
+}
+
+console.log("Sitemap index availability and login crawl-policy tests passed.");

@@ -8,12 +8,13 @@ const privatePaths = [
   "/today",
   "/attempts",
   "/choices",
-  "/login",
   "/lessons",
   "/rank-estimate",
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // /login is a public form with noindex metadata. Crawlers must be able to
+  // fetch that directive; disallowing the form can leave its bare URL indexed.
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: privatePaths },
