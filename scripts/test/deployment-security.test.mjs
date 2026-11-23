@@ -187,9 +187,10 @@ if [ "$1" = run ]; then
   test "$#" = 12
   test "$2 $3 $4 $5 $6 $7" = '--rm --pull=never --network host --entrypoint node'
   test "$8 $9" = "$WEB_IMAGE ops/check-deploy-gateway.mjs"
-  test "${11}" = "$DEPLOY_WEB_DOMAIN"
+  shift 9
+  test "$2" = "$DEPLOY_WEB_DOMAIN"
   consume_stdin
-  case "${10}:${12}" in
+  case "$1:$3" in
     api:/) echo api-health >> "$FIXTURE_LOG" ;;
     web:/) echo web-health >> "$FIXTURE_LOG" ;;
     web:/courses|web:/exams|web:/lesson-notes|web:/free-videos) echo warm >> "$FIXTURE_LOG" ;;
