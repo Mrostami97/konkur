@@ -175,6 +175,7 @@ _تعداد تست داده‌ساختارها و الگوریتم‌ها در �
 - [پرتکرارترین مبحث‌های هر درس](/articles/most-tested-topics-master-computer)
 - [دورهٔ داده‌ساختارها و الگوریتم‌ها](/courses/data-structures-algorithms)
 - [تست‌های مرتب‌سازی در کنکور ارشد](/articles/sorting-konkur-tests)
+- [درس‌نامهٔ NP-کامل و کاهش‌ها](/articles/np-complete-reductions)
 - [داده‌ساختارها و الگوریتم‌ها در کنکور دکتری](/articles/phd-data-structures-algorithms-questions)
 - [درصد این درس در رتبه‌های مختلف](/articles/data-structures-algorithms-percentage-by-rank)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)

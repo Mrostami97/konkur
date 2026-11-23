@@ -230,4 +230,5 @@ _کلید و تعداد تست هر درس کنکور ارشد مهندسی کا
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۲](/articles/exam-1402-analysis)
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۱](/articles/exam-1401-analysis)
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۰](/articles/exam-1400-analysis)
+- [جدول تراز و رتبهٔ ارشد کامپیوتر ۱۴۰۳](/articles/taraz-and-rank-1403)
 - [راهنمای کامل: تحلیل سال‌ها](/guides/master-computer-exam-years-guide)

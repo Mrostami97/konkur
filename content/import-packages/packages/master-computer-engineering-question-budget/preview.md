@@ -120,6 +120,7 @@ _هر درس در کنکور ارشد مهندسی کامپیوتر (مجموع�
 - [معماری کامپیوتر: تعداد تست هر سال](/articles/computer-architecture-questions-per-year)
 - [مدار منطقی: تعداد تست هر سال](/articles/digital-logic-questions-per-year)
 - [نظریه زبان‌ها و ماشین‌ها: تعداد تست هر سال](/articles/automata-questions-per-year)
+- [ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵](/articles/master-computer-engineering-capacity-1405)
 - [داده‌ساختارها و الگوریتم‌ها در کنکور دکتری](/articles/phd-data-structures-algorithms-questions)
 - [بودجه‌بندی ارشد IT](/articles/master-it-question-budget)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)

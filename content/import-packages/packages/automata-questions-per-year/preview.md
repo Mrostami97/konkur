@@ -143,6 +143,7 @@ _تعداد تست نظریه زبان‌ها و ماشین‌ها در همهٔ
 - [پرتکرارترین مبحث‌های هر درس](/articles/most-tested-topics-master-computer)
 - [دورهٔ نظریه زبان‌ها و ماشین‌ها](/courses/theory-of-automata-and-computation)
 - [زبان‌های منظم، DFA و NFA](/articles/regular-languages-dfa-nfa)
+- [تست‌های زبان منظم و DFA با حل](/articles/regular-languages-konkur-tests)
 - [لم تزریق](/articles/pumping-lemma)
 - [گرامر مستقل از متن و PDA](/articles/context-free-grammars-pda)
 - [ماشین تورینگ و تصمیم‌پذیری](/articles/turing-machines-decidability)

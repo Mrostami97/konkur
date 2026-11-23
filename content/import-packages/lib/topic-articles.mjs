@@ -16,8 +16,16 @@ const READING = {
   "data-structures-algorithms": [
     ["درس‌نامهٔ روابط بازگشتی و قضیهٔ اصلی", "recurrences-master-theorem"],
     ["۷ تست روابط بازگشتی با حل", "recurrence-relations-konkur-tests"],
+    ["۷ تست مرتب‌سازی با حل", "sorting-konkur-tests"],
     ["۷ تست درهم‌سازی با حل", "hashing-konkur-tests"],
     ["درس‌نامهٔ حریصانه و کد هافمن", "huffman-code-greedy"],
+    ["درس‌نامهٔ NP-کامل و کاهش‌ها", "np-complete-reductions"],
+  ],
+  "discrete-math": [
+    ["۷ تست شمارش و ترکیبیات گسسته با حل", "combinatorics-konkur-tests"],
+  ],
+  "artificial-intelligence": [
+    ["۷ تست جست‌وجو و A* هوش مصنوعی با حل", "informed-search-konkur-tests"],
   ],
   automata: [
     ["درس‌نامهٔ زبان‌های منظم، DFA و NFA", "regular-languages-dfa-nfa"],
@@ -125,6 +133,7 @@ export function mostTestedTopicsArticle() {
       { label: "بانک سؤال فصل‌به‌فصل", href: "/questions/subjects" },
       { label: "بودجه‌بندی ارشد مهندسی کامپیوتر", href: "/articles/master-computer-engineering-question-budget" },
       { label: "بودجه‌بندی ارشد IT", href: "/articles/master-it-question-budget" },
+      { label: "تست‌های تکراری کنکور ارشد کامپیوتر", href: "/articles/repeated-master-computer-questions" },
       { label: "درس‌نامه‌ها", href: "/lesson-notes" },
       ...PRACTICE_LINKS.slice(2, 4),
     ],

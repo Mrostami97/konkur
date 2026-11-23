@@ -101,12 +101,26 @@ export function codeArticle({ code, slug, label, short, intro, note, lessons = [
   blocks.push(h3("در ۱۴۰۶ این کد چه می‌شود؟"));
   blocks.push(text("در جدول رسمی ۱۴۰۶ مجموعهٔ ۱۲۷۷ فقط یک ترکیب ضریب دارد و این چهار کد نیستند. رتبهٔ گرایش‌ها از روی همان ترکیب حساب می‌شود."));
 
+  const CODE_ORIENTATION_LINKS = {
+    1: [
+      { label: "رتبهٔ قبولی گرایش شبکه‌های کامپیوتری", href: "/articles/master-networks-admission-ranks" },
+      { label: "رتبهٔ قبولی گرایش رایانش امن", href: "/articles/master-secure-computing-admission-ranks" },
+    ],
+    2: [{ label: "رتبهٔ قبولی گرایش هوش مصنوعی", href: "/articles/master-ai-admission-ranks" }],
+    3: [{ label: "رتبهٔ قبولی گرایش معماری سیستم‌های کامپیوتری", href: "/articles/master-architecture-admission-ranks" }],
+    4: [
+      { label: "رتبهٔ قبولی گرایش مهندسی نرم‌افزار", href: "/articles/master-software-admission-ranks" },
+      { label: "قبولی بیوانفورماتیک، الگوریتم و علم داده", href: "/articles/small-orientations-bioinformatics-algorithms-data-science" },
+    ],
+  };
+
   blocks.push(h2("قدم بعدی"));
   blocks.push(text("درصدهای آزمون‌هایت را در ابزار تخمین رتبه بزن تا رتبهٔ هر چهار کد را کنار هم ببینی. برای انتخاب گرایش بر اساس درصدهای خودت هم در مشاوره کنارت هستیم."));
   blocks.push({
     type: "link_group",
     items: [
       { label: "ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر", href: "/rank-calculator/master-computer-engineering" },
+      ...(CODE_ORIENTATION_LINKS[code] ?? []),
       { label: "کد ضریب ارشد کامپیوتر: کدام بهتر است؟", href: "/articles/coefficient-codes-explained" },
       { label: "گرایش‌های ارشد کامپیوتر", href: "/articles/master-computer-orientations" },
       { label: "رتبهٔ قبولی به تفکیک دانشگاه", href: "/articles/admitted-ranks-by-university" },

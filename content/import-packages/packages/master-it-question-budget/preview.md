@@ -96,6 +96,8 @@ _هر درس در کنکور ارشد فناوری اطلاعات (مجموعه�
 - [هوش مصنوعی: تعداد تست هر سال](/articles/artificial-intelligence-questions-per-year)
 - [شبکه‌های کامپیوتری: تعداد تست هر سال](/articles/computer-networks-questions-per-year)
 - [پایگاه داده: تعداد تست هر سال](/articles/databases-questions-per-year)
+- [ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵](/articles/master-it-capacity-1405)
+- [کارنامه‌های ارشد فناوری اطلاعات ۱۴۰۵](/articles/information-technology-1405-report-cards)
 - [بودجه‌بندی ارشد مهندسی کامپیوتر](/articles/master-computer-engineering-question-budget)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)

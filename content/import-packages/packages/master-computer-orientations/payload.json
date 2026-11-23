@@ -317,6 +317,34 @@
             "href": "/consultations"
           },
           {
+            "label": "رتبهٔ قبولی هوش مصنوعی در هر دانشگاه",
+            "href": "/articles/master-ai-admission-ranks"
+          },
+          {
+            "label": "رتبهٔ قبولی معماری کامپیوتر در هر دانشگاه",
+            "href": "/articles/master-architecture-admission-ranks"
+          },
+          {
+            "label": "رتبهٔ قبولی شبکه‌های کامپیوتری در هر دانشگاه",
+            "href": "/articles/master-networks-admission-ranks"
+          },
+          {
+            "label": "رتبهٔ قبولی رایانش امن در هر دانشگاه",
+            "href": "/articles/master-secure-computing-admission-ranks"
+          },
+          {
+            "label": "قبولی بیوانفورماتیک، الگوریتم و علم داده",
+            "href": "/articles/small-orientations-bioinformatics-algorithms-data-science"
+          },
+          {
+            "label": "ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵",
+            "href": "/articles/master-computer-engineering-capacity-1405"
+          },
+          {
+            "label": "ظرفیت ارشد علوم کامپیوتر ۱۴۰۵",
+            "href": "/articles/master-computer-science-capacity-1405"
+          },
+          {
             "label": "راهنمای کامل: قبولی دانشگاه‌ها",
             "href": "/guides/master-computer-admissions-guide"
           }

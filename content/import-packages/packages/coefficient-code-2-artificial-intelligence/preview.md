@@ -165,6 +165,7 @@ _کد ضریب ۲ ارشد مهندسی کامپیوتر (هوش مصنوعی): 
 - [دورهٔ درس‌نامهٔ ساختمان داده و الگوریتم](/courses/data-structures-algorithms)
 - [دورهٔ حل تست ساختمان داده و الگوریتم](/courses/data-structures-algorithms-tests)
 - [ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر](/rank-calculator/master-computer-engineering)
+- [رتبهٔ قبولی گرایش هوش مصنوعی](/articles/master-ai-admission-ranks)
 - [کد ضریب ارشد کامپیوتر: کدام بهتر است؟](/articles/coefficient-codes-explained)
 - [گرایش‌های ارشد کامپیوتر](/articles/master-computer-orientations)
 - [رتبهٔ قبولی به تفکیک دانشگاه](/articles/admitted-ranks-by-university)

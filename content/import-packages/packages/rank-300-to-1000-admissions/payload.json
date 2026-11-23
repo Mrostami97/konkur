@@ -412,6 +412,38 @@
             "href": "/consultations"
           },
           {
+            "label": "قبولی ارشد کامپیوتر شهید بهشتی",
+            "href": "/articles/master-computer-beheshti-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر تربیت مدرس",
+            "href": "/articles/master-computer-tmu-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر صنعتی اصفهان",
+            "href": "/articles/master-computer-iut-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر فردوسی مشهد",
+            "href": "/articles/master-computer-ferdowsi-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر دانشگاه شیراز",
+            "href": "/articles/master-computer-shiraz-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر دانشگاه اصفهان",
+            "href": "/articles/master-computer-ui-admission"
+          },
+          {
+            "label": "قبولی خوارزمی، الزهرا، تبریز و مالک اشتر",
+            "href": "/articles/master-computer-kharazmi-alzahra-tabriz-malekashtar-admission"
+          },
+          {
+            "label": "چهار نوع کارنامهٔ رتبه‌های ۱۰۰ تا ۱۰۰۰",
+            "href": "/articles/rank-101-to-1000-report-card-types"
+          },
+          {
             "label": "راهنمای کامل: قبولی دانشگاه‌ها",
             "href": "/guides/master-computer-admissions-guide"
           }

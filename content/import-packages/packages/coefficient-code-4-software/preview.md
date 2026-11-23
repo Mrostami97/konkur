@@ -169,6 +169,8 @@ _کد ضریب ۴ ارشد مهندسی کامپیوتر (نرم‌افزار و
 - [دورهٔ درس‌نامهٔ ساختمان داده و الگوریتم](/courses/data-structures-algorithms)
 - [دورهٔ حل تست ساختمان داده و الگوریتم](/courses/data-structures-algorithms-tests)
 - [ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر](/rank-calculator/master-computer-engineering)
+- [رتبهٔ قبولی گرایش مهندسی نرم‌افزار](/articles/master-software-admission-ranks)
+- [قبولی بیوانفورماتیک، الگوریتم و علم داده](/articles/small-orientations-bioinformatics-algorithms-data-science)
 - [کد ضریب ارشد کامپیوتر: کدام بهتر است؟](/articles/coefficient-codes-explained)
 - [گرایش‌های ارشد کامپیوتر](/articles/master-computer-orientations)
 - [رتبهٔ قبولی به تفکیک دانشگاه](/articles/admitted-ranks-by-university)

@@ -232,5 +232,6 @@ _فهرست کامل سؤال‌هایی که در کلید نهایی ارشد 
 - [تعداد تست و ضریب دروس ۱۴۰۶](/articles/questions-and-coefficients)
 - [ارزش هر تست در ۱۴۰۶](/articles/value-of-a-test-1406)
 - [کلید کنکور ارشد کامپیوتر و IT ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
+- [تست‌های تکراری کنکور ارشد کامپیوتر](/articles/repeated-master-computer-questions)
 - [بودجه‌بندی ارشد مهندسی کامپیوتر](/articles/master-computer-engineering-question-budget)
 - [بودجه‌بندی ارشد IT](/articles/master-it-question-budget)

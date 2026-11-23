@@ -168,6 +168,8 @@ _کارنامهٔ معمول رتبه‌های ۴۰۱ تا ۶۵۰ ارشد مه�
 درصدهای آزمون‌هایت را در ابزار تخمین رتبه بزن و کارنامه‌ات را با جدول‌های بالا مقایسه کن. برای برنامه‌ریزی تا رسیدن به این رتبه هم در مشاوره کنارت هستیم.
 
 - [ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر](/rank-calculator/master-computer-engineering)
+- [کارنامه و قبولی‌های رتبهٔ ۳۰۰](/articles/master-computer-rank-300-report-card)
+- [کارنامه و قبولی‌های رتبهٔ ۱۰۰۰](/articles/master-computer-rank-1000-report-card)
 - [رتبهٔ زیر ۱۰۰ چند درصد می‌خواهد؟](/articles/top-rank-percentages)
 - [برای هر رتبه چند تست خالص لازم است؟](/articles/net-tests-per-rank)
 - [رتبهٔ قبولی ارشد کامپیوتر به تفکیک دانشگاه](/articles/admitted-ranks-by-university)

@@ -158,12 +158,20 @@
             "href": "/articles/recurrence-relations-konkur-tests"
           },
           {
+            "label": "۷ تست مرتب‌سازی با حل",
+            "href": "/articles/sorting-konkur-tests"
+          },
+          {
             "label": "۷ تست درهم‌سازی با حل",
             "href": "/articles/hashing-konkur-tests"
           },
           {
             "label": "درس‌نامهٔ حریصانه و کد هافمن",
             "href": "/articles/huffman-code-greedy"
+          },
+          {
+            "label": "درس‌نامهٔ NP-کامل و کاهش‌ها",
+            "href": "/articles/np-complete-reductions"
           }
         ]
       },
@@ -326,6 +334,10 @@
           {
             "label": "بانک فصل‌به‌فصل ریاضیات گسسته",
             "href": "/questions/subjects/discrete-math"
+          },
+          {
+            "label": "۷ تست شمارش و ترکیبیات گسسته با حل",
+            "href": "/articles/combinatorics-konkur-tests"
           }
         ]
       },
@@ -634,6 +646,10 @@
           {
             "label": "بانک فصل‌به‌فصل هوش مصنوعی",
             "href": "/questions/subjects/artificial-intelligence"
+          },
+          {
+            "label": "۷ تست جست‌وجو و A* هوش مصنوعی با حل",
+            "href": "/articles/informed-search-konkur-tests"
           }
         ]
       },
@@ -746,16 +762,20 @@
             "href": "/articles/master-it-question-budget"
           },
           {
+            "label": "تست‌های تکراری کنکور ارشد کامپیوتر",
+            "href": "/articles/repeated-master-computer-questions"
+          },
+          {
             "label": "درس‌نامه‌ها",
             "href": "/lesson-notes"
           },
           {
-            "label": "تعداد تست و ضریب دروس ۱۴۰۶",
-            "href": "/articles/questions-and-coefficients"
+            "label": "آرشیو دفترچه و کلید کنکور کامپیوتر",
+            "href": "/guides/booklets-and-answer-keys"
           },
           {
-            "label": "ارزش هر تست در ۱۴۰۶",
-            "href": "/articles/value-of-a-test-1406"
+            "label": "تعداد تست و ضریب دروس ۱۴۰۶",
+            "href": "/articles/questions-and-coefficients"
           }
         ]
       }

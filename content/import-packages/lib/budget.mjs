@@ -29,14 +29,14 @@ export const SUBJECTS = {
   "زبان": { slug: "english", page: "english", code: "english", in1406: "در هر دو مجموعه، با ضریب ۱", related: "language-percentage-by-rank" },
   "ریاضیات گسسته": { slug: "discrete-math", page: "discrete-math", code: "discrete-math", in1406: "در هر دو مجموعه، در بستهٔ ریاضیات با ضریب ۲", related: "math-percentage-by-rank", lessons: [["تست‌های شمارش و ترکیبیات گسسته", "combinatorics-konkur-tests"]] },
   "آمار و احتمال مهندسی": { slug: "statistics", page: "statistics", code: "statistics", in1406: "در هر دو مجموعه، در بستهٔ ریاضیات با ضریب ۲", related: "math-percentage-by-rank" },
-  "داده‌ساختارها و الگوریتم‌ها": { slug: "data-structures-algorithms", oldName: "ساختمان داده و طراحی الگوریتم", page: "data-structures-algorithms", code: "data-structures-algorithms", in1406: "در هر دو مجموعه، در بستهٔ تخصصی با ضریب ۴ و با سرفصل تازهٔ ۱۴۰۶", related: "data-structures-algorithms-percentage-by-rank", course: "/courses/data-structures-algorithms", lessons: [["تست‌های مرتب‌سازی در کنکور ارشد", "sorting-konkur-tests"], ["داده‌ساختارها و الگوریتم‌ها در کنکور دکتری", "phd-data-structures-algorithms-questions"]] },
+  "داده‌ساختارها و الگوریتم‌ها": { slug: "data-structures-algorithms", oldName: "ساختمان داده و طراحی الگوریتم", page: "data-structures-algorithms", code: "data-structures-algorithms", in1406: "در هر دو مجموعه، در بستهٔ تخصصی با ضریب ۴ و با سرفصل تازهٔ ۱۴۰۶", related: "data-structures-algorithms-percentage-by-rank", course: "/courses/data-structures-algorithms", lessons: [["تست‌های مرتب‌سازی در کنکور ارشد", "sorting-konkur-tests"], ["درس‌نامهٔ NP-کامل و کاهش‌ها", "np-complete-reductions"], ["داده‌ساختارها و الگوریتم‌ها در کنکور دکتری", "phd-data-structures-algorithms-questions"]] },
   "سیستم‌های عامل": { slug: "operating-systems", page: "operating-systems", code: "operating-systems", in1406: "در هر دو مجموعه، در بستهٔ تخصصی با ضریب ۴", related: "os-network-db-percentage-by-rank", lessons: [["همگام‌سازی فرایندها", "process-synchronization"], ["بن‌بست و الگوریتم بانکدار", "deadlock-bankers-algorithm"], ["زمان‌بندی پردازنده", "cpu-scheduling"]] },
   "هوش مصنوعی": { slug: "artificial-intelligence", page: "artificial-intelligence", code: "artificial-intelligence", in1406: "در هر دو مجموعه، در بستهٔ تخصصی با ضریب ۴", related: "data-structures-algorithms-percentage-by-rank", lessons: [["تست‌های جست‌وجو و A* در هوش مصنوعی", "informed-search-konkur-tests"]] },
   "شبکه‌های کامپیوتری": { slug: "computer-networks", page: "computer-networks", code: "computer-networks", in1406: "فقط در مجموعهٔ ۱۲۷۶ (IT)، در بستهٔ تخصصی با ضریب ۴؛ در مجموعهٔ ۱۲۷۷ دیگر نیست", related: "os-network-db-percentage-by-rank" },
   "پایگاه داده": { slug: "databases", page: "databases", code: "databases", in1406: "فقط در مجموعهٔ ۱۲۷۶ (IT)، در بستهٔ تخصصی با ضریب ۴؛ در مجموعهٔ ۱۲۷۷ دیگر نیست", related: "os-network-db-percentage-by-rank" },
   "معماری کامپیوتر": { slug: "computer-architecture", page: "computer-architecture", code: "computer-architecture", in1406: "فقط در مجموعهٔ ۱۲۷۷، در بستهٔ تخصصی با ضریب ۴؛ در IT نیست", related: "logic-architecture-percentage-by-rank" },
   "مدار منطقی": { slug: "digital-logic", page: "digital-logic", code: "digital-logic", in1406: "فقط در مجموعهٔ ۱۲۷۷، در بستهٔ تخصصی با ضریب ۴", related: "logic-architecture-percentage-by-rank" },
-  "نظریه زبان‌ها و ماشین‌ها": { slug: "automata", page: "automata", code: "automata", in1406: "فقط در مجموعهٔ ۱۲۷۷ (و ۱۲۰۹)، در بستهٔ تخصصی با ضریب ۴", related: "theory-signal-percentage-by-rank", course: "/courses/theory-of-automata-and-computation", lessons: [["زبان‌های منظم، DFA و NFA", "regular-languages-dfa-nfa"], ["لم تزریق", "pumping-lemma"], ["گرامر مستقل از متن و PDA", "context-free-grammars-pda"], ["ماشین تورینگ و تصمیم‌پذیری", "turing-machines-decidability"]] },
+  "نظریه زبان‌ها و ماشین‌ها": { slug: "automata", page: "automata", code: "automata", in1406: "فقط در مجموعهٔ ۱۲۷۷ (و ۱۲۰۹)، در بستهٔ تخصصی با ضریب ۴", related: "theory-signal-percentage-by-rank", course: "/courses/theory-of-automata-and-computation", lessons: [["زبان‌های منظم، DFA و NFA", "regular-languages-dfa-nfa"], ["تست‌های زبان منظم و DFA با حل", "regular-languages-konkur-tests"], ["لم تزریق", "pumping-lemma"], ["گرامر مستقل از متن و PDA", "context-free-grammars-pda"], ["ماشین تورینگ و تصمیم‌پذیری", "turing-machines-decidability"]] },
 };
 
 /** Subjects the 1406 exam no longer has, per set. */
@@ -334,7 +334,15 @@ export function trackBudgetArticle(track) {
     type: "link_group",
     items: [
       ...subjectLinks,
-      ...(track === "ce" ? [{ label: "داده‌ساختارها و الگوریتم‌ها در کنکور دکتری", href: "/articles/phd-data-structures-algorithms-questions" }] : []),
+      ...(track === "ce"
+        ? [
+            { label: "ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵", href: "/articles/master-computer-engineering-capacity-1405" },
+            { label: "داده‌ساختارها و الگوریتم‌ها در کنکور دکتری", href: "/articles/phd-data-structures-algorithms-questions" },
+          ]
+        : [
+            { label: "ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵", href: "/articles/master-it-capacity-1405" },
+            { label: "کارنامه‌های ارشد فناوری اطلاعات ۱۴۰۵", href: "/articles/information-technology-1405-report-cards" },
+          ]),
       { label: track === "ce" ? "بودجه‌بندی ارشد IT" : "بودجه‌بندی ارشد مهندسی کامپیوتر", href: `/articles/${track === "ce" ? "master-it-question-budget" : "master-computer-engineering-question-budget"}` },
       ...PRACTICE_LINKS,
     ],
@@ -420,7 +428,7 @@ export function specialQuestionsArticle() {
   blocks.push(text(`گاهی بله. در ارشد مهندسی کامپیوتر ${years.map(fa).join(" و ")}، ${fa(changes.length)} سؤال بین کلید اولیه و نهایی تغییر کرد که در ${fa(byKind("پاسخ عوض شد"))} مورد پاسخ درست کاملاً عوض شد. اعتراضی که دلیل و منبع روشن داشته باشد بررسی می‌شود.`));
   blocks.push(h3("کلید نهایی کنکورهای قبل را کجا ببینم؟"));
   blocks.push(text("کلیدها روی درگاه سازمان سنجش منتشر می‌شوند. در بانک سؤال کنکور کامپیوتر کلید هر سؤال کنار خودش است و این وضعیت‌ها روی همان سؤال هم نوشته می‌شود."));
-  blocks.push({ type: "link_group", items: PRACTICE_LINKS.filter((l) => l.href !== `/articles/${slug}`).concat([{ label: "کلید کنکور ارشد کامپیوتر و IT ۱۴۰۰ تا ۱۴۰۵", href: "/articles/master-computer-answer-keys" }, { label: "بودجه‌بندی ارشد مهندسی کامپیوتر", href: "/articles/master-computer-engineering-question-budget" }, { label: "بودجه‌بندی ارشد IT", href: "/articles/master-it-question-budget" }]) });
+  blocks.push({ type: "link_group", items: PRACTICE_LINKS.filter((l) => l.href !== `/articles/${slug}`).concat([{ label: "کلید کنکور ارشد کامپیوتر و IT ۱۴۰۰ تا ۱۴۰۵", href: "/articles/master-computer-answer-keys" }, { label: "تست‌های تکراری کنکور ارشد کامپیوتر", href: "/articles/repeated-master-computer-questions" }, { label: "بودجه‌بندی ارشد مهندسی کامپیوتر", href: "/articles/master-computer-engineering-question-budget" }, { label: "بودجه‌بندی ارشد IT", href: "/articles/master-it-question-budget" }]) });
 
   return {
     schema_version: "article.v2",

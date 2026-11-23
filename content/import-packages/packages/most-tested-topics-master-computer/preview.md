@@ -41,8 +41,10 @@ _پرتکرارترین مبحث‌های هفت درس کنکور ارشد مه
 - [بانک فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها](/questions/subjects/data-structures-algorithms)
 - [درس‌نامهٔ روابط بازگشتی و قضیهٔ اصلی](/articles/recurrences-master-theorem)
 - [۷ تست روابط بازگشتی با حل](/articles/recurrence-relations-konkur-tests)
+- [۷ تست مرتب‌سازی با حل](/articles/sorting-konkur-tests)
 - [۷ تست درهم‌سازی با حل](/articles/hashing-konkur-tests)
 - [درس‌نامهٔ حریصانه و کد هافمن](/articles/huffman-code-greedy)
+- [درس‌نامهٔ NP-کامل و کاهش‌ها](/articles/np-complete-reductions)
 
 ## نظریه زبان‌ها و ماشین‌ها: پرتکرارترین مبحث‌ها
 
@@ -83,6 +85,7 @@ _پرتکرارترین مبحث‌های هفت درس کنکور ارشد مه
 
 - [بودجه‌بندی کامل ریاضیات گسسته، مبحث‌به‌مبحث](/articles/discrete-math-questions-per-year)
 - [بانک فصل‌به‌فصل ریاضیات گسسته](/questions/subjects/discrete-math)
+- [۷ تست شمارش و ترکیبیات گسسته با حل](/articles/combinatorics-konkur-tests)
 
 ## معماری کامپیوتر: پرتکرارترین مبحث‌ها
 
@@ -159,6 +162,7 @@ _پرتکرارترین مبحث‌های هفت درس کنکور ارشد مه
 
 - [بودجه‌بندی کامل هوش مصنوعی، مبحث‌به‌مبحث](/articles/artificial-intelligence-questions-per-year)
 - [بانک فصل‌به‌فصل هوش مصنوعی](/questions/subjects/artificial-intelligence)
+- [۷ تست جست‌وجو و A* هوش مصنوعی با حل](/articles/informed-search-konkur-tests)
 
 ## درس‌هایی که این‌جا نیستند
 
@@ -201,6 +205,7 @@ _پرتکرارترین مبحث‌های هفت درس کنکور ارشد مه
 - [بانک سؤال فصل‌به‌فصل](/questions/subjects)
 - [بودجه‌بندی ارشد مهندسی کامپیوتر](/articles/master-computer-engineering-question-budget)
 - [بودجه‌بندی ارشد IT](/articles/master-it-question-budget)
+- [تست‌های تکراری کنکور ارشد کامپیوتر](/articles/repeated-master-computer-questions)
 - [درس‌نامه‌ها](/lesson-notes)
+- [آرشیو دفترچه و کلید کنکور کامپیوتر](/guides/booklets-and-answer-keys)
 - [تعداد تست و ضریب دروس ۱۴۰۶](/articles/questions-and-coefficients)
-- [ارزش هر تست در ۱۴۰۶](/articles/value-of-a-test-1406)

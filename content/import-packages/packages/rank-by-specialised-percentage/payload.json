@@ -313,6 +313,14 @@
             "href": "/consultations"
           },
           {
+            "label": "تخمین رتبه از درصد: جدول میانگین وزنی",
+            "href": "/articles/rank-from-percentages"
+          },
+          {
+            "label": "قوی‌ترین و ضعیف‌ترین درس تخصصی رتبه‌های خوب",
+            "href": "/articles/strongest-and-weakest-specialised-subject"
+          },
+          {
             "label": "راهنمای کامل: رتبه و درصد",
             "href": "/guides/master-computer-rank-and-percentage-guide"
           }

@@ -598,6 +598,10 @@
             "href": "/articles/regular-languages-dfa-nfa"
           },
           {
+            "label": "تست‌های زبان منظم و DFA با حل",
+            "href": "/articles/regular-languages-konkur-tests"
+          },
+          {
             "label": "لم تزریق",
             "href": "/articles/pumping-lemma"
           },

@@ -160,6 +160,8 @@ _کد ضریب ۱ ارشد مهندسی کامپیوتر (شبکه و امنیت
 درصدهای آزمون‌هایت را در ابزار تخمین رتبه بزن تا رتبهٔ هر چهار کد را کنار هم ببینی. برای انتخاب گرایش بر اساس درصدهای خودت هم در مشاوره کنارت هستیم.
 
 - [ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر](/rank-calculator/master-computer-engineering)
+- [رتبهٔ قبولی گرایش شبکه‌های کامپیوتری](/articles/master-networks-admission-ranks)
+- [رتبهٔ قبولی گرایش رایانش امن](/articles/master-secure-computing-admission-ranks)
 - [کد ضریب ارشد کامپیوتر: کدام بهتر است؟](/articles/coefficient-codes-explained)
 - [گرایش‌های ارشد کامپیوتر](/articles/master-computer-orientations)
 - [رتبهٔ قبولی به تفکیک دانشگاه](/articles/admitted-ranks-by-university)

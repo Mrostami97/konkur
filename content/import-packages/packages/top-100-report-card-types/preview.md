@@ -107,4 +107,5 @@ _رتبه‌های ۱ تا ۱۰۰ ارشد مهندسی کامپیوتر را ب
 - [درصد زبان هر رتبه](/articles/language-percentage-by-rank)
 - [رتبهٔ زیر ۱۰۰ چند درصد می‌خواهد؟](/articles/top-rank-percentages)
 - [مشاوره](/consultations)
+- [چهار نوع کارنامهٔ رتبه‌های ۱۰۰ تا ۱۰۰۰](/articles/rank-101-to-1000-report-card-types)
 - [راهنمای کامل: دروس و ضرایب](/guides/master-computer-subjects-and-coefficients-guide)

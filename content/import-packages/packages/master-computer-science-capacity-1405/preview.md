@@ -196,3 +196,5 @@ _ظرفیت همهٔ ۹۵ کد رشته‌محل علوم کامپیوتر (مج
 - [راهنمای انتخاب رشتهٔ ارشد کامپیوتر](/guides/master-computer-admissions-guide)
 - [راهنمای کامل ارشد علوم کامپیوتر ۱۴۰۶](/guides/master-computer-science-1406)
 - [مشاورهٔ انتخاب رشته](/consultations)
+- [ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵](/articles/master-computer-engineering-capacity-1405)
+- [ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵](/articles/master-it-capacity-1405)
