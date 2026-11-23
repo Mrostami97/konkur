@@ -96,7 +96,7 @@ for (const [path, text] of [
   assert.equal(result.response.status, 200);
   assert.equal(canonicalOf(result.body), canonicalOrigin + path);
   assert.equal(h1Count(result.body), 1);
-  assert.match(result.body, text);
+  assert.match(result.body.replace(/<!--[^]*?-->/g, ""), text);
   assert.ok(locations.includes(canonicalOrigin + path), `${path} must be in the guide sitemap`);
 }
 const sharedTrack = await read(`${archivePath}/1404/computer-engineering/artificial-intelligence`);
