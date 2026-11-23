@@ -697,13 +697,26 @@ jobs:
 
           if [ "$DOCKER" = "docker" ]; then
             printf '%s' "$GH_TOKEN" | docker --config "$DOCKER_CONFIG_DIR" login ghcr.io -u "$GHCR_USER" --password-stdin
-            docker --config "$DOCKER_CONFIG_DIR" pull "$API_IMAGE"
-            docker --config "$DOCKER_CONFIG_DIR" pull "$WEB_IMAGE"
           else
             printf '%s' "$GH_TOKEN" | $SUDO docker --config "$DOCKER_CONFIG_DIR" login ghcr.io -u "$GHCR_USER" --password-stdin
-            $SUDO docker --config "$DOCKER_CONFIG_DIR" pull "$API_IMAGE"
-            $SUDO docker --config "$DOCKER_CONFIG_DIR" pull "$WEB_IMAGE"
           fi
+
+          pull_release_image() {
+            local image="$1" attempt
+            for attempt in 1 2 3; do
+              if timeout --kill-after=30s 45m $DOCKER --config "$DOCKER_CONFIG_DIR" pull "$image"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                echo "WARNING: pull attempt $attempt of 3 failed for $image. Retrying." >&2
+                sleep "$((attempt * 10))"
+              fi
+            done
+            echo "ERROR: could not pull $image after 3 attempts." >&2
+            return 1
+          }
+          pull_release_image "$API_IMAGE"
+          pull_release_image "$WEB_IMAGE"
 
           $DOCKER image inspect "$API_IMAGE" >/dev/null
           $DOCKER image inspect "$WEB_IMAGE" >/dev/null

@@ -122,6 +122,7 @@ mkdir -p "$FIXTURE_ROOT/bin"
 trap 'echo "Isolated deployment fixture failed at line $LINENO" >&2; if [ -f "$FIXTURE_ROOT/diagnostic.txt" ]; then cat "$FIXTURE_ROOT/diagnostic.txt" >&2; fi' ERR
 printf '%s' '${encoded(extract("PRELUDE") + "\n")}' | base64 -d > /tmp/prelude.sh
 printf '%s' '${encoded(extract("UP") + "\n")}' | base64 -d > /tmp/up.sh
+printf '%s' '${encoded(extract("PULL_IMAGES") + "\n")}' | base64 -d > /tmp/pull-images.sh
 printf '%s' '${encoded(remote + "\n" + caller)}' | base64 -d > "$FIXTURE_ROOT/deploy.sh"
 cat > "$FIXTURE_ROOT/bin/ssh-fixture" <<'SSH'
 #!/usr/bin/env bash
@@ -150,6 +151,35 @@ consume_stdin() {
   cat > "$FIXTURE_ROOT/child-stdin"
   test ! -s "$FIXTURE_ROOT/child-stdin"
 }
+if [ "$1" = --config ]; then
+  test -d "$2"
+  test "$MOCK_VIA_SUDO" = "$EXPECT_SUDO"
+  case "$3" in
+    login)
+      test "$*" = "--config $2 login ghcr.io -u fixture-user --password-stdin"
+      test "$(cat)" = fixture-token
+      printf '%s\n' "$2" > "$FIXTURE_ROOT/registry-dir"
+      echo login >> "$FIXTURE_LOG"
+      ;;
+    logout)
+      test "$*" = "--config $2 logout ghcr.io"
+      echo logout >> "$FIXTURE_LOG"
+      ;;
+    pull)
+      consume_stdin
+      case "$4" in
+        "$API_IMAGE") service=api; failures="$API_PULL_FAILURES" ;;
+        "$WEB_IMAGE") service=web; failures="$WEB_PULL_FAILURES" ;;
+        *) exit 24 ;;
+      esac
+      printf 'pull-%s\n' "$service" >> "$FIXTURE_LOG"
+      count="$(grep -c "^pull-$service$" "$FIXTURE_LOG")"
+      test "$count" -gt "$failures"
+      ;;
+    *) exit 24 ;;
+  esac
+  exit
+fi
 case "$*" in
   info) if [ "$EXPECT_SUDO" = 1 ] && [ "$MOCK_VIA_SUDO" = 0 ]; then exit 1; fi; exit 0 ;;
   'compose run --rm --no-deps --entrypoint node api scripts/check-production-config.mjs --require-credentials')
@@ -166,6 +196,10 @@ case "$*" in
   'compose exec -T nginx sh -ec '*)
     consume_stdin; echo nginx-reload >> "$FIXTURE_LOG"; test "$NGINX_FAIL" = 0; exit ;;
   'image prune '*|'builder prune '*) exit 0 ;;
+  "image inspect $API_IMAGE") echo inspect-api >> "$FIXTURE_LOG"; exit 0 ;;
+  "image inspect $WEB_IMAGE") echo inspect-web >> "$FIXTURE_LOG"; exit 0 ;;
+  "tag $API_IMAGE konkurcom-360-api:latest") echo tag-api >> "$FIXTURE_LOG"; exit 0 ;;
+  "tag $WEB_IMAGE konkurcom-360-web:latest") echo tag-web >> "$FIXTURE_LOG"; exit 0 ;;
 esac
 if [ "$1" = image ] && [ "$2" = inspect ] && [ "$3" = --format ] && [ "$4" = '{{.Id}}' ]; then
   case "$5" in
@@ -278,6 +312,52 @@ BACKUP
   test "$(find /tmp -maxdepth 1 -type f -name 'konkur-deploy-*' | wc -l)" = 0
 done
 printf 'PASS %s isolated deployment transport, release, uid, gateway and completion scenarios\n' "$case_count"
+
+cat > "$FIXTURE_ROOT/bin/timeout" <<'TIMEOUT'
+#!/usr/bin/env bash
+set -euo pipefail
+test "$1 $2" = '--kill-after=30s 45m'
+shift 2
+exec "$@"
+TIMEOUT
+cat > "$FIXTURE_ROOT/bin/sleep" <<'SLEEP'
+#!/usr/bin/env bash
+set -euo pipefail
+case "$1" in 10|20) ;; *) exit 25 ;; esac
+printf 'backoff-%s\n' "$1" >> "$FIXTURE_LOG"
+SLEEP
+chmod +x "$FIXTURE_ROOT/bin/timeout" "$FIXTURE_ROOT/bin/sleep"
+export GHCR_USER=fixture-user GH_TOKEN=fixture-token
+for scenario in pull-first pull-retry pull-sudo pull-exhausted; do
+  export DEPLOY_PATH="$FIXTURE_ROOT/$scenario" FIXTURE_LOG="$FIXTURE_ROOT/$scenario/order.log"
+  mkdir -p "$DEPLOY_PATH"
+  : > "$FIXTURE_LOG"
+  export DOCKER=docker SUDO='' EXPECT_SUDO=0 API_PULL_FAILURES=0 WEB_PULL_FAILURES=0 MOCK_VIA_SUDO=0
+  case "$scenario" in
+    pull-retry) API_PULL_FAILURES=1; WEB_PULL_FAILURES=2 ;;
+    pull-sudo) DOCKER='sudo docker'; SUDO=sudo; EXPECT_SUDO=1 ;;
+    pull-exhausted) WEB_PULL_FAILURES=3 ;;
+  esac
+  if bash -euo pipefail /tmp/pull-images.sh < /dev/null > "$DEPLOY_PATH/result" 2>&1; then status=0; else status=$?; fi
+  cp "$DEPLOY_PATH/result" "$FIXTURE_ROOT/diagnostic.txt"
+  test ! -e "$(cat "$FIXTURE_ROOT/registry-dir")"
+  case "$scenario" in
+    pull-first|pull-sudo)
+      test "$status" = 0
+      test "$(paste -sd, "$FIXTURE_LOG")" = login,pull-api,pull-web,inspect-api,inspect-web,tag-api,tag-web,logout
+      ;;
+    pull-retry)
+      test "$status" = 0
+      test "$(paste -sd, "$FIXTURE_LOG")" = login,pull-api,backoff-10,pull-api,pull-web,backoff-10,pull-web,backoff-20,pull-web,inspect-api,inspect-web,tag-api,tag-web,logout
+      ;;
+    pull-exhausted)
+      test "$status" -ne 0
+      test "$(paste -sd, "$FIXTURE_LOG")" = login,pull-api,pull-web,backoff-10,pull-web,backoff-20,pull-web,logout
+      grep -Fxq "ERROR: could not pull $WEB_IMAGE after 3 attempts." "$DEPLOY_PATH/result"
+      ;;
+  esac
+done
+printf 'PASS 4 isolated image pull, retry and credential cleanup scenarios\n'
 `;
   let syntax = "set -euo pipefail\n";
   for (const [index, step] of steps.filter(step => typeof step.run === "string").entries()) {
@@ -289,5 +369,6 @@ printf 'PASS %s isolated deployment transport, release, uid, gateway and complet
   assert.equal(result.error, undefined, result.error?.message);
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stdout, /PASS 13 isolated deployment/);
+  assert.match(result.stdout, /PASS 4 isolated image pull/);
   console.info(result.stdout.trim());
 });
