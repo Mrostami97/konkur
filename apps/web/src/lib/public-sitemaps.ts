@@ -7,6 +7,7 @@ import type { Availability } from "./availability";
 import { absoluteUrl, articleModifiedTime } from "./seo";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
+import { BOOKLET_ARCHIVE_PATH, bookletArchiveSubpages } from "./booklet-archive-routes";
 
 type SitemapEntry = {
   loc: string;
@@ -89,8 +90,11 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicArticle>("/articles");
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
+  const archiveLastmod = "2026-11-23";
   return { complete: loaded !== null, entries: uniqueEntries([
     { loc: absoluteUrl("/guides") },
+    { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
+    ...bookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE").map((guide) => ({
       loc: absoluteUrl(`/guides/${guide.slug}`),
       lastmod: articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),

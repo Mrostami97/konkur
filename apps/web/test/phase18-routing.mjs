@@ -225,6 +225,27 @@ try {
   );
 
   const guideIndexHtml = visibleMarkup(await (await fetch(`${baseUrl}/guides`)).text());
+  const bookletsPath = "/guides/booklets-and-answer-keys";
+  const bookletArchive = await fetch(baseUrl + bookletsPath);
+  const bookletHtml = visibleMarkup(await bookletArchive.text());
+  assert.equal(bookletArchive.status, 200);
+  assert.match(bookletHtml, /آرشیو دفترچه‌های کنکور کامپیوتر/);
+  assert.match(bookletHtml, /سید علی حسینی/);
+  assert.match(bookletHtml, /href="\/guides\/booklets-and-answer-keys\/1404\/computer-engineering"/);
+  assert.match(bookletHtml, /href="https:\/\/t\.me\/rayanazmoon\/13631"/);
+  const archivalYear = await fetch(`${baseUrl}${bookletsPath}/1401/phd`);
+  const archivalHtml = visibleMarkup(await archivalYear.text());
+  assert.equal(archivalYear.status, 200);
+  assert.match(archivalHtml, /دفترچه‌های مستقل/);
+  const trackHref = archivalHtml.match(/href="(\/guides\/booklets-and-answer-keys\/1401\/phd\/[^"]+)"/)?.[1];
+  assert.ok(trackHref, "verified historical doctoral tracks have independent links");
+  const trackPage = await fetch(baseUrl + trackHref);
+  const trackHtml = await trackPage.text();
+  assert.equal(trackPage.status, 200);
+  assert.match(trackHtml, /https:\/\/t\.me\/rayanazmoon\/11503/);
+  assert.ok(trackHtml.includes(`rel="canonical" href="${canonicalOrigin}${trackHref}"`));
+  assert.equal((await fetch(`${baseUrl}${bookletsPath}/1450`)).status, 404);
+
   const pendingGuideCard = guideIndexHtml.match(/<a\b[^>]*href="\/guides\/weekly-study-plan"[^>]*>([\s\S]*?)<\/a>/);
   assert.ok(pendingGuideCard, "the pending weekly-plan guide must have a card on the guide index");
   assert.match(pendingGuideCard[1], /تاریخ ثبت/, "a pending guide card must label its date as recorded, not reviewed");

@@ -1,0 +1,242 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { StructuredData } from "../../../../components/StructuredData";
+import { Glyph, type GlyphName } from "../../../../components/SubjectIcon";
+import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../../../../content/exam-booklet-archive";
+import { findPhase12Page } from "../../../../content/phase12";
+import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection } from "../../../../lib/booklet-archive-routes";
+import { toPersianDigits } from "../../../../lib/format";
+import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
+import { SharedBookletTracks } from "../SharedBookletTracks";
+import "../archive.css";
+
+type PageProps = { params: Promise<{ selection?: string[] }> };
+type ArchiveSelection = NonNullable<ReturnType<typeof getBookletArchiveSelection>>;
+type BookletEntry = NonNullable<ReturnType<typeof getBookletEntry>>;
+type BookletSource = BookletEntry["sources"][number];
+
+const title = "آرشیو دفترچه‌های کنکور کامپیوتر";
+const description = "دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر، به تفکیک سال، مجموعه و گرایش.";
+const sanjesh = "https://www8.sanjesh.org/noet_tk/";
+const collectionIcons: Record<string, GlyphName> = {
+  "computer-engineering": "chip",
+  "information-technology": "hub",
+  "computer-science": "code",
+  phd: "book",
+};
+
+function copyFor({ year, entry, track, path }: ArchiveSelection) {
+  const yearLabel = toPersianDigits(year);
+  if (path === BOOKLET_ARCHIVE_PATH) return { title, description };
+  if (!entry) return {
+    title: `دفترچه‌های کنکور کامپیوتر ${yearLabel}`,
+    description: `مجموعهٔ آزمون ${yearLabel} را انتخاب کن تا دفترچهٔ سؤال، کلید موجود و منبع دریافت آن را ببینی.`,
+  };
+  const prefix = entry.collection.slug === "phd" ? "دکتری " : `${entry.collection.label}، `;
+  const label = track ? prefix + track.label : entry.collection.label;
+  return {
+    title: `دفترچه و کلید ${label} ${yearLabel}`,
+    description: track
+      ? `مسیر دسترسی به دفترچهٔ ${label} در آزمون ${yearLabel} و راه پیدا کردن کلید همان دفترچه.`
+      : `پیوند دفترچهٔ آزمون ${label} ${yearLabel}، کلید موجود و تمرین‌های مرتبط.`,
+  };
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ selection: [] }, ...bookletArchiveSubpages().map(({ selection }) => ({ selection }))];
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const selection = getBookletArchiveSelection((await params).selection);
+  return selection ? pageMetadata({ ...copyFor(selection), path: selection.path }) : {};
+}
+
+function BookletFiles({ sources }: { sources: readonly BookletSource[] }) {
+  return (
+    <ul className="ba-source-list" aria-label="دفترچه و کلید">
+      {sources.map((source, index) => (
+        <li className="ba-source" key={source.label + source.href}>
+          <div>
+            <strong>{source.label}</strong>
+            {source.detail && <small>{source.detail}</small>}
+          </div>
+          <a
+            href={source.href}
+            className={`button ${index === 0 ? "button-primary" : "button-secondary"}`}
+            aria-label={`${source.label} در منبع`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            باز کردن منبع <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function GettingStarted() {
+  const oldGuide = findPhase12Page("booklets-and-answer-keys");
+  const guideSections = oldGuide?.sections.filter((section) => [
+    "چک تطبیق",
+    "کلید چقدر عوض می‌شود؟",
+    "کلید نهایی را از کجا پیدا کنیم؟",
+    "اعتراض به کلید اولیه",
+  ].includes(section.title)) ?? [];
+  return (
+    <details className="ba-panel ba-details" id="matching-keys">
+      <summary>راهنمای تطبیق دفترچه، کلید اولیه و کلید نهایی</summary>
+      {guideSections.map((section) => (
+        <div key={section.title}>
+          <h3>{section.title}</h3>
+          {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+          {section.links?.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+        </div>
+      ))}
+      <p>برای پیدا کردن فایل جدیدتر، سال و مقطع را در <a href={sanjesh} target="_blank" rel="noreferrer">سامانهٔ دفترچه و کلید سنجش</a> انتخاب کن.</p>
+    </details>
+  );
+}
+
+function YearLinks({ years, year, collection }: { years: readonly number[]; year: number; collection?: string }) {
+  return years.map((item) => (
+    <Link
+      className="ba-year-link"
+      key={item}
+      href={bookletArchiveHref(item, collection && getBookletEntry(item, collection) ? collection : undefined)}
+      aria-current={item === year ? "true" : undefined}
+      prefetch={false}
+    >
+      {toPersianDigits(item)}
+    </Link>
+  ));
+}
+
+export default async function BookletArchivePage({ params }: PageProps) {
+  const selection = getBookletArchiveSelection((await params).selection);
+  if (!selection) notFound();
+
+  const { year, entry, track, path } = selection;
+  const yearLabel = toPersianDigits(year);
+  const isArchive = path === BOOKLET_ARCHIVE_PATH;
+  const collections = bookletCollectionsForYear(year);
+  const featured = entry ?? getBookletEntry(year, collections[0]?.slug ?? "");
+  const files = track?.sources ?? featured?.sources ?? [];
+  const tracks = featured?.tracks ?? [];
+  const individualTracks = tracks.filter((item) => item.sources?.length);
+  const practiceTracks = tracks.filter((item) => !item.sources?.length);
+  const copy = copyFor(selection);
+  const olderYears = bookletYears.slice(5);
+  const breadcrumb = [
+    { path: "/", label: "خانه" },
+    { path: BOOKLET_ARCHIVE_PATH, label: "آرشیو دفترچه‌ها" },
+    ...(!isArchive ? [{ path: bookletArchiveHref(year), label: yearLabel }] : []),
+    ...(entry ? [{ path: bookletArchiveHref(year, entry.collection.slug), label: entry.collection.label }] : []),
+    ...(entry && track ? [{ path, label: track.label }] : []),
+  ];
+
+  return (
+    <main className="booklet-archive" data-booklet-archive>
+      <StructuredData data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumb.map((item, index) => ({
+          "@type": "ListItem", position: index + 1, name: item.label, item: absoluteUrl(item.path),
+        })),
+      }} />
+      <header className="ba-hero">
+        <div className="ba-shell ba-hero-content">
+          <div>
+            <nav aria-label="مسیر صفحه">
+              <ol className="ba-crumbs">
+                {breadcrumb.map((item) => (
+                  <li key={item.path}>
+                    {item.path === path ? <span aria-current="page">{item.label}</span> : <Link href={item.path}>{item.label}</Link>}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <h1>{copy.title}</h1>
+            <p>{copy.description}</p>
+          </div>
+          <div className="ba-year-stamp" aria-hidden="true"><Glyph name="doc" />{yearLabel}</div>
+        </div>
+      </header>
+      <div className="ba-shell ba-body">
+        <section aria-labelledby="ba-years-title">
+          <h2 id="ba-years-title">سال آزمون</h2>
+          <nav className="ba-years" aria-labelledby="ba-years-title">
+            <YearLinks years={bookletYears.slice(0, 5)} year={year} collection={entry?.collection.slug} />
+            {olderYears.length > 0 && (
+              <details className="ba-more-years" open={olderYears.includes(year) || undefined}>
+                <summary>سال‌های قبل</summary>
+                <div className="ba-pills"><YearLinks years={olderYears} year={year} collection={entry?.collection.slug} /></div>
+              </details>
+            )}
+          </nav>
+        </section>
+        <section aria-labelledby="ba-collections-title">
+          <h2 id="ba-collections-title">مجموعه‌های آزمون {yearLabel}</h2>
+          <nav className="ba-collection-grid" aria-labelledby="ba-collections-title">
+            {collections.map((collection) => (
+              <Link
+                className="ba-collection"
+                href={bookletArchiveHref(year, collection.slug)}
+                key={collection.slug}
+                aria-current={featured?.collection.slug === collection.slug ? (entry ? "page" : "true") : undefined}
+                prefetch={false}
+              >
+                <span className="ba-icon"><Glyph name={collectionIcons[collection.slug] ?? "doc"} /></span>
+                <strong>{collection.label}</strong>
+                {collection.code && <small>کد {toPersianDigits(collection.code)}</small>}
+              </Link>
+            ))}
+          </nav>
+        </section>
+        {featured && (
+          <section className="ba-panel" aria-labelledby="ba-files-title">
+            <div className="ba-panel-head">
+              <span className="ba-icon"><Glyph name="doc" /></span>
+              <div>
+                <p className="ba-note">آزمون {yearLabel}</p>
+                <h2 id="ba-files-title">{track?.label ?? featured.collection.label}</h2>
+              </div>
+            </div>
+            {(track?.description ?? featured.description) && <p>{track?.description ?? featured.description}</p>}
+            {files.length > 0 && <BookletFiles sources={files} />}
+            {individualTracks.length > 0 && (
+              <div className="ba-tracks">
+                <h3>دفترچه‌های مستقل</h3>
+                <nav className="ba-pills" aria-label="دفترچهٔ رشته یا گرایش">
+                  {individualTracks.map((item) => (
+                    <Link
+                      className="ba-pill"
+                      key={item.slug}
+                      href={bookletArchiveHref(year, featured.collection.slug, item.slug)}
+                      aria-current={item.slug === track?.slug ? "page" : undefined}
+                      prefetch={false}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            )}
+            {practiceTracks.length > 0 && <SharedBookletTracks key={year + featured.collection.slug} tracks={practiceTracks} />}
+            {track?.practicePath && <Link className="text-link" href={track.practicePath}>تمرین مرتبط ←</Link>}
+          </section>
+        )}
+        {isArchive ? <GettingStarted /> : (
+          <Link className="text-link" href={BOOKLET_ARCHIVE_PATH + "#matching-keys"}>راهنمای تطبیق دفترچه و کلید ←</Link>
+        )}
+        <footer className="ba-credit">
+          از <a href="https://t.me/rayanazmoon" target="_blank" rel="noreferrer">کانال رایان آزمون</a> و سید علی حسینی، مدیر کانال، برای گردآوری و در دسترس قرار دادن دفترچه‌ها و کلیدهای سال‌های گذشته سپاسگزاریم.
+        </footer>
+      </div>
+    </main>
+  );
+}

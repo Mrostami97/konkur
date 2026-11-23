@@ -45,6 +45,13 @@ for (const page of pages) {
   assert.equal(result.response.status, 200, `${route} must render successfully`);
   assert.equal(canonicalOf(result.body), `${canonicalOrigin}${route}`, `${route} must have an exact canonical`);
   assert.equal(h1Count(result.body), 1, `${route} must render exactly one h1`);
+  if (page.slug === "booklets-and-answer-keys") {
+    assert.match(result.body, /data-booklet-archive/);
+    assert.match(result.body, /سید علی حسینی/);
+    assert.match(result.body, /href="https:\/\/www8\.sanjesh\.org\/noet_tk\//);
+    assert.match(result.body, new RegExp(`href="${route}/1404/computer-engineering"`));
+    continue;
+  }
   assert.match(result.body, /data-phase12="verified-guide"/, `${route} must expose the Phase 12 marker`);
   assert.match(result.body, /پاسخ سریع/, `${route} must render its answer-first block`);
   assert.match(result.body, /منابع و اعتبارسنجی/, `${route} must render sources`);
@@ -79,6 +86,23 @@ assert.ok(guideSitemap.response.status === 200 || guideSitemap.response.status =
 assert.match(guideSitemap.response.headers.get("content-type") ?? "", /application\/xml/);
 const locations = [...guideSitemap.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(locations).size, locations.length, "guide sitemap URLs must be unique");
+const archivePath = "/guides/booklets-and-answer-keys";
+for (const [path, text] of [
+  [`${archivePath}/1404`, /مجموعه‌های آزمون ۱۴۰۴/],
+  [`${archivePath}/1404/computer-engineering`, /تمرین به تفکیک گرایش/],
+  [`${archivePath}/1404/phd`, /دفترچه‌های مستقل/],
+]) {
+  const result = await read(path);
+  assert.equal(result.response.status, 200);
+  assert.equal(canonicalOf(result.body), canonicalOrigin + path);
+  assert.equal(h1Count(result.body), 1);
+  assert.match(result.body, text);
+  assert.ok(locations.includes(canonicalOrigin + path), `${path} must be in the guide sitemap`);
+}
+const sharedTrack = await read(`${archivePath}/1404/computer-engineering/artificial-intelligence`);
+assert.equal(sharedTrack.response.status, 404, "a shared master’s booklet must not get duplicate URLs");
+const wrongYear = await read(`${archivePath}/1450`);
+assert.equal(wrongYear.response.status, 404);
 for (const page of pages) {
   const canonical = `${canonicalOrigin}/guides/${page.slug}`;
   assert.equal(locations.filter((location) => location === canonical).length, 1, `${canonical} must occur once`);
