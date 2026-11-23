@@ -1,8 +1,95 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { once } from "node:events";
+import { mkdtempSync, readFileSync, rmdirSync, unlinkSync } from "node:fs";
+import { createServer as createHttpServer } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { checkGateway } from "../../ops/check-deploy-gateway.mjs";
+
+test("gateway probe validates API status, TLS trust, redirects and timeouts on loopback", async t => {
+  const directory = mkdtempSync(join(tmpdir(), "konkur-gateway-test-"));
+  const keyPath = join(directory, "key.pem");
+  const certPath = join(directory, "cert.pem");
+  t.after(() => {
+    for (const path of [keyPath, certPath]) {
+      try { unlinkSync(path); } catch (error) { if (error.code !== "ENOENT") throw error; }
+    }
+    rmdirSync(directory);
+  });
+  const domain = "deploy-gateway.test";
+  const certificate = spawnSync("openssl", [
+    "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+    "-noenc", "-days", "1", "-keyout", keyPath, "-out", certPath,
+    "-subj", `/CN=${domain}`, "-addext", `subjectAltName=DNS:${domain}`,
+  ], { encoding: "utf8", timeout: 10_000 });
+  assert.equal(certificate.error, undefined, certificate.error?.message);
+  assert.equal(certificate.status, 0, certificate.stderr);
+  const cert = readFileSync(certPath);
+
+  const observed = [];
+  let pageRendered = false;
+  let healthBody = '{"status":"ok"}';
+  let healthHttpStatus = 200;
+  const https = createHttpsServer({ key: readFileSync(keyPath), cert }, (request, response) => {
+    observed.push({ path: request.url, host: request.headers.host, sni: request.socket.servername });
+    if (request.url === "/api/healthz") {
+      response.writeHead(healthHttpStatus).end(healthBody);
+    } else if (request.url === "/courses") {
+      response.write("page");
+      setTimeout(() => {
+        pageRendered = true;
+        response.end("complete");
+      }, 25);
+    } else if (request.url === "/unavailable") {
+      response.writeHead(502).end();
+    } else if (request.url === "/slow-body") {
+      response.write("partial page");
+    } else if (request.url !== "/slow") {
+      response.end("page");
+    }
+  });
+  let redirectLocation = `https://${domain}/sample`;
+  let redirectStatus = 308;
+  const http = createHttpServer((request, response) => {
+    observed.push({ path: request.url, host: request.headers.host });
+    response.writeHead(redirectStatus, { location: redirectLocation }).end();
+  });
+  for (const server of [https, http]) {
+    t.after(() => { server.close(); server.closeAllConnections(); });
+    await once(server.listen(0, "127.0.0.1"), "listening");
+  }
+  const httpsOptions = { port: https.address().port };
+  const httpOptions = { port: http.address().port };
+
+  await checkGateway("api", domain, "/", httpsOptions);
+  assert.deepEqual(observed.at(-1), { path: "/api/healthz", host: domain, sni: domain });
+  healthBody = '{"status":"fail","dependency":{"status":"ok"}}';
+  await assert.rejects(checkGateway("api", domain, "/", httpsOptions), /does not report status ok/);
+  healthBody = '{"status":"ok"}';
+  healthHttpStatus = 503;
+  await assert.rejects(checkGateway("api", domain, "/", httpsOptions), /expected HTTP 200/i);
+
+  await checkGateway("web", domain, "/courses", httpsOptions);
+  assert.deepEqual(observed.at(-1), { path: "/courses", host: domain, sni: domain });
+  assert.ok(pageRendered, "cache warming waits for the complete streamed page");
+  await assert.rejects(checkGateway("web", domain, "/unavailable", httpsOptions), /received 502/);
+  await assert.rejects(checkGateway("web", domain, "/slow", { ...httpsOptions, timeout: 100 }), { code: "ABORT_ERR" });
+  await assert.rejects(checkGateway("web", domain, "/slow-body", { ...httpsOptions, timeout: 100 }), /abort|premature/i);
+  await assert.rejects(checkGateway("tls", domain, "/", httpsOptions), { code: "DEPTH_ZERO_SELF_SIGNED_CERT" });
+  await checkGateway("tls", domain, "/", { ...httpsOptions, ca: cert });
+  await assert.rejects(checkGateway("tls", "other.test", "/", { ...httpsOptions, ca: cert }), { code: "ERR_TLS_CERT_ALTNAME_INVALID" });
+
+  await checkGateway("redirect", domain, "/sample", httpOptions);
+  assert.deepEqual(observed.at(-1), { path: "/sample", host: domain });
+  redirectLocation += "-wrong";
+  await assert.rejects(checkGateway("redirect", domain, "/sample", httpOptions), /canonical HTTPS URL/);
+  redirectStatus = 302;
+  await assert.rejects(checkGateway("redirect", domain, "/sample", httpOptions), /expected HTTP 308/i);
+});
 
 test("remote deployment preserves its script stdin and proves the running release", {
   skip: process.env.DEPLOYMENT_SECURITY_DOCKER_TEST !== "1" ? "set DEPLOYMENT_SECURITY_DOCKER_TEST=1 for the isolated cached Linux fixture" : false,
@@ -96,11 +183,19 @@ if [ "$1" = inspect ] && [ "$2" = --format ] && [ "$3" = '{{.Image}}' ]; then
   esac
   exit 0
 fi
-if [ "$1" = run ] && [ "$2" = --rm ] && [ "$3" = --network ] && [ "$4" = host ] && [ "$5" = curlimages/curl:latest ]; then
-  case "$*" in
-    *'/api/healthz') echo api-health >> "$FIXTURE_LOG"; printf '%s\n' '{"status":"ok"}' ;;
-    *'/phase18-probe') echo redirect >> "$FIXTURE_LOG"; printf 'HTTP/1.1 308 Permanent Redirect\r\nLocation: https://kunkurcomputer.ir/phase18-probe\r\n\r\n' ;;
-    *) echo web-health >> "$FIXTURE_LOG"; printf 200 ;;
+if [ "$1" = run ]; then
+  test "$#" = 12
+  test "$2 $3 $4 $5 $6 $7" = '--rm --pull=never --network host --entrypoint node'
+  test "$8 $9" = "$WEB_IMAGE ops/check-deploy-gateway.mjs"
+  test "${11}" = "$DEPLOY_WEB_DOMAIN"
+  consume_stdin
+  case "${10}:${12}" in
+    api:/) echo api-health >> "$FIXTURE_LOG" ;;
+    web:/) echo web-health >> "$FIXTURE_LOG" ;;
+    web:/courses|web:/exams|web:/lesson-notes|web:/free-videos) echo warm >> "$FIXTURE_LOG" ;;
+    tls:/) echo trusted-tls >> "$FIXTURE_LOG" ;;
+    redirect:/phase18-probe) echo redirect >> "$FIXTURE_LOG"; test "$REDIRECT_FAIL" = 0 ;;
+    *) exit 24 ;;
   esac
   exit 0
 fi
@@ -119,7 +214,7 @@ export API_CID=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 export WEB_CID=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 export DEPLOY_WEB_DOMAIN=kunkurcomputer.ir DEPLOY_API_DOMAIN=api.kunkurcomputer.ir
 case_count=0
-for scenario in existing first credentials-fail backup-fail sudo proxy old-api old-web root-api root-web nginx-fail missing-completion; do
+for scenario in existing first credentials-fail backup-fail sudo proxy old-api old-web root-api root-web nginx-fail redirect-fail missing-completion; do
   case_count=$((case_count + 1))
   export DEPLOY_PATH="$FIXTURE_ROOT/$scenario" FIXTURE_LOG="$FIXTURE_ROOT/$scenario/order.log"
   mkdir -p "$DEPLOY_PATH/ops"
@@ -137,7 +232,7 @@ test "$BACKUP_FAIL" = 0
 BACKUP
   export DOCKER=docker EXPECT_SUDO=0 DB_RUNNING=1 CREDENTIAL_FAIL=0 BACKUP_FAIL=0 DEPLOY_TRUSTED_PROXY_CIDRS=''
   export MOCK_VIA_SUDO=0
-  export OLD_API=0 OLD_WEB=0 ROOT_API=0 ROOT_WEB=0 NGINX_FAIL=0 OMIT_COMPLETION=0
+  export OLD_API=0 OLD_WEB=0 ROOT_API=0 ROOT_WEB=0 NGINX_FAIL=0 REDIRECT_FAIL=0 OMIT_COMPLETION=0
   case "$scenario" in
     first) DB_RUNNING=0 ;;
     credentials-fail) CREDENTIAL_FAIL=1 ;;
@@ -149,6 +244,7 @@ BACKUP
     root-api) ROOT_API=1 ;;
     root-web) ROOT_WEB=1 ;;
     nginx-fail) NGINX_FAIL=1 ;;
+    redirect-fail) REDIRECT_FAIL=1 ;;
     missing-completion) OMIT_COMPLETION=1 ;;
   esac
   if bash "$FIXTURE_ROOT/deploy.sh" > "$DEPLOY_PATH/result" 2>&1; then status=0; else status=$?; fi
@@ -159,7 +255,7 @@ BACKUP
       grep -Fxq "Deployment complete for release $GITHUB_SHA." "$DEPLOY_PATH/result"
       grep -q '^up$' "$FIXTURE_LOG"
       grep -q '^nginx-reload$' "$FIXTURE_LOG"
-      grep -q '^redirect$' "$FIXTURE_LOG"
+      test "$(tail -n 9 "$FIXTURE_LOG" | paste -sd,)" = api-health,web-health,web-health,warm,warm,warm,warm,trusted-tls,redirect
       ;;
     *) test "$status" -ne 0; ! grep -Fxq "Deployment complete for release $GITHUB_SHA." "$DEPLOY_PATH/result" ;;
   esac
@@ -191,6 +287,6 @@ printf 'PASS %s isolated deployment transport, release, uid, gateway and complet
   });
   assert.equal(result.error, undefined, result.error?.message);
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /PASS 12 isolated deployment/);
+  assert.match(result.stdout, /PASS 13 isolated deployment/);
   console.info(result.stdout.trim());
 });

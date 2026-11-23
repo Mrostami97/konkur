@@ -395,8 +395,8 @@ with the workflow's short-lived token.
   Compose's local names and runs `docker compose up -d --no-build`, so it
   compiles nothing. If startup fails it still falls back to `up -d --build`,
   keeping the previous containers available while the new images are pulled.
-- The post-deploy `/healthz` wait (below) also runs `curl` in a container
-  (`curlimages/curl`), not on the host.
+- The post-deploy gateway checks use Node in the verified web release image.
+  They require no additional image pull.
 
 **Fallback:** if the server has no `rsync` and none can be installed, the
 deploy clones over HTTPS using the workflow's own `GITHUB_TOKEN` (repo-scoped,

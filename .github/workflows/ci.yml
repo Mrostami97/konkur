@@ -349,7 +349,7 @@ jobs:
           docker run --rm --entrypoint sh konkurcom-360-api:latest -ec \
             'test "$(id -u)" -ne 0 && test -f dist/main.js && test -f dist/bootstrap-admin.js && test -x node_modules/.bin/prisma && test -f scripts/check-production-config.mjs && "$PG_DUMP_BIN" --version | grep -q " 16." && probe="$(mktemp /tmp/security-runtime-XXXXXX)" && rm -- "$probe"'
           docker run --rm --entrypoint sh konkurcom-360-web:latest -ec \
-            'test "$(id -u)" -ne 0 && test -f apps/web/server.js && test -d apps/web/.next/static && test -d apps/web/public && probe="$(mktemp /tmp/security-runtime-XXXXXX)" && rm -- "$probe" && mkdir -p apps/web/.next/cache && probe="$(mktemp apps/web/.next/cache/security-runtime-XXXXXX)" && rm -- "$probe"'
+            'test "$(id -u)" -ne 0 && test -f apps/web/server.js && test -d apps/web/.next/static && test -d apps/web/public && node --check ops/check-deploy-gateway.mjs && probe="$(mktemp /tmp/security-runtime-XXXXXX)" && rm -- "$probe" && mkdir -p apps/web/.next/cache && probe="$(mktemp apps/web/.next/cache/security-runtime-XXXXXX)" && rm -- "$probe"'
 
           API_BYTES="$(docker image inspect --format '{{.Size}}' konkurcom-360-api:latest)"
           WEB_BYTES="$(docker image inspect --format '{{.Size}}' konkurcom-360-web:latest)"
@@ -804,22 +804,21 @@ jobs:
             '/docker-entrypoint.d/20-envsubst-on-templates.sh >/dev/null && nginx -t && nginx -s reload' \
             || { echo "ERROR: gateway configuration was not rendered, validated and reloaded." >&2; exit 1; }
 
-          # /healthz reports real connectivity to every dependency the API has
-          # (Postgres, MinIO/S3), not just "the process started". Hit both the
-          # API and the web app through nginx by IP via --resolve so a deploy
-          # cannot be marked healthy while the public site returns 502. curl
-          # runs in a container too, not assumed to be on the host.
-          WEB_DOMAIN="$(grep -E '^WEB_DOMAIN=' .env 2>/dev/null | cut -d= -f2- || true)"
-          WEB_DOMAIN="${WEB_DOMAIN:-localhost}"
-          RESPONSE=""
+          # The verified release image already contains Node and the gateway
+          # probe. Connect to nginx on loopback using the public Host and SNI.
+          # The diagnostic must work even when another registry is unreachable.
+          probe_gateway() {
+            $DOCKER run --rm --pull=never --network host --entrypoint node "$WEB_IMAGE" \
+              ops/check-deploy-gateway.mjs "$1" "$WEB_DOMAIN" "${2:-/}"
+          }
+
+          # /healthz checks the API's Postgres and MinIO/S3 connectivity.
           API_HEALTHY=0
-          for _ in $(seq 1 60); do
-            RESPONSE="$($DOCKER run --rm --network host curlimages/curl:latest \
-              -sk --resolve "${WEB_DOMAIN}:443:127.0.0.1" \
-              "https://${WEB_DOMAIN}/api/healthz" || true)"
-            if echo "$RESPONSE" | grep -q '"status":"ok"'; then
+          deadline=$((SECONDS + 180))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if probe_gateway api 2>/dev/null; then
               API_HEALTHY=1
-              echo "API healthy: $RESPONSE"
+              echo "API healthy: HTTPS /api/healthz returned 200 and status ok."
               break
             fi
             sleep 3
@@ -831,14 +830,10 @@ jobs:
             exit 1
           fi
 
-          WEB_STATUS=""
           WEB_HEALTHY=0
-          for _ in $(seq 1 60); do
-            WEB_STATUS="$($DOCKER run --rm --network host curlimages/curl:latest \
-              -sk -o /dev/null -w '%{http_code}' \
-              --resolve "${WEB_DOMAIN}:443:127.0.0.1" \
-              "https://${WEB_DOMAIN}/" || true)"
-            if [ "$WEB_STATUS" = "200" ]; then
+          deadline=$((SECONDS + 180))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if probe_gateway web 2>/dev/null; then
               echo "Web healthy: HTTPS / returned 200."
               WEB_HEALTHY=1
               break
@@ -860,24 +855,19 @@ jobs:
             "fetch(process.env.WEB_INTERNAL_URL + '/internal/revalidate', { method: 'POST' }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))" \
             || echo "WARNING: the public page cache was not refreshed after deploy." >&2
           for page in / /courses /exams /lesson-notes /free-videos; do
-            $DOCKER run --rm --network host curlimages/curl:latest -sk -o /dev/null \
-              --resolve "${WEB_DOMAIN}:443:127.0.0.1" "https://${WEB_DOMAIN}${page}" || true
+            probe_gateway web "$page" 2>/dev/null || true
           done
 
           # A bootstrap self-signed certificate is enough for containers to
           # start, but not enough for users or search crawlers. Keep the deploy
           # open until Certbot has installed a publicly trusted certificate and
-          # nginx has reloaded it. Deliberately omit -k here.
-          TRUSTED_TLS_STATUS=""
+          # nginx has reloaded it.
           TRUSTED_TLS=0
-          for _ in $(seq 1 120); do
-            TRUSTED_TLS_STATUS="$($DOCKER run --rm --network host curlimages/curl:latest \
-              -sS -o /dev/null -w '%{http_code}' \
-              --resolve "${WEB_DOMAIN}:443:127.0.0.1" \
-              "https://${WEB_DOMAIN}/" 2>/dev/null || true)"
-            if [ "$TRUSTED_TLS_STATUS" = "200" ]; then
+          deadline=$((SECONDS + 360))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if probe_gateway tls 2>/dev/null; then
               TRUSTED_TLS=1
-              echo "Trusted TLS active: HTTPS / returned 200 without -k."
+              echo "Trusted TLS active: HTTPS / returned 200 with certificate verification."
               break
             fi
             sleep 3
@@ -889,13 +879,7 @@ jobs:
             exit 1
           fi
 
-          REDIRECT_HEADERS="$($DOCKER run --rm --network host curlimages/curl:latest \
-            -sS -D - -o /dev/null \
-            --resolve "${WEB_DOMAIN}:80:127.0.0.1" \
-            "http://${WEB_DOMAIN}/phase18-probe" || true)"
-          printf '%s\n' "$REDIRECT_HEADERS" | tr -d '\r' | grep -q '^HTTP/1.1 308'
-          printf '%s\n' "$REDIRECT_HEADERS" | tr -d '\r' \
-            | grep -Fqi "location: https://${WEB_DOMAIN}/phase18-probe"
+          probe_gateway redirect /phase18-probe
           echo "Canonical HTTP redirect verified for $WEB_DOMAIN."
           printf 'Deployment complete for release %s.\n' "$DEPLOY_RELEASE"
           UP

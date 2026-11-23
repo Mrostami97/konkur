@@ -26,6 +26,7 @@ WORKDIR /app
 COPY --chown=node:node --from=build /repo/apps/web/.next/standalone ./
 COPY --chown=node:node --from=build /repo/apps/web/.next/static ./apps/web/.next/static
 COPY --chown=node:node --from=build /repo/apps/web/public ./apps/web/public
+COPY --chown=node:node ops/check-deploy-gateway.mjs ./ops/check-deploy-gateway.mjs
 USER node
 EXPOSE 3000
 CMD ["node", "apps/web/server.js"]
