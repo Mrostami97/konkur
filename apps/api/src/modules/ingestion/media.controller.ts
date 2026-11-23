@@ -101,14 +101,20 @@ export class MediaController {
     const roles = req.user?.roles ?? [];
     const isContentStaff = !roles.includes(Role.STUDENT) &&
       roles.some((role) => role === Role.ADMIN || role === Role.AUTHOR || role === Role.REVIEWER);
-    if (!isContentStaff && !(await this.canReadContentMedia(fullChecksum, req.user?.id))) {
+    const accessResult = await this.contentMediaAccess(fullChecksum, req.user?.id);
+    if (!isContentStaff && !accessResult.allowed) {
       throw new NotFoundException("media not found");
     }
 
-    await this.send(artifact, req, res);
+    // Published article figures are public, immutable by SHA-256 checksum, and safe to cache.
+    // Videos stay private so CDN caching does not interfere with 206 byte-range seeking.
+    const cacheControl = accessResult.isPublicArticleImage && artifact.mimeType.startsWith("image/")
+      ? "public, max-age=86400"
+      : "private, no-store";
+    await this.send(artifact, req, res, cacheControl);
   }
 
-  private async canReadContentMedia(checksum: string, userId?: string): Promise<boolean> {
+  private async contentMediaAccess(checksum: string, userId?: string): Promise<{ allowed: boolean; isPublicArticleImage: boolean }> {
     const assets = { array_contains: [{ checksum }] };
     const [article, questions, lessons, ownAttempt] = await Promise.all([
       this.prisma.article.findFirst({
@@ -128,17 +134,22 @@ export class MediaController {
         select: { id: true },
       }) : null,
     ]);
-    if (article || ownAttempt || questions.some((question) => question.isSample)) return true;
-    if (lessons.some((lesson) => lesson.isPreview || lesson.courseModule.course.accessMode === AccessMode.PUBLIC)) return true;
-    if (!userId) return false;
-    if (lessons.some((lesson) => lesson.courseModule.course.accessMode === AccessMode.ACCOUNT)) return true;
+    if (article) return { allowed: true, isPublicArticleImage: true };
+    if (ownAttempt || questions.some((question) => question.isSample)) return { allowed: true, isPublicArticleImage: false };
+    if (lessons.some((lesson) => lesson.isPreview || lesson.courseModule.course.accessMode === AccessMode.PUBLIC)) {
+      return { allowed: true, isPublicArticleImage: false };
+    }
+    if (!userId) return { allowed: false, isPublicArticleImage: false };
+    if (lessons.some((lesson) => lesson.courseModule.course.accessMode === AccessMode.ACCOUNT)) {
+      return { allowed: true, isPublicArticleImage: false };
+    }
     const subjects = await this.access.accessibleQuestionBankSubjects(userId, questions.map((question) => question.subjectCode));
-    if (subjects.size > 0) return true;
+    if (subjects.size > 0) return { allowed: true, isPublicArticleImage: false };
     const courseIds = [...new Set(lessons.map((lesson) => lesson.courseModule.course.id))];
     for (const courseId of courseIds) {
-      if (await this.access.hasActiveCourseAccess(userId, courseId)) return true;
+      if (await this.access.hasActiveCourseAccess(userId, courseId)) return { allowed: true, isPublicArticleImage: false };
     }
-    return false;
+    return { allowed: false, isPublicArticleImage: false };
   }
 
   /**

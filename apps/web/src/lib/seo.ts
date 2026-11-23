@@ -93,7 +93,12 @@ export function pageMetadata({
   return {
     title: documentTitle(title),
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        "application/rss+xml": absoluteUrl("/rss.xml"),
+      },
+    },
     robots: noIndex ? { index: false, follow: true } : INDEXABLE_ROBOTS,
     openGraph: {
       type,

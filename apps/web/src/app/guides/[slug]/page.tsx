@@ -7,7 +7,7 @@ import {
   type PublicArticleRecord,
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
-import { findEditorialPage, guides } from "../../../content/editorial";
+import { editorialDateIso, findEditorialPage, guides } from "../../../content/editorial";
 import {
   findPhase12EditorialPage,
   findPhase12Page,
@@ -57,7 +57,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   }
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
   if (staticGuide && [...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
-    return pageMetadata({ title: staticGuide.title, description: staticGuide.description, path: `/guides/${staticGuide.slug}`, type: "article" });
+    return pageMetadata({
+      title: staticGuide.title,
+      description: staticGuide.description,
+      path: `/guides/${staticGuide.slug}`,
+      type: "article",
+      publishedTime: editorialDateIso(staticGuide.publishedAt),
+      modifiedTime: staticGuide.reviewer === "در انتظار بازبینی انسانی" ? undefined : (staticGuide.reviewedAtIso ?? editorialDateIso(staticGuide.reviewedAt)),
+    });
   }
   return {};
 }

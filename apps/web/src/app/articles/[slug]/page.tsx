@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { EditorialPageView } from "../../../components/EditorialPageView";
 import {
   PublicArticleView,
@@ -8,8 +8,8 @@ import {
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
-import { articles as allArticles, findEditorialPage } from "../../../content/editorial";
-import { withoutMergedArticles } from "../../../lib/merged-pages";
+import { articles as allArticles, editorialDateIso, findEditorialPage } from "../../../content/editorial";
+import { canonicalHref, isMergedArticle, withoutMergedArticles } from "../../../lib/merged-pages";
 
 const articles = withoutMergedArticles(allArticles);
 import { pageMetadata } from "../../../lib/seo";
@@ -68,7 +68,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   }
   const legacy = findEditorialPage(params.slug);
   if (legacy && articles.some((item) => item.slug === params.slug)) {
-    return pageMetadata({ title: legacy.title, description: legacy.description, path: `/articles/${legacy.slug}`, type: "article" });
+    return pageMetadata({
+      title: legacy.title,
+      description: legacy.description,
+      path: `/articles/${legacy.slug}`,
+      type: "article",
+      publishedTime: editorialDateIso(legacy.publishedAt),
+      modifiedTime: legacy.reviewer === "در انتظار بازبینی انسانی" ? undefined : (legacy.reviewedAtIso ?? editorialDateIso(legacy.reviewedAt)),
+    });
   }
   return {};
 }
@@ -87,6 +94,8 @@ async function relatedTaxonomy(article: PublicArticleRecord): Promise<RelatedPub
 
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
+  // next.config.mjs answers these first; this keeps the merge if that layer is bypassed.
+  if (isMergedArticle(params.slug)) permanentRedirect(canonicalHref(`/articles/${params.slug}`));
   const result = await loadArticle(params.slug);
   const editorialLinks = params.slug === "exam-1405-analysis" ? examAnalysisLinks : [];
   if (result.article) {

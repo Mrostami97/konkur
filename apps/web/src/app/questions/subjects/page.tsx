@@ -23,16 +23,13 @@ export async function generateMetadata() {
   const counts = await bankCounts();
   const total = sumOver(counts?.subjects);
   const solved = sumOver(counts?.solved);
-  return {
-    ...pageMetadata({
-      title: "بانک تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل",
-      description: total
-        ? `${toPersianDigits(total)} تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل‌های سرفصل ۱۴۰۶${solved ? `، ${toPersianDigits(solved)} تست با پاسخ تشریحی` : ""}؛ با تعداد تست هر فصل، تمرین تست‌به‌تست و آزمون از هر فصل.`
-        : "تست‌های کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی و آزمون از هر فصل.",
-      path: "/questions/subjects",
-    }),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata({
+    title: "بانک تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل",
+    description: total
+      ? `${toPersianDigits(total)} تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل‌های سرفصل ۱۴۰۶${solved ? `، ${toPersianDigits(solved)} تست با پاسخ تشریحی` : ""}؛ با تعداد تست هر فصل، تمرین تست‌به‌تست و آزمون از هر فصل.`
+      : "تست‌های کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی و آزمون از هر فصل.",
+    path: "/questions/subjects",
+  });
 }
 
 /** Server shell: every 1406 subject with a syllabus tree, and how many chapters it has. */

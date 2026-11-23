@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ContentBlocks } from "../../../components/ContentBlocks";
 import {
   PublicBreadcrumbs,
-  PublicServiceError,
   RelatedContentGrid,
   accessModeLabel,
   contentTypeLabel,
@@ -15,7 +14,7 @@ import {
 } from "../../../components/PublicContent";
 import { StructuredData } from "../../../components/StructuredData";
 import { EmptyState } from "../../../components/ui";
-import { apiGetPublic } from "../../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
 import { OWNER_PERSON_ID, OWNER_PROFILE_SLUG, absoluteUrl, pageMetadata } from "../../../lib/seo";
 
@@ -74,9 +73,15 @@ function publicBio(value: string | null) {
   return bio && !/پیش از انتشار عمومی|در انتظار (?:تکمیل|تأیید)/.test(bio) ? bio : null;
 }
 
+export const revalidate = 60;
+export function generateStaticParams() {
+  return [];
+}
+const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
+
 async function loadContributor(slug: string) {
   try {
-    const contributor = await apiGetPublic<PublicContributor>(`/contributors/${encodeURIComponent(slug)}`);
+    const contributor = await apiGetPublic<PublicContributor>(`/contributors/${encodeURIComponent(slug)}`, cached);
     return {
       contributor: contributor ? { ...contributor, shortBio: publicBio(contributor.shortBio) } : contributor,
       unavailable: false,
@@ -125,10 +130,10 @@ function resourceItems(items: ContributorResource[], prefix?: string): RelatedPu
 export default async function AuthorPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   const result = await loadContributor(params.slug);
-  if (result.unavailable) {
-    return <main className="page-container"><PublicServiceError label="پروفایل نویسنده" /></main>;
+  if (!result.contributor) {
+    if (result.unavailable) throw new Error("Public contributor service is unavailable");
+    notFound();
   }
-  if (!result.contributor) notFound();
   const contributor = result.contributor;
   const path = `/authors/${contributor.slug}`;
   const breadcrumbs = [
@@ -136,26 +141,35 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
     { name: "نویسندهٔ مطالب", href: "/editorial-policy" },
     { name: contributor.displayName },
   ];
-  const personSchema: Record<string, unknown> = {
-    "@context": "https://schema.org",
+  const personEntity: Record<string, unknown> = {
     "@type": contributor.kind === "ORGANIZATION" ? "Organization" : "Person",
     name: contributor.displayName,
     url: absoluteUrl(path),
-    mainEntityOfPage: absoluteUrl(path),
   };
   // The owner's full description lives on /about; share its @id so every page names one person.
-  if (contributor.slug === OWNER_PROFILE_SLUG) personSchema["@id"] = OWNER_PERSON_ID;
-  if (contributor.roleTitle && contributor.kind === "PERSON") personSchema.jobTitle = contributor.roleTitle;
-  if (contributor.shortBio) personSchema.description = contributor.shortBio;
-  if (contributor.avatarUrl) personSchema.image = contributor.avatarUrl;
-  if (contributor.sameAs.length > 0) personSchema.sameAs = contributor.sameAs;
+  if (contributor.slug === OWNER_PROFILE_SLUG) personEntity["@id"] = OWNER_PERSON_ID;
+  if (contributor.roleTitle && contributor.kind === "PERSON") personEntity.jobTitle = contributor.roleTitle;
+  if (contributor.shortBio) personEntity.description = contributor.shortBio;
+  if (contributor.avatarUrl) {
+    personEntity.image = /^https?:\/\//.test(contributor.avatarUrl) ? contributor.avatarUrl : absoluteUrl(contributor.avatarUrl);
+  }
+  if (contributor.sameAs.length > 0) personEntity.sameAs = contributor.sameAs;
   if (contributor.thesisUrl) {
-    personSchema.subjectOf = {
+    personEntity.subjectOf = {
       "@type": "CreativeWork",
       name: "پایان‌نامهٔ ثبت‌شده",
       url: contributor.thesisUrl,
     };
   }
+  const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    mainEntity: personEntity,
+  };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -178,7 +192,7 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
 
   return (
     <main className="page-container trust-page">
-      <StructuredData data={[personSchema, breadcrumbSchema]} />
+      <StructuredData data={[profilePageSchema, breadcrumbSchema]} />
       <PublicBreadcrumbs items={breadcrumbs} />
 
       <section className="surface-card profile-card" aria-labelledby="author-name">

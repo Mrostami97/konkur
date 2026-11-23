@@ -2,9 +2,17 @@ import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../con
 
 export const BOOKLET_ARCHIVE_PATH = "/guides/booklets-and-answer-keys";
 export const DEFAULT_BOOKLET_YEAR = 1404;
+/** Recent years kept in the sitemap and index; older single-link archive views stay accessible (200) with noindex. */
+export const INDEXABLE_BOOKLET_MIN_YEAR = 1400;
 
 export function bookletArchiveHref(year: number, collection?: string, track?: string) {
   return [BOOKLET_ARCHIVE_PATH, year, collection, track].filter(Boolean).join("/");
+}
+
+export function isIndexableBookletSelection(selection: { year: number; track?: unknown; path: string }): boolean {
+  if (selection.path === BOOKLET_ARCHIVE_PATH) return true;
+  if (selection.track) return false;
+  return selection.year >= INDEXABLE_BOOKLET_MIN_YEAR;
 }
 
 export function getBookletArchiveSelection(segments: readonly string[] = []) {
@@ -41,4 +49,10 @@ export function bookletArchiveSubpages() {
       ];
     }),
   ]);
+}
+
+export function indexableBookletArchiveSubpages() {
+  return bookletArchiveSubpages().filter(({ selection, path }) =>
+    isIndexableBookletSelection({ year: Number(selection[0]), track: selection[2], path }),
+  );
 }

@@ -68,7 +68,7 @@ export default function RankCalculatorPage() {
             inLanguage: "fa-IR",
             isAccessibleForFree: true,
             offers: { "@type": "Offer", price: 0, priceCurrency: "IRR" },
-            provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+            provider: { "@id": absoluteUrl("/#organization") },
           },
           {
             "@context": "https://schema.org",

@@ -4,12 +4,13 @@ import {
   type PublicArticleRecord,
 } from "../../components/PublicContent";
 import { articles as allLegacyArticles } from "../../content/editorial";
-import { withoutMergedArticles } from "../../lib/merged-pages";
+import { isMergedArticle, withoutMergedArticles } from "../../lib/merged-pages";
 
 const legacyArticles = withoutMergedArticles(allLegacyArticles);
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { StructuredData } from "../../components/StructuredData";
 import { OWNER_NAME } from "../../components/OwnerByline";
 import { ArticlesExplorer, type ArticleRow } from "./ArticlesExplorer";
 import { shelvesOf } from "./shelves";
@@ -31,14 +32,14 @@ export default async function ArticlesPage() {
   let apiUnavailable = false;
   let published: PublicArticleRecord[] = [];
   try {
-    published = (await apiGetPublic<PublicArticleRecord[]>("/articles")) ?? [];
+    published = (await apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     apiUnavailable = true;
   }
   // Lesson notes have their own page (/lesson-notes), grouped by subject.
   const lessonNotes = published.filter(isLessonNote).length;
   const apiArticles = published
-    .filter((item) => item.contentType !== "GUIDE" && !isLessonNote(item))
+    .filter((item) => item.contentType !== "GUIDE" && !isLessonNote(item) && !isMergedArticle(item.slug))
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
   const publishedSlugs = new Set(published.map((article) => article.slug));
   const legacyOnly = legacyArticles.filter((article) => !publishedSlugs.has(article.slug));
@@ -67,8 +68,29 @@ export default async function ArticlesPage() {
     })),
   ];
 
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/articles")}#webpage`,
+      name: "مقاله‌ها و راهنماهای کنکور کامپیوتر",
+      url: absoluteUrl("/articles"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "مقاله‌ها", item: absoluteUrl("/articles") },
+      ],
+    },
+  ];
+
   return (
     <main className="al">
+      <StructuredData data={structured} />
       <header className="al-hero">
         <div className="al-wrap">
           <p className="al-kicker">کتابخانهٔ کنکور کامپیوتر</p>

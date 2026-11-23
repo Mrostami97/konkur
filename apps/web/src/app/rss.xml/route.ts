@@ -1,9 +1,8 @@
 import { articles as allArticles, editorialDateIso, guides } from "../../content/editorial";
-import { withoutMergedArticles } from "../../lib/merged-pages";
+import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pages";
 
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
-import { isMergedGuide, withoutMergedGuides } from "../../lib/merged-pages";
 import { apiGetPublic } from "../../lib/api";
 import { absoluteUrl, SITE_DESCRIPTION } from "../../lib/seo";
 
@@ -39,8 +38,8 @@ export async function GET() {
   const entries: FeedEntry[] = [
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/guides/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
     ...articles.filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/articles/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
-    // A published guide can share a slug with a merged one; its URL redirects too.
-    ...apiArticles.filter((item) => !(item.contentType === "GUIDE" && isMergedGuide(item.slug))).map((item) => ({
+    // A published article or guide can share a slug with a merged one; its URL redirects too.
+    ...apiArticles.filter((item) => !(item.contentType === "GUIDE" ? isMergedGuide(item.slug) : isMergedArticle(item.slug))).map((item) => ({
       title: item.title,
       description: item.summary,
       path: `${item.contentType === "GUIDE" ? "/guides" : "/articles"}/${item.slug}`,
