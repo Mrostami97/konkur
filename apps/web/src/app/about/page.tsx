@@ -22,12 +22,15 @@ const roleTitle = "کارشناس ارشد مهندسی نرم‌افزار، گ
 
 // One Person, described once, so search and answer engines resolve the author
 // of every article on the site to the same identity.
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: absoluteUrl("/about"),
-  inLanguage: "fa-IR",
-  mainEntity: {
+const personJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${absoluteUrl("/about")}#webpage`,
+    url: absoluteUrl("/about"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    mainEntity: {
     "@type": "Person",
     "@id": OWNER_PERSON_ID,
     name: "محمد رستمی",
@@ -62,7 +65,16 @@ const personJsonLd = {
     // page, so the person and the site resolve as one connected entity.
     worksFor: { "@id": `${absoluteUrl("/")}#organization`, name: SITE_NAME },
   },
-};
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "دربارهٔ محمد رستمی", item: absoluteUrl("/about") },
+    ],
+  },
+];
 
 export default function AboutPage() {
   return (

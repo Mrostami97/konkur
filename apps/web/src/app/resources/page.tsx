@@ -6,11 +6,12 @@ import {
   type PublicResourceRecord,
 } from "../../components/PublicContent";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon";
+import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects } from "../../content/editorial";
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { splitResourceTitle } from "../../lib/resource-description";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./resources.css";
 
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
@@ -67,7 +68,7 @@ function resourceQuery(params: Record<string, string | undefined>) {
 
 async function loadResources(path: string) {
   try {
-    return (await apiGetPublic<PublicResourceRecord[]>(path)) ?? [];
+    return (await apiGetPublic<PublicResourceRecord[]>(path, { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     return null;
   }
@@ -100,9 +101,29 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
   const filedSubjects = subjects.filter((item) => all.some((resource) => resource.subjectCodes.includes(item.slug)));
   const freeCount = all.filter((resource) => resource.accessMode !== "ENTITLEMENT").length;
   const hrefWith = (change: Partial<Record<(typeof FILTER_KEYS)[number], string | undefined>>) => resourceQuery({ ...active, ...change });
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/resources")}#webpage`,
+      name: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
+      url: absoluteUrl("/resources"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "جزوه‌ها و منابع", item: absoluteUrl("/resources") },
+      ],
+    },
+  ];
 
   return (
     <main className="rs">
+      <StructuredData data={structured} />
       <header className="rs-hero">
         <div className="rs-wrap">
           <nav className="rs-crumbs" aria-label="مسیر صفحه">

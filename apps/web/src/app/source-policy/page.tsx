@@ -1,13 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StructuredData } from "../../components/StructuredData";
 import { PageHeader } from "../../components/ui";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "سیاست منبع، استناد و حق نشر",
   description: "معیار انتخاب منبع، شیوهٔ انتساب و رویکرد کنکور کامپیوتر به نقل، بازنویسی و حق نشر.",
   path: "/source-policy",
 });
+
+const structured = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl("/source-policy")}#webpage`,
+    name: "سیاست منبع، استناد و حق نشر",
+    url: absoluteUrl("/source-policy"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "سیاست منبع و حق نشر", item: absoluteUrl("/source-policy") },
+    ],
+  },
+];
 
 const sourceLevels = [
   ["۱", "منبع دست‌اول", "دفترچه، اطلاعیه، اصلاحیه، قانون، داده یا صفحه‌ای که نهاد مسئول مستقیماً منتشر کرده است."],
@@ -19,6 +41,7 @@ const sourceLevels = [
 export default function SourcePolicyPage() {
   return (
     <main className="page-container trust-page">
+      <StructuredData data={structured} />
       <PageHeader
         eyebrow="منبع و حق نشر"
         title="اعتبار هر منبع به تناسب ادعا سنجیده می‌شود"

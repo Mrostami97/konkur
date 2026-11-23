@@ -81,26 +81,44 @@ export default async function FreeVideosPage() {
   const covered = new Set(list.flatMap((video) => video.subjectCodes));
   const uncovered = subjects.filter((subject) => !covered.has(subject.slug));
 
-  const structured = list.length
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
-          url: absoluteUrl("/free-videos"),
-          itemListElement: list.map((video, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: video.title,
-            url: absoluteUrl(`/resources/${video.slug}`),
-          })),
-        },
-      ]
-    : [];
+  const structured: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/free-videos")}#webpage`,
+      name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
+      url: absoluteUrl("/free-videos"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(list.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
+              numberOfItems: list.length,
+              itemListElement: list.map((video, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: video.title,
+                url: absoluteUrl(`/resources/${video.slug}`),
+              })),
+            },
+          }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "ویدیوی رایگان", item: absoluteUrl("/free-videos") },
+      ],
+    },
+  ];
 
   return (
     <main className="h">
-      {structured.length > 0 && <StructuredData data={structured} />}
+      <StructuredData data={structured} />
 
       <section className="lp-hero lp-hero-teal">
         <div className="h-wrap">

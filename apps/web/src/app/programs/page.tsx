@@ -4,7 +4,7 @@ import { AdmissionsJourney } from "../../components/AdmissionsJourney";
 import { ComingSoon } from "../../components/ComingSoon";
 import { PublicServiceError } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { EXAM_SETS } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
@@ -44,7 +44,10 @@ interface Catalog {
 
 async function loadCatalog() {
   try {
-    return { catalog: await apiGetPublic<Catalog>("/admissions/catalog?degree=master"), unavailable: false };
+    return {
+      catalog: await apiGetPublic<Catalog>("/admissions/catalog?degree=master", { revalidate: PUBLIC_PAGE_REVALIDATE }),
+      unavailable: false,
+    };
   } catch {
     return { catalog: null, unavailable: true };
   }
@@ -71,15 +74,12 @@ export async function generateMetadata({ searchParams: pending }: { searchParams
   // One indexable page: a filtered view is the same list.
   const noIndex = Object.keys(searchParams).length > 0 || unavailable || !catalog?.programs.length;
   const year = catalog?.examYear ? toPersianDigits(catalog.examYear) : "";
-  return {
-    ...pageMetadata({
-      title: `انتخاب رشته کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
-      description: "همهٔ کدهای رشته‌محل ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر از دفترچهٔ انتخاب رشته: فیلتر بر اساس گرایش، دوره، شهر و جنسیت، و ساختن فهرست انتخاب‌ها به ترتیب.",
-      path: "/programs",
-      noIndex,
-    }),
-    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
-  };
+  return pageMetadata({
+    title: `انتخاب رشته کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
+    description: "همهٔ کدهای رشته‌محل ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر از دفترچهٔ انتخاب رشته: فیلتر بر اساس گرایش، دوره، شهر و جنسیت، و ساختن فهرست انتخاب‌ها به ترتیب.",
+    path: "/programs",
+    noIndex,
+  });
 }
 
 export default async function ProgramsPage({ searchParams: pending }: { searchParams: Promise<SearchParams> }) {
@@ -128,7 +128,17 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             applicationCategory: "EducationalApplication",
             operatingSystem: "Web",
             inLanguage: "fa-IR",
+            publisher: { "@id": absoluteUrl("/#organization") },
             offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "انتخاب رشته", item: absoluteUrl("/admissions") },
+              { "@type": "ListItem", position: 3, name: "کدها و ظرفیت‌های رشته‌محل", item: absoluteUrl("/programs") },
+            ],
           },
         ]}
       />

@@ -65,6 +65,7 @@ export function EditorialPageView({
             "@context": "https://schema.org",
             "@type": "Article",
             "@id": `${absoluteUrl(path)}#article`,
+            url: absoluteUrl(path),
             headline: page.title,
             description: page.description,
             inLanguage: "fa-IR",

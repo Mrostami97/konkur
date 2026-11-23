@@ -324,6 +324,21 @@ export function PublicSourceList({ sources }: { sources: PublicSourceReference[]
   );
 }
 
+function blockWordCount(blocks: PublicContentBlock[]) {
+  let words = 0;
+  for (const block of blocks) {
+    if (typeof block.text === "string") words += block.text.trim().split(/\s+/).filter(Boolean).length;
+    if (Array.isArray(block.rows)) {
+      for (const row of block.rows) {
+        if (Array.isArray(row)) {
+          for (const cell of row) words += String(cell).trim().split(/\s+/).filter(Boolean).length;
+        }
+      }
+    }
+  }
+  return words;
+}
+
 export function PublicArticleView({
   article,
   related = [],
@@ -347,15 +362,18 @@ export function PublicArticleView({
   const reviewedAt = formatPublicDate(article.reviewedAt ?? article.sourceValidatedAt ?? article.updatedAt);
   const reviewDueAt = formatPublicDate(article.reviewDueAt);
   const genuineModifiedTime = articleModifiedTime(article.publishedAt, article.reviewedAt);
+  const wordCount = blockWordCount(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
   const articleSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     "@id": `${absoluteUrl(path)}#article`,
+    url: absoluteUrl(path),
     headline: article.title,
     description: article.seoDescription ?? article.summary,
     inLanguage: "fa-IR",
     isAccessibleForFree: true,
     articleSection: collectionName,
+    ...(wordCount > 0 ? { wordCount } : {}),
     mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
     publisher: { "@id": absoluteUrl("/#organization") },
   };

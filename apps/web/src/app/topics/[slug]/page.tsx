@@ -11,8 +11,13 @@ import {
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
 import { StructuredData } from "../../../components/StructuredData";
-import { apiGetPublic } from "../../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { absoluteUrl, pageMetadata } from "../../../lib/seo";
+
+export const revalidate = 60;
+export function generateStaticParams() {
+  return [];
+}
 
 interface TaxonomyReference {
   code: string;
@@ -39,7 +44,10 @@ interface PublicTopicDetail extends TaxonomyReference {
 
 async function loadTopic(slug: string) {
   try {
-    return { topic: await apiGetPublic<PublicTopicDetail>(`/topics/${encodeURIComponent(slug)}`), unavailable: false };
+    return {
+      topic: await apiGetPublic<PublicTopicDetail>(`/topics/${encodeURIComponent(slug)}`, { revalidate: PUBLIC_PAGE_REVALIDATE }),
+      unavailable: false,
+    };
   } catch {
     return { topic: null, unavailable: true };
   }

@@ -4,9 +4,10 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { ComingSoon } from "../../components/ComingSoon";
 import { CourseCard } from "../../components/CourseCard";
 import { Icon3D, type Icon3DName } from "../../components/Icon3D";
+import { StructuredData } from "../../components/StructuredData";
 import { EmptyState } from "../../components/ui";
 import { toPersianDigits } from "../../lib/format";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./course.css";
 import {
   buildCourseCatalog,
@@ -104,9 +105,43 @@ export default async function CoursesPage() {
     ? buildCourseCatalog(result.courses, result.products, result.productCatalogUnavailable)
     : null;
   const shelves = catalog ? shelvesOf(catalog) : [];
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/courses")}#webpage`,
+      name: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
+      url: absoluteUrl("/courses"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(catalog && catalog.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: catalog.length,
+              itemListElement: catalog.map((item, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: item.course.title,
+                url: absoluteUrl(`/courses/${item.course.slug}`),
+              })),
+            },
+          }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "دوره‌ها", item: absoluteUrl("/courses") },
+      ],
+    },
+  ];
 
   return (
     <main className="cl">
+      <StructuredData data={structured} />
       <header className="cl-hero">
         <div className="cl-wrap cl-hero-inner">
           <div>
