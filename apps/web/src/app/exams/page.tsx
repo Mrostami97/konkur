@@ -52,6 +52,7 @@ export default async function ExamsPage() {
           <p className="pg-eyebrow">سنجش آمادگی</p>
           <h1>آزمون آزمایشی و شبیه‌ساز کنکور کامپیوتر</h1>
           <p className="pg-lede">با سؤال‌های خود کنکور و زیر زمان واقعی آزمون بده؛ بعد ببین کجا ایستاده‌ای و قدم بعدی‌ات چیست.</p>
+          <p><Link className="text-link" href="/guides/booklets-and-answer-keys">دفترچه و کلید کنکور کامپیوتر سال‌های قبل</Link></p>
           {exams && exams.length > 0 && (
             <dl className="xc-hero-stats">
               <div><dt>آزمون</dt><dd className="tnum">{toPersianDigits(exams.length)}</dd></div>
@@ -87,7 +88,6 @@ export default async function ExamsPage() {
             title="آزمون‌های آزمایشی به‌زودی"
             text="آزمون‌های زمان‌دار با کارنامه، درصد به روش کنکور و رتبه بین شرکت‌کننده‌ها در حال آماده‌سازی است. بعد از انتشار، از همین صفحه و از پنل خودت شرکت می‌کنی."
             alternatives={[
-              { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید سال‌های قبل" },
               { href: "/guides/exam-time-management", label: "مدیریت زمان سر جلسه" },
               { href: "/subjects", label: "نقشهٔ درس‌ها" },
             ]}

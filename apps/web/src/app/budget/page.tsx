@@ -65,6 +65,7 @@ export default function BudgetPage() {
           <ul>
             <li><Link href="/articles/konkur-1405-computer-engineering-solutions">پاسخ تشریحی کنکور ۱۴۰۵</Link></li>
             <li><Link href="/articles/master-computer-answer-keys">کلید سؤال‌های ۱۴۰۰ تا ۱۴۰۵</Link></li>
+            <li><Link href="/guides/booklets-and-answer-keys">آرشیو دفترچه و کلید کنکور کامپیوتر</Link></li>
             <li><Link href="/guides/master-exam-changes-1406">تغییرات کنکور ۱۴۰۶</Link></li>
             <li><Link href="/lesson-notes">درس‌نامه‌ها</Link></li>
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه از درصدها</Link></li>

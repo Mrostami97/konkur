@@ -30,6 +30,21 @@ export function generateStaticParams() {
 }
 const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 
+const examAnalysisLinks: RelatedPublicItem[] = [
+  {
+    href: "/guides/master-computer-engineering-1406",
+    title: "راهنمای کنکور ارشد کامپیوتر ۱۴۰۶",
+    label: "دروس و ضرایب",
+    summary: "ببین دروس و ضرایب ارشد مهندسی کامپیوتر نسبت به آزمون ۱۴۰۵ چه تغییری کرده‌اند.",
+  },
+  {
+    href: "/guides/booklets-and-answer-keys",
+    title: "دفترچه و کلید کنکور کامپیوتر",
+    label: "دفترچه‌های آزمون",
+    summary: "دفترچهٔ سؤال و کلید هر سال را با کد مجموعهٔ امتحانی پیدا کن.",
+  },
+];
+
 async function loadArticle(slug: string) {
   try {
     return { article: await apiGetPublic<PublicArticleRecord>(`/articles/${encodeURIComponent(slug)}`, cached), unavailable: false };
@@ -73,15 +88,16 @@ async function relatedTaxonomy(article: PublicArticleRecord): Promise<RelatedPub
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   const result = await loadArticle(params.slug);
+  const editorialLinks = params.slug === "exam-1405-analysis" ? examAnalysisLinks : [];
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
-    return <PublicArticleView article={result.article} related={await relatedTaxonomy(result.article)} />;
+    return <PublicArticleView article={result.article} related={[...editorialLinks, ...(await relatedTaxonomy(result.article))]} />;
   }
   const legacy = findEditorialPage(params.slug);
   if (!legacy || !articles.some((item) => item.slug === params.slug)) {
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
-  return <EditorialPageView page={legacy} basePath="/articles" />;
+  return <EditorialPageView page={legacy} basePath="/articles" related={editorialLinks} />;
 }
