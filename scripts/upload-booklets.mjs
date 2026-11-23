@@ -15,7 +15,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createInterface } from "node:readline/promises";
+import { createInterface } from "node:readline";
 import { stdin, stdout } from "node:process";
 
 const DEFAULT_DIR = "C:\\Users\\Error\\Desktop\\booklet\\prepared-booklets";
@@ -69,43 +69,6 @@ function parseArgs(argv) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function promptSecret(promptText) {
-  if (!stdin.isTTY) {
-    const rl = createInterface({ input: stdin, output: stdout });
-    const val = await rl.question(promptText);
-    rl.close();
-    return val.trim();
-  }
-  return new Promise((resolvePrompt) => {
-    stdout.write(promptText);
-    stdin.setRawMode(true);
-    stdin.resume();
-    stdin.setEncoding("utf8");
-    let buf = "";
-    const onData = (ch) => {
-      if (ch === "\r" || ch === "\n") {
-        stdin.setRawMode(false);
-        stdin.pause();
-        stdin.removeListener("data", onData);
-        stdout.write("\n");
-        resolvePrompt(buf.trim());
-      } else if (ch === "\u0003") {
-        stdout.write("\n");
-        process.exit(130);
-      } else if (ch === "\u007f" || ch === "\b") {
-        if (buf.length > 0) {
-          buf = buf.slice(0, -1);
-          stdout.write("\b \b");
-        }
-      } else {
-        buf += ch;
-        stdout.write("*");
-      }
-    };
-    stdin.on("data", onData);
-  });
-}
 
 class ApiClient {
   constructor(baseUrl, cookie, delayMs) {
@@ -177,26 +140,76 @@ class ApiClient {
   }
 }
 
+function createLinePrompt() {
+  const rl = createInterface({ input: stdin, output: stdout });
+  const queue = [];
+  const waiters = [];
+  let closed = false;
+  rl.on("line", (line) => {
+    if (waiters.length > 0) waiters.shift()(line);
+    else queue.push(line);
+  });
+  rl.on("close", () => {
+    closed = true;
+    while (waiters.length > 0) waiters.shift()(null);
+  });
+  return {
+    ask(promptText) {
+      stdout.write(promptText);
+      if (queue.length > 0) {
+        const line = queue.shift();
+        if (!stdin.isTTY) stdout.write("\n");
+        return Promise.resolve(line);
+      }
+      if (closed) return Promise.resolve(null);
+      return new Promise((r) => waiters.push(r));
+    },
+    close() {
+      rl.close();
+    },
+  };
+}
+
 async function authenticate(client, opts) {
   if (!client.cookie) {
-    let phone = opts.phone;
-    let password = opts.password;
-    if (!phone) {
-      const rl = createInterface({ input: stdin, output: stdout });
-      phone = (await rl.question("Admin phone (e.g. 0912...): ")).trim();
-      rl.close();
-    }
-    if (!password) {
-      password = await promptSecret("Admin password (leave blank to use OTP): ");
-    }
-    if (password) {
-      await client.request("POST", "/auth/password/login", { json: { phone, password } });
-    } else {
-      await client.request("POST", "/auth/otp/request", { json: { phone } });
-      const rl = createInterface({ input: stdin, output: stdout });
-      const code = (await rl.question("OTP code: ")).trim();
-      rl.close();
-      await client.request("POST", "/auth/otp/verify", { json: { phone, code } });
+    const prompt = createLinePrompt();
+    try {
+      for (let tries = 1; tries <= 3; tries += 1) {
+        let phone = opts.phone;
+        let password = opts.password;
+        if (!phone) {
+          const ans = await prompt.ask("Admin phone (e.g. 0912...): ");
+          if (ans === null) throw new Error("Input closed before phone was entered.");
+          phone = ans.trim();
+        }
+        if (!phone) {
+          console.log("Phone cannot be empty. Please try again.");
+          continue;
+        }
+        if (!password) {
+          const ans = await prompt.ask("Admin password (leave blank to use SMS OTP): ");
+          if (ans === null) throw new Error("Input closed before password was entered.");
+          password = ans.trim();
+        }
+        try {
+          if (password) {
+            await client.request("POST", "/auth/password/login", { json: { phone, password } });
+          } else {
+            await client.request("POST", "/auth/otp/request", { json: { phone } });
+            const code = ((await prompt.ask("SMS OTP code: ")) ?? "").trim();
+            await client.request("POST", "/auth/otp/verify", { json: { phone, code } });
+          }
+          break;
+        } catch (err) {
+          console.error(`Login failed: ${err.message}`);
+          opts.phone = "";
+          opts.password = "";
+          if (tries === 3) throw err;
+          console.log("Please try again...\n");
+        }
+      }
+    } finally {
+      prompt.close();
     }
   }
   const me = await client.request("GET", "/auth/me");
@@ -289,6 +302,13 @@ async function main() {
     }
 
     try {
+      if (existing && existing.reviewStatus === "IN_REVIEW" && existing.sourceArtifactId && !opts.force) {
+        await client.request("POST", `/admin/resources/${existing.id}/approve`);
+        uploadedCount += 1;
+        console.log(`${tag} OK   ${item.slug} (already IN_REVIEW -> APPROVED)`);
+        continue;
+      }
+
       const pdfBytes = await readFile(join(bundleDir, item.file));
       const form = new FormData();
       form.append("file", new Blob([pdfBytes], { type: "application/pdf" }), `${item.slug}.pdf`);
@@ -340,6 +360,10 @@ async function main() {
       } else {
         if (existing.reviewStatus === "PUBLISHED") {
           await client.request("POST", `/admin/resources/${existing.id}/revise`);
+        } else if (existing.reviewStatus === "IN_REVIEW") {
+          await client.request("POST", `/admin/resources/${existing.id}/reject`, {
+            json: { reason: "Re-uploading updated PDF artifact" },
+          });
         }
         record = await client.request("PATCH", `/admin/resources/${existing.id}`, {
           json: resourcePayload,
