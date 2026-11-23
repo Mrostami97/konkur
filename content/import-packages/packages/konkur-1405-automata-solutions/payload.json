@@ -195,12 +195,20 @@
         "type": "link_group",
         "items": [
           {
-            "label": "حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه",
+            "label": "کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵",
             "href": "/articles/konkur-1405-computer-engineering-solutions"
           },
           {
             "label": "صفحهٔ درس نظریه زبان‌ها و ماشین‌ها",
             "href": "/subjects/automata"
+          },
+          {
+            "label": "بانک تست فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها",
+            "href": "/questions/subjects/automata"
+          },
+          {
+            "label": "دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵",
+            "href": "/guides/booklets-and-answer-keys/1405/computer-engineering"
           },
           {
             "label": "کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵",

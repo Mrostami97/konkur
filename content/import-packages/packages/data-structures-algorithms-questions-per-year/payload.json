@@ -784,6 +784,14 @@
             "href": "/courses/data-structures-algorithms"
           },
           {
+            "label": "تست‌های مرتب‌سازی در کنکور ارشد",
+            "href": "/articles/sorting-konkur-tests"
+          },
+          {
+            "label": "داده‌ساختارها و الگوریتم‌ها در کنکور دکتری",
+            "href": "/articles/phd-data-structures-algorithms-questions"
+          },
+          {
             "label": "درصد این درس در رتبه‌های مختلف",
             "href": "/articles/data-structures-algorithms-percentage-by-rank"
           },
@@ -792,8 +800,12 @@
             "href": "/exams"
           },
           {
-            "label": "بانک سؤال کنکور با کلید",
-            "href": "/questions"
+            "label": "بانک سؤال فصل‌به‌فصل کنکور با کلید",
+            "href": "/questions/subjects"
+          },
+          {
+            "label": "آرشیو دفترچه و کلید کنکور کامپیوتر",
+            "href": "/guides/booklets-and-answer-keys"
           },
           {
             "label": "تعداد تست و ضریب دروس ۱۴۰۶",
@@ -811,7 +823,7 @@
       }
     ],
     "seo": {
-      "title": "بودجه‌بندی داده‌ساختارها و الگوریتم‌ها ارشد کامپیوتر، مبحث‌به‌مبحث",
+      "title": "بودجه‌بندی مبحثی داده‌ساختارها و الگوریتم‌ها ارشد کامپیوتر",
       "description": "داده‌ساختارها و الگوریتم‌ها در کنکور ارشد کامپیوتر چند تست دارد و از کدام مبحث‌ها؟ شمارش دفترچه‌های ۱۳۸۶ تا ۱۴۰۵، سهم هر فصل و مبحث و جای درس در ۱۴۰۶."
     },
     "taxonomy": {

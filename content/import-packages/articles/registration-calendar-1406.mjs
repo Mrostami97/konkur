@@ -96,7 +96,7 @@ export default {
     {
       type: "link_group",
       items: [
-        { label: "مرکز اطلاعیه‌ها و اصلاحیه‌های کنکور کامپیوتر", href: "/guides/official-notices-and-corrections" },
+        { label: "مسیر کامل ارشد مهندسی کامپیوتر ۱۴۰۶", href: "/guides/master-computer-engineering-1406" },
         { label: "دفترچه‌ها، کلید اولیه و کلید نهایی", href: "/guides/booklets-and-answer-keys" },
         { label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶", href: "/guides/master-exam-changes-1406" },
         { label: "دروس و ضرایب مجموعهٔ ۱۲۷۷", href: "/guides/master-computer-engineering-subjects-1406" },
@@ -107,7 +107,7 @@ export default {
   ],
   taxonomy: {
     major: ["تمام مجموعه‌ها"],
-    tags: ["تقویم رسمی ۱۴۰۶"],
+    tags: ["تقویم رسمی ۱۴۰۶", "ثبت‌نام و اخبار رسمی"],
     degrees: ["master", "phd"],
     fields: ["تمام مجموعه‌ها"],
     subject_codes: [],

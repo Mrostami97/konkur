@@ -117,4 +117,6 @@ _کارنامه‌های سهمیهٔ ۵٪ ارشد مهندسی کامپیوت�
 - [معدل چقدر در رتبه اثر دارد؟](/articles/gpa-effect-on-rank)
 - [تقویم ثبت‌نام و برگزاری ۱۴۰۶](/guides/registration-calendar-1406)
 - [مشاوره](/consultations)
+- [کارنامهٔ رتبه‌های سهمیهٔ ۵٪](/articles/quota-5-percent-report-cards-by-rank)
+- [رتبهٔ قبولی سهمیهٔ ۵٪ در دانشگاه‌ها](/articles/quota-5-percent-admissions-by-university)
 - [راهنمای کامل: معدل و سهمیه](/guides/master-computer-quota-gpa-guide)

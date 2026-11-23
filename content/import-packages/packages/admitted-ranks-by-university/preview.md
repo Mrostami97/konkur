@@ -116,4 +116,6 @@ _۷۱۲ کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد ارش�
 - [کارنامهٔ کنکور ارشد را چطور بخوانیم؟](/articles/read-exam-report-card)
 - [پذیرش و ظرفیت دانشگاه‌ها](/admissions)
 - [مشاورهٔ انتخاب رشته](/consultations)
+- [جدول کامل رتبهٔ قبولی همهٔ رشته‌محل‌ها](/articles/master-computer-admitted-ranks-full-table)
+- [رتبهٔ قبولی دانشگاه‌ها در ۱۴۰۴](/articles/admissions-1404-by-university)
 - [راهنمای کامل: قبولی دانشگاه‌ها](/guides/master-computer-admissions-guide)

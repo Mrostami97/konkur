@@ -153,7 +153,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["automata"],
-    topic_codes: [],
+    topic_codes: ["aut-computability-tm","aut-computability-decidability","aut-computability-halting"],
   },
   seo: {
     title: "ماشین تورینگ و تصمیم‌پذیری برای کنکور: قضیهٔ رایس و جدول مسئله‌ها",

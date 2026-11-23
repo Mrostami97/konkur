@@ -150,7 +150,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["operating-systems"],
-    topic_codes: [],
+    topic_codes: ["os-process-scheduling"],
   },
   seo: {
     title: "زمان‌بندی پردازنده برای کنکور: FCFS، SJF، SRTF و نوبت چرخشی",

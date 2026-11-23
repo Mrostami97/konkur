@@ -248,12 +248,20 @@
         "type": "link_group",
         "items": [
           {
-            "label": "حل تشریحی همهٔ سؤال‌های ۱۴۰۴ در یک صفحه",
+            "label": "کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۴",
             "href": "/articles/konkur-1404-computer-engineering-solutions"
           },
           {
             "label": "صفحهٔ درس سیستم‌های عامل",
             "href": "/subjects/operating-systems"
+          },
+          {
+            "label": "بانک تست فصل‌به‌فصل سیستم‌های عامل",
+            "href": "/questions/subjects/operating-systems"
+          },
+          {
+            "label": "دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۴",
+            "href": "/guides/booklets-and-answer-keys/1404/computer-engineering"
           },
           {
             "label": "کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵",

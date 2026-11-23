@@ -109,6 +109,10 @@
         "type": "link_group",
         "items": [
           {
+            "label": "دفترچه و کلید کنکور ۱۴۰۰",
+            "href": "/guides/booklets-and-answer-keys/1400/computer-engineering"
+          },
+          {
             "label": "کلید همهٔ سال‌ها در یک صفحه",
             "href": "/articles/master-computer-answer-keys"
           },
@@ -126,7 +130,7 @@
           },
           {
             "label": "کنکورهای ارشد کامپیوتر سال‌به‌سال",
-            "href": "/articles/master-computer-exam-years-guide"
+            "href": "/guides/master-computer-exam-years-guide"
           }
         ]
       },

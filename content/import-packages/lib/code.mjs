@@ -123,7 +123,7 @@ export function codeArticle({ code, slug, label, short, intro, note, lessons = [
     content_type: "article",
     title: `کد ضریب ${int(code)} ارشد کامپیوتر (${label}): وزن دروس، رتبه و گرایش‌ها`,
     slug,
-    summary: `وزن هر درس، کارنامه‌هایی که این کد بهترینشان است، میانگین وزنی لازم برای هر رتبه و گرایش‌ها و دانشگاه‌های این کد در ارشد مهندسی کامپیوتر ۱۴۰۰ تا ۱۴۰۵.`,
+    summary: `کد ضریب ${int(code)} ارشد مهندسی کامپیوتر (${label}): وزن هر درس، سهم ${pct(share)} کارنامه‌هایی که این کد بهترینشان بود، میانگین وزنی هر رتبه و گرایش‌ها و دانشگاه‌های این کد (۱۴۰۰ تا ۱۴۰۵).`,
     quick_answer: answer,
     content_blocks: blocks,
     taxonomy: { major: ["کامپیوتر و IT"], tags: ["کد ضریب", "کارنامه و رتبه", "تحلیل داده"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: [], topic_codes: [] },

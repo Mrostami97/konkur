@@ -110,8 +110,10 @@ $\overline x=\frac{0.75+1.5-0.25-1.75}{4}=\frac{0.25}{4}=\frac1{16}$. زیر $H_
 
 بله، در بستهٔ ریاضیات با ضریب ۲ در مجموعه‌های ۱۲۷۷ و ۱۲۷۶.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه](/articles/konkur-1405-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
 - [صفحهٔ درس آمار و احتمال مهندسی](/subjects/statistics)
+- [بانک تست فصل‌به‌فصل آمار و احتمال مهندسی](/questions/subjects/statistics)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵](/guides/booklets-and-answer-keys/1405/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

@@ -217,8 +217,8 @@
             "href": "/courses/theory-of-automata-and-computation"
           },
           {
-            "label": "بانک سؤال نظریه زبان‌ها و ماشین‌ها",
-            "href": "/questions?subject=automata"
+            "label": "بانک سؤال فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها",
+            "href": "/questions/subjects/automata"
           }
         ]
       }
@@ -246,7 +246,12 @@
       "subject_codes": [
         "automata"
       ],
-      "topic_codes": []
+      "topic_codes": [
+        "aut-fa-dfa",
+        "aut-fa-nfa",
+        "aut-regular-expressions",
+        "aut-regular-languages"
+      ]
     },
     "validity": {
       "exam_year": 1406,

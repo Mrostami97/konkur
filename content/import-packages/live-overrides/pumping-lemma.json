@@ -281,7 +281,9 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "aut-regular-props-pumping"
+  ]
  },
  "sources": [
   {

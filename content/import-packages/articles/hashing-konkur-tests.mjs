@@ -92,9 +92,10 @@ export default topicTestsArticle({
     { label: "حل روابط بازگشتی: ۷ تست", href: "/articles/recurrence-relations-konkur-tests" },
     { label: "داده‌ساختارها و الگوریتم‌ها در کنکور: تعداد تست هر سال", href: "/articles/data-structures-algorithms-questions-per-year" },
     { label: "دورهٔ ساختمان داده و الگوریتم", href: "/courses/data-structures-algorithms" },
-    { label: "بانک سؤال داده‌ساختارها و الگوریتم‌ها", href: "/questions?subject=data-structures-algorithms" },
+    { label: "بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها", href: "/questions/subjects/data-structures-algorithms" },
   ],
   tags: ["داده‌ساختارها و الگوریتم‌ها", "درهم‌سازی"],
   subjectCodes: ["data-structures-algorithms"],
   subjectName: "داده‌ساختارها و الگوریتم‌ها",
+  topicCodes: ["dsa-sorting-hashing"],
 });

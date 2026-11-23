@@ -84,4 +84,6 @@ _بیشتر جدول‌ها فقط درصد رتبه‌های زیر ۱۰۰ را
 - [کدام درس را می‌شود نخواند؟](/articles/which-subject-to-skip)
 - [معدل چقدر در رتبه اثر دارد؟](/articles/gpa-effect-on-rank)
 - [مشاوره](/consultations)
+- [کارنامه و قبولی‌های رتبهٔ ۵۰۰](/articles/master-computer-rank-500-report-card)
+- [کارنامه و قبولی‌های رتبهٔ ۱۰۰۰](/articles/master-computer-rank-1000-report-card)
 - [راهنمای کامل: رتبه و درصد](/guides/master-computer-rank-and-percentage-guide)

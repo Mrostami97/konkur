@@ -180,8 +180,10 @@ $k$امین کوچک‌ترین عنصر همهٔ اجدادش کوچک‌ترن
 
 بله، در بستهٔ تخصصی با ضریب ۴ در هر دو مجموعهٔ ۱۲۷۷ و ۱۲۷۶.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه](/articles/konkur-1405-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
 - [صفحهٔ درس داده‌ساختارها و الگوریتم‌ها](/subjects/data-structures-algorithms)
+- [بانک تست فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها](/questions/subjects/data-structures-algorithms)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵](/guides/booklets-and-answer-keys/1405/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

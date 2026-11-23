@@ -238,8 +238,8 @@
             "href": "/courses/data-structures-algorithms"
           },
           {
-            "label": "بانک سؤال داده‌ساختارها و الگوریتم‌ها",
-            "href": "/questions?subject=data-structures-algorithms"
+            "label": "بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها",
+            "href": "/questions/subjects/data-structures-algorithms"
           }
         ]
       }
@@ -266,7 +266,9 @@
       "subject_codes": [
         "data-structures-algorithms"
       ],
-      "topic_codes": []
+      "topic_codes": [
+        "dsa-sorting-hashing"
+      ]
     },
     "validity": {
       "exam_year": 1406,

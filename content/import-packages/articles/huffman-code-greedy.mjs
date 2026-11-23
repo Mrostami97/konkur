@@ -151,7 +151,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-off-greedy"],
   },
   seo: {
     title: "کد هافمن برای کنکور: الگوریتم حریصانه، هزینه و سری هندسی",

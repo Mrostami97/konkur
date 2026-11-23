@@ -158,12 +158,12 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-off-np","aut-computability-complexity"],
   },
   seo: {
     title: "NP-کامل و کاهش برای کنکور ارشد: زنجیرهٔ کاهش‌ها و مسئله‌های دوقلو",
     description:
-      "P، NP، NP-سخت و NP-کامل در یک جدول؛ جهت درست کاهش، زنجیرهٔ کاهش‌های مشهور از SAT تا فروشندهٔ دوره‌گرد و مسئله‌های دوقلو مثل ۲-SAT و ۳-SAT برای کنکور ارشد کامپیوتر.",
+      "P، NP، NP-سخت و NP-کامل در یک جدول؛ جهت درست کاهش، زنجیرهٔ کاهش‌ها از SAT تا فروشندهٔ دوره‌گرد و مسئله‌های دوقلو مثل ۲-SAT و ۳-SAT برای ارشد کامپیوتر.",
   },
   validity: {
     time_sensitive: false,

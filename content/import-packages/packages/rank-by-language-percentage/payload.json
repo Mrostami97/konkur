@@ -309,6 +309,10 @@
             "href": "/consultations"
           },
           {
+            "label": "رتبه‌های مختلف در زبان چند درصد زده‌اند؟",
+            "href": "/articles/language-percentage-by-rank"
+          },
+          {
             "label": "راهنمای کامل: رتبه و درصد",
             "href": "/guides/master-computer-rank-and-percentage-guide"
           }

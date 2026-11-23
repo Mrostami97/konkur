@@ -751,6 +751,10 @@
             "href": "/articles/automata-questions-per-year"
           },
           {
+            "label": "داده‌ساختارها و الگوریتم‌ها در کنکور دکتری",
+            "href": "/articles/phd-data-structures-algorithms-questions"
+          },
+          {
             "label": "بودجه‌بندی ارشد IT",
             "href": "/articles/master-it-question-budget"
           },
@@ -759,8 +763,12 @@
             "href": "/exams"
           },
           {
-            "label": "بانک سؤال کنکور با کلید",
-            "href": "/questions"
+            "label": "بانک سؤال فصل‌به‌فصل کنکور با کلید",
+            "href": "/questions/subjects"
+          },
+          {
+            "label": "آرشیو دفترچه و کلید کنکور کامپیوتر",
+            "href": "/guides/booklets-and-answer-keys"
           },
           {
             "label": "تعداد تست و ضریب دروس ۱۴۰۶",
@@ -778,7 +786,7 @@
       }
     ],
     "seo": {
-      "title": "بودجه‌بندی کنکور ارشد مهندسی کامپیوتر؛ تعداد تست هر درس ۱۳۸۹ تا ۱۴۰۵",
+      "title": "بودجه‌بندی کنکور ارشد مهندسی کامپیوتر (۱۳۸۹ تا ۱۴۰۵)",
       "description": "بودجه‌بندی واقعی کنکور ارشد مهندسی کامپیوتر: تعداد تست هر درس در همهٔ دفترچه‌های ۱۳۸۹ تا ۱۴۰۵ و تغییرات ۱۴۰۶."
     },
     "taxonomy": {

@@ -144,7 +144,7 @@ export default {
   ],
   taxonomy: {
     major: ["کامپیوتر و IT"],
-    tags: ["مهارت آزمون"],
+    tags: ["مهارت آزمون", "روش مطالعه"],
     degrees: ["master", "phd"],
     fields: ["کامپیوتر، IT و علوم کامپیوتر"],
     subject_codes: [],

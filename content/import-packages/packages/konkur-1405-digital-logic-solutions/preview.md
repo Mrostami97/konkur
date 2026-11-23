@@ -139,8 +139,10 @@ LUT1 با ورودی‌های $(v,w,x)$ در خانه‌های ۱، ۴، ۵، ۶
 
 بله، در بستهٔ تخصصی مجموعهٔ ۱۲۷۷ با ضریب ۴.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه](/articles/konkur-1405-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
 - [صفحهٔ درس مدارهای منطقی](/subjects/digital-logic)
+- [بانک تست فصل‌به‌فصل مدارهای منطقی](/questions/subjects/digital-logic)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵](/guides/booklets-and-answer-keys/1405/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

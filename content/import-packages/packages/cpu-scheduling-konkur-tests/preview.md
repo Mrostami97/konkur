@@ -124,4 +124,4 @@ $P_5: r=2$ و $e=2$
 - [تست‌های بن‌بست و بانکدار](/articles/deadlock-konkur-tests)
 - [همگام‌سازی فرایندها](/articles/process-synchronization)
 - [سیستم‌های عامل در کنکور: تعداد تست هر سال](/articles/operating-systems-questions-per-year)
-- [بانک سؤال سیستم‌های عامل](/questions?subject=operating-systems)
+- [بانک سؤال فصل‌به‌فصل سیستم‌های عامل](/questions/subjects/operating-systems)

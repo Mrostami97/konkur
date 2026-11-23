@@ -70,7 +70,7 @@ _تاریخ ثبت‌نام و برگزاری کنکور ارشد و دکتری 
 
 حالا که عدد هفته‌ها را داری، سراغ مواد آزمون و ضرایب مجموعه‌ات برو و برنامه‌ات را بر اساس همین عدد بچین.
 
-- [مرکز اطلاعیه‌ها و اصلاحیه‌های کنکور کامپیوتر](/guides/official-notices-and-corrections)
+- [مسیر کامل ارشد مهندسی کامپیوتر ۱۴۰۶](/guides/master-computer-engineering-1406)
 - [دفترچه‌ها، کلید اولیه و کلید نهایی](/guides/booklets-and-answer-keys)
 - [تغییرات کنکور ارشد کامپیوتر ۱۴۰۶](/guides/master-exam-changes-1406)
 - [دروس و ضرایب مجموعهٔ ۱۲۷۷](/guides/master-computer-engineering-subjects-1406)

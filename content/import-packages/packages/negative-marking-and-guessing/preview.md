@@ -93,7 +93,7 @@ _هر غلط یک‌سوم یک درست را می‌برد. با محاسبهٔ
 
 - [برای هر رتبه چند تست خالص لازم است؟](/articles/net-tests-per-rank)
 - [ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر](/rank-calculator/master-computer-engineering)
-- [مدیریت زمان جلسهٔ کنکور](/articles/exam-time-management)
+- [مدیریت زمان جلسهٔ کنکور](/guides/exam-time-management)
 - [هر درس چند تست دارد و ضریبش چند است؟](/articles/questions-and-coefficients)
 - [مشاوره](/consultations)
 - [راهنمای کامل: رتبه و درصد](/guides/master-computer-rank-and-percentage-guide)

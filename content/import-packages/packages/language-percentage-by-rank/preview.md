@@ -121,4 +121,5 @@ _درصد زبان رتبه‌های ۱ تا ۳۰۰۰ ارشد مهندسی کا
 - [کدام درس را می‌شود نخواند؟](/articles/which-subject-to-skip)
 - [تعداد تست و ضریب دروس](/articles/questions-and-coefficients)
 - [مشاوره](/consultations)
+- [با هر درصد زبان چه رتبه‌ای می‌آورم؟](/articles/rank-by-language-percentage)
 - [راهنمای کامل: دروس و ضرایب](/guides/master-computer-subjects-and-coefficients-guide)

@@ -96,8 +96,10 @@ $A\to 1S\mid 1A\mid 0$
 
 بله، در بستهٔ تخصصی مجموعهٔ ۱۲۷۷ با ضریب ۴.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۴ در یک صفحه](/articles/konkur-1404-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۴](/articles/konkur-1404-computer-engineering-solutions)
 - [صفحهٔ درس نظریه زبان‌ها و ماشین‌ها](/subjects/automata)
+- [بانک تست فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها](/questions/subjects/automata)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۴](/guides/booklets-and-answer-keys/1404/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

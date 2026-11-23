@@ -158,7 +158,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-analysis-recurrences","dsa-analysis-master"],
   },
   seo: {
     title: "رابطهٔ بازگشتی و قضیهٔ اصلی برای کنکور: جدول تصمیم و اشتباه‌های رایج",

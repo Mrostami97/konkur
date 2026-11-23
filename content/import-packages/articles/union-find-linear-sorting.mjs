@@ -149,7 +149,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-advanced-disjoint-sets","dsa-sorting-linear"],
   },
   seo: {
     title: "یونیون‌فایند و مرتب‌سازی خطی برای کنکور: شمارشی، مبنایی، سطلی",

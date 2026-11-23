@@ -117,4 +117,6 @@ _۱٬۵۱۷ کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کام�
 - [هر درس چند تست دارد و ضریبش چند است؟](/articles/questions-and-coefficients)
 - [کارنامه‌های شاگردان کلاس](/evidence)
 - [مشاوره](/consultations)
+- [تیپ کارنامه‌های رتبهٔ زیر ۱۰۰](/articles/top-100-report-card-types)
+- [برنامه و هدف رتبهٔ زیر ۱۰۰ در ۱۴۰۶](/articles/rank-under-100-plan-1406)
 - [راهنمای کامل: رتبه و درصد](/guides/master-computer-rank-and-percentage-guide)

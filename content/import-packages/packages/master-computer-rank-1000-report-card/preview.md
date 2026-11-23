@@ -157,4 +157,5 @@ _کارنامهٔ معمول رتبه‌های ۸۰۰ تا ۱۳۰۰ ارشد م�
 - [رتبهٔ قبولی ارشد کامپیوتر به تفکیک دانشگاه](/articles/admitted-ranks-by-university)
 - [کدام کد ضریب بهتر است؟](/articles/coefficient-codes-explained)
 - [مشاوره](/consultations)
+- [جدول درصد لازم برای رتبه ۵۰۰ تا ۳۰۰۰](/articles/rank-500-to-3000-percentages)
 - [راهنمای کامل: رتبه و درصد](/guides/master-computer-rank-and-percentage-guide)

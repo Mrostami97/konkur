@@ -103,7 +103,7 @@ _کلید کنکور ارشد مهندسی کامپیوتر (۱۲۷۷) و فنا
 
 - [حل تشریحی سؤالات کنکور ارشد مهندسی کامپیوتر ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
 - [سؤال‌های حذفی و دوکلیدی همهٔ سال‌ها](/articles/deleted-and-multi-key-questions)
-- [بانک سؤال کنکور با کلید](/questions)
+- [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بودجه‌بندی هوشمند ۱۴۰۶](/budget)
 - [دفترچه، کلید اولیه و کلید نهایی](/guides/booklets-and-answer-keys)

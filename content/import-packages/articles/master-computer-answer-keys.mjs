@@ -54,7 +54,7 @@ blocks.push({
   items: [
     { label: "حل تشریحی سؤالات کنکور ارشد مهندسی کامپیوتر ۱۴۰۵", href: "/articles/konkur-1405-computer-engineering-solutions" },
     { label: "سؤال‌های حذفی و دوکلیدی همهٔ سال‌ها", href: "/articles/deleted-and-multi-key-questions" },
-    { label: "بانک سؤال کنکور با کلید", href: "/questions" },
+    { label: "بانک سؤال فصل‌به‌فصل کنکور با کلید", href: "/questions/subjects" },
     { label: "شبیه‌ساز کنکورهای سال‌های قبل", href: "/exams" },
     { label: "بودجه‌بندی هوشمند ۱۴۰۶", href: "/budget" },
     { label: "دفترچه، کلید اولیه و کلید نهایی", href: "/guides/booklets-and-answer-keys" },

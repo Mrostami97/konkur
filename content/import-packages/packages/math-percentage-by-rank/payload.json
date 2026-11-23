@@ -609,6 +609,10 @@
             "href": "/consultations"
           },
           {
+            "label": "با هر درصد ریاضی چه رتبه‌ای می‌آورم؟",
+            "href": "/articles/rank-by-math-percentage"
+          },
+          {
             "label": "راهنمای کامل: دروس و ضرایب",
             "href": "/guides/master-computer-subjects-and-coefficients-guide"
           }

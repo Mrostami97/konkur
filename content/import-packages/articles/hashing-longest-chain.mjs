@@ -176,7 +176,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-sorting-hashing"],
   },
   seo: {
     title: "درهم‌سازی (هش) برای کنکور ارشد: ضریب بار، کاوش و طولانی‌ترین زنجیره",

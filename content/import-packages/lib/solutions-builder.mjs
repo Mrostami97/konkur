@@ -6,8 +6,9 @@
 // (analysis/question_figures.mjs) and its tables are typed out; image files stay in the owner's bank folder and are added to the import zip by
 // bundle.mjs (via packages/<slug>/assets.json).
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { FIGURES, figureFile } from "../analysis/question_figures.mjs";
 
 const ALL_KEYS = JSON.parse(readFileSync(new URL("../analysis/keys.json", import.meta.url), "utf8")).ce;
@@ -36,10 +37,21 @@ const SECTIONS = [
   [null, 109, 115, "پایگاه داده‌ها"],
 ];
 
-export function fileAsset(mediaKey, file) {
-  const checksum = createHash("sha256").update(readFileSync(file)).digest("hex");
-  const ext = path.extname(file).slice(1);
-  return { asset: { media_key: mediaKey, filename: `${mediaKey}.${ext}`, mime_type: ext === "png" ? "image/png" : "image/jpeg", checksum: `sha256:${checksum}` }, file };
+export function fileAsset(mediaKey, file, fallbackSlug) {
+  if (existsSync(file)) {
+    const checksum = createHash("sha256").update(readFileSync(file)).digest("hex");
+    const ext = path.extname(file).slice(1);
+    return { asset: { media_key: mediaKey, filename: `${mediaKey}.${ext}`, mime_type: ext === "png" ? "image/png" : "image/jpeg", checksum: `sha256:${checksum}` }, file };
+  }
+  if (fallbackSlug) {
+    const existingPath = fileURLToPath(new URL(`../packages/${fallbackSlug}/payload.json`, import.meta.url));
+    if (existsSync(existingPath)) {
+      const existing = JSON.parse(readFileSync(existingPath, "utf8"))[0];
+      const saved = (existing?.assets ?? []).find((a) => a.media_key === mediaKey);
+      if (saved) return { asset: saved, file };
+    }
+  }
+  throw new Error(`Missing media asset file for ${mediaKey}: ${file}`);
 }
 
 const in1406 = (key) =>
@@ -106,7 +118,7 @@ export function makeSolutions(cfg) {
     // booklet without the question's text (analysis/question_figures.mjs).
     if (q.table) blocks.push({ type: "table", ...q.table });
     for (const [k, spec] of (FIGURES[year]?.[q.n] ?? []).entries()) {
-      const { asset, file } = fileAsset(`konkur${year}-q${String(q.n).padStart(3, "0")}-fig${k + 1}`, figureFile(year, q.n, k));
+      const { asset, file } = fileAsset(`konkur${year}-q${String(q.n).padStart(3, "0")}-fig${k + 1}`, figureFile(year, q.n, k), slugOf(q.subject));
       out.assets.push(asset);
       out.files[asset.filename] = file;
       blocks.push({ type: "image", media_key: asset.media_key, alt: `شکل سؤال ${fa(q.n)} کنکور ارشد مهندسی کامپیوتر ${Y}`, ...(spec.caption ? { caption: spec.caption } : {}) });
@@ -160,14 +172,20 @@ export function makeSolutions(cfg) {
     blocks.push({
       type: "link_group",
       items: [
-        { label: `حل تشریحی همهٔ سؤال‌های ${Y} در یک صفحه`, href: `/articles/${HUB}` },
+        { label: `کلید کامل و راهنمای پاسخ تشریحی کنکور ${Y}`, href: `/articles/${HUB}` },
         { label: `صفحهٔ درس ${subject.title}`, href: `/subjects/${subject.code}` },
+        { label: `بانک تست فصل‌به‌فصل ${subject.title}`, href: `/questions/subjects/${subject.code}` },
+        { label: `دفترچه و کلید کنکور ارشد کامپیوتر ${Y}`, href: `/guides/booklets-and-answer-keys/${year}/computer-engineering` },
         { label: "کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵", href: "/articles/master-computer-answer-keys" },
         { label: "شبیه‌ساز کنکورهای سال‌های قبل", href: "/exams" },
         { label: "درس‌نامه‌ها", href: "/lesson-notes" },
         ...(T.subjectLinks ?? []),
       ],
     });
+    const rawSeoTitle = `پاسخ تشریحی ${subject.title} کنکور ارشد کامپیوتر ${Y}`;
+    const seoTitle = rawSeoTitle.length > 62
+      ? `پاسخ تشریحی ${subject.title.replace("داده‌ساختارها و الگوریتم‌ها", "داده‌ساختار و الگوریتم")} ارشد ${Y}`
+      : rawSeoTitle;
     return {
       article: {
         schema_version: "article.v2",
@@ -178,7 +196,7 @@ export function makeSolutions(cfg) {
         summary: T.subjectSummary(subject, qs),
         quick_answer: `کنکور ارشد مهندسی کامپیوتر ${Y} ${fa(qs.length)} سؤال ${subject.title} داشت (سؤال‌های ${subject.range}). کلید: ${qs.map((q) => `${fa(q.n)}: ${q.deleted ? "حذف" : q.accepted ? q.accepted.map(fa).join(" و ") : fa(q.answer)}`).join("، ")}. حل هر سؤال در این صفحه آمده است.`,
         content_blocks: blocks,
-        seo: { title: `پاسخ تشریحی ${subject.title} کنکور ارشد کامپیوتر ${Y}`, description: T.subjectSeoDescription(subject) },
+        seo: { title: seoTitle, description: T.subjectSeoDescription(subject) },
         sources: SOURCES(`صورت، گزینه‌ها و کلید سؤال‌های ${subject.title}`),
         ...(out.assets.length ? { assets: out.assets } : {}),
         ...meta(slug, [subject.title], [subject.code]),
@@ -190,7 +208,7 @@ export function makeSolutions(cfg) {
   /** The key sheets as article assets. */
   function keySheetBlocks(out) {
     return cfg.keySheets().map(({ mediaKey, file, alt, caption }) => {
-      const { asset } = fileAsset(mediaKey, file);
+      const { asset } = fileAsset(mediaKey, file, HUB);
       out.assets.push(asset);
       out.files[asset.filename] = file;
       return { type: "image", media_key: asset.media_key, alt, caption };
@@ -203,7 +221,7 @@ export function makeSolutions(cfg) {
     const blocks = [];
     const covered = QUESTIONS;
     for (const t of T.hubIntro(covered.length, Object.keys(SUBJECTS).length)) blocks.push(text(t));
-    blocks.push({ type: "link_group", items: Object.keys(SUBJECTS).map((key) => ({ label: `فقط ${SUBJECTS[key].title}`, href: `/articles/${slugOf(key)}` })) });
+    blocks.push({ type: "link_group", items: Object.keys(SUBJECTS).map((key) => ({ label: `پاسخ تشریحی ${SUBJECTS[key].title} ${Y}`, href: `/articles/${slugOf(key)}` })) });
 
     blocks.push(h2(`کلید ${Y} در یک نگاه`));
     blocks.push(text("هر خانه یک سؤال است و گزینهٔ درستش پر شده؛ درست مثل پاسخ‌برگ خودت. کلید هر ۱۱۵ سؤال آمده، حتی درس‌هایی که از ۱۴۰۶ کنار رفته‌اند."));
@@ -216,11 +234,57 @@ export function makeSolutions(cfg) {
     blocks.push(h2(T.keySheetsTitle));
     blocks.push(...keySheetBlocks(out));
 
-    for (const [key, from, to] of SECTIONS.filter(([k]) => k)) {
+    // Subject-by-subject index table & concise highlights without duplicating
+    // the full worked solutions that live on each subject's dedicated page.
+    const activeSections = SECTIONS.filter(([k]) => k);
+    blocks.push(h2(`فهرست پاسخ تشریحی هر درس در کنکور ${Y}`));
+    blocks.push(text(`برای جلوگیری از سنگین شدن صفحه و دسترسی سریع‌تر هنگام مرور، حل تشریحی قدم‌به‌قدم هر کدام از ${fa(activeSections.length)} درس ۱۴۰۶ در صفحهٔ اختصاصی خودش منتشر شده است. جدول زیر تعداد سؤال، بازهٔ شمارهٔ دفترچه و وضعیت کلید نهایی هر درس را یک‌جا نشان می‌دهد:`));
+    blocks.push({
+      type: "table",
+      headers: ["درس", "شمارهٔ سؤال‌ها", "تعداد سؤال", "تغییر یا نکتهٔ کلید", "جایگاه در ۱۴۰۶"],
+      rows: activeSections.map(([key, from, to]) => {
+        const subject = SUBJECTS[key];
+        const qs = covered.filter((q) => q.subject === key);
+        const del = qs.filter((q) => q.deleted).map((q) => fa(q.n));
+        const mul = qs.filter((q) => q.accepted).map((q) => fa(q.n));
+        const pos = qs.filter((q) => positive(q)).map((q) => fa(q.n));
+        const disp = qs.filter((q) => q.disputed).map((q) => fa(q.n));
+        const flags = [
+          del.length ? `حذف: ${del.join("، ")}` : null,
+          mul.length ? `دوکلیدی: ${mul.join("، ")}` : null,
+          pos.length ? `تأثیر مثبت: ${pos.join("، ")}` : null,
+          disp.length ? `نکتهٔ مرجع: ${disp.join("، ")}` : null,
+        ].filter(Boolean);
+        return [
+          subject.title,
+          `${fa(from)} تا ${fa(to)}`,
+          fa(qs.length),
+          flags.length ? flags.join("؛ ") : "بدون تغییر کلید",
+          key === "english" ? "زبان (ضریب ۱)" : ["statistics", "discrete"].includes(key) ? "ریاضیات (ضریب ۲)" : "تخصصی (ضریب ۴)",
+        ];
+      }),
+    });
+    for (const [key, from, to] of activeSections) {
       const subject = SUBJECTS[key];
       const qs = covered.filter((q) => q.subject === key);
-      blocks.push(h2(`${subject.title}: سؤال‌های ${fa(from)} تا ${fa(to)}`));
-      for (const q of qs) blocks.push(...questionBlocks(q, 3, out));
+      const del = qs.filter((q) => q.deleted).map((q) => fa(q.n));
+      const mul = qs.filter((q) => q.accepted).map((q) => fa(q.n));
+      const disp = qs.filter((q) => q.disputed).map((q) => fa(q.n));
+      const specialParts = [];
+      if (del.length) specialParts.push(`سؤال ${del.join(" و ")} در کلید نهایی حذف شده`);
+      if (mul.length) specialParts.push(`سؤال ${mul.join(" و ")} دوکلیدی اعلام شده`);
+      if (disp.length) specialParts.push(`در سؤال ${disp.join(" و ")} هر دو برداشت کلید سنجش و کتاب مرجع بررسی شده`);
+      blocks.push(h3(`${subject.title} (سؤال‌های ${fa(from)} تا ${fa(to)})`));
+      blocks.push(text(
+        `در کنکور ${Y}، ${subject.title} ${fa(qs.length)} تست داشت.${specialParts.length ? ` ${specialParts.join(" و ")}.` : ""} صورت کامل هر ${fa(qs.length)} تست، گزینه‌ها، پاسخ کلید و راه‌حل تشریحی قدم‌به‌قدم در صفحهٔ اختصاصی همین درس آمده است.`,
+      ));
+      blocks.push({
+        type: "link_group",
+        items: [
+          { label: `پاسخ تشریحی کامل ${subject.title} کنکور ${Y}`, href: `/articles/${slugOf(key)}` },
+          { label: `بانک سؤال فصل‌به‌فصل ${subject.title}`, href: `/questions/subjects/${subject.code}` },
+        ],
+      });
     }
 
     blocks.push(h2("سؤال‌هایی که با دقت بیشتری باید خواند"));
@@ -233,7 +297,13 @@ export function makeSolutions(cfg) {
       blocks.push(h3(q));
       blocks.push(text(a));
     }
-    blocks.push({ type: "link_group", items: T.hubLinks });
+    blocks.push({
+      type: "link_group",
+      items: [
+        { label: `دفترچه و کلید کنکور ارشد کامپیوتر ${Y}`, href: `/guides/booklets-and-answer-keys/${year}/computer-engineering` },
+        ...T.hubLinks,
+      ],
+    });
     return {
       article: {
         schema_version: "article.v2",

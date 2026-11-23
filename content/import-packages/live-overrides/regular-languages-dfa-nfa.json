@@ -340,7 +340,11 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "aut-fa-dfa",
+   "aut-fa-nfa",
+   "aut-regular-expressions"
+  ]
  },
  "sources": [
   {
