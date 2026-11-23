@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { API_URL } from "../lib/api";
 import { toPersianDigits } from "../lib/format";
 import { cacheKey, openCache } from "../lib/handout-cache";
+import "./document-reader.css";
 
 type PdfDocument = {
   numPages: number;
@@ -52,11 +53,13 @@ function unseal(body: Uint8Array, contentType: string | null): Uint8Array {
 }
 
 /**
- * Reads a purchased PDF inside the page. The file arrives already stamped
- * with the reader's name and number on every page (the API does that), so
- * the same copy can also be saved from here.
+ * Reads a hosted PDF inside the page. Purchased handouts arrive stamped with
+ * the reader's name and number on every page; public exam booklets arrive as
+ * the original unwatermarked PDF.
  */
-export function DocumentReader({ slug, title }: { slug: string; title?: string }) {
+export function DocumentReader({ slug, title, variant = "handout" }: { slug: string; title?: string; variant?: "handout" | "booklet" }) {
+  const isBooklet = variant === "booklet";
+  const noun = isBooklet ? "فایل" : "جزوه";
   const [doc, setDoc] = useState<PdfDocument | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -96,11 +99,12 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
         });
         if (response.status === 401 || response.status === 403) {
           await cache?.delete(cacheKey(slug)).catch(() => undefined);
-          throw new Error(response.status === 401 ? "برای خواندن این جزوه وارد حسابت شو." : "این جزوه در کتابخانهٔ تو نیست.");
+          throw new Error(response.status === 401 ? `برای خواندن این ${noun} وارد حسابت شو.` : `این ${noun} در کتابخانهٔ تو نیست.`);
         }
         let source = response;
         if (response.status === 204 && kept) source = kept;
-        else if (!response.ok) throw new Error("جزوه الان باز نشد. چند لحظهٔ دیگر دوباره امتحان کن.");
+        else if (response.status === 404 && isBooklet) throw new Error("این فایل هنوز روی سرور بارگذاری نشده است. می‌توانید از لینک منبع بیرونی پایین صفحه استفاده کنید یا کمی بعد دوباره امتحان کنید.");
+        else if (!response.ok) throw new Error(`${noun} الان باز نشد. چند لحظهٔ دیگر دوباره امتحان کن.`);
         const total = Number(source.headers.get("Content-Length")) || null;
         const parts: Uint8Array[] = [];
         let bytes = 0;
@@ -150,9 +154,9 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
       } catch (err) {
         window.clearTimeout(timer);
         if (cancelled) return;
-        if (controller.signal.aborted) setError("باز شدن جزوه بیشتر از حد معمول طول کشید. دوباره امتحان کن؛ اگر باز هم باز نشد، به پشتیبانی خبر بده.");
+        if (controller.signal.aborted) setError(`باز شدن ${noun} بیشتر از حد معمول طول کشید. دوباره امتحان کن؛ اگر باز هم باز نشد، به پشتیبانی خبر بده.`);
         // A network failure surfaces as an English TypeError; say it in Persian.
-        else setError(err instanceof Error && !(err instanceof TypeError) ? err.message : "جزوه باز نشد. اتصالت را بررسی کن و دوباره امتحان کن.");
+        else setError(err instanceof Error && !(err instanceof TypeError) ? err.message : `${noun} باز نشد. اتصالت را بررسی کن و دوباره امتحان کن.`);
       }
     })();
     return () => {
@@ -161,7 +165,7 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
       controller.abort();
       void loaded?.destroy();
     };
-  }, [slug, attempt]);
+  }, [slug, attempt, isBooklet, noun]);
 
   useEffect(() => {
     if (doc || error) return undefined;
@@ -298,8 +302,8 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
       <div className="dr-state" aria-busy="true" role="status">
         <p style={{ margin: 0 }}>
           {received.bytes > 0
-            ? `در حال دریافت جزوه… ${percent !== null ? `${toPersianDigits(percent)}٪` : `${toPersianDigits(megabytes)} مگابایت`}`
-            : "در حال باز کردن جزوه…"}
+            ? `در حال دریافت ${noun}… ${percent !== null ? `${toPersianDigits(percent)}٪` : `${toPersianDigits(megabytes)} مگابایت`}`
+            : `در حال باز کردن ${noun}…`}
         </p>
         {received.bytes === 0 && waited >= 8 && (
           <p style={{ margin: "0.6rem 0 0", fontSize: "0.85rem" }}>کمی بیشتر از معمول طول کشیده؛ هنوز منتظر پاسخ سرور هستیم. ({toPersianDigits(waited)} ثانیه)</p>
@@ -311,9 +315,9 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
   return (
     <div
       ref={readerRef}
-      className={full ? "dr dr-full" : "dr"}
-      onContextMenu={(event) => event.preventDefault()}
-      onDragStart={(event) => event.preventDefault()}
+      className={`${full ? "dr dr-full" : "dr"}${isBooklet ? " dr-public" : ""}`}
+      onContextMenu={isBooklet ? undefined : (event) => event.preventDefault()}
+      onDragStart={isBooklet ? undefined : (event) => event.preventDefault()}
     >
       <div className="dr-bar">
         <span className="dr-pages">صفحهٔ {toPersianDigits(current)} از {toPersianDigits(doc.numPages)}</span>
@@ -332,7 +336,7 @@ export function DocumentReader({ slug, title }: { slug: string; title?: string }
           </span>
         )}
         <div className="dr-zoom" role="group" aria-label="بزرگ‌نمایی">
-          <button type="button" className="dr-download" onClick={download} title="دانلود PDF، با نام و شمارهٔ تو روی هر صفحه">
+          <button type="button" className="dr-download" onClick={download} title={isBooklet ? "دانلود فایل PDF" : "دانلود PDF، با نام و شمارهٔ تو روی هر صفحه"}>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
             </svg>

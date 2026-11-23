@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentBlocks } from "../../../components/ContentBlocks";
+import { DocumentReader } from "../../../components/DocumentReader";
 import { ResourceAccess } from "../../../components/ResourceAccess";
 import { ResourceStudyActions } from "../../../components/ResourceStudyActions";
 import {
@@ -18,7 +19,8 @@ import { ReadingHero } from "../../../components/reading/ReadingHero";
 import { StructuredData } from "../../../components/StructuredData";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { findSubject } from "../../../content/editorial";
-import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
+import { API_URL, PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
+import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../../lib/booklet-archive-routes";
 import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { canonicalHref } from "../../../lib/merged-pages";
 import { parseResourceDescription, splitResourceTitle } from "../../../lib/resource-description";
@@ -51,7 +53,12 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   });
   // The summary is the short search snippet; the description is the page's
   // full public text, often several paragraphs for a sold handout.
-  return pageMetadata({ title: splitResourceTitle(resource.title).name, description: resource.summary, path: `/resources/${resource.slug}` });
+  return pageMetadata({
+    title: splitResourceTitle(resource.title).name,
+    description: resource.summary,
+    path: `/resources/${resource.slug}`,
+    noIndex: isBookletArchiveResource(resource),
+  });
 }
 
 export default async function ResourcePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
@@ -143,7 +150,28 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
 
       <div className="rd-wrap rd-layout">
         <article className="rd-main">
-          <ResourceAccess initial={{ slug: resource.slug, accessMode: resource.accessMode, hostingMode: resource.hostingMode, canAccess: resource.canAccess, externalUrl: resource.externalUrl, courses: resource.courses, sample: resource.sample, sampleFor: resource.sampleFor }} />
+          {isBookletArchiveResource(resource) ? (
+            <>
+              <section className="answer-first" aria-labelledby="resource-access-title">
+                <strong id="resource-access-title">مشاهده و دانلود فایل</strong>
+                <div className="resource-actions">
+                  <a
+                    className="button button-primary"
+                    href={`${API_URL}/resources/${encodeURIComponent(resource.slug)}/content?download=1`}
+                    download
+                  >
+                    دانلود PDF ↓
+                  </a>
+                  <Link className="button button-secondary" href={BOOKLET_ARCHIVE_PATH}>
+                    بازگشت به آرشیو دفترچه‌ها ←
+                  </Link>
+                </div>
+              </section>
+              <DocumentReader slug={resource.slug} title={name} variant="booklet" />
+            </>
+          ) : (
+            <ResourceAccess initial={{ slug: resource.slug, accessMode: resource.accessMode, hostingMode: resource.hostingMode, canAccess: resource.canAccess, externalUrl: resource.externalUrl, courses: resource.courses, sample: resource.sample, sampleFor: resource.sampleFor }} />
+          )}
           <ResourceStudyActions slug={resource.slug} />
 
           {(about.intro || sections.length > 0) && (

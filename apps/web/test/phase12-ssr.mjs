@@ -49,7 +49,8 @@ for (const page of pages) {
     assert.match(result.body, /data-booklet-archive/);
     assert.match(result.body, /سید علی حسینی/);
     assert.match(result.body, /href="https:\/\/www8\.sanjesh\.org\/noet_tk\//);
-    assert.match(result.body, new RegExp(`href="${route}/1404/computer-engineering"`));
+    assert.match(result.body, new RegExp(`href="${route}/1405/computer-engineering"`));
+    assert.match(result.body, /\/api\/resources\/booklet-1405-computer-engineering-questions\/content\?download=1/);
     continue;
   }
   assert.match(result.body, /data-phase12="verified-guide"/, `${route} must expose the Phase 12 marker`);

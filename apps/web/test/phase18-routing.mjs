@@ -231,8 +231,13 @@ try {
   assert.equal(bookletArchive.status, 200);
   assert.match(bookletHtml, /آرشیو دفترچه‌های کنکور کامپیوتر/);
   assert.match(bookletHtml, /سید علی حسینی/);
-  assert.match(bookletHtml, /href="\/guides\/booklets-and-answer-keys\/1404\/computer-engineering"/);
-  assert.match(bookletHtml, /href="https:\/\/t\.me\/rayanazmoon\/13631"/);
+  assert.match(bookletHtml, /href="\/guides\/booklets-and-answer-keys\/1405\/computer-engineering"/);
+  assert.match(bookletHtml, /\/api\/resources\/booklet-1405-computer-engineering-questions\/content\?download=1/);
+  const ce1404 = await fetch(`${baseUrl}${bookletsPath}/1404/computer-engineering`);
+  const ce1404Html = visibleMarkup(await ce1404.text());
+  assert.equal(ce1404.status, 200);
+  assert.match(ce1404Html, /href="https:\/\/t\.me\/rayanazmoon\/13631"/);
+  assert.match(ce1404Html, /\/api\/resources\/booklet-1404-computer-engineering-questions\/content\?download=1/);
   const archivalYear = await fetch(`${baseUrl}${bookletsPath}/1401/phd`);
   const archivalHtml = visibleMarkup(await archivalYear.text());
   assert.equal(archivalYear.status, 200);

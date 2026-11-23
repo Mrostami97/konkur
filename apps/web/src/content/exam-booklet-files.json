@@ -1,0 +1,3479 @@
+{
+  "schemaVersion": "exam-booklet-files.v1",
+  "totalFiles": 310,
+  "collections": {
+    "computer-engineering": {
+      "1405": {
+        "files": [
+          {
+            "slug": "booklet-1405-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۶۳۴ کیلوبایت · کد ۱۳۵A",
+            "pages": 28,
+            "sizeBytes": 648798
+          },
+          {
+            "slug": "booklet-1405-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۱۱۴ کیلوبایت · کد ۱۳۵A",
+            "pages": 1,
+            "sizeBytes": 116954
+          }
+        ],
+        "tracks": []
+      },
+      "1404": {
+        "files": [
+          {
+            "slug": "booklet-1404-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۵۸۷ کیلوبایت · کد ۳۳۵C",
+            "pages": 28,
+            "sizeBytes": 600709
+          },
+          {
+            "slug": "booklet-1404-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۹۶۸ کیلوبایت · کد ۳۳۵C",
+            "pages": 1,
+            "sizeBytes": 991644
+          }
+        ],
+        "tracks": []
+      },
+      "1403": {
+        "files": [
+          {
+            "slug": "booklet-1403-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۲۸٫۶ مگابایت · کد ۱۶۴C",
+            "pages": 32,
+            "sizeBytes": 29993057
+          },
+          {
+            "slug": "booklet-1403-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۱ صفحه · ۳۱۶ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 323319
+          },
+          {
+            "slug": "booklet-1403-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۲۱۷ کیلوبایت · کد ۱۶۴C",
+            "pages": 1,
+            "sizeBytes": 222648
+          }
+        ],
+        "tracks": []
+      },
+      "1402": {
+        "files": [
+          {
+            "slug": "booklet-1402-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۳٫۱ مگابایت · کد ۹۳۴C",
+            "pages": 32,
+            "sizeBytes": 3202306
+          },
+          {
+            "slug": "booklet-1402-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۱ صفحه · ۸۱ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 82758
+          }
+        ],
+        "tracks": []
+      },
+      "1401": {
+        "files": [
+          {
+            "slug": "booklet-1401-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۷٫۴ مگابایت · دفترچهٔ B",
+            "pages": 32,
+            "sizeBytes": 7722685
+          },
+          {
+            "slug": "booklet-1401-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۳۸۱ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 390149
+          }
+        ],
+        "tracks": []
+      },
+      "1400": {
+        "files": [
+          {
+            "slug": "booklet-1400-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۵٫۶ مگابایت · کد ۸۳۰A",
+            "pages": 32,
+            "sizeBytes": 5890065
+          },
+          {
+            "slug": "booklet-1400-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۵۰۶ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 518197
+          }
+        ],
+        "tracks": []
+      },
+      "1399": {
+        "files": [
+          {
+            "slug": "booklet-1399-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۴۰ صفحه · ۶٫۴ مگابایت · کد ۵۳۴B",
+            "pages": 40,
+            "sizeBytes": 6735722
+          },
+          {
+            "slug": "booklet-1399-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۴ صفحه · ۵۰ کیلوبایت",
+            "pages": 4,
+            "sizeBytes": 50933
+          }
+        ],
+        "tracks": []
+      },
+      "1398": {
+        "files": [
+          {
+            "slug": "booklet-1398-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۶ صفحه · ۲٫۵ مگابایت · کد ۹۳۴C",
+            "pages": 36,
+            "sizeBytes": 2574460
+          },
+          {
+            "slug": "booklet-1398-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۲۶۹ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 275590
+          }
+        ],
+        "tracks": []
+      },
+      "1397": {
+        "files": [
+          {
+            "slug": "booklet-1397-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۶ صفحه · ۲٫۸ مگابایت · کد ۳۳۳E",
+            "pages": 36,
+            "sizeBytes": 2908475
+          },
+          {
+            "slug": "booklet-1397-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۲۲۹ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 234366
+          }
+        ],
+        "tracks": []
+      },
+      "1396": {
+        "files": [
+          {
+            "slug": "booklet-1396-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۴۰ صفحه · ۴٫۱ مگابایت",
+            "pages": 40,
+            "sizeBytes": 4306648
+          },
+          {
+            "slug": "booklet-1396-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۲۱۷ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 221718
+          }
+        ],
+        "tracks": []
+      },
+      "1395": {
+        "files": [
+          {
+            "slug": "booklet-1395-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۶ صفحه · ۳٫۳ مگابایت",
+            "pages": 36,
+            "sizeBytes": 3444937
+          },
+          {
+            "slug": "booklet-1395-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید و تغییرات کلید نهایی",
+            "detail": "۲ صفحه · ۳۳۲ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 339624
+          }
+        ],
+        "tracks": []
+      },
+      "1394": {
+        "files": [
+          {
+            "slug": "booklet-1394-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۴۰ صفحه · ۳٫۳ مگابایت",
+            "pages": 40,
+            "sizeBytes": 3479083
+          },
+          {
+            "slug": "booklet-1394-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۳۷۳ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 381766
+          }
+        ],
+        "tracks": []
+      },
+      "1393": {
+        "files": [
+          {
+            "slug": "booklet-1393-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۴ صفحه · ۳٫۵ مگابایت",
+            "pages": 34,
+            "sizeBytes": 3641856
+          },
+          {
+            "slug": "booklet-1393-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۵۰۳ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 514859
+          }
+        ],
+        "tracks": []
+      },
+      "1392": {
+        "files": [
+          {
+            "slug": "booklet-1392-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۱٫۳ مگابایت",
+            "pages": 32,
+            "sizeBytes": 1356543
+          },
+          {
+            "slug": "booklet-1392-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۴ صفحه · ۴۳۶ کیلوبایت",
+            "pages": 4,
+            "sizeBytes": 446815
+          }
+        ],
+        "tracks": []
+      },
+      "1391": {
+        "files": [
+          {
+            "slug": "booklet-1391-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۴٫۸ مگابایت · دفترچهٔ A",
+            "pages": 32,
+            "sizeBytes": 5053400
+          },
+          {
+            "slug": "booklet-1391-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۳۱۰ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 317712
+          },
+          {
+            "slug": "booklet-1391-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیه",
+            "detail": "۳ صفحه · ۷۰۳ کیلوبایت · دفترچهٔ A",
+            "pages": 3,
+            "sizeBytes": 720283
+          }
+        ],
+        "tracks": []
+      },
+      "1390": {
+        "files": [
+          {
+            "slug": "booklet-1390-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۶ صفحه · ۱٫۶ مگابایت",
+            "pages": 36,
+            "sizeBytes": 1681299
+          },
+          {
+            "slug": "booklet-1390-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۴ صفحه · ۱٫۱ مگابایت",
+            "pages": 4,
+            "sizeBytes": 1141571
+          }
+        ],
+        "tracks": []
+      },
+      "1389": {
+        "files": [
+          {
+            "slug": "booklet-1389-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ شمارهٔ ۱ (عمومی و پایه)",
+            "detail": "۲۴ صفحه · ۳٫۲ مگابایت · دفترچهٔ D",
+            "pages": 24,
+            "sizeBytes": 3392029
+          },
+          {
+            "slug": "booklet-1389-computer-engineering-questions-software-arch",
+            "role": "booklet",
+            "label": "دفترچهٔ شمارهٔ ۲ (نرم‌افزار و معماری)",
+            "detail": "۱۲ صفحه · ۱٫۵ مگابایت · دفترچهٔ E",
+            "pages": 12,
+            "sizeBytes": 1528683
+          },
+          {
+            "slug": "booklet-1389-computer-engineering-questions-ai",
+            "role": "booklet",
+            "label": "دفترچهٔ شمارهٔ ۲ (هوش مصنوعی)",
+            "detail": "۶ صفحه · ۸۳۹ کیلوبایت · دفترچهٔ E",
+            "pages": 6,
+            "sizeBytes": 858793
+          },
+          {
+            "slug": "booklet-1389-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۴۳۷ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 447534
+          },
+          {
+            "slug": "booklet-1389-computer-engineering-key-part2",
+            "role": "key",
+            "label": "کلید پاسخنامهٔ شمارهٔ ۲",
+            "detail": "۱ صفحه · ۱۷۹ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 183249
+          }
+        ],
+        "tracks": []
+      },
+      "1388": {
+        "files": [
+          {
+            "slug": "booklet-1388-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ شمارهٔ ۱ (عمومی و پایه)",
+            "detail": "۲۱ صفحه · ۳٫۷ مگابایت",
+            "pages": 21,
+            "sizeBytes": 3910423
+          },
+          {
+            "slug": "booklet-1388-computer-engineering-questions-part2",
+            "role": "booklet",
+            "label": "دفترچهٔ شمارهٔ ۲ (دروس تخصصی)",
+            "detail": "۱۴ صفحه · ۲٫۱ مگابایت · دفترچهٔ C",
+            "pages": 14,
+            "sizeBytes": 2249763
+          },
+          {
+            "slug": "booklet-1388-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیه",
+            "detail": "۱ صفحه · ۲۸۹ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 295548
+          },
+          {
+            "slug": "booklet-1388-computer-engineering-corrections",
+            "role": "correction",
+            "label": "اصلاحیه و تغییرات کلید نهایی",
+            "detail": "۱ صفحه · ۱۲۷ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 129760
+          }
+        ],
+        "tracks": []
+      },
+      "1387": {
+        "files": [
+          {
+            "slug": "booklet-1387-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۴ صفحه · ۷٫۷ مگابایت",
+            "pages": 34,
+            "sizeBytes": 8071393
+          },
+          {
+            "slug": "booklet-1387-computer-engineering-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۴ صفحه · ۴۴۴ کیلوبایت",
+            "pages": 4,
+            "sizeBytes": 455155
+          }
+        ],
+        "tracks": []
+      },
+      "1386": {
+        "files": [
+          {
+            "slug": "booklet-1386-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۴٫۴ مگابایت",
+            "pages": 24,
+            "sizeBytes": 4612064
+          },
+          {
+            "slug": "booklet-1386-computer-engineering-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیه",
+            "detail": "۲ صفحه · ۲۲۲ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 227676
+          }
+        ],
+        "tracks": []
+      },
+      "1385": {
+        "files": [
+          {
+            "slug": "booklet-1385-computer-engineering-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۴۴ صفحه · ۱٫۶ مگابایت",
+            "pages": 44,
+            "sizeBytes": 1678147
+          },
+          {
+            "slug": "booklet-1385-computer-engineering-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۲۰۳ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 207517
+          }
+        ],
+        "tracks": []
+      },
+      "1384": {
+        "files": [
+          {
+            "slug": "booklet-1384-computer-engineering-corrections",
+            "role": "correction",
+            "label": "اصلاحیه و تغییرات کلید نهایی",
+            "detail": "۱ صفحه · ۷۶ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 78152
+          }
+        ],
+        "tracks": []
+      }
+    },
+    "information-technology": {
+      "1405": {
+        "files": [
+          {
+            "slug": "booklet-1405-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۱۶ صفحه · ۴۱۳ کیلوبایت · کد ۲۵۴A",
+            "pages": 16,
+            "sizeBytes": 422445
+          },
+          {
+            "slug": "booklet-1405-information-technology-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۱۰۷ کیلوبایت · کد ۲۵۴A",
+            "pages": 1,
+            "sizeBytes": 109122
+          }
+        ],
+        "tracks": []
+      },
+      "1404": {
+        "files": [
+          {
+            "slug": "booklet-1404-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۸۷۹ کیلوبایت · کد ۴۵۷C",
+            "pages": 20,
+            "sizeBytes": 900589
+          },
+          {
+            "slug": "booklet-1404-information-technology-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۴۶۴ کیلوبایت · کد ۴۵۷C",
+            "pages": 1,
+            "sizeBytes": 474773
+          }
+        ],
+        "tracks": []
+      },
+      "1403": {
+        "files": [
+          {
+            "slug": "booklet-1403-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۲۰٫۴ مگابایت · کد ۲۵۷C",
+            "pages": 20,
+            "sizeBytes": 21380463
+          },
+          {
+            "slug": "booklet-1403-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی سنجش",
+            "detail": "۲ صفحه · ۱۶۴ کیلوبایت · کد ۲۵۷C",
+            "pages": 2,
+            "sizeBytes": 168081
+          },
+          {
+            "slug": "booklet-1403-information-technology-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۲۸ کیلوبایت · کد ۲۵۷C",
+            "pages": 1,
+            "sizeBytes": 29067
+          },
+          {
+            "slug": "booklet-1403-information-technology-questions-with-key",
+            "role": "booklet",
+            "label": "دفترچه به همراه کلید نهایی",
+            "detail": "۲۰ صفحه · ۲۰٫۵ مگابایت",
+            "pages": 20,
+            "sizeBytes": 21538082
+          }
+        ],
+        "tracks": []
+      },
+      "1402": {
+        "files": [
+          {
+            "slug": "booklet-1402-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۱۱٫۸ مگابایت · کد ۷۵۸F",
+            "pages": 20,
+            "sizeBytes": 12389863
+          },
+          {
+            "slug": "booklet-1402-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۱ صفحه · ۱۰۷ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 109426
+          }
+        ],
+        "tracks": []
+      },
+      "1401": {
+        "files": [
+          {
+            "slug": "booklet-1401-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۶٫۴ مگابایت · دفترچهٔ C",
+            "pages": 24,
+            "sizeBytes": 6662763
+          },
+          {
+            "slug": "booklet-1401-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۴۱۴ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 423952
+          }
+        ],
+        "tracks": []
+      },
+      "1400": {
+        "files": [
+          {
+            "slug": "booklet-1400-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۴٫۱ مگابایت · کد ۶۵۸A",
+            "pages": 20,
+            "sizeBytes": 4335989
+          },
+          {
+            "slug": "booklet-1400-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۱ صفحه · ۱۴۸ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 151458
+          }
+        ],
+        "tracks": []
+      },
+      "1399": {
+        "files": [
+          {
+            "slug": "booklet-1399-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۳٫۸ مگابایت · کد ۴۶۰E",
+            "pages": 20,
+            "sizeBytes": 3967384
+          },
+          {
+            "slug": "booklet-1399-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۲۹۳ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 300170
+          }
+        ],
+        "tracks": []
+      },
+      "1398": {
+        "files": [
+          {
+            "slug": "booklet-1398-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۱٫۶ مگابایت · کد ۸۵۹A",
+            "pages": 20,
+            "sizeBytes": 1675998
+          },
+          {
+            "slug": "booklet-1398-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۲۹۲ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 298871
+          }
+        ],
+        "tracks": []
+      },
+      "1397": {
+        "files": [
+          {
+            "slug": "booklet-1397-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۱٫۸ مگابایت · کد ۲۶۰E",
+            "pages": 20,
+            "sizeBytes": 1918774
+          },
+          {
+            "slug": "booklet-1397-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۲۵۲ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 258447
+          }
+        ],
+        "tracks": []
+      },
+      "1396": {
+        "files": [
+          {
+            "slug": "booklet-1396-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۳٫۰ مگابایت · دفترچهٔ C",
+            "pages": 24,
+            "sizeBytes": 3160349
+          },
+          {
+            "slug": "booklet-1396-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۶۱۰ کیلوبایت · دفترچهٔ C",
+            "pages": 2,
+            "sizeBytes": 624167
+          }
+        ],
+        "tracks": []
+      },
+      "1395": {
+        "files": [
+          {
+            "slug": "booklet-1395-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۲٫۵ مگابایت · کد ۲۵۲A",
+            "pages": 24,
+            "sizeBytes": 2624344
+          },
+          {
+            "slug": "booklet-1395-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی و تغییرات",
+            "detail": "۱ صفحه · ۳۰۹ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 316858
+          }
+        ],
+        "tracks": []
+      },
+      "1394": {
+        "files": [
+          {
+            "slug": "booklet-1394-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۲٫۲ مگابایت",
+            "pages": 24,
+            "sizeBytes": 2319855
+          },
+          {
+            "slug": "booklet-1394-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۴۷۵ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 486129
+          }
+        ],
+        "tracks": []
+      },
+      "1393": {
+        "files": [
+          {
+            "slug": "booklet-1393-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۱۹ صفحه · ۱٫۵ مگابایت",
+            "pages": 19,
+            "sizeBytes": 1530972
+          },
+          {
+            "slug": "booklet-1393-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۳۷ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 140578
+          }
+        ],
+        "tracks": []
+      },
+      "1392": {
+        "files": [
+          {
+            "slug": "booklet-1392-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۱٫۵ مگابایت",
+            "pages": 20,
+            "sizeBytes": 1558212
+          },
+          {
+            "slug": "booklet-1392-information-technology-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۴ صفحه · ۲۶۵ کیلوبایت",
+            "pages": 4,
+            "sizeBytes": 271592
+          }
+        ],
+        "tracks": []
+      },
+      "1391": {
+        "files": [
+          {
+            "slug": "booklet-1391-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۳٫۸ مگابایت · دفترچهٔ A",
+            "pages": 28,
+            "sizeBytes": 4015991
+          },
+          {
+            "slug": "booklet-1391-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۳ صفحه · ۴۱۲ کیلوبایت · دفترچهٔ A",
+            "pages": 3,
+            "sizeBytes": 421810
+          }
+        ],
+        "tracks": []
+      },
+      "1390": {
+        "files": [
+          {
+            "slug": "booklet-1390-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات (نوع B)",
+            "detail": "۲۰ صفحه · ۳٫۳ مگابایت · دفترچهٔ B",
+            "pages": 20,
+            "sizeBytes": 3506590
+          },
+          {
+            "slug": "booklet-1390-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات (نوع B)",
+            "detail": "۲ صفحه · ۴۸۴ کیلوبایت · دفترچهٔ B",
+            "pages": 2,
+            "sizeBytes": 495288
+          },
+          {
+            "slug": "booklet-1390-information-technology-questions-d",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات (نوع D)",
+            "detail": "۲۰ صفحه · ۱٫۰ مگابایت · دفترچهٔ D",
+            "pages": 20,
+            "sizeBytes": 1058615
+          }
+        ],
+        "tracks": []
+      },
+      "1389": {
+        "files": [
+          {
+            "slug": "booklet-1389-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۲ صفحه · ۳٫۲ مگابایت · دفترچهٔ A",
+            "pages": 22,
+            "sizeBytes": 3341058
+          },
+          {
+            "slug": "booklet-1389-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۳۴۵ کیلوبایت · دفترچهٔ A",
+            "pages": 2,
+            "sizeBytes": 352862
+          }
+        ],
+        "tracks": []
+      },
+      "1388": {
+        "files": [
+          {
+            "slug": "booklet-1388-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۱۶ صفحه · ۳٫۱ مگابایت · دفترچهٔ C",
+            "pages": 16,
+            "sizeBytes": 3254481
+          },
+          {
+            "slug": "booklet-1388-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۳۰۱ کیلوبایت · دفترچهٔ C",
+            "pages": 1,
+            "sizeBytes": 307879
+          }
+        ],
+        "tracks": []
+      },
+      "1387": {
+        "files": [
+          {
+            "slug": "booklet-1387-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۰ صفحه · ۴٫۱ مگابایت",
+            "pages": 20,
+            "sizeBytes": 4341776
+          },
+          {
+            "slug": "booklet-1387-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۶۰ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 164067
+          }
+        ],
+        "tracks": []
+      },
+      "1386": {
+        "files": [
+          {
+            "slug": "booklet-1386-information-technology-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۱ صفحه · ۳٫۸ مگابایت",
+            "pages": 21,
+            "sizeBytes": 3993580
+          },
+          {
+            "slug": "booklet-1386-information-technology-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۶۵ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 169056
+          }
+        ],
+        "tracks": []
+      }
+    },
+    "computer-science": {
+      "1405": {
+        "files": [
+          {
+            "slug": "booklet-1405-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۵۲۶ کیلوبایت · کد ۲۵۷A",
+            "pages": 28,
+            "sizeBytes": 539127
+          },
+          {
+            "slug": "booklet-1405-computer-science-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۱۲۹ کیلوبایت · کد ۲۵۷A",
+            "pages": 1,
+            "sizeBytes": 132453
+          }
+        ],
+        "tracks": []
+      },
+      "1404": {
+        "files": [
+          {
+            "slug": "booklet-1404-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۵۶۴ کیلوبایت · کد ۴۶۰C",
+            "pages": 28,
+            "sizeBytes": 577178
+          },
+          {
+            "slug": "booklet-1404-computer-science-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۲۹۳ کیلوبایت · کد ۴۶۰C",
+            "pages": 1,
+            "sizeBytes": 299788
+          }
+        ],
+        "tracks": []
+      },
+      "1403": {
+        "files": [
+          {
+            "slug": "booklet-1403-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۴ صفحه · ۲۲٫۶ مگابایت · کد ۲۵۹A",
+            "pages": 24,
+            "sizeBytes": 23669659
+          },
+          {
+            "slug": "booklet-1403-computer-science-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۱ صفحه · ۲۱۸ کیلوبایت · کد ۲۵۹A",
+            "pages": 1,
+            "sizeBytes": 223129
+          }
+        ],
+        "tracks": []
+      },
+      "1402": {
+        "files": [
+          {
+            "slug": "booklet-1402-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۱۳٫۴ مگابایت · کد ۷۶۰F",
+            "pages": 28,
+            "sizeBytes": 14054354
+          },
+          {
+            "slug": "booklet-1402-computer-science-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۲ صفحه · ۲۲۸ کیلوبایت · کد ۷۶۰F",
+            "pages": 2,
+            "sizeBytes": 233091
+          }
+        ],
+        "tracks": []
+      },
+      "1401": {
+        "files": [
+          {
+            "slug": "booklet-1401-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۷٫۰ مگابایت · کد ۴۶۱E",
+            "pages": 32,
+            "sizeBytes": 7328631
+          },
+          {
+            "slug": "booklet-1401-computer-science-key-initial",
+            "role": "key-initial",
+            "label": "کلید اولیهٔ سنجش",
+            "detail": "۲ صفحه · ۵۶۹ کیلوبایت · کد ۴۶۱E",
+            "pages": 2,
+            "sizeBytes": 582590
+          }
+        ],
+        "tracks": []
+      },
+      "1400": {
+        "files": [
+          {
+            "slug": "booklet-1400-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۴٫۹ مگابایت · کد ۶۶۰A",
+            "pages": 28,
+            "sizeBytes": 5085638
+          },
+          {
+            "slug": "booklet-1400-computer-science-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۳ صفحه · ۵۸۵ کیلوبایت",
+            "pages": 3,
+            "sizeBytes": 599108
+          }
+        ],
+        "tracks": []
+      },
+      "1399": {
+        "files": [
+          {
+            "slug": "booklet-1399-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۴٫۵ مگابایت · کد ۴۶۲F",
+            "pages": 28,
+            "sizeBytes": 4768771
+          },
+          {
+            "slug": "booklet-1399-computer-science-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۲ صفحه · ۵۵۰ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 562729
+          }
+        ],
+        "tracks": []
+      },
+      "1398": {
+        "files": [
+          {
+            "slug": "booklet-1398-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۲٫۰ مگابایت · کد ۸۶۱A",
+            "pages": 28,
+            "sizeBytes": 2097048
+          },
+          {
+            "slug": "booklet-1398-computer-science-key-final",
+            "role": "key-final",
+            "label": "کلید نهایی",
+            "detail": "۱ صفحه · ۱۸۳ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 187818
+          }
+        ],
+        "tracks": []
+      },
+      "1397": {
+        "files": [
+          {
+            "slug": "booklet-1397-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۱٫۸ مگابایت · کد ۲۶۲F",
+            "pages": 28,
+            "sizeBytes": 1936295
+          },
+          {
+            "slug": "booklet-1397-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۴۰ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 41329
+          }
+        ],
+        "tracks": []
+      },
+      "1396": {
+        "files": [
+          {
+            "slug": "booklet-1396-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۵۶ صفحه · ۵٫۱ مگابایت · کد ۲۶۵A",
+            "pages": 56,
+            "sizeBytes": 5374904
+          },
+          {
+            "slug": "booklet-1396-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۱۲۳ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 125669
+          }
+        ],
+        "tracks": []
+      },
+      "1395": {
+        "files": [
+          {
+            "slug": "booklet-1395-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۵۶ صفحه · ۴٫۴ مگابایت",
+            "pages": 56,
+            "sizeBytes": 4600254
+          },
+          {
+            "slug": "booklet-1395-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۵۰ کیلوبایت · دفترچهٔ F",
+            "pages": 1,
+            "sizeBytes": 51346
+          }
+        ],
+        "tracks": []
+      },
+      "1394": {
+        "files": [
+          {
+            "slug": "booklet-1394-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۵۲ صفحه · ۴٫۰ مگابایت",
+            "pages": 52,
+            "sizeBytes": 4166517
+          },
+          {
+            "slug": "booklet-1394-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۵۶ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 57136
+          }
+        ],
+        "tracks": []
+      },
+      "1393": {
+        "files": [
+          {
+            "slug": "booklet-1393-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۵۲ صفحه · ۲٫۸ مگابایت",
+            "pages": 52,
+            "sizeBytes": 2969421
+          },
+          {
+            "slug": "booklet-1393-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۵۷ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 58242
+          }
+        ],
+        "tracks": []
+      },
+      "1392": {
+        "files": [
+          {
+            "slug": "booklet-1392-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۰ صفحه · ۱٫۸ مگابایت",
+            "pages": 30,
+            "sizeBytes": 1907273
+          },
+          {
+            "slug": "booklet-1392-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۵۶ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 159708
+          }
+        ],
+        "tracks": []
+      },
+      "1391": {
+        "files": [
+          {
+            "slug": "booklet-1391-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۰ صفحه · ۴٫۰ مگابایت",
+            "pages": 30,
+            "sizeBytes": 4231282
+          },
+          {
+            "slug": "booklet-1391-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۶۵ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 66707
+          }
+        ],
+        "tracks": []
+      },
+      "1390": {
+        "files": [
+          {
+            "slug": "booklet-1390-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۲ صفحه · ۱٫۰ مگابایت",
+            "pages": 32,
+            "sizeBytes": 1086788
+          },
+          {
+            "slug": "booklet-1390-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۶۳ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 64679
+          }
+        ],
+        "tracks": []
+      },
+      "1389": {
+        "files": [
+          {
+            "slug": "booklet-1389-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۳۰ صفحه · ۳٫۸ مگابایت",
+            "pages": 30,
+            "sizeBytes": 4000328
+          },
+          {
+            "slug": "booklet-1389-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۲ صفحه · ۵۵ کیلوبایت",
+            "pages": 2,
+            "sizeBytes": 56210
+          }
+        ],
+        "tracks": []
+      },
+      "1388": {
+        "files": [
+          {
+            "slug": "booklet-1388-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۵ صفحه · ۳٫۸ مگابایت",
+            "pages": 25,
+            "sizeBytes": 3989367
+          },
+          {
+            "slug": "booklet-1388-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۳۲۸ کیلوبایت · دفترچهٔ D",
+            "pages": 1,
+            "sizeBytes": 335392
+          }
+        ],
+        "tracks": []
+      },
+      "1387": {
+        "files": [
+          {
+            "slug": "booklet-1387-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۲ صفحه · ۴٫۷ مگابایت",
+            "pages": 22,
+            "sizeBytes": 4887224
+          },
+          {
+            "slug": "booklet-1387-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۶۱ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 165163
+          }
+        ],
+        "tracks": []
+      },
+      "1386": {
+        "files": [
+          {
+            "slug": "booklet-1386-computer-science-questions",
+            "role": "booklet",
+            "label": "دفترچهٔ سؤالات",
+            "detail": "۲۸ صفحه · ۴٫۵ مگابایت",
+            "pages": 28,
+            "sizeBytes": 4666364
+          },
+          {
+            "slug": "booklet-1386-computer-science-key",
+            "role": "key",
+            "label": "کلید سؤالات",
+            "detail": "۱ صفحه · ۱۷۴ کیلوبایت",
+            "pages": 1,
+            "sizeBytes": 177865
+          }
+        ],
+        "tracks": []
+      }
+    },
+    "phd": {
+      "1405": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "computer-engineering",
+            "label": "مهندسی و علم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1405-phd-computer-engineering-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۳۲ صفحه · ۱٫۲ مگابایت · کد ۷۰۷A",
+                "pages": 32,
+                "sizeBytes": 1238734
+              },
+              {
+                "slug": "booklet-1405-phd-computer-engineering-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۲۶ کیلوبایت · کد ۷۰۷A",
+                "pages": 1,
+                "sizeBytes": 129027
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1405-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱۵۰ کیلوبایت · کد ۷۰۸A",
+                "pages": 12,
+                "sizeBytes": 153824
+              },
+              {
+                "slug": "booklet-1405-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۷۲ کیلوبایت · کد ۷۰۸A",
+                "pages": 1,
+                "sizeBytes": 73706
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر و بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1405-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۲۵۵ کیلوبایت · کد ۶۹۳A",
+                "pages": 24,
+                "sizeBytes": 261452
+              },
+              {
+                "slug": "booklet-1405-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۰۳ کیلوبایت · کد ۶۹۳A",
+                "pages": 1,
+                "sizeBytes": 105641
+              }
+            ]
+          },
+          {
+            "slug": "english-general",
+            "label": "زبان انگلیسی عمومی",
+            "files": [
+              {
+                "slug": "booklet-1405-phd-english-general-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۸ صفحه · ۷۳ کیلوبایت · کد ۷۲۰A",
+                "pages": 8,
+                "sizeBytes": 74581
+              },
+              {
+                "slug": "booklet-1405-phd-english-general-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۷۷ کیلوبایت · کد ۷۲۰A",
+                "pages": 1,
+                "sizeBytes": 79301
+              }
+            ]
+          }
+        ]
+      },
+      "1404": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "computer-engineering",
+            "label": "مهندسی کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1404-phd-computer-engineering-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۳۲ صفحه · ۳٫۰ مگابایت · کد ۹۰۶A",
+                "pages": 32,
+                "sizeBytes": 3173062
+              },
+              {
+                "slug": "booklet-1404-phd-computer-engineering-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۵۳ کیلوبایت · کد ۹۰۶A",
+                "pages": 1,
+                "sizeBytes": 54291
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1404-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۵۶۶ کیلوبایت · کد ۹۰۷A",
+                "pages": 12,
+                "sizeBytes": 579640
+              },
+              {
+                "slug": "booklet-1404-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۵۲ کیلوبایت · کد ۹۰۷A",
+                "pages": 1,
+                "sizeBytes": 53654
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر و بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1404-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۴۴۵ کیلوبایت · کد ۸۹۲A",
+                "pages": 20,
+                "sizeBytes": 456113
+              },
+              {
+                "slug": "booklet-1404-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۵۳ کیلوبایت · کد ۸۹۲A",
+                "pages": 1,
+                "sizeBytes": 53786
+              }
+            ]
+          },
+          {
+            "slug": "english-general",
+            "label": "زبان انگلیسی عمومی",
+            "files": [
+              {
+                "slug": "booklet-1404-phd-english-general-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۸ صفحه · ۱۴۳ کیلوبایت · کد ۹۲۰A",
+                "pages": 8,
+                "sizeBytes": 146707
+              },
+              {
+                "slug": "booklet-1404-phd-english-general-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۹۳ کیلوبایت · کد ۹۲۰A",
+                "pages": 1,
+                "sizeBytes": 95454
+              }
+            ]
+          },
+          {
+            "slug": "aptitude",
+            "label": "استعداد تحصیلی",
+            "files": [
+              {
+                "slug": "booklet-1404-phd-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۱٫۳ مگابایت · کد ۹۵۰A",
+                "pages": 20,
+                "sizeBytes": 1341624
+              },
+              {
+                "slug": "booklet-1404-phd-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۲ صفحه · ۲۳۶ کیلوبایت · کد ۹۵۰A",
+                "pages": 2,
+                "sizeBytes": 241360
+              }
+            ]
+          }
+        ]
+      },
+      "1403": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "computer-engineering",
+            "label": "مهندسی کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1403-phd-computer-engineering-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۳۲ صفحه · ۸۳۶ کیلوبایت · کد ۷۰۶C",
+                "pages": 32,
+                "sizeBytes": 856522
+              },
+              {
+                "slug": "booklet-1403-phd-computer-engineering-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۲۳ کیلوبایت · کد ۷۰۶C",
+                "pages": 1,
+                "sizeBytes": 228818
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1403-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۳۲۱ کیلوبایت · کد ۷۰۷C",
+                "pages": 12,
+                "sizeBytes": 329214
+              },
+              {
+                "slug": "booklet-1403-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۲۰ کیلوبایت · کد ۷۰۷C",
+                "pages": 1,
+                "sizeBytes": 224917
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر و بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1403-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۴۴۱ کیلوبایت · کد ۶۹۲C",
+                "pages": 20,
+                "sizeBytes": 451792
+              },
+              {
+                "slug": "booklet-1403-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۲۲ کیلوبایت · کد ۶۹۲C",
+                "pages": 1,
+                "sizeBytes": 227284
+              }
+            ]
+          },
+          {
+            "slug": "english-general",
+            "label": "زبان انگلیسی عمومی",
+            "files": [
+              {
+                "slug": "booklet-1403-phd-english-general-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۸ صفحه · ۱۶۲ کیلوبایت · کد ۷۲۰C",
+                "pages": 8,
+                "sizeBytes": 165715
+              },
+              {
+                "slug": "booklet-1403-phd-english-general-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۱۹ کیلوبایت · کد ۷۲۰C",
+                "pages": 1,
+                "sizeBytes": 224721
+              }
+            ]
+          },
+          {
+            "slug": "aptitude",
+            "label": "استعداد تحصیلی",
+            "files": [
+              {
+                "slug": "booklet-1403-phd-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۴۵۶ کیلوبایت · کد ۷۵۰C",
+                "pages": 20,
+                "sizeBytes": 467012
+              },
+              {
+                "slug": "booklet-1403-phd-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۱۹ کیلوبایت · کد ۷۵۰C",
+                "pages": 1,
+                "sizeBytes": 224156
+              }
+            ]
+          }
+        ]
+      },
+      "1402": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۶ مگابایت · کد ۵۳۰F",
+                "pages": 12,
+                "sizeBytes": 1707431
+              },
+              {
+                "slug": "booklet-1402-phd-software-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۵۳۰F",
+                "pages": 1,
+                "sizeBytes": 255374
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۲٫۰ مگابایت · کد ۵۳۱F",
+                "pages": 16,
+                "sizeBytes": 2101917
+              },
+              {
+                "slug": "booklet-1402-phd-architecture-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۵۳۱F",
+                "pages": 1,
+                "sizeBytes": 254629
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۸ مگابایت · کد ۵۳۲F",
+                "pages": 12,
+                "sizeBytes": 1852773
+              },
+              {
+                "slug": "booklet-1402-phd-artificial-intelligence-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۵۳۲F",
+                "pages": 1,
+                "sizeBytes": 254508
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۷ مگابایت · کد ۵۳۳F",
+                "pages": 12,
+                "sizeBytes": 1832966
+              },
+              {
+                "slug": "booklet-1402-phd-networks-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۵۳۳F",
+                "pages": 1,
+                "sizeBytes": 254750
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲٫۰ مگابایت · کد ۵۳۴F",
+                "pages": 12,
+                "sizeBytes": 2118548
+              },
+              {
+                "slug": "booklet-1402-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۸ کیلوبایت · کد ۵۳۴F",
+                "pages": 1,
+                "sizeBytes": 254408
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۴۸۶F",
+                "pages": 12,
+                "sizeBytes": 1323300
+              },
+              {
+                "slug": "booklet-1402-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۸ کیلوبایت · کد ۴۸۶F",
+                "pages": 1,
+                "sizeBytes": 254209
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۲ مگابایت · کد ۴۸۵F",
+                "pages": 12,
+                "sizeBytes": 1282125
+              },
+              {
+                "slug": "booklet-1402-phd-bioinformatics-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۴۸۵F",
+                "pages": 1,
+                "sizeBytes": 254468
+              }
+            ]
+          },
+          {
+            "slug": "information-management",
+            "label": "مدیریت فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-information-management-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۳۳۰F",
+                "pages": 12,
+                "sizeBytes": 1378477
+              },
+              {
+                "slug": "booklet-1402-phd-information-management-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۵۰ کیلوبایت · کد ۳۳۰F",
+                "pages": 1,
+                "sizeBytes": 255657
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1402-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۲٫۴ مگابایت · کد ۵۶۲A",
+                "pages": 24,
+                "sizeBytes": 2493420
+              },
+              {
+                "slug": "booklet-1402-phd-language-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۲۴۹ کیلوبایت · کد ۵۶۲A",
+                "pages": 1,
+                "sizeBytes": 254992
+              }
+            ]
+          }
+        ]
+      },
+      "1401": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲٫۱ مگابایت",
+                "pages": 12,
+                "sizeBytes": 2185571
+              },
+              {
+                "slug": "booklet-1401-phd-software-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۱ صفحه · ۱۶۰ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 163555
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲٫۰ مگابایت",
+                "pages": 12,
+                "sizeBytes": 2112086
+              },
+              {
+                "slug": "booklet-1401-phd-architecture-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۴ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 24512
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۹ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1968873
+              },
+              {
+                "slug": "booklet-1401-phd-artificial-intelligence-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۳ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 23118
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲٫۲ مگابایت",
+                "pages": 12,
+                "sizeBytes": 2261018
+              },
+              {
+                "slug": "booklet-1401-phd-networks-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 30101
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲٫۲ مگابایت",
+                "pages": 12,
+                "sizeBytes": 2306634
+              },
+              {
+                "slug": "booklet-1401-phd-information-technology-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۲ صفحه · ۹۴۱ کیلوبایت",
+                "pages": 2,
+                "sizeBytes": 963297
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۶ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1669150
+              },
+              {
+                "slug": "booklet-1401-phd-computer-science-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۵ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 25971
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۵ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1550165
+              },
+              {
+                "slug": "booklet-1401-phd-bioinformatics-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۵ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 25144
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1401-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۴٫۰ مگابایت · کد ۶۱۲B",
+                "pages": 24,
+                "sizeBytes": 4159370
+              },
+              {
+                "slug": "booklet-1401-phd-language-aptitude-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۳۱ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 31862
+              }
+            ]
+          }
+        ]
+      },
+      "1400": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۲٫۰ مگابایت",
+                "pages": 16,
+                "sizeBytes": 2109667
+              },
+              {
+                "slug": "booklet-1400-phd-software-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۱ صفحه · ۱۹۴ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 198809
+              },
+              {
+                "slug": "booklet-1400-phd-software-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۳ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 13165
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۱٫۷ مگابایت",
+                "pages": 16,
+                "sizeBytes": 1830326
+              },
+              {
+                "slug": "booklet-1400-phd-architecture-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۳ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 13703
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۶ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1692406
+              },
+              {
+                "slug": "booklet-1400-phd-artificial-intelligence-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۹۰ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 92431
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۸ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1935156
+              },
+              {
+                "slug": "booklet-1400-phd-networks-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۱ صفحه · ۸۰ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 81982
+              },
+              {
+                "slug": "booklet-1400-phd-networks-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۲ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 12122
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۷ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1819986
+              },
+              {
+                "slug": "booklet-1400-phd-information-technology-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۱ صفحه · ۱۵۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 162521
+              },
+              {
+                "slug": "booklet-1400-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۳ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 12836
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۸ صفحه · ۱٫۱ مگابایت",
+                "pages": 8,
+                "sizeBytes": 1177051
+              },
+              {
+                "slug": "booklet-1400-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۲ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 12037
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۱ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1153009
+              },
+              {
+                "slug": "booklet-1400-phd-bioinformatics-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۹۱ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 92820
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1400-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۲٫۹ مگابایت",
+                "pages": 24,
+                "sizeBytes": 3084368
+              },
+              {
+                "slug": "booklet-1400-phd-language-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۲۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 29861
+              }
+            ]
+          }
+        ]
+      },
+      "1399": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۵ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1596657
+              },
+              {
+                "slug": "booklet-1399-phd-software-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۶۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 378336
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۵ مگابایت · کد ۳۲۹E",
+                "pages": 12,
+                "sizeBytes": 1523326
+              },
+              {
+                "slug": "booklet-1399-phd-architecture-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۷۲ کیلوبایت · کد ۳۲۹E",
+                "pages": 1,
+                "sizeBytes": 381334
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۳۰E",
+                "pages": 12,
+                "sizeBytes": 1457782
+              },
+              {
+                "slug": "booklet-1399-phd-artificial-intelligence-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۷۰ کیلوبایت · کد ۳۳۰E",
+                "pages": 1,
+                "sizeBytes": 378591
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۱٫۸ مگابایت",
+                "pages": 16,
+                "sizeBytes": 1877256
+              },
+              {
+                "slug": "booklet-1399-phd-networks-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۶۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 377906
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۶ مگابایت",
+                "pages": 12,
+                "sizeBytes": 1677753
+              },
+              {
+                "slug": "booklet-1399-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۶۷ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 375894
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۸ صفحه · ۱٫۰ مگابایت · کد ۲۸۴E",
+                "pages": 8,
+                "sizeBytes": 1094451
+              },
+              {
+                "slug": "booklet-1399-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۶۵ کیلوبایت · کد ۲۸۴E",
+                "pages": 1,
+                "sizeBytes": 373896
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۲۸۳E",
+                "pages": 12,
+                "sizeBytes": 1338664
+              },
+              {
+                "slug": "booklet-1399-phd-bioinformatics-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۶۶ کیلوبایت · کد ۲۸۳E",
+                "pages": 1,
+                "sizeBytes": 374333
+              }
+            ]
+          },
+          {
+            "slug": "information-management",
+            "label": "مدیریت فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-information-management-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۸ مگابایت · کد ۱۳۰E",
+                "pages": 12,
+                "sizeBytes": 1845536
+              },
+              {
+                "slug": "booklet-1399-phd-information-management-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۹۲ کیلوبایت · کد ۱۳۰E",
+                "pages": 1,
+                "sizeBytes": 401734
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1399-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۳٫۰ مگابایت · کد ۴۱۲A",
+                "pages": 24,
+                "sizeBytes": 3122908
+              },
+              {
+                "slug": "booklet-1399-phd-language-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۳۸۵ کیلوبایت · کد ۴۱۲A",
+                "pages": 1,
+                "sizeBytes": 394246
+              }
+            ]
+          }
+        ]
+      },
+      "1398": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۸۳۳ کیلوبایت · کد ۷۲۹A",
+                "pages": 12,
+                "sizeBytes": 852738
+              },
+              {
+                "slug": "booklet-1398-phd-software-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۸ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 17922
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۱٫۱ مگابایت · کد ۷۳۰A",
+                "pages": 16,
+                "sizeBytes": 1109458
+              },
+              {
+                "slug": "booklet-1398-phd-architecture-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۶ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 16517
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۶۳ کیلوبایت · کد ۷۳۱A",
+                "pages": 12,
+                "sizeBytes": 986259
+              },
+              {
+                "slug": "booklet-1398-phd-artificial-intelligence-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۵ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 15590
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۱۹ کیلوبایت · کد ۷۳۲A",
+                "pages": 12,
+                "sizeBytes": 940602
+              },
+              {
+                "slug": "booklet-1398-phd-networks-key-final",
+                "role": "key-final",
+                "label": "کلید نهایی",
+                "detail": "۱ صفحه · ۹۶ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 98750
+              },
+              {
+                "slug": "booklet-1398-phd-networks-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۷ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 17245
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۰۸ کیلوبایت",
+                "pages": 12,
+                "sizeBytes": 930156
+              },
+              {
+                "slug": "booklet-1398-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۷ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 17553
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۷۴۰ کیلوبایت · کد ۶۸۴A",
+                "pages": 12,
+                "sizeBytes": 757455
+              },
+              {
+                "slug": "booklet-1398-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۹۵ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 97546
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1398-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۷۰۳ کیلوبایت · کد ۶۸۳A",
+                "pages": 12,
+                "sizeBytes": 719803
+              },
+              {
+                "slug": "booklet-1398-phd-bioinformatics-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۱۵ کیلوبایت · دفترچهٔ A",
+                "pages": 1,
+                "sizeBytes": 15623
+              }
+            ]
+          }
+        ]
+      },
+      "1397": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۳۰E",
+                "pages": 12,
+                "sizeBytes": 1445417
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۳۱E",
+                "pages": 12,
+                "sizeBytes": 1440858
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۳۳۲E",
+                "pages": 12,
+                "sizeBytes": 1394238
+              },
+              {
+                "slug": "booklet-1397-phd-artificial-intelligence-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۰۹ کیلوبایت · کد ۳۳۲E",
+                "pages": 1,
+                "sizeBytes": 111833
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۳۳E",
+                "pages": 12,
+                "sizeBytes": 1457482
+              },
+              {
+                "slug": "booklet-1397-phd-networks-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۰۹ کیلوبایت · کد ۳۳۳E",
+                "pages": 1,
+                "sizeBytes": 111636
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۵ مگابایت · کد ۳۳۴E",
+                "pages": 12,
+                "sizeBytes": 1521993
+              },
+              {
+                "slug": "booklet-1397-phd-information-technology-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۰۷ کیلوبایت · کد ۳۳۴E",
+                "pages": 1,
+                "sizeBytes": 109217
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۸۹ کیلوبایت · کد ۲۸۵E",
+                "pages": 12,
+                "sizeBytes": 1012817
+              },
+              {
+                "slug": "booklet-1397-phd-computer-science-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۰۹ کیلوبایت · کد ۲۸۵E",
+                "pages": 1,
+                "sizeBytes": 111529
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۷۲ کیلوبایت · کد ۲۸۴E",
+                "pages": 12,
+                "sizeBytes": 995664
+              }
+            ]
+          },
+          {
+            "slug": "information-management",
+            "label": "مدیریت فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-information-management-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۱۳۱E",
+                "pages": 12,
+                "sizeBytes": 1386484
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1397-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۲٫۵ مگابایت · کد ۴۱۲A",
+                "pages": 24,
+                "sizeBytes": 2656857
+              },
+              {
+                "slug": "booklet-1397-phd-language-aptitude-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیهٔ سنجش",
+                "detail": "۱ صفحه · ۱۱۰ کیلوبایت · کد ۴۱۲A",
+                "pages": 1,
+                "sizeBytes": 112270
+              }
+            ]
+          }
+        ]
+      },
+      "1396": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۲ مگابایت · کد ۳۲۸D",
+                "pages": 12,
+                "sizeBytes": 1228545
+              },
+              {
+                "slug": "booklet-1396-phd-software-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۰۲ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 206443
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۲ مگابایت · کد ۳۲۹F",
+                "pages": 12,
+                "sizeBytes": 1225496
+              },
+              {
+                "slug": "booklet-1396-phd-architecture-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۰۴ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 209395
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۲ مگابایت · کد ۳۳۰F",
+                "pages": 12,
+                "sizeBytes": 1210648
+              }
+            ]
+          },
+          {
+            "slug": "networks",
+            "label": "شبکه و رایانش",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-networks-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۶ صفحه · ۱٫۶ مگابایت · کد ۳۳۱F",
+                "pages": 16,
+                "sizeBytes": 1626629
+              },
+              {
+                "slug": "booklet-1396-phd-networks-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۲۰۰ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 205145
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۳۳۲F",
+                "pages": 12,
+                "sizeBytes": 1370613
+              },
+              {
+                "slug": "booklet-1396-phd-information-technology-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۱۹۹ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 203938
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۷۸ کیلوبایت · کد ۲۸۳F",
+                "pages": 12,
+                "sizeBytes": 1000996
+              },
+              {
+                "slug": "booklet-1396-phd-computer-science-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۱۹۵ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 200037
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۱۲ کیلوبایت · کد ۲۸۲F",
+                "pages": 12,
+                "sizeBytes": 933823
+              },
+              {
+                "slug": "booklet-1396-phd-bioinformatics-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۱۹۵ کیلوبایت",
+                "pages": 1,
+                "sizeBytes": 199575
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1396-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۳٫۹ مگابایت · کد ۴۱۲C",
+                "pages": 24,
+                "sizeBytes": 4135066
+              }
+            ]
+          }
+        ]
+      },
+      "1395": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "computer-engineering",
+            "label": "مهندسی کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1395-phd-computer-engineering-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۳ مگابایت · کد ۱۴۴B",
+                "pages": 12,
+                "sizeBytes": 1388802
+              },
+              {
+                "slug": "booklet-1395-phd-computer-engineering-key-initial",
+                "role": "key-initial",
+                "label": "کلید اولیه",
+                "detail": "۱ صفحه · ۶۱ کیلوبایت · دفترچهٔ B",
+                "pages": 1,
+                "sizeBytes": 62330
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1395-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۰ مگابایت · کد ۱۲۷A",
+                "pages": 12,
+                "sizeBytes": 1086912
+              }
+            ]
+          },
+          {
+            "slug": "language-aptitude",
+            "label": "زبان و استعداد تحصیلی گروه فنی و مهندسی",
+            "files": [
+              {
+                "slug": "booklet-1395-phd-language-aptitude-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۴ صفحه · ۲٫۴ مگابایت · کد ۲۰۴C",
+                "pages": 24,
+                "sizeBytes": 2551041
+              }
+            ]
+          }
+        ]
+      },
+      "1394": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۷ مگابایت · کد ۲۹۱D",
+                "pages": 12,
+                "sizeBytes": 1783721
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۲٫۱ مگابایت · کد ۲۹۲F",
+                "pages": 20,
+                "sizeBytes": 2247164
+              },
+              {
+                "slug": "booklet-1394-phd-architecture-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۸۷ کیلوبایت · کد ۲۹۲F",
+                "pages": 1,
+                "sizeBytes": 88645
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۶ مگابایت · کد ۲۹۳F",
+                "pages": 12,
+                "sizeBytes": 1659267
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۵ مگابایت · کد ۳۰۶F",
+                "pages": 12,
+                "sizeBytes": 1577850
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۲۷F",
+                "pages": 12,
+                "sizeBytes": 1459005
+              },
+              {
+                "slug": "booklet-1394-phd-computer-science-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۸۴ کیلوبایت · کد ۳۲۷F",
+                "pages": 1,
+                "sizeBytes": 85862
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1394-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۱٫۴ مگابایت · کد ۳۲۶F",
+                "pages": 12,
+                "sizeBytes": 1483314
+              }
+            ]
+          }
+        ]
+      },
+      "1393": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۱ صفحه · ۵۳۵ کیلوبایت · کد ۲۳۵۴",
+                "pages": 11,
+                "sizeBytes": 547352
+              },
+              {
+                "slug": "booklet-1393-phd-software-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۵۷ کیلوبایت · کد ۲۳۵۴",
+                "pages": 1,
+                "sizeBytes": 58816
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۵ صفحه · ۶۰۱ کیلوبایت · کد ۲۳۵۵",
+                "pages": 15,
+                "sizeBytes": 615676
+              },
+              {
+                "slug": "booklet-1393-phd-architecture-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۵۷ کیلوبایت · کد ۲۳۵۵",
+                "pages": 1,
+                "sizeBytes": 58816
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۱ صفحه · ۵۳۵ کیلوبایت · کد ۲۳۵۶",
+                "pages": 11,
+                "sizeBytes": 548319
+              },
+              {
+                "slug": "booklet-1393-phd-artificial-intelligence-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۵۷ کیلوبایت · کد ۲۳۵۶",
+                "pages": 1,
+                "sizeBytes": 58810
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۰ صفحه · ۴۹۷ کیلوبایت · کد ۲۳۷۲",
+                "pages": 10,
+                "sizeBytes": 509295
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۰ صفحه · ۴۰۸ کیلوبایت · کد ۲۲۴۷",
+                "pages": 10,
+                "sizeBytes": 418238
+              },
+              {
+                "slug": "booklet-1393-phd-computer-science-key",
+                "role": "key",
+                "label": "کلید سؤالات",
+                "detail": "۱ صفحه · ۵۶ کیلوبایت · کد ۲۲۴۷",
+                "pages": 1,
+                "sizeBytes": 57794
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1393-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۰ صفحه · ۴۲۴ کیلوبایت · کد ۲۲۴۶",
+                "pages": 10,
+                "sizeBytes": 434015
+              }
+            ]
+          }
+        ]
+      },
+      "1392": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۲۹۵ کیلوبایت · کد ۲۳۵۴",
+                "pages": 12,
+                "sizeBytes": 301660
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۲۰ صفحه · ۱٫۱ مگابایت · کد ۲۳۵۵",
+                "pages": 20,
+                "sizeBytes": 1174115
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۱۰ کیلوبایت · کد ۲۳۵۶",
+                "pages": 12,
+                "sizeBytes": 932194
+              }
+            ]
+          },
+          {
+            "slug": "algorithms-computation",
+            "label": "الگوریتم و محاسبات",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-algorithms-computation-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۷۶۹ کیلوبایت · کد ۲۳۵۷",
+                "pages": 12,
+                "sizeBytes": 787146
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۷ صفحه · ۱٫۰ مگابایت · کد ۲۳۵۸",
+                "pages": 17,
+                "sizeBytes": 1092562
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۶۳۰ کیلوبایت · کد ۲۲۴۷",
+                "pages": 12,
+                "sizeBytes": 645413
+              }
+            ]
+          },
+          {
+            "slug": "bioinformatics",
+            "label": "بیوانفورماتیک",
+            "files": [
+              {
+                "slug": "booklet-1392-phd-bioinformatics-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۳ صفحه · ۶۰۰ کیلوبایت · کد ۲۲۴۶",
+                "pages": 13,
+                "sizeBytes": 614659
+              }
+            ]
+          }
+        ]
+      },
+      "1391": {
+        "files": [],
+        "tracks": [
+          {
+            "slug": "software",
+            "label": "نرم‌افزار و الگوریتم",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-software-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۴ صفحه · ۹۴۳ کیلوبایت · کد ۲۳۵۴",
+                "pages": 14,
+                "sizeBytes": 965958
+              }
+            ]
+          },
+          {
+            "slug": "architecture",
+            "label": "معماری سیستم‌های کامپیوتری",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-architecture-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۸ صفحه · ۱٫۱ مگابایت · کد ۲۳۵۵",
+                "pages": 18,
+                "sizeBytes": 1156851
+              }
+            ]
+          },
+          {
+            "slug": "artificial-intelligence",
+            "label": "هوش مصنوعی",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-artificial-intelligence-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۲ صفحه · ۹۵۳ کیلوبایت · کد ۲۳۵۶",
+                "pages": 12,
+                "sizeBytes": 976354
+              }
+            ]
+          },
+          {
+            "slug": "algorithms-computation",
+            "label": "الگوریتم و محاسبات",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-algorithms-computation-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۴ صفحه · ۹۶۱ کیلوبایت · کد ۲۳۵۷",
+                "pages": 14,
+                "sizeBytes": 983643
+              }
+            ]
+          },
+          {
+            "slug": "information-technology",
+            "label": "مهندسی فناوری اطلاعات",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-information-technology-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۳ صفحه · ۹۴۰ کیلوبایت · کد ۲۳۵۸",
+                "pages": 13,
+                "sizeBytes": 962686
+              }
+            ]
+          },
+          {
+            "slug": "computer-science",
+            "label": "علوم کامپیوتر",
+            "files": [
+              {
+                "slug": "booklet-1391-phd-computer-science-questions",
+                "role": "booklet",
+                "label": "دفترچهٔ سؤالات",
+                "detail": "۱۰ صفحه · ۱٫۰ مگابایت · کد ۲۲۴۷",
+                "pages": 10,
+                "sizeBytes": 1052307
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

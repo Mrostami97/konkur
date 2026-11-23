@@ -1,9 +1,15 @@
 import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../content/exam-booklet-archive";
 
 export const BOOKLET_ARCHIVE_PATH = "/guides/booklets-and-answer-keys";
-export const DEFAULT_BOOKLET_YEAR = 1404;
+export const DEFAULT_BOOKLET_YEAR = 1405;
 /** Recent years kept in the sitemap and index; older single-link archive views stay accessible (200) with noindex. */
 export const INDEXABLE_BOOKLET_MIN_YEAR = 1400;
+
+export const BOOKLET_ARCHIVE_RESOURCE_KINDS = new Set(["QUESTION_BOOKLET", "ANSWER_KEY", "CORRECTION"]);
+
+export function isBookletArchiveResource(resource: { slug: string; kind?: string | null }): boolean {
+  return resource.slug.startsWith("booklet-") && Boolean(resource.kind && BOOKLET_ARCHIVE_RESOURCE_KINDS.has(resource.kind));
+}
 
 export function bookletArchiveHref(year: number, collection?: string, track?: string) {
   return [BOOKLET_ARCHIVE_PATH, year, collection, track].filter(Boolean).join("/");
@@ -23,7 +29,9 @@ export function getBookletArchiveSelection(segments: readonly string[] = []) {
   if (!bookletYears.includes(year)) return null;
   const entry = collectionSlug ? getBookletEntry(year, collectionSlug) : undefined;
   if (collectionSlug && !entry) return null;
-  const track = trackSlug ? entry?.tracks.find((item) => item.slug === trackSlug && item.sources?.length) : undefined;
+  const track = trackSlug
+    ? entry?.tracks.find((item) => item.slug === trackSlug && Boolean(item.hostedFiles?.length || item.sources?.length))
+    : undefined;
   if (trackSlug && !track) return null;
 
   return {
@@ -42,10 +50,12 @@ export function bookletArchiveSubpages() {
       const selection = [String(year), collection.slug];
       return [
         { selection, path: bookletArchiveHref(year, collection.slug) },
-        ...(entry?.tracks ?? []).filter((track) => track.sources?.length).map((track) => ({
-          selection: [...selection, track.slug],
-          path: bookletArchiveHref(year, collection.slug, track.slug),
-        })),
+        ...(entry?.tracks ?? [])
+          .filter((track) => Boolean(track.hostedFiles?.length || track.sources?.length))
+          .map((track) => ({
+            selection: [...selection, track.slug],
+            path: bookletArchiveHref(year, collection.slug, track.slug),
+          })),
       ];
     }),
   ]);

@@ -8,6 +8,7 @@ import { findPhase12Page } from "../../../../content/phase12";
 import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection, isIndexableBookletSelection } from "../../../../lib/booklet-archive-routes";
 import { toPersianDigits } from "../../../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
+import { HostedBookletFiles } from "../HostedBookletFiles";
 import { SharedBookletTracks } from "../SharedBookletTracks";
 import "../archive.css";
 
@@ -17,7 +18,7 @@ type BookletEntry = NonNullable<ReturnType<typeof getBookletEntry>>;
 type BookletSource = BookletEntry["sources"][number];
 
 const title = "آرشیو دفترچه‌های کنکور کامپیوتر";
-const description = "دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر، به تفکیک سال، مجموعه و گرایش.";
+const description = "مشاهده و دانلود مستقیم دفترچهٔ سؤالات و کلید کنکور ارشد و دکتری کامپیوتر از ۱۴۰۵ تا ۱۳۸۴، به تفکیک سال، مجموعه و گرایش.";
 const sanjesh = "https://www8.sanjesh.org/noet_tk/";
 const collectionIcons: Record<string, GlyphName> = {
   "computer-engineering": "chip",
@@ -31,15 +32,15 @@ function copyFor({ year, entry, track, path }: ArchiveSelection) {
   if (path === BOOKLET_ARCHIVE_PATH) return { title, description };
   if (!entry) return {
     title: `دفترچه‌های کنکور کامپیوتر ${yearLabel}`,
-    description: `مجموعهٔ آزمون ${yearLabel} را انتخاب کن تا دفترچهٔ سؤال، کلید موجود و منبع دریافت آن را ببینی.`,
+    description: `مجموعهٔ آزمون ${yearLabel} را انتخاب کن تا دفترچهٔ سؤال و کلید همان سال را روی سایت ببینی یا دانلود کنی.`,
   };
   const prefix = entry.collection.slug === "phd" ? "دکتری " : `${entry.collection.label}، `;
   const label = track ? prefix + track.label : entry.collection.label;
   return {
     title: `دفترچه و کلید ${label} ${yearLabel}`,
     description: track
-      ? `مسیر دسترسی به دفترچهٔ ${label} در آزمون ${yearLabel} و راه پیدا کردن کلید همان دفترچه.`
-      : `پیوند دفترچهٔ آزمون ${label} ${yearLabel}، کلید موجود و تمرین‌های مرتبط.`,
+      ? `مشاهدهٔ آنلاین و دانلود PDF دفترچهٔ سؤالات و کلید ${label} در آزمون ${yearLabel}.`
+      : `مشاهدهٔ آنلاین و دانلود PDF دفترچهٔ آزمون ${label} ${yearLabel}، کلید موجود و تمرین‌های مرتبط.`,
   };
 }
 
@@ -54,27 +55,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return selection ? pageMetadata({ ...copyFor(selection), path: selection.path, noIndex: !isIndexableBookletSelection(selection) }) : {};
 }
 
-function BookletFiles({ sources }: { sources: readonly BookletSource[] }) {
+function ExternalBookletSources({ sources, secondary }: { sources: readonly BookletSource[]; secondary: boolean }) {
   return (
-    <ul className="ba-source-list" aria-label="دفترچه و کلید">
-      {sources.map((source, index) => (
-        <li className="ba-source" key={source.label + source.href}>
-          <div>
-            <strong>{source.label}</strong>
-            {source.detail && <small>{source.detail}</small>}
-          </div>
-          <a
-            href={source.href}
-            className={`button ${index === 0 ? "button-primary" : "button-secondary"}`}
-            aria-label={`${source.label} در منبع`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            باز کردن منبع <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div className={secondary ? "ba-external-sources" : undefined}>
+      {secondary && <h3>منابع مرجع و آرشیو بیرونی</h3>}
+      <ul className="ba-source-list" aria-label="منابع مرجع دفترچه و کلید">
+        {sources.map((source, index) => (
+          <li className="ba-source" key={source.label + source.href}>
+            <div>
+              <strong>{source.label}</strong>
+              {source.detail && <small>{source.detail}</small>}
+            </div>
+            <a
+              href={source.href}
+              className={`button ${!secondary && index === 0 ? "button-primary" : "button-secondary"}`}
+              aria-label={`${source.label} در منبع`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              باز کردن منبع <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -125,12 +129,14 @@ export default async function BookletArchivePage({ params }: PageProps) {
   const isArchive = path === BOOKLET_ARCHIVE_PATH;
   const collections = bookletCollectionsForYear(year);
   const featured = entry ?? getBookletEntry(year, collections[0]?.slug ?? "");
-  const files = track?.sources ?? featured?.sources ?? [];
+  const hostedFiles = track?.hostedFiles ?? featured?.hostedFiles ?? [];
+  const externalSources = track?.sources ?? featured?.sources ?? [];
   const tracks = featured?.tracks ?? [];
-  const individualTracks = tracks.filter((item) => item.sources?.length);
-  const practiceTracks = tracks.filter((item) => !item.sources?.length);
+  const individualTracks = tracks.filter((item) => Boolean(item.hostedFiles?.length || item.sources?.length));
+  const practiceTracks = tracks.filter((item) => !item.hostedFiles?.length && !item.sources?.length);
   const copy = copyFor(selection);
-  const olderYears = bookletYears.slice(5);
+  const olderYears = bookletYears.slice(6);
+  const contextTitle = `${track ? `${featured?.collection.slug === "phd" ? "دکتری " : ""}${track.label}` : featured?.collection.label ?? ""} ${yearLabel}`.trim();
   const breadcrumb = [
     { path: "/", label: "خانه" },
     { path: BOOKLET_ARCHIVE_PATH, label: "آرشیو دفترچه‌ها" },
@@ -170,10 +176,10 @@ export default async function BookletArchivePage({ params }: PageProps) {
         <section aria-labelledby="ba-years-title">
           <h2 id="ba-years-title">سال آزمون</h2>
           <nav className="ba-years" aria-labelledby="ba-years-title">
-            <YearLinks years={bookletYears.slice(0, 5)} year={year} collection={entry?.collection.slug} />
+            <YearLinks years={bookletYears.slice(0, 6)} year={year} collection={entry?.collection.slug} />
             {olderYears.length > 0 && (
               <details className="ba-more-years" open={olderYears.includes(year) || undefined}>
-                <summary>سال‌های قبل</summary>
+                <summary>سال‌های قبل ({toPersianDigits(olderYears[0])} تا {toPersianDigits(olderYears[olderYears.length - 1])})</summary>
                 <div className="ba-pills"><YearLinks years={olderYears} year={year} collection={entry?.collection.slug} /></div>
               </details>
             )}
@@ -207,7 +213,7 @@ export default async function BookletArchivePage({ params }: PageProps) {
               </div>
             </div>
             {(track?.description ?? featured.description) && <p>{track?.description ?? featured.description}</p>}
-            {files.length > 0 && <BookletFiles sources={files} />}
+            {hostedFiles.length > 0 && <HostedBookletFiles files={hostedFiles} contextTitle={contextTitle} />}
             {individualTracks.length > 0 && (
               <div className="ba-tracks">
                 <h3>دفترچه‌های مستقل</h3>
@@ -224,10 +230,37 @@ export default async function BookletArchivePage({ params }: PageProps) {
                     </Link>
                   ))}
                 </nav>
+                {!track && (
+                  <ul className="ba-source-list" aria-label={`فهرست دفترچه‌های ${featured.collection.label} ${yearLabel}`}>
+                    {individualTracks.map((item) => (
+                      <li className="ba-source" key={item.slug}>
+                        <div>
+                          <strong>{item.label}</strong>
+                          {item.hostedFiles && item.hostedFiles.length > 0 && (
+                            <small>
+                              {toPersianDigits(item.hostedFiles.length)} فایل روی سایت:{" "}
+                              {item.hostedFiles.map((file) => file.label).join(" · ")}
+                            </small>
+                          )}
+                        </div>
+                        <Link
+                          href={bookletArchiveHref(year, featured.collection.slug, item.slug)}
+                          className="button button-primary"
+                          prefetch={false}
+                        >
+                          مشاهده و دانلود ←
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
             {practiceTracks.length > 0 && <SharedBookletTracks key={year + featured.collection.slug} tracks={practiceTracks} />}
             {track?.practicePath && <Link className="text-link" href={track.practicePath}>تمرین مرتبط ←</Link>}
+            {externalSources.length > 0 && (
+              <ExternalBookletSources sources={externalSources} secondary={hostedFiles.length > 0 || individualTracks.length > 0} />
+            )}
           </section>
         )}
         {year >= 1400 && (

@@ -7,7 +7,7 @@ import type { Availability } from "./availability";
 import { absoluteUrl, articleModifiedTime } from "./seo";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
-import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages } from "./booklet-archive-routes";
+import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
 
 type SitemapEntry = {
   loc: string;
@@ -177,7 +177,7 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
 
 export async function resourceSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicResource>("/resources");
-  const published = loaded ?? [];
+  const published = (loaded ?? []).filter((resource) => !isBookletArchiveResource(resource));
   // Author profile URLs are listed once in articles.xml (covering both article
   // and resource contributors) so no /authors/<slug> URL is duplicated across sitemaps.
   // The free-videos landing page lists only link-cleared external lectures;

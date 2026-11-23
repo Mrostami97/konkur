@@ -38,6 +38,7 @@ export class ResourcesPublicController {
   @Get(":slug/content")
   async content(
     @Param("slug") slug: string,
+    @Query("download") download: string | undefined,
     @Req() request: RequestWithUser,
     @Res() response: Response,
   ) {
@@ -54,7 +55,8 @@ export class ResourcesPublicController {
     response.setHeader("Content-Type", result.mimeType);
     // A sold document is read in the panel only: no filename, nothing to save.
     if (!result.sealed) {
-      response.setHeader("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(result.filename)}`);
+      const disposition = download === "1" ? "attachment" : "inline";
+      response.setHeader("Content-Disposition", `${disposition}; filename*=UTF-8''${encodeURIComponent(result.filename)}`);
     }
     result.stream.on("error", (error) => response.destroy(error));
     result.stream.pipe(response);

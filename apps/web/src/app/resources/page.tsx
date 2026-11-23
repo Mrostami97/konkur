@@ -9,6 +9,7 @@ import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon"
 import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
 import { toPersianDigits } from "../../lib/format";
 import { splitResourceTitle } from "../../lib/resource-description";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
@@ -93,8 +94,10 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
     hasFilters ? loadResources(resourceQuery(active)) : Promise.resolve(null),
   ]);
   const unavailable = everything === null || (hasFilters && filtered === null);
-  const all = everything ?? [];
-  const visible = hasFilters ? filtered ?? [] : all;
+  const all = (everything ?? []).filter((resource) => !isBookletArchiveResource(resource));
+  const visible = hasFilters
+    ? (filtered ?? []).filter((resource) => active.kind ? true : !isBookletArchiveResource(resource))
+    : all;
 
   // A filter is offered only when it can change the list: two kinds, two subjects.
   const kinds = [...new Set(all.map((resource) => resource.kind))];
@@ -232,11 +235,12 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
 
         <section className="rs-cta">
           <div>
-            <h2>کلاس‌ها را هم ببین</h2>
-            <p>از هر دوره چند جلسه رایگان روی خود سایت باز است؛ ببین و خودت قضاوت کن تدریس به کارت می‌آید یا نه.</p>
+            <h2>آرشیو دفترچهٔ سؤالات و کلید کنکور</h2>
+            <p>دفترچهٔ سؤالات و کلید کنکور ارشد و دکتری کامپیوتر از ۱۴۰۵ تا ۱۳۸۴ را به تفکیک سال و گرایش، مستقیم روی سایت ببین یا دانلود کن.</p>
           </div>
           <div className="rs-cta-actions">
-            <Link className="button button-primary" href="/free-videos">جلسه‌های رایگان</Link>
+            <Link className="button button-primary" href={BOOKLET_ARCHIVE_PATH}>آرشیو دفترچه‌ها و کلیدها ←</Link>
+            <Link className="button button-secondary" href="/free-videos">جلسه‌های رایگان</Link>
             <Link className="button button-secondary" href="/questions/subjects">بانک تست</Link>
           </div>
         </section>
