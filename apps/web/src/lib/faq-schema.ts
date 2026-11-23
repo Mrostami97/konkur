@@ -12,12 +12,47 @@ export interface FaqPair {
 
 const QUESTION_END = /[؟?]\s*$/;
 
+/** «پرسش‌های پرتکرار»، «پرسش‌های رایج»، «سؤال‌هایی که احتمالاً داری» -- not «سؤال ۶۸». */
+const FAQ_TITLE = /^(پرسش|سؤال|سوال)‌?(ها|های|هایی)(\s|$)/;
+
+/** Converts inline LaTeX / Markdown markers into plain readable text for JSON-LD answers. */
+function plainFaqText(value: string): string {
+  return value
+    .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+    .replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, display, inline) =>
+      String(display ?? inline ?? "")
+        .replace(/\\sqrt\s*\{([^}]+)\}/g, "√($1)")
+        .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√$1")
+        .replace(/\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "($1)/($2)")
+        .replace(/\\(?:log|ln|lg)\b/g, (m) => m.slice(1))
+        .replace(/\\(?:Theta|Omega|cdot|times|le|ge|ne|approx|infty)\b/g, (m) => ({
+          "\\Theta": "Θ",
+          "\\Omega": "Ω",
+          "\\cdot": "·",
+          "\\times": "×",
+          "\\le": "≤",
+          "\\ge": "≥",
+          "\\ne": "≠",
+          "\\approx": "≈",
+          "\\infty": "∞",
+        })[m] ?? m)
+        .replace(/\\[,;! ]/g, " ")
+        .replace(/[{}]/g, ""),
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function extractFaqPairs(blocks: readonly Block[]): FaqPair[] {
+  const hasExplicitFaqSection = blocks.some(
+    (block) => block.type === "heading" && Number(block.level) <= 2 && FAQ_TITLE.test(String(block.text ?? "").trim()),
+  );
   const pairs: FaqPair[] = [];
+  let inFaqSection = !hasExplicitFaqSection;
   let current: { question: string; parts: string[] } | null = null;
   const close = () => {
     if (current) {
-      const answer = current.parts.join(" ").replace(/\s+/g, " ").trim();
+      const answer = plainFaqText(current.parts.join(" "));
       if (answer) pairs.push({ question: current.question, answer });
     }
     current = null;
@@ -25,8 +60,13 @@ export function extractFaqPairs(blocks: readonly Block[]): FaqPair[] {
   for (const block of blocks) {
     if (block.type === "heading") {
       close();
+      const level = Number(block.level);
       const text = String(block.text ?? "").trim();
-      if (Number(block.level) === 3 && QUESTION_END.test(text)) current = { question: text, parts: [] };
+      if (hasExplicitFaqSection && level <= 2) {
+        inFaqSection = FAQ_TITLE.test(text);
+      } else if (inFaqSection && level === 3 && QUESTION_END.test(text)) {
+        current = { question: plainFaqText(text), parts: [] };
+      }
     } else if (current && block.type === "text" && typeof block.text === "string") {
       current.parts.push(block.text.replace(/^[•\-]\s*/gm, ""));
     }
@@ -34,9 +74,6 @@ export function extractFaqPairs(blocks: readonly Block[]): FaqPair[] {
   close();
   return pairs;
 }
-
-/** «پرسش‌های پرتکرار»، «پرسش‌های رایج»، «سؤال‌هایی که احتمالاً داری» -- not «سؤال ۶۸». */
-const FAQ_TITLE = /^(پرسش|سؤال|سوال)‌?(ها|های|هایی)(\s|$)/;
 
 /**
  * Folds the question headings (level 3, ending in «؟») that follow a

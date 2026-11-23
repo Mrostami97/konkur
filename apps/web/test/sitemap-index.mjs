@@ -24,6 +24,7 @@ const robots = loadTs("../src/app/robots.ts", { "../lib/seo": seo }).default();
 for (const rule of robots.rules) {
   assert.ok(rule.disallow.includes("/account"));
   assert.ok(rule.disallow.includes("/admin"));
+  assert.ok(rule.disallow.includes("/instructor"));
   assert.ok(rule.disallow.includes("/attempts"));
   assert.ok(!rule.disallow.includes("/login"), "the public login form must be crawlable so its noindex can be read");
 }
@@ -81,6 +82,10 @@ const onlyCards = await indexPaths();
 assert.equal(onlyCards.length, 8);
 assert.ok(onlyCards.includes("/sitemaps/report-cards.xml"));
 assert.ok(!onlyCards.includes("/sitemaps/topics.xml"));
+availability = { reportCards: 0, courses: 0 };
+const noCourses = await indexPaths();
+assert.ok(!noCourses.includes("/sitemaps/courses.xml"), "empty courses sitemap must be omitted from the sitemap index");
+availability = { reportCards: 0 };
 
 async function mustRetry() {
   const response = await route.GET();

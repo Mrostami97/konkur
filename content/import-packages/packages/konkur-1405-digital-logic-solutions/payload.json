@@ -352,12 +352,20 @@
         "type": "link_group",
         "items": [
           {
-            "label": "حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه",
+            "label": "کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵",
             "href": "/articles/konkur-1405-computer-engineering-solutions"
           },
           {
             "label": "صفحهٔ درس مدارهای منطقی",
             "href": "/subjects/digital-logic"
+          },
+          {
+            "label": "بانک تست فصل‌به‌فصل مدارهای منطقی",
+            "href": "/questions/subjects/digital-logic"
+          },
+          {
+            "label": "دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵",
+            "href": "/guides/booklets-and-answer-keys/1405/computer-engineering"
           },
           {
             "label": "کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵",

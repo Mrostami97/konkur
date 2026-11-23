@@ -10,7 +10,7 @@ import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
-import { canonicalHref, withoutMergedGuides } from "../lib/merged-pages";
+import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
 import { absoluteUrl, pageMetadata, SITE_NAME } from "../lib/seo";
 import { SYLLABUS } from "../lib/syllabus";
@@ -26,7 +26,7 @@ import "./home.css";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ کلاس، نتایج شاگردان و ویدیوی رایگان",
+  title: "کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ کلاس، بانک تست و منابع",
   description:
     "کلاس‌های کنکور ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر با نتایج واقعی شاگردان، ویدیوی رایگان برای هر درس، راهنمای رسمی ۱۴۰۶، تخمین رتبه و انتخاب رشته.",
   path: "/",
@@ -68,7 +68,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
 /** Tools and entry points every visitor should know about. */
 const TOOLS: HeroEntry[] = [
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
-  { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions", kind: "ابزار" },
+  { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
   { title: "ویدیوی رایگان هر درس", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با درصدهایت", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "نتیجهٔ شاگردها، کنار سندش", href: "/evidence", kind: "نتایج" },
@@ -141,7 +141,7 @@ export default async function HomePage() {
   const bankSolved = bankSubjects.reduce((sum, subject) => sum + (bank?.solved?.[subject.slug] ?? 0), 0);
 
   const fromPublished: Reading[] = (published ?? [])
-    .filter((article) => article.contentType !== "GUIDE")
+    .filter((article) => article.contentType !== "GUIDE" && !isMergedArticle(article.slug))
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
     .map((article) => ({
       href: publicArticlePath(article),

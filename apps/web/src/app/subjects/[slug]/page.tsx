@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   PublicBreadcrumbs,
-  PublicServiceError,
   RelatedContentGrid,
   accessModeLabel,
   contentTypeLabel,
@@ -27,6 +26,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadSamples, SubjectSamples, type SampleQuestion } from "../../../components/samples/SubjectSamples";
 import { toPersianDigits } from "../../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../../lib/seo";
+import { SYLLABUS } from "../../../lib/syllabus";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -174,6 +174,7 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
 }
 
 function SubjectAside({ learning }: { learning: SubjectLearning }) {
+  const hasBank = Boolean(SYLLABUS[learning.slug]);
   return (
     <aside className="rd-aside" aria-label="راهنمای صفحه">
       <div className="rd-toc">
@@ -183,6 +184,7 @@ function SubjectAside({ learning }: { learning: SubjectLearning }) {
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
         <p>اولین جلسهٔ این درس را ببین؛ بعد با تست و دوره جلو برو.</p>
+        {hasBank && <Link href={`/questions/subjects/${learning.slug}`}>بانک تست فصل‌به‌فصل این درس</Link>}
         {learning.video?.externalUrl ? (
           <a href={learning.video.externalUrl} target="_blank" rel="noopener noreferrer">ویدیوی رایگان این درس ↗</a>
         ) : (
@@ -214,6 +216,7 @@ function heroFacts(editorial: EditorialSubject | undefined) {
 }
 
 function HeroActions({ learning }: { learning: SubjectLearning }) {
+  const hasBank = Boolean(SYLLABUS[learning.slug]);
   return (
     <div className="rd-cta">
       {learning.video?.externalUrl && (
@@ -226,6 +229,12 @@ function HeroActions({ learning }: { learning: SubjectLearning }) {
         <Link className={`rd-btn ${learning.video ? "rd-btn-glass" : "rd-btn-light"}`} href={`/courses/${learning.course.slug}`}>
           <Glyph name="trophy" />
           دورهٔ کامل این درس
+        </Link>
+      )}
+      {hasBank && (
+        <Link className="rd-btn rd-btn-glass" href={`/questions/subjects/${learning.slug}`}>
+          <Glyph name="target" />
+          بانک تست فصل‌به‌فصل
         </Link>
       )}
       <a className="rd-btn rd-btn-glass" href="#syllabus">
@@ -470,6 +479,6 @@ export default async function SubjectPage({ params: pendingParams }: { params: P
   const [result, learning] = await Promise.all([loadSubject(params.slug), loadLearning(params.slug)]);
   if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={learning} />;
   if (findSubject(params.slug)) return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={learning} />;
-  if (result.unavailable) return <main className="page-container"><PublicServiceError label="صفحهٔ درس" /></main>;
+  if (result.unavailable) throw new Error("Public subject service is unavailable");
   notFound();
 }

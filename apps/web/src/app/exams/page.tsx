@@ -4,10 +4,11 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { ComingSoon } from "../../components/ComingSoon";
 import { ExamCatalog, type CatalogExam } from "./ExamCatalog";
 import "./exams.css";
+import { StructuredData } from "../../components/StructuredData";
 import { EmptyState } from "../../components/ui";
 import { Glyph, type GlyphName } from "../../components/SubjectIcon";
 import { toPersianDigits } from "../../lib/format";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -44,9 +45,29 @@ export default async function ExamsPage() {
   const exams = await loadExams();
   const questions = (exams ?? []).reduce((sum, exam) => sum + (exam.itemCount ?? 0), 0);
   const years = new Set((exams ?? []).map((exam) => exam.simulatesYear).filter(Boolean)).size;
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/exams")}#webpage`,
+      name: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
+      url: absoluteUrl("/exams"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "آزمون و شبیه‌ساز", item: absoluteUrl("/exams") },
+      ],
+    },
+  ];
 
   return (
     <main className="pg">
+      <StructuredData data={structured} />
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">سنجش آمادگی</p>

@@ -353,7 +353,11 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "aut-computability-tm",
+   "aut-computability-decidability",
+   "aut-computability-halting"
+  ]
  },
  "sources": [
   {

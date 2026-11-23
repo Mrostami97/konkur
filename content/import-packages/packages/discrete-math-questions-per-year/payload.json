@@ -466,6 +466,10 @@
             "href": "/articles/most-tested-topics-master-computer"
           },
           {
+            "label": "تست‌های شمارش و ترکیبیات گسسته",
+            "href": "/articles/combinatorics-konkur-tests"
+          },
+          {
             "label": "درصد این درس در رتبه‌های مختلف",
             "href": "/articles/math-percentage-by-rank"
           },
@@ -474,8 +478,12 @@
             "href": "/exams"
           },
           {
-            "label": "بانک سؤال کنکور با کلید",
-            "href": "/questions"
+            "label": "بانک سؤال فصل‌به‌فصل کنکور با کلید",
+            "href": "/questions/subjects"
+          },
+          {
+            "label": "آرشیو دفترچه و کلید کنکور کامپیوتر",
+            "href": "/guides/booklets-and-answer-keys"
           },
           {
             "label": "تعداد تست و ضریب دروس ۱۴۰۶",

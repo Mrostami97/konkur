@@ -30,11 +30,12 @@ _کلید و تعداد تست هر درس کنکور ارشد مهندسی کا
 | پایگاه داده | ۷ | کنار رفت |
 
 - [حل تشریحی سؤالات ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
+- [دفترچه و کلید کنکور ۱۴۰۵](/guides/booklets-and-answer-keys/1405/computer-engineering)
 - [کلید همهٔ سال‌ها در یک صفحه](/articles/master-computer-answer-keys)
 - [بودجه‌بندی هوشمند ۱۴۰۶](/budget)
 - [تخمین رتبه با درصدهای خودت](/rank-calculator/master-computer-engineering)
 - [کارنامهٔ رتبهٔ ۱۰۰ ارشد کامپیوتر](/articles/master-computer-rank-100-report-card)
-- [کنکورهای ارشد کامپیوتر سال‌به‌سال](/articles/master-computer-exam-years-guide)
+- [کنکورهای ارشد کامپیوتر سال‌به‌سال](/guides/master-computer-exam-years-guide)
 
 ## کلید کنکور ارشد مهندسی کامپیوتر ۱۴۰۵
 
@@ -165,4 +166,5 @@ _کلید و تعداد تست هر درس کنکور ارشد مهندسی کا
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۲](/articles/exam-1402-analysis)
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۱](/articles/exam-1401-analysis)
 - [کنکور ارشد مهندسی کامپیوتر ۱۴۰۰](/articles/exam-1400-analysis)
+- [کارنامه‌های ارشد فناوری اطلاعات ۱۴۰۵](/articles/information-technology-1405-report-cards)
 - [راهنمای کامل: تحلیل سال‌ها](/guides/master-computer-exam-years-guide)

@@ -349,7 +349,10 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "aut-cfl-grammars",
+   "aut-pda-pda"
+  ]
  },
  "sources": [
   {

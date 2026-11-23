@@ -39,15 +39,26 @@ export default function BudgetPage() {
   return (
     <main className="bd">
       <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Dataset",
-          name: "بودجه‌بندی کنکور ارشد کامپیوتر",
-          description: "تعداد تست هر درس در دفترچه‌های کنکور کارشناسی ارشد مهندسی کامپیوتر (۱۲۷۷)، فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، و میانهٔ درصد بخش‌ها در هر بازهٔ رتبه از کارنامه‌های منتشرشده.",
-          url: absoluteUrl("/budget"),
-          inLanguage: "fa-IR",
-          creator: { "@type": "Organization", name: "کنکور کامپیوتر", url: absoluteUrl("/") },
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "@id": `${absoluteUrl("/budget")}#dataset`,
+            name: "بودجه‌بندی کنکور ارشد کامپیوتر",
+            description: "تعداد تست هر درس در دفترچه‌های کنکور کارشناسی ارشد مهندسی کامپیوتر (۱۲۷۷)، فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، و میانهٔ درصد بخش‌ها در هر بازهٔ رتبه از کارنامه‌های منتشرشده.",
+            url: absoluteUrl("/budget"),
+            inLanguage: "fa-IR",
+            creator: { "@id": absoluteUrl("/#organization") },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "بودجه‌بندی", item: absoluteUrl("/budget") },
+            ],
+          },
+        ]}
       />
       <header className="bd-hero">
         <div className="bd-wrap">

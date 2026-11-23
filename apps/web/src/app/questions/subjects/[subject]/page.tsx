@@ -31,16 +31,13 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   // The description carries the real counts when the API answers; the wording people search with
   // («سوالات … به تفکیک فصل») is in the title either way.
   const summary = SYLLABUS[subject] ? bankSummary(await chapterStats(subject), SYLLABUS[subject]) : null;
-  return {
-    ...pageMetadata({
-      title: `سوالات کنکور ارشد ${title} به تفکیک فصل با پاسخ تشریحی`,
-      description: summary
-        ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، با تمرین تست‌به‌تست و آزمون زمان‌دار از هر فصل.`
-        : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
-      path: `/questions/subjects/${subject}`,
-    }),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata({
+    title: `تست‌های فصل‌به‌فصل ${title} با پاسخ تشریحی`,
+    description: summary
+      ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، با تمرین تست‌به‌تست و آزمون زمان‌دار از هر فصل.`
+      : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
+    path: `/questions/subjects/${subject}`,
+  });
 }
 
 /** Server shell: one subject's 1406 chapters and topics, for the chapter-by-chapter bank. */

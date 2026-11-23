@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "../../components/ui";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
-import { pageMetadata } from "../../lib/seo";
+import { StructuredData } from "../../components/StructuredData";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر",
@@ -9,9 +10,30 @@ export const metadata: Metadata = pageMetadata({
   path: "/admissions",
 });
 
+const structured = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl("/admissions")}#webpage`,
+    name: "راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر",
+    url: absoluteUrl("/admissions"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "انتخاب رشته", item: absoluteUrl("/admissions") },
+    ],
+  },
+];
+
 export default function AdmissionsHubPage() {
   return (
     <main className="page-container">
+      <StructuredData data={structured} />
       <PageHeader eyebrow="آیندهٔ تحصیلی" title="انتخاب‌رشته ۳۶۰" description="از تخمین رتبه تا مقایسه و اولویت‌بندی دانشگاه‌ها و گرایش‌ها، مسیر تصمیم‌گیری‌ات را مرحله‌به‌مرحله جلو ببر." />
       <div className="surface-card surface-card-muted analysis-note">
         <p><strong>مبنای تصمیم را شفاف نگه می‌داریم:</strong> ابتدا نمونه‌های دارای رضایت انتشار را می‌بینی، سپس تخمین بازه‌ای و برنامه‌های متصل به منبع رسمی را بررسی می‌کنی.</p>

@@ -116,4 +116,8 @@ _چهار دانشگاه بزرگ تهران را از روی کارنامه‌�
 - [معدل قبول‌شده‌های هر دانشگاه](/articles/master-admission-low-gpa)
 - [گرایش‌های ارشد کامپیوتر](/articles/master-computer-orientations)
 - [مشاوره](/consultations)
+- [قبولی ارشد کامپیوتر دانشگاه صنعتی شریف](/articles/master-computer-sharif-admission)
+- [قبولی ارشد کامپیوتر دانشگاه تهران](/articles/master-computer-tehran-admission)
+- [قبولی ارشد کامپیوتر دانشگاه امیرکبیر](/articles/master-computer-amirkabir-admission)
+- [قبولی ارشد کامپیوتر علم و صنعت](/articles/master-computer-iust-admission)
 - [راهنمای کامل: قبولی دانشگاه‌ها](/guides/master-computer-admissions-guide)

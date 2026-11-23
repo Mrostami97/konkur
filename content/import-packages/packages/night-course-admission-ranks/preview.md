@@ -96,5 +96,6 @@ _کارنامه‌های قبولی روزانه، شبانه و پردیس ار
 - [برای قبولی در هر رشته‌محل چه درصدی لازم است؟](/articles/admission-percentages-by-university)
 - [مسیر انتخاب رشته](/admissions)
 - [مشاوره](/consultations)
+- [کارنامه‌های قبولی شبانه و پردیس](/articles/night-and-parallel-admissions-report-cards)
 - [راهنمای کامل: قبولی دانشگاه‌ها](/guides/master-computer-admissions-guide)
 - [راهنمای کامل: معدل و سهمیه](/guides/master-computer-quota-gpa-guide)

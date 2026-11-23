@@ -90,9 +90,10 @@ $P_5: r=2$ و $e=2$
     { label: "تست‌های بن‌بست و بانکدار", href: "/articles/deadlock-konkur-tests" },
     { label: "همگام‌سازی فرایندها", href: "/articles/process-synchronization" },
     { label: "سیستم‌های عامل در کنکور: تعداد تست هر سال", href: "/articles/operating-systems-questions-per-year" },
-    { label: "بانک سؤال سیستم‌های عامل", href: "/questions?subject=operating-systems" },
+    { label: "بانک سؤال فصل‌به‌فصل سیستم‌های عامل", href: "/questions/subjects/operating-systems" },
   ],
   tags: ["سیستم عامل", "زمان‌بندی پردازنده"],
   subjectCodes: ["operating-systems"],
   subjectName: "سیستم‌های عامل",
+  topicCodes: ["os-process-scheduling"],
 });

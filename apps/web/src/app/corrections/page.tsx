@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StructuredData } from "../../components/StructuredData";
 import { PageHeader } from "../../components/ui";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "سیاست اصلاح، نسخه‌بندی و گزارش خطا",
@@ -9,9 +10,31 @@ export const metadata: Metadata = pageMetadata({
   path: "/corrections",
 });
 
+const structured = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl("/corrections")}#webpage`,
+    name: "سیاست اصلاح، نسخه‌بندی و گزارش خطا",
+    url: absoluteUrl("/corrections"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "اصلاح و گزارش خطا", item: absoluteUrl("/corrections") },
+    ],
+  },
+];
+
 export default function CorrectionsPage() {
   return (
     <main className="page-container trust-page">
+      <StructuredData data={structured} />
       <PageHeader
         eyebrow="اصلاح و پاسخ‌گویی"
         title="خطا باید قابل گزارش، بررسی و ردیابی باشد"

@@ -96,8 +96,10 @@ $f\to g$ تاتولوژی است اگر هر جا $f$ درست است، $g$ هم
 
 بله، در بستهٔ ریاضیات با ضریب ۲ در مجموعه‌های ۱۲۷۷ و ۱۲۷۶.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۵ در یک صفحه](/articles/konkur-1405-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۵](/articles/konkur-1405-computer-engineering-solutions)
 - [صفحهٔ درس ریاضیات گسسته](/subjects/discrete-math)
+- [بانک تست فصل‌به‌فصل ریاضیات گسسته](/questions/subjects/discrete-math)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۵](/guides/booklets-and-answer-keys/1405/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

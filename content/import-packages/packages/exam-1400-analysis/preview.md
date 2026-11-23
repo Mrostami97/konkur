@@ -29,11 +29,12 @@ _کلید و تعداد تست هر درس کنکور ارشد مهندسی کا
 | شبکه‌های کامپیوتری | ۷ | کنار رفت |
 | پایگاه داده | ۶ | کنار رفت |
 
+- [دفترچه و کلید کنکور ۱۴۰۰](/guides/booklets-and-answer-keys/1400/computer-engineering)
 - [کلید همهٔ سال‌ها در یک صفحه](/articles/master-computer-answer-keys)
 - [بودجه‌بندی هوشمند ۱۴۰۶](/budget)
 - [تخمین رتبه با درصدهای خودت](/rank-calculator/master-computer-engineering)
 - [کارنامهٔ رتبهٔ ۱۰۰ ارشد کامپیوتر](/articles/master-computer-rank-100-report-card)
-- [کنکورهای ارشد کامپیوتر سال‌به‌سال](/articles/master-computer-exam-years-guide)
+- [کنکورهای ارشد کامپیوتر سال‌به‌سال](/guides/master-computer-exam-years-guide)
 
 ## کلید کنکور ارشد مهندسی کامپیوتر ۱۴۰۰
 

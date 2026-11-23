@@ -2704,6 +2704,14 @@
           {
             "label": "مشاورهٔ انتخاب رشته",
             "href": "/consultations"
+          },
+          {
+            "label": "ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵",
+            "href": "/articles/master-it-capacity-1405"
+          },
+          {
+            "label": "ظرفیت ارشد علوم کامپیوتر ۱۴۰۵",
+            "href": "/articles/master-computer-science-capacity-1405"
           }
         ]
       }

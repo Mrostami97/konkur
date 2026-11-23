@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { apiGetPublic } from "../../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { formatDuration, isoDuration, toPersianDigits } from "../../../lib/format";
 import { BuyButton } from "../../../components/BuyButton";
 import { PriceTag } from "../../../components/PriceTag";
@@ -44,10 +44,16 @@ interface Course {
   materials?: { slug: string; title: string; summary: string }[];
 }
 
+export const revalidate = 60;
+export function generateStaticParams() {
+  return [];
+}
+const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
+
 async function loadCourse(slug: string) {
   try {
     return {
-      course: await apiGetPublic<Course>(`/courses/${encodeURIComponent(slug)}`),
+      course: await apiGetPublic<Course>(`/courses/${encodeURIComponent(slug)}`, cached),
       unavailable: false,
     };
   } catch {
@@ -57,7 +63,7 @@ async function loadCourse(slug: string) {
 
 async function loadCourseProduct(courseSlug: string) {
   try {
-    const products = await apiGetPublic<CatalogProduct[]>("/products");
+    const products = await apiGetPublic<CatalogProduct[]>("/products", cached);
     return {
       product: findDirectCourseProduct(products ?? [], courseSlug),
       unavailable: products === null,
@@ -123,17 +129,45 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
   const previewCount = lessons.filter((lesson) => lesson.isPreview).length;
   const firstPreviewId = lessons.find((lesson) => lesson.isPreview)?.id;
   const purchasableProduct = accessMode === "ENTITLEMENT" ? product : null;
+  const courseImage = course.coverUrl
+    ? (/^https?:\/\//.test(course.coverUrl) ? course.coverUrl : absoluteUrl(course.coverUrl))
+    : undefined;
+  const instructors = (course.instructors ?? []).map((inst) => ({
+    "@type": "Person",
+    name: inst.displayName,
+    url: absoluteUrl(`/authors/${inst.slug}`),
+  }));
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "Course",
+      "@id": `${absoluteUrl(path)}#course`,
       name: course.title,
       description: course.description,
       url: absoluteUrl(path),
       provider: { "@id": absoluteUrl("/#organization") },
       inLanguage: "fa-IR",
+      ...(courseImage ? { image: courseImage } : {}),
       ...(course.durationMinutes ? { timeRequired: isoDuration(course.durationMinutes) } : {}),
-      ...(purchasableProduct?.prices?.[0] ? { offers: { "@type": "Offer", price: purchasableProduct.prices[0].amountRial, priceCurrency: "IRR", url: absoluteUrl(path) } } : {}),
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: "online",
+        ...(course.durationMinutes ? { courseWorkload: isoDuration(course.durationMinutes) } : {}),
+        ...(instructors.length > 0 ? { instructor: instructors } : {}),
+      },
+      ...(purchasableProduct?.prices?.[0]
+        ? {
+            offers: {
+              "@type": "Offer",
+              category: "Paid",
+              price: purchasableProduct.prices[0].amountRial,
+              priceCurrency: "IRR",
+              url: absoluteUrl(path),
+            },
+          }
+        : accessMode === "PUBLIC"
+          ? { offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "IRR", url: absoluteUrl(path) } }
+          : {}),
     },
     {
       "@context": "https://schema.org",

@@ -261,8 +261,8 @@
             "href": "/articles/repeated-master-computer-questions"
           },
           {
-            "label": "بانک سؤال داده‌ساختارها و الگوریتم‌ها",
-            "href": "/questions?subject=data-structures-algorithms"
+            "label": "بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها",
+            "href": "/questions/subjects/data-structures-algorithms"
           }
         ]
       }
@@ -290,7 +290,10 @@
       "subject_codes": [
         "data-structures-algorithms"
       ],
-      "topic_codes": []
+      "topic_codes": [
+        "dsa-analysis-recurrences",
+        "dsa-analysis-master"
+      ]
     },
     "validity": {
       "exam_year": 1406,

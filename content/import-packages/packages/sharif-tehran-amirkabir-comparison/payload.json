@@ -391,6 +391,22 @@
             "href": "/consultations"
           },
           {
+            "label": "قبولی ارشد کامپیوتر دانشگاه صنعتی شریف",
+            "href": "/articles/master-computer-sharif-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر دانشگاه تهران",
+            "href": "/articles/master-computer-tehran-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر دانشگاه امیرکبیر",
+            "href": "/articles/master-computer-amirkabir-admission"
+          },
+          {
+            "label": "قبولی ارشد کامپیوتر علم و صنعت",
+            "href": "/articles/master-computer-iust-admission"
+          },
+          {
             "label": "راهنمای کامل: قبولی دانشگاه‌ها",
             "href": "/guides/master-computer-admissions-guide"
           }

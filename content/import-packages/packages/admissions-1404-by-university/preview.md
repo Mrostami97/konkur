@@ -114,4 +114,6 @@ _۳۷۱ کارنامهٔ قبولی سهمیهٔ آزاد ارشد مهندسی 
 - [رتبهٔ قبولی شبانه در برابر روزانه](/articles/night-course-admission-ranks)
 - [رتبهٔ ۵۰۰ تا ۳۰۰۰ چند درصد می‌خواهد؟](/articles/rank-500-to-3000-percentages)
 - [مشاوره](/consultations)
+- [مقایسهٔ قبولی شریف، تهران، امیرکبیر و علم و صنعت](/articles/sharif-tehran-amirkabir-comparison)
+- [ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵](/articles/master-computer-engineering-capacity-1405)
 - [راهنمای کامل: قبولی دانشگاه‌ها](/guides/master-computer-admissions-guide)

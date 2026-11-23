@@ -35,7 +35,9 @@ const TRUST_LINKS = [
  * classes started from, and where the numbers on the site come from.
  */
 export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
-  const learn = LEARN_MENU.columns.flatMap((column) => column.links);
+  const learn = LEARN_MENU.columns
+    .flatMap((column) => column.links)
+    .map((link) => (link.href === "/questions" ? { ...link, href: "/questions/subjects" } : link));
   const guides = GUIDES_MENU.columns[0].links.concat(GUIDES_MENU.columns[1].links.slice(0, 2));
   const tools = TOOLS_MENU.columns.flatMap((column) => column.links).filter((link) => link.href !== "/evidence");
 
@@ -98,7 +100,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
           <strong>اعتماد و شفافیت</strong>
           {TRUST_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           <Link href="/articles">مقاله‌ها</Link>
-          <Link href="/rss.xml">خوراک RSS</Link>
+          <a href="/rss.xml">خوراک RSS</a>
         </nav>
       </div>
 

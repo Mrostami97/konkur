@@ -175,4 +175,4 @@ _کمترین تعداد منبع برای نبود بن‌بست، حالت ا�
 - [تست‌های زمان‌بندی پردازنده](/articles/cpu-scheduling-konkur-tests)
 - [همگام‌سازی فرایندها](/articles/process-synchronization)
 - [سیستم‌های عامل در کنکور: تعداد تست هر سال](/articles/operating-systems-questions-per-year)
-- [بانک سؤال سیستم‌های عامل](/questions?subject=operating-systems)
+- [بانک سؤال فصل‌به‌فصل سیستم‌های عامل](/questions/subjects/operating-systems)

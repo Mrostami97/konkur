@@ -323,6 +323,14 @@
             "href": "/consultations"
           },
           {
+            "label": "تخمین رتبه از درصد: جدول میانگین وزنی",
+            "href": "/articles/rank-from-percentages"
+          },
+          {
+            "label": "جدول تراز و رتبهٔ ارشد کامپیوتر (۱۴۰۳)",
+            "href": "/articles/taraz-and-rank-1403"
+          },
+          {
             "label": "راهنمای کامل: رتبه و درصد",
             "href": "/guides/master-computer-rank-and-percentage-guide"
           }

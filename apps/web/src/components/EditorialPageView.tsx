@@ -64,22 +64,38 @@ export function EditorialPageView({
           {
             "@context": "https://schema.org",
             "@type": "Article",
+            "@id": `${absoluteUrl(path)}#article`,
+            url: absoluteUrl(path),
             headline: page.title,
             description: page.description,
             inLanguage: "fa-IR",
+            articleSection: basePath === "/guides" ? "راهنماها" : "مقاله‌ها",
             author: authorIsOwner
               ? personReference({ slug: OWNER_PROFILE_SLUG, displayName: OWNER_NAME })
               : { "@type": "Organization", name: page.author, url: absoluteUrl("/") },
             datePublished: publishedAt,
             ...(modifiedAt ? { dateModified: modifiedAt } : {}),
-            mainEntityOfPage: absoluteUrl(path),
+            mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
             isAccessibleForFree: true,
             publisher: { "@id": absoluteUrl("/#organization") },
+            ...(page.sources.length > 0 ? { citation: page.sources.map((source) => source.url) } : {}),
             about: [page.degree, page.field, "کنکور تحصیلات تکمیلی"],
           },
           {
             "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${absoluteUrl(path)}#webpage`,
+            url: absoluteUrl(path),
+            name: page.title,
+            mainEntity: { "@id": `${absoluteUrl(path)}#article` },
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
+            inLanguage: "fa-IR",
+          },
+          {
+            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
+            "@id": `${absoluteUrl(path)}#breadcrumb`,
             itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
           },
           ...(faqSchema ? [faqSchema] : []),
@@ -178,7 +194,7 @@ export function EditorialPageView({
             {authorIsOwner ? <OwnerPhoto /> : <span className="rd-author-mark" aria-hidden="true">ک</span>}
             <div>
               <strong>
-                نوشتهٔ {authorIsOwner ? <Link href="/about">{page.author}</Link> : page.author}
+                نوشتهٔ {authorIsOwner ? <Link href={`/authors/${OWNER_PROFILE_SLUG}`}>{page.author}</Link> : page.author}
               </strong>
               <p>منابع این مطلب پایین صفحه آمده‌اند.</p>
             </div>

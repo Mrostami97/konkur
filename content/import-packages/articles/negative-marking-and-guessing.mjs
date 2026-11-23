@@ -118,7 +118,7 @@ export default {
       items: [
         { label: "برای هر رتبه چند تست خالص لازم است؟", href: "/articles/net-tests-per-rank" },
         { label: "ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر", href: "/rank-calculator/master-computer-engineering" },
-        { label: "مدیریت زمان جلسهٔ کنکور", href: "/articles/exam-time-management" },
+        { label: "مدیریت زمان جلسهٔ کنکور", href: "/guides/exam-time-management" },
         { label: "هر درس چند تست دارد و ضریبش چند است؟", href: "/articles/questions-and-coefficients" },
         { label: "مشاوره", href: "/consultations" },
       ],
@@ -135,7 +135,7 @@ export default {
   seo: {
     title: "نمره منفی کنکور ارشد کامپیوتر: کی حدس بزنم؟",
     description:
-      "هر غلط یک‌سوم درست را می‌برد؛ در تست چهارگزینه‌ای فقط با احتمال بیش از ۲۵٪ جواب بده. محاسبهٔ دقیق حدس و حذف گزینه، و درصد منفی در کارنامه‌های واقعی ۱۴۰۰ تا ۱۴۰۵.",
+      "هر غلط یک‌سوم درست را می‌برد؛ در تست چهارگزینه‌ای فقط با احتمال بیش از ۲۵٪ جواب بده. محاسبهٔ دقیق حدس و حذف گزینه، و درصد منفی در کارنامه‌های ۱۴۰۰ تا ۱۴۰۵.",
   },
   validity: {
     exam_year: 1406,

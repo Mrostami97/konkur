@@ -84,9 +84,18 @@ export default async function LessonNotesPage() {
     hasPart: notes.map((note) => ({ "@type": "Article", headline: note.title, url: absoluteUrl(`/articles/${note.slug}`) })),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: LESSON_NOTES_LABEL, item: absoluteUrl(LESSON_NOTES_PATH) },
+    ],
+  };
+
   return (
     <main className="al ln">
-      {notes.length > 0 && <StructuredData data={listSchema} />}
+      <StructuredData data={notes.length > 0 ? [listSchema, breadcrumbSchema] : [breadcrumbSchema]} />
       <header className="al-hero">
         <div className="al-wrap">
           <nav className="ln-crumbs" aria-label="مسیر صفحه">
@@ -142,7 +151,7 @@ export default async function LessonNotesPage() {
               {shelf.slug !== "other" && (
                 <span className="ln-subject-links">
                   <Link href={`/subjects/${shelf.slug}`}>صفحهٔ درس</Link>
-                  <Link href={`/questions?subject=${shelf.slug}`}>تست‌های این درس</Link>
+                  <Link href={`/questions/subjects/${shelf.slug}`}>تست‌های این درس</Link>
                 </span>
               )}
             </header>

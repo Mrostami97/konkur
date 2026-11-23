@@ -147,7 +147,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["data-structures-algorithms"],
-    topic_codes: [],
+    topic_codes: ["dsa-analysis-amortized"],
   },
   seo: {
     title: "تحلیل سرشکن (استهلاکی) برای کنکور: روش جمعی، حسابداری و پتانسیل",

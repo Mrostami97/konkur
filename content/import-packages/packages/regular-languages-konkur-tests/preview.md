@@ -117,4 +117,4 @@ _تعداد حالت DFA کمینه، عبارت منظم یک زبان، معا
 - [درس‌نامهٔ لم تزریق](/articles/pumping-lemma)
 - [نظریه زبان‌ها در کنکور: تعداد تست هر سال](/articles/automata-questions-per-year)
 - [دورهٔ نظریه زبان‌ها و ماشین‌ها](/courses/theory-of-automata-and-computation)
-- [بانک سؤال نظریه زبان‌ها و ماشین‌ها](/questions?subject=automata)
+- [بانک سؤال فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها](/questions/subjects/automata)

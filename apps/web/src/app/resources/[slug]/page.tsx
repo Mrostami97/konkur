@@ -5,7 +5,6 @@ import { ContentBlocks } from "../../../components/ContentBlocks";
 import { ResourceAccess } from "../../../components/ResourceAccess";
 import { ResourceStudyActions } from "../../../components/ResourceStudyActions";
 import {
-  PublicServiceError,
   PublicSourceList,
   accessModeLabel,
   degreeLabel,
@@ -19,16 +18,22 @@ import { ReadingHero } from "../../../components/reading/ReadingHero";
 import { StructuredData } from "../../../components/StructuredData";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { findSubject } from "../../../content/editorial";
-import { apiGetPublic } from "../../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { canonicalHref } from "../../../lib/merged-pages";
 import { parseResourceDescription, splitResourceTitle } from "../../../lib/resource-description";
-import { absoluteUrl, pageMetadata, SITE_URL } from "../../../lib/seo";
+import { absoluteUrl, articleModifiedTime, pageMetadata, personReference, SITE_URL } from "../../../lib/seo";
 import "../resources.css";
+
+export const revalidate = 60;
+export function generateStaticParams() {
+  return [];
+}
+const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 
 async function loadResource(slug: string) {
   try {
-    const resource = await apiGetPublic<PublicResourceRecord>(`/resources/${encodeURIComponent(slug)}`);
+    const resource = await apiGetPublic<PublicResourceRecord>(`/resources/${encodeURIComponent(slug)}`, cached);
     return { resource, unavailable: false };
   } catch {
     return { resource: null, unavailable: true };
@@ -52,8 +57,10 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
 export default async function ResourcePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   const result = await loadResource(params.slug);
-  if (result.unavailable) return <main className="page-container"><PublicServiceError label="منبع آموزشی" /></main>;
-  if (!result.resource) notFound();
+  if (!result.resource) {
+    if (result.unavailable) throw new Error("Public resource service is unavailable");
+    notFound();
+  }
   const resource = result.resource;
   const path = `/resources/${resource.slug}`;
   const { name, tagline } = splitResourceTitle(resource.title);
@@ -80,10 +87,12 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   const publishedAt = formatPublicDate(resource.publishedAt);
   const reviewedAt = formatPublicDate(resource.reviewedAt);
   const faqSchema = faqSchemaFromPairs(about.faq, absoluteUrl(path));
+  const genuineModifiedTime = articleModifiedTime(resource.publishedAt, resource.reviewedAt);
   const schemas = [
     {
       "@context": "https://schema.org",
       "@type": "LearningResource",
+      "@id": `${absoluteUrl(path)}#resource`,
       name,
       ...(tagline ? { alternativeHeadline: tagline } : {}),
       description: resource.summary,
@@ -92,9 +101,9 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
       learningResourceType: resourceKindLabel(resource.kind),
       isAccessibleForFree: resource.accessMode !== "ENTITLEMENT",
       provider: { "@id": absoluteUrl("/#organization") },
-      ...(resource.authorProfile ? { author: { "@type": "Person", name: resource.authorProfile.displayName, url: absoluteUrl(`/authors/${resource.authorProfile.slug}`) } } : {}),
+      ...(resource.authorProfile ? { author: personReference(resource.authorProfile) } : {}),
       ...(resource.publishedAt ? { datePublished: resource.publishedAt } : {}),
-      ...(resource.reviewedAt ? { dateModified: resource.reviewedAt } : {}),
+      ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
       ...(resource.sources.length > 0 ? { citation: resource.sources.map((item) => item.source.deepUrl ?? item.source.canonicalUrl) } : {}),
     },
     {

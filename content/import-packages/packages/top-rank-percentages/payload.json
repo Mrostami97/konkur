@@ -357,6 +357,14 @@
             "href": "/consultations"
           },
           {
+            "label": "تیپ کارنامه‌های رتبهٔ زیر ۱۰۰",
+            "href": "/articles/top-100-report-card-types"
+          },
+          {
+            "label": "برنامه و هدف رتبهٔ زیر ۱۰۰ در ۱۴۰۶",
+            "href": "/articles/rank-under-100-plan-1406"
+          },
+          {
             "label": "راهنمای کامل: رتبه و درصد",
             "href": "/guides/master-computer-rank-and-percentage-guide"
           }

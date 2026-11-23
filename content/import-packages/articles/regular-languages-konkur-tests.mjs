@@ -83,9 +83,10 @@ export default topicTestsArticle({
     { label: "درس‌نامهٔ لم تزریق", href: "/articles/pumping-lemma" },
     { label: "نظریه زبان‌ها در کنکور: تعداد تست هر سال", href: "/articles/automata-questions-per-year" },
     { label: "دورهٔ نظریه زبان‌ها و ماشین‌ها", href: "/courses/theory-of-automata-and-computation" },
-    { label: "بانک سؤال نظریه زبان‌ها و ماشین‌ها", href: "/questions?subject=automata" },
+    { label: "بانک سؤال فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها", href: "/questions/subjects/automata" },
   ],
   tags: ["نظریه زبان‌ها و ماشین‌ها", "زبان منظم", "DFA"],
   subjectCodes: ["automata"],
   subjectName: "نظریه زبان‌ها و ماشین‌ها",
+  topicCodes: ["aut-fa-dfa", "aut-fa-nfa", "aut-regular-expressions", "aut-regular-languages"],
 });

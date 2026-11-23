@@ -136,4 +136,4 @@ $T(n,k)=T(n/2,k)+T(n,k/4)+kn$
 - [تحلیل سرشکن](/articles/amortized-analysis)
 - [تعداد تست داده‌ساختارها و الگوریتم‌ها در هر سال](/articles/data-structures-algorithms-questions-per-year)
 - [تست‌های تکراری کنکور ارشد](/articles/repeated-master-computer-questions)
-- [بانک سؤال داده‌ساختارها و الگوریتم‌ها](/questions?subject=data-structures-algorithms)
+- [بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها](/questions/subjects/data-structures-algorithms)

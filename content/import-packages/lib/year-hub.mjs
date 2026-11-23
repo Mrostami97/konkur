@@ -34,6 +34,7 @@ function hubBlocks(year) {
   });
   const items = [
     ...(SOLVED.includes(year) ? [{ label: `حل تشریحی سؤالات ${fa(year)}`, href: `/articles/konkur-${year}-computer-engineering-solutions` }] : []),
+    { label: `دفترچه و کلید کنکور ${fa(year)}`, href: `/guides/booklets-and-answer-keys/${year}/computer-engineering` },
     { label: "کلید همهٔ سال‌ها در یک صفحه", href: "/articles/master-computer-answer-keys" },
     { label: "بودجه‌بندی هوشمند ۱۴۰۶", href: "/budget" },
     { label: "تخمین رتبه با درصدهای خودت", href: "/rank-calculator/master-computer-engineering" },

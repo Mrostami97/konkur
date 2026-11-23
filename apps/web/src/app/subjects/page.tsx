@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects as legacySubjects } from "../../content/editorial";
 import { phase11MasterTracks } from "../../content/phase11";
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 interface PublicSubjectSummary {
   code: string;
@@ -28,7 +29,7 @@ export default async function SubjectsPage() {
   let apiUnavailable = false;
   let subjects: PublicSubjectSummary[] = [];
   try {
-    subjects = (await apiGetPublic<PublicSubjectSummary[]>("/subjects")) ?? [];
+    subjects = (await apiGetPublic<PublicSubjectSummary[]>("/subjects", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     apiUnavailable = true;
   }
@@ -36,9 +37,43 @@ export default async function SubjectsPage() {
   const legacyOnly = legacySubjects.filter((subject) => !canonicalSlugs.has(subject.slug));
 
   const totalSubjects = subjects.length + legacyOnly.length;
+  const allSubjectItems = [
+    ...subjects.map((subject) => ({ slug: subject.slug, title: subject.title })),
+    ...legacyOnly.map((subject) => ({ slug: subject.slug, title: subject.title })),
+  ];
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/subjects")}#webpage`,
+      name: "درس‌های کنکور کامپیوتر و IT ۱۴۰۶",
+      url: absoluteUrl("/subjects"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: allSubjectItems.length,
+        itemListElement: allSubjectItems.map((subject, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: subject.title,
+          url: absoluteUrl(`/subjects/${subject.slug}`),
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "درس‌ها", item: absoluteUrl("/subjects") },
+      ],
+    },
+  ];
 
   return (
     <main className="pg">
+      <StructuredData data={structured} />
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">نقشهٔ دانش</p>

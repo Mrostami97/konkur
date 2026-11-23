@@ -336,6 +336,10 @@
             "href": "/consultations"
           },
           {
+            "label": "رتبه به‌ازای درصد تخصصی",
+            "href": "/articles/rank-by-specialised-percentage"
+          },
+          {
             "label": "راهنمای کامل: رتبه و درصد",
             "href": "/guides/master-computer-rank-and-percentage-guide"
           }

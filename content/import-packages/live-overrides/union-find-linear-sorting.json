@@ -327,7 +327,10 @@
   "subject_codes": [
    "data-structures-algorithms"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "dsa-advanced-disjoint-sets",
+   "dsa-sorting-linear"
+  ]
  },
  "sources": [
   {

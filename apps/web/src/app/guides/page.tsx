@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPublicDate, type PublicArticleRecord } from "../../components/PublicContent";
+import { StructuredData } from "../../components/StructuredData";
 import { guides as legacyGuides } from "../../content/editorial";
 import { phase12EditorialPages } from "../../content/phase12";
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { loadGuideReviews, withReview } from "../../lib/guide-reviews";
 import { isMergedGuide, withoutMergedGuides } from "../../lib/merged-pages";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
@@ -22,19 +23,40 @@ export default async function GuidesPage() {
   let apiUnavailable = false;
   let published: PublicArticleRecord[] = [];
   try {
-    published = (await apiGetPublic<PublicArticleRecord[]>("/articles")) ?? [];
+    published = (await apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     apiUnavailable = true;
   }
   const apiGuides = published.filter((item) => item.contentType === "GUIDE" && !isMergedGuide(item.slug));
   const publishedSlugs = new Set(published.map((guide) => guide.slug));
-  const reviews = await loadGuideReviews();
+  const reviews = await loadGuideReviews({ revalidate: PUBLIC_PAGE_REVALIDATE });
   const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages])
     .filter((guide) => !publishedSlugs.has(guide.slug))
     .map((guide) => withReview(guide, reviews.get(guide.slug)));
 
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/guides")}#webpage`,
+      name: "راهنمای برنامه‌ریزی و کنکور ۱۴۰۶ کامپیوتر",
+      url: absoluteUrl("/guides"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "راهنماها", item: absoluteUrl("/guides") },
+      ],
+    },
+  ];
+
   return (
     <main className="pg">
+      <StructuredData data={structured} />
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">راهنماها</p>

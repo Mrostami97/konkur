@@ -83,4 +83,6 @@ _۴۲ کارنامهٔ رتبه‌های زیر ۱۰۰ ارشد فناوری ا�
 - [تحلیل کنکور ۱۴۰۵ از روی کارنامه‌ها](/articles/exam-1405-analysis)
 - [گرایش‌های ارشد کامپیوتر](/articles/master-computer-orientations)
 - [مشاوره](/consultations)
+- [ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵](/articles/master-it-capacity-1405)
+- [بودجه‌بندی ارشد IT](/articles/master-it-question-budget)
 - [راهنمای کامل: تحلیل سال‌ها](/guides/master-computer-exam-years-guide)

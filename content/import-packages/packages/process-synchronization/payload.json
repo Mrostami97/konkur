@@ -237,7 +237,10 @@
       "subject_codes": [
         "operating-systems"
       ],
-      "topic_codes": []
+      "topic_codes": [
+        "os-sync-critical",
+        "os-sync-monitors"
+      ]
     },
     "seo": {
       "title": "همگام‌سازی فرایندها برای کنکور: پترسون و سمافور",

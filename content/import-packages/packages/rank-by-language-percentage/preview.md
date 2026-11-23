@@ -99,4 +99,5 @@ _کارنامه‌های ۱۴۰۳ و ۱۴۰۴ ارشد مهندسی کامپیو
 - [رتبهٔ زیر ۱۰۰ چند درصد می‌خواهد؟](/articles/top-rank-percentages)
 - [برای هر رتبه چند تست خالص لازم است؟](/articles/net-tests-per-rank)
 - [مشاوره](/consultations)
+- [رتبه‌های مختلف در زبان چند درصد زده‌اند؟](/articles/language-percentage-by-rank)
 - [راهنمای کامل: رتبه و درصد](/guides/master-computer-rank-and-percentage-guide)

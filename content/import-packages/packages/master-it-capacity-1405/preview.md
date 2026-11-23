@@ -195,3 +195,5 @@ _ظرفیت همهٔ ۹۵ کد رشته‌محل مهندسی فناوری اط�
 - [راهنمای انتخاب رشتهٔ ارشد کامپیوتر](/guides/master-computer-admissions-guide)
 - [راهنمای کامل ارشد فناوری اطلاعات (IT) ۱۴۰۶](/guides/master-information-technology-1406)
 - [مشاورهٔ انتخاب رشته](/consultations)
+- [ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵](/articles/master-computer-engineering-capacity-1405)
+- [ظرفیت ارشد علوم کامپیوتر ۱۴۰۵](/articles/master-computer-science-capacity-1405)

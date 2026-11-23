@@ -86,9 +86,13 @@ describe("Media authorization and active-content defenses", () => {
   });
 
   it("allows a published article or a published public/preview lesson anonymously", async () => {
-    const article = fixture(); article.prisma.article.findFirst.mockResolvedValue({ id: "public-article" });
+    const article = fixture(); article.artifact.mimeType = "image/png"; article.prisma.article.findFirst.mockResolvedValue({ id: "public-article" });
     await article.controller.redirectToMedia(checksum, { headers: {} } as RequestWithUser, article.response);
     expect(article.prisma.article.findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: { reviewStatus: "PUBLISHED", assets: { array_contains: [{ checksum: `sha256:${checksum}` }] } } }));
+    expect(article.response.setHeader).toHaveBeenCalledWith("Cache-Control", "public, max-age=86400");
+    const articleVideo = fixture(); articleVideo.prisma.article.findFirst.mockResolvedValue({ id: "public-article" });
+    await articleVideo.controller.redirectToMedia(checksum, { headers: {} } as RequestWithUser, articleVideo.response);
+    expect(articleVideo.response.setHeader).toHaveBeenCalledWith("Cache-Control", "private, no-store");
     for (const lesson of [
       { isPreview: true, courseModule: { course: { id: "preview", accessMode: AccessMode.ENTITLEMENT } } },
       { isPreview: false, courseModule: { course: { id: "public", accessMode: AccessMode.PUBLIC } } },

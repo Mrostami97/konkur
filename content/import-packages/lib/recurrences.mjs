@@ -122,7 +122,7 @@ export function recurrencesArticle() {
       { label: "تحلیل سرشکن", href: "/articles/amortized-analysis" },
       { label: "تعداد تست داده‌ساختارها و الگوریتم‌ها در هر سال", href: "/articles/data-structures-algorithms-questions-per-year" },
       { label: "تست‌های تکراری کنکور ارشد", href: "/articles/repeated-master-computer-questions" },
-      { label: "بانک سؤال داده‌ساختارها و الگوریتم‌ها", href: "/questions?subject=data-structures-algorithms" },
+      { label: "بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها", href: "/questions/subjects/data-structures-algorithms" },
     ],
   });
 
@@ -139,7 +139,7 @@ export function recurrencesArticle() {
       title: "حل روابط بازگشتی کنکور ارشد با تست و پاسخ تشریحی",
       description: "قضیهٔ اصلی و روش‌های حل روابط بازگشتی برای کنکور ارشد کامپیوتر، با ۷ تست کنکور از ۱۳۹۱ تا ۱۳۹۹ و حل تشریحی هم‌خوان با کلید سنجش.",
     },
-    taxonomy: { major: ["کامپیوتر و IT"], tags: ["روابط بازگشتی", "قضیه اصلی", "داده‌ساختارها و الگوریتم‌ها", "حل تست"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: ["data-structures-algorithms"], topic_codes: [] },
+    taxonomy: { major: ["کامپیوتر و IT"], tags: ["روابط بازگشتی", "قضیه اصلی", "داده‌ساختارها و الگوریتم‌ها", "حل تست"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: ["data-structures-algorithms"], topic_codes: ["dsa-analysis-recurrences", "dsa-analysis-master"] },
     validity: { exam_year: 1406, time_sensitive: false, source_checked_at: "2026-10-07T00:00:00.000Z" },
     sources: [
       {

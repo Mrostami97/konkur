@@ -296,8 +296,12 @@
             "href": "/exams"
           },
           {
-            "label": "بانک سؤال کنکور با کلید",
-            "href": "/questions"
+            "label": "بانک سؤال فصل‌به‌فصل کنکور با کلید",
+            "href": "/questions/subjects"
+          },
+          {
+            "label": "آرشیو دفترچه و کلید کنکور کامپیوتر",
+            "href": "/guides/booklets-and-answer-keys"
           },
           {
             "label": "تعداد تست و ضریب دروس ۱۴۰۶",

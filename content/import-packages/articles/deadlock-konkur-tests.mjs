@@ -107,9 +107,10 @@ export default topicTestsArticle({
     { label: "تست‌های زمان‌بندی پردازنده", href: "/articles/cpu-scheduling-konkur-tests" },
     { label: "همگام‌سازی فرایندها", href: "/articles/process-synchronization" },
     { label: "سیستم‌های عامل در کنکور: تعداد تست هر سال", href: "/articles/operating-systems-questions-per-year" },
-    { label: "بانک سؤال سیستم‌های عامل", href: "/questions?subject=operating-systems" },
+    { label: "بانک سؤال فصل‌به‌فصل سیستم‌های عامل", href: "/questions/subjects/operating-systems" },
   ],
   tags: ["سیستم عامل", "بن‌بست", "الگوریتم بانکدار"],
   subjectCodes: ["operating-systems"],
   subjectName: "سیستم‌های عامل",
+  topicCodes: ["os-sync-deadlock"],
 });

@@ -150,7 +150,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["operating-systems"],
-    topic_codes: [],
+    topic_codes: ["os-sync-deadlock"],
   },
   seo: {
     title: "بن‌بست و الگوریتم بانکدار برای کنکور: حالت امن و درخواست‌ها",

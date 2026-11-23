@@ -171,8 +171,8 @@
         "type": "link_group",
         "items": [
           {
-            "label": "مرکز اطلاعیه‌ها و اصلاحیه‌های کنکور کامپیوتر",
-            "href": "/guides/official-notices-and-corrections"
+            "label": "مسیر کامل ارشد مهندسی کامپیوتر ۱۴۰۶",
+            "href": "/guides/master-computer-engineering-1406"
           },
           {
             "label": "دفترچه‌ها، کلید اولیه و کلید نهایی",
@@ -206,7 +206,8 @@
         "تمام مجموعه‌ها"
       ],
       "tags": [
-        "تقویم رسمی ۱۴۰۶"
+        "تقویم رسمی ۱۴۰۶",
+        "ثبت‌نام و اخبار رسمی"
       ],
       "degrees": [
         "master",

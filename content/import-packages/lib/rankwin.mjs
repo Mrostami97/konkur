@@ -113,12 +113,20 @@ export function rankWindowArticle({ key, slug, rank, note, lessons = [], faq = [
   blocks.push(h3("چند کارنامه پشت این عددها است؟"));
   blocks.push(text(`${int(d.n)} کارنامه با بهترین رتبهٔ ${win}. ${yrsN.map(([y, n]) => `${fa(y)}: ${int(n)}`).join("، ")}.`));
 
+  const RANK_SERIES = [10, 20, 50, 100, 200, 300, 500, 1000];
+  const rankIndex = RANK_SERIES.indexOf(rank);
+  const neighborRanks = [
+    ...(rankIndex > 0 ? [RANK_SERIES[rankIndex - 1]] : []),
+    ...(rankIndex >= 0 && rankIndex < RANK_SERIES.length - 1 ? [RANK_SERIES[rankIndex + 1]] : []),
+  ];
+
   blocks.push(h2("قدم بعدی"));
   blocks.push(text("درصدهای آزمون‌هایت را در ابزار تخمین رتبه بزن و کارنامه‌ات را با جدول‌های بالا مقایسه کن. برای برنامه‌ریزی تا رسیدن به این رتبه هم در مشاوره کنارت هستیم."));
   blocks.push({
     type: "link_group",
     items: [
       { label: "ابزار تخمین رتبهٔ ارشد مهندسی کامپیوتر", href: "/rank-calculator/master-computer-engineering" },
+      ...neighborRanks.map((r) => ({ label: `کارنامه و قبولی‌های رتبهٔ ${int(r)}`, href: `/articles/master-computer-rank-${r}-report-card` })),
       { label: "رتبهٔ زیر ۱۰۰ چند درصد می‌خواهد؟", href: "/articles/top-rank-percentages" },
       { label: "برای هر رتبه چند تست خالص لازم است؟", href: "/articles/net-tests-per-rank" },
       { label: "رتبهٔ قبولی ارشد کامپیوتر به تفکیک دانشگاه", href: "/articles/admitted-ranks-by-university" },

@@ -158,7 +158,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["automata"],
-    topic_codes: [],
+    topic_codes: ["aut-fa-dfa","aut-fa-nfa","aut-regular-expressions"],
   },
   seo: {
     title: "زبان منظم، DFA و NFA برای کنکور ارشد: ساخت زیرمجموعه‌ای و اشتباه‌ها",

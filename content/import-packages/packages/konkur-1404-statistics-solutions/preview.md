@@ -122,8 +122,10 @@ $y=120-4x_1+0.05x_2-8x_3$
 
 بله، در بستهٔ ریاضیات با ضریب ۲ در مجموعه‌های ۱۲۷۷ و ۱۲۷۶.
 
-- [حل تشریحی همهٔ سؤال‌های ۱۴۰۴ در یک صفحه](/articles/konkur-1404-computer-engineering-solutions)
+- [کلید کامل و راهنمای پاسخ تشریحی کنکور ۱۴۰۴](/articles/konkur-1404-computer-engineering-solutions)
 - [صفحهٔ درس آمار و احتمال مهندسی](/subjects/statistics)
+- [بانک تست فصل‌به‌فصل آمار و احتمال مهندسی](/questions/subjects/statistics)
+- [دفترچه و کلید کنکور ارشد کامپیوتر ۱۴۰۴](/guides/booklets-and-answer-keys/1404/computer-engineering)
 - [کلید کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵](/articles/master-computer-answer-keys)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [درس‌نامه‌ها](/lesson-notes)

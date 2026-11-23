@@ -138,7 +138,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["automata"],
-    topic_codes: [],
+    topic_codes: ["aut-regular-props-pumping"],
   },
   seo: {
     title: "لم تزریق زبان منظم برای کنکور: بازی دونفره، مثال‌ها و اشتباه‌ها",

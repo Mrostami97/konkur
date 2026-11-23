@@ -12,9 +12,13 @@ export const ARTICLE_TOPICS: Record<string, string[]> = {
   "recurrence-relations-konkur-tests": ["dsa-analysis-recurrences", "dsa-analysis-master"],
   "hashing-longest-chain": ["dsa-sorting-hashing"],
   "hashing-konkur-tests": ["dsa-sorting-hashing"],
+  "sorting-konkur-tests": ["dsa-sorting-comparison"],
   "union-find-linear-sorting": ["dsa-advanced-disjoint-sets", "dsa-sorting-linear"],
   "huffman-code-greedy": ["dsa-off-greedy"],
   "np-complete-reductions": ["dsa-off-np", "aut-computability-complexity"],
+  // ریاضیات گسسته و هوش مصنوعی
+  "combinatorics-konkur-tests": ["dm-counting-combinatorics"],
+  "informed-search-konkur-tests": ["ai-search-search"],
   // نظریهٔ زبان‌ها و ماشین‌ها
   "regular-languages-dfa-nfa": ["aut-fa-dfa", "aut-fa-nfa", "aut-regular-expressions"],
   "regular-languages-konkur-tests": ["aut-fa-dfa", "aut-fa-nfa", "aut-regular-expressions", "aut-regular-languages"],

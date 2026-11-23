@@ -1,13 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StructuredData } from "../../components/StructuredData";
 import { PageHeader } from "../../components/ui";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد",
   description: "نویسندهٔ مطالب، این‌که عددها و حل تست‌ها از کجا می‌آیند و اگر اشتباهی دیدی چه کنی.",
   path: "/editorial-policy",
 });
+
+const structured = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl("/editorial-policy")}#webpage`,
+    name: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد",
+    url: absoluteUrl("/editorial-policy"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "نویسندهٔ مطالب", item: absoluteUrl("/editorial-policy") },
+    ],
+  },
+];
 
 // Written in the owner's own voice (owner, 2026-10-24): no production steps, no
 // writer/reviewer pair -- both read as "a machine writes, a person checks".
@@ -29,6 +51,7 @@ const notes = [
 export default function EditorialPolicyPage() {
   return (
     <main className="page-container trust-page">
+      <StructuredData data={structured} />
       <PageHeader
         eyebrow="دربارهٔ مطالب"
         title="این مطالب را چه کسی می‌نویسد"

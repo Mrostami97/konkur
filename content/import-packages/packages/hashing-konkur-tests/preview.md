@@ -132,4 +132,4 @@ $A[0,\ldots,6]=0,6,4,3,1,5,2$
 - [حل روابط بازگشتی: ۷ تست](/articles/recurrence-relations-konkur-tests)
 - [داده‌ساختارها و الگوریتم‌ها در کنکور: تعداد تست هر سال](/articles/data-structures-algorithms-questions-per-year)
 - [دورهٔ ساختمان داده و الگوریتم](/courses/data-structures-algorithms)
-- [بانک سؤال داده‌ساختارها و الگوریتم‌ها](/questions?subject=data-structures-algorithms)
+- [بانک سؤال فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها](/questions/subjects/data-structures-algorithms)

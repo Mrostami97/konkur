@@ -30,6 +30,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "fa_IR", siteName: SITE_NAME, title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, url: "/", images: [SHARE_IMAGE] },
   twitter: { card: "summary_large_image", title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, images: [SHARE_IMAGE.url] },
   manifest: "/manifest.json",
+  alternates: {
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
+  },
   ...(googleSiteVerification || bingSiteVerification
     ? {
         verification: {

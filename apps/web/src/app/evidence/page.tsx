@@ -54,27 +54,39 @@ function summaryOf(items: EvidenceDocument[]) {
 const headline = studentResults.filter((item) => item.student && item.hero && item.category === "کارنامه");
 const orderedDocuments = timeline.flatMap((group) => group.items);
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "نتیجهٔ شاگردها و تطبیق کلاس با کنکور",
-  url: absoluteUrl("/evidence"),
-  inLanguage: "fa-IR",
-  // The Person is described in full on /about; referencing its @id keeps one identity.
-  about: { "@id": absoluteUrl("/about#mohammad-rostami") },
-  mainEntity: {
-    "@type": "ItemList",
-    name: "مستندات کلاس‌های محمد رستمی",
-    description: "نتیجهٔ شاگردها و سؤال‌هایی از کنکور که سر کلاس کار شده بود، هرکدام کنار تصویر سند اصلی‌اش.",
-    numberOfItems: orderedDocuments.length,
-    itemListElement: orderedDocuments.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.title,
-      url: absoluteUrl(`/evidence#${item.id}`),
-    })),
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl("/evidence")}#webpage`,
+    name: "نتیجهٔ شاگردها و تطبیق کلاس با کنکور",
+    url: absoluteUrl("/evidence"),
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    // The Person is described in full on /about; referencing its @id keeps one identity.
+    about: { "@id": absoluteUrl("/about#mohammad-rostami") },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "مستندات کلاس‌های محمد رستمی",
+      description: "نتیجهٔ شاگردها و سؤال‌هایی از کنکور که سر کلاس کار شده بود، هرکدام کنار تصویر سند اصلی‌اش.",
+      numberOfItems: orderedDocuments.length,
+      itemListElement: orderedDocuments.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.title,
+        url: absoluteUrl(`/evidence#${item.id}`),
+      })),
+    },
   },
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "مستندات و نتایج", item: absoluteUrl("/evidence") },
+    ],
+  },
+];
 
 export default function EvidencePage() {
   return (

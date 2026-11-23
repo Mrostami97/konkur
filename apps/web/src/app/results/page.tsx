@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ComingSoon } from "../../components/ComingSoon";
+import { StructuredData } from "../../components/StructuredData";
 import { Glyph } from "../../components/SubjectIcon";
 import { subjects } from "../../content/editorial";
-import { API_URL, apiGetPublic } from "../../lib/api";
+import { API_URL, PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
-import { pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { TELEGRAM_URL } from "../../lib/site-nav";
 import "../home.css";
 import "../landing.css";
@@ -46,7 +47,7 @@ function first(value: string | string[] | undefined) {
 
 async function load<T>(path: string): Promise<T | null> {
   try {
-    return await apiGetPublic<T>(path);
+    return await apiGetPublic<T>(path, { revalidate: PUBLIC_PAGE_REVALIDATE });
   } catch {
     return null;
   }
@@ -96,9 +97,29 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
   );
   const years = [...new Set(shown.map((row) => row.examYear))].sort((a, b) => b - a);
   const subjectFilters = subjects.filter((item) => all.some((row) => row.subjectSlugs.includes(item.slug)));
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/results")}#webpage`,
+      name: "نتایج و رتبه‌های شاگردان کلاس‌های کنکور کامپیوتر",
+      url: absoluteUrl("/results"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "نتایج شاگردان", item: absoluteUrl("/results") },
+      ],
+    },
+  ];
 
   return (
     <main className="h">
+      <StructuredData data={structured} />
       <section className="lp-hero lp-hero-gold">
         <div className="h-wrap">
           <nav className="lp-crumbs" aria-label="مسیر صفحه">

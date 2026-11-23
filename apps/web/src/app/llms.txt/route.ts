@@ -1,10 +1,12 @@
 import { articles as allArticles, guides, subjects } from "../../content/editorial";
-import { withoutMergedArticles } from "../../lib/merged-pages";
+import { withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pages";
 
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
-import { withoutMergedGuides } from "../../lib/merged-pages";
 import { apiGetPublic } from "../../lib/api";
+import type { Availability } from "../../lib/availability";
+import { BOOKLET_ARCHIVE_PATH } from "../../lib/booklet-archive-routes";
+import { LESSON_NOTES_PATH } from "../../lib/lesson-notes";
 import { absoluteUrl } from "../../lib/seo";
 
 type PublicArticle = { slug: string; title: string; summary: string; contentType?: string | null };
@@ -48,28 +50,26 @@ export async function GET() {
     safeList<PublicProgram>("/programs"),
   ]);
   let resultsCount = 0;
+  let reportCardsCount = 0;
   try {
-    resultsCount = (await apiGetPublic<{ total: number }>("/achievements/summary"))?.total ?? 0;
+    const [summary, availability] = await Promise.all([
+      apiGetPublic<{ total: number }>("/achievements/summary").catch(() => null),
+      apiGetPublic<Availability>("/site/availability").catch(() => null),
+    ]);
+    resultsCount = summary?.total ?? 0;
+    reportCardsCount = availability?.reportCards ?? 0;
   } catch {
     resultsCount = 0;
   }
   const hasFreeVideos = resourceResult.items.some((item) => item.kind === "VIDEO" && Boolean(item.externalUrl));
   const publishedSlugs = new Set(articleResult.items.map((item) => item.slug));
-  // A published guide can share a slug with a merged one; its URL redirects too.
+  // A published guide or article can share a slug with a merged one; its URL redirects too.
   const canonicalGuides = withoutMergedGuides(articleResult.items.filter((item) => item.contentType === "GUIDE"));
-  const canonicalArticles = [...articleResult.items.filter((item) => item.contentType !== "GUIDE")];
+  const canonicalArticles = withoutMergedArticles(articleResult.items.filter((item) => item.contentType !== "GUIDE"));
   const canonicalSubjects = uniqueBySlug([
     ...subjectResult.items,
     ...subjects.filter((item) => !subjectResult.items.some((published) => published.slug === item.slug)).map((item) => ({ slug: item.slug, title: item.title, description: item.status1406 })),
   ]);
-  const complete = [
-    articleResult,
-    subjectResult,
-    topicResult,
-    resourceResult,
-    universityResult,
-    programResult,
-  ].every((result) => result.complete);
   const body = [
     "# kunkurcomputer",
     "",
@@ -78,8 +78,15 @@ export async function GET() {
     "مطالب را محمد رستمی می‌نویسد و منابع هر صفحه پایین همان صفحه آمده است. برای تاریخ و مواد آزمون، آخرین دفترچه و اصلاحیهٔ سازمان سنجش ملاک نهایی است.",
     "",
     "## راهنماهای ۱۴۰۶",
+    `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
+    "",
+    "## ابزارها و بخش‌های اصلی",
+    `- [بودجه‌بندی هوشمند کنکور ارشد کامپیوتر](${absoluteUrl("/budget")}): تعداد تست هر درس در هر سال و تست خالص لازم برای هر رتبه`,
+    `- [تخمین رتبهٔ ارشد مهندسی کامپیوتر](${absoluteUrl("/rank-calculator/master-computer-engineering")}): رتبهٔ هر کد ضریب از روی درصدها و معدل، بر پایهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۵`,
+    `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): تست‌های کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
+    `- [درس‌نامه‌های کنکور ارشد کامپیوتر](${absoluteUrl(LESSON_NOTES_PATH)}): آموزش مفهومی مبحث‌به‌مبحث همراه با تست کنکور`,
     "",
     "## درس‌ها",
     ...canonicalSubjects.map((item) => `- [${item.title}](${absoluteUrl(`/subjects/${item.slug}`)}): ${item.description ?? "صفحهٔ درس و محتوای مرتبط"}`),
@@ -95,10 +102,10 @@ export async function GET() {
     ...uniqueBySlug(resourceResult.items).map((item) => `- [${item.title}](${absoluteUrl(`/resources/${item.slug}`)}): ${item.summary ?? item.description ?? "منبع آموزشی"}`),
     "",
     "## دانشگاه‌ها و رشته‌محل‌های دارای منبع رسمی",
-    ...universityResult.items.map((item) => `- [${item.title}](${absoluteUrl(`/universities/${encodeURIComponent(item.code)}`)}): ${item.city}`),
-    ...programResult.items.map((item) => `- [${item.title}، ${item.university.title}](${absoluteUrl(`/programs/${encodeURIComponent(item.code)}`)}): ${item.degree}، ${item.field}`),
+    `- [راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر](${absoluteUrl("/admissions")}): مسیر تخمین رتبه، مقایسهٔ دانشگاه‌ها و چیدن انتخاب‌ها`,
+    `- [جست‌وجوگر رشته‌محل‌ها و ظرفیت‌ها](${absoluteUrl("/programs")}): فهرست کامل ${universityResult.items.length} دانشگاه و ${programResult.items.length} رشته‌محل متصل به منبع رسمی`,
     "",
-    "اطلاعات دانشگاه، رشته‌محل و ظرفیت تنها هنگامی در این فهرست می‌آید که در سامانه به منبع رسمی فعال متصل باشد؛ تاریخ بررسی و لینک منبع در صفحهٔ همان رکورد نمایش داده می‌شود.",
+    "اطلاعات دانشگاه، رشته‌محل و ظرفیت تنها هنگامی منتشر می‌شود که در سامانه به منبع رسمی فعال متصل باشد؛ صفحات جزئی هر کد رشته‌محل برای جلوگیری از تکرار برنامه‌ای noindex هستند و از مسیر جست‌وجوگر رشته‌محل‌ها در دسترس‌اند.",
     "",
     "## سیاست‌ها",
     `- [نویسندهٔ مطالب و منبع عددها](${absoluteUrl("/editorial-policy")})`,
@@ -108,9 +115,7 @@ export async function GET() {
     `- [مستندات آموزشی و نتایج](${absoluteUrl("/evidence")})`,
     ...(resultsCount > 0 ? [`- [نتایج و رتبه‌های شاگردان](${absoluteUrl("/results")}): نتیجه‌های منتشرشده با رضایت خود شاگرد`] : []),
     ...(hasFreeVideos ? [`- [ویدیوی رایگان دروس](${absoluteUrl("/free-videos")}): پیوند به کلاس‌های ضبط‌شدهٔ رایگان دانشگاهی`] : []),
-    `- [تخمین رتبهٔ ارشد مهندسی کامپیوتر](${absoluteUrl("/rank-calculator/master-computer-engineering")}): رتبهٔ هر کد ضریب از روی درصدها و معدل، بر پایهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۵`,
-    `- [کارنامه‌های دارای رضایت انتشار](${absoluteUrl("/report-cards")})`,
-    `- [جست‌وجوی محتوای سایت](${absoluteUrl("/search")})`,
+    ...(reportCardsCount > 0 ? [`- [کارنامه‌های دارای رضایت انتشار](${absoluteUrl("/report-cards")})`] : []),
     `- [RSS](${absoluteUrl("/rss.xml")})`,
     `- [نقشهٔ سایت](${absoluteUrl("/sitemap.xml")})`,
     "",

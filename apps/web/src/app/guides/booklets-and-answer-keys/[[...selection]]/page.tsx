@@ -5,7 +5,7 @@ import { StructuredData } from "../../../../components/StructuredData";
 import { Glyph, type GlyphName } from "../../../../components/SubjectIcon";
 import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../../../../content/exam-booklet-archive";
 import { findPhase12Page } from "../../../../content/phase12";
-import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection } from "../../../../lib/booklet-archive-routes";
+import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection, isIndexableBookletSelection } from "../../../../lib/booklet-archive-routes";
 import { toPersianDigits } from "../../../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
 import { SharedBookletTracks } from "../SharedBookletTracks";
@@ -51,7 +51,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const selection = getBookletArchiveSelection((await params).selection);
-  return selection ? pageMetadata({ ...copyFor(selection), path: selection.path }) : {};
+  return selection ? pageMetadata({ ...copyFor(selection), path: selection.path, noIndex: !isIndexableBookletSelection(selection) }) : {};
 }
 
 function BookletFiles({ sources }: { sources: readonly BookletSource[] }) {
@@ -228,6 +228,48 @@ export default async function BookletArchivePage({ params }: PageProps) {
             )}
             {practiceTracks.length > 0 && <SharedBookletTracks key={year + featured.collection.slug} tracks={practiceTracks} />}
             {track?.practicePath && <Link className="text-link" href={track.practicePath}>تمرین مرتبط ←</Link>}
+          </section>
+        )}
+        {year >= 1400 && (
+          <section className="ba-panel" aria-labelledby="ba-related-title">
+            <h2 id="ba-related-title">تحلیل، کلید و پاسخ تشریحی کنکور {yearLabel}</h2>
+            <p>
+              در کنار فایل دفترچهٔ {yearLabel}، تحلیل آماری کارنامه‌ها، کلید نهایی و تمرین تست‌های همین سال را هم در سایت ببین:
+            </p>
+            <ul className="ba-source-list">
+              {year <= 1405 && (
+                <li className="ba-source">
+                  <div>
+                    <strong>تحلیل کنکور ارشد مهندسی کامپیوتر {yearLabel}</strong>
+                    <small>تعداد تست هر درس، سختی آزمون و درصد لازم برای هر رتبه در سال {yearLabel}</small>
+                  </div>
+                  <Link href={`/articles/exam-${year}-analysis`} className="button button-secondary">دیدن تحلیل ←</Link>
+                </li>
+              )}
+              {(year === 1404 || year === 1405) && (
+                <li className="ba-source">
+                  <div>
+                    <strong>پاسخ تشریحی سؤالات کنکور ارشد کامپیوتر {yearLabel}</strong>
+                    <small>کلید پاسخ‌برگ، تغییرات کلید نهایی و لینک پاسخ تشریحی هر درس</small>
+                  </div>
+                  <Link href={`/articles/konkur-${year}-computer-engineering-solutions`} className="button button-secondary">دیدن پاسخ‌ها ←</Link>
+                </li>
+              )}
+              <li className="ba-source">
+                <div>
+                  <strong>کلید نهایی و سؤالات حذفی و دوکلیدی</strong>
+                  <small>کلید تجمیعی ۱۴۰۰ تا ۱۴۰۵ و فهرست کامل سؤالات حذف‌شده و تغییرکلید</small>
+                </div>
+                <Link href="/articles/master-computer-answer-keys" className="button button-secondary">کلید و حذفی‌ها ←</Link>
+              </li>
+              <li className="ba-source">
+                <div>
+                  <strong>بانک سؤال فصل‌به‌فصل و بودجه‌بندی ۱۴۰۶</strong>
+                  <small>تمرین تست‌های همین سال‌ها به تفکیک درس و فصل‌های سرفصل ۱۴۰۶</small>
+                </div>
+                <Link href="/questions/subjects" className="button button-secondary">ورود به بانک سؤال ←</Link>
+              </li>
+            </ul>
           </section>
         )}
         {isArchive ? <GettingStarted /> : (

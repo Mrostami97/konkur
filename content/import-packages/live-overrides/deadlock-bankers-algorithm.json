@@ -344,7 +344,9 @@
   "subject_codes": [
    "operating-systems"
   ],
-  "topic_codes": []
+  "topic_codes": [
+   "os-sync-deadlock"
+  ]
  },
  "sources": [
   {

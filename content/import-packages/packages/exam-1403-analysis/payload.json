@@ -109,6 +109,10 @@
         "type": "link_group",
         "items": [
           {
+            "label": "دفترچه و کلید کنکور ۱۴۰۳",
+            "href": "/guides/booklets-and-answer-keys/1403/computer-engineering"
+          },
+          {
             "label": "کلید همهٔ سال‌ها در یک صفحه",
             "href": "/articles/master-computer-answer-keys"
           },
@@ -126,7 +130,7 @@
           },
           {
             "label": "کنکورهای ارشد کامپیوتر سال‌به‌سال",
-            "href": "/articles/master-computer-exam-years-guide"
+            "href": "/guides/master-computer-exam-years-guide"
           }
         ]
       },
@@ -1648,6 +1652,10 @@
           {
             "label": "کنکور ارشد مهندسی کامپیوتر ۱۴۰۰",
             "href": "/articles/exam-1400-analysis"
+          },
+          {
+            "label": "جدول تراز و رتبهٔ ارشد کامپیوتر ۱۴۰۳",
+            "href": "/articles/taraz-and-rank-1403"
           },
           {
             "label": "راهنمای کامل: تحلیل سال‌ها",

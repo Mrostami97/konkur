@@ -124,7 +124,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["operating-systems"],
-    topic_codes: [],
+    topic_codes: ["os-sync-critical","os-sync-monitors"],
   },
   seo: {
     title: "همگام‌سازی فرایندها برای کنکور: پترسون، سمافور و تولیدکننده–مصرف‌کننده",

@@ -505,3 +505,5 @@ _ظرفیت همهٔ ۴۹۵ کد رشته‌محل مهندسی و علم کام
 - [راهنمای کامل ارشد مهندسی کامپیوتر ۱۴۰۶](/guides/master-computer-engineering-1406)
 - [تخمین رتبه با درصدها](/rank-calculator/master-computer-engineering)
 - [مشاورهٔ انتخاب رشته](/consultations)
+- [ظرفیت ارشد فناوری اطلاعات (IT) ۱۴۰۵](/articles/master-it-capacity-1405)
+- [ظرفیت ارشد علوم کامپیوتر ۱۴۰۵](/articles/master-computer-science-capacity-1405)

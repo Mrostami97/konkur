@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
-import { apiGetPublic } from "../../lib/api";
-import { pageMetadata } from "../../lib/seo";
+import { StructuredData } from "../../components/StructuredData";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { absoluteUrl, pageMetadata } from "../../lib/seo";
+
+export const revalidate = 60;
 
 interface Instructor {
   id: string;
@@ -17,7 +20,7 @@ interface Instructor {
 
 async function loadInstructors() {
   try {
-    return await apiGetPublic<Instructor[]>("/instructors");
+    return await apiGetPublic<Instructor[]>("/instructors", { revalidate: PUBLIC_PAGE_REVALIDATE });
   } catch {
     return null;
   }
@@ -36,9 +39,29 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function InstructorsPage() {
   const instructors = await loadInstructors();
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/instructors")}#webpage`,
+      name: "مدرسان کنکور کامپیوتر",
+      url: absoluteUrl("/instructors"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "مدرسان", item: absoluteUrl("/instructors") },
+      ],
+    },
+  ];
 
   return (
     <main>
+      <StructuredData data={structured} />
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">مدرسان</p>

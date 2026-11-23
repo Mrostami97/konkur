@@ -1,13 +1,13 @@
 import { articles, editorialDateIso, guides, subjects } from "../content/editorial";
 import { phase11DateIso, phase11SubjectContent, type Phase11SubjectSlug } from "../content/phase11";
 import { phase12EditorialPages } from "../content/phase12";
-import { isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
+import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteUrl, articleModifiedTime } from "./seo";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
-import { BOOKLET_ARCHIVE_PATH, bookletArchiveSubpages } from "./booklet-archive-routes";
+import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages } from "./booklet-archive-routes";
 
 type SitemapEntry = {
   loc: string;
@@ -94,7 +94,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   return { complete: loaded !== null, entries: uniqueEntries([
     { loc: absoluteUrl("/guides") },
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
-    ...bookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
+    ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE").map((guide) => ({
       loc: absoluteUrl(`/guides/${guide.slug}`),
       lastmod: articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),
@@ -109,10 +109,16 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
 }
 
 export async function articleSitemapEntries(): Promise<SitemapCollection> {
-  const loaded = await safeList<PublicArticle>("/articles");
+  const [loaded, loadedResources] = await Promise.all([
+    safeList<PublicArticle>("/articles"),
+    safeList<PublicResource>("/resources"),
+  ]);
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
-  const authors = published.flatMap((article) => [article.authorProfile?.slug, article.reviewerProfile?.slug]).filter((slug): slug is string => Boolean(slug));
+  const authors = [
+    ...published.flatMap((article) => [article.authorProfile?.slug, article.reviewerProfile?.slug]),
+    ...(loadedResources ?? []).flatMap((resource) => [resource.authorProfile?.slug, resource.reviewerProfile?.slug]),
+  ].filter((slug): slug is string => Boolean(slug));
   return { complete: loaded !== null, entries: uniqueEntries([
     { loc: absoluteUrl("/articles") },
     ...(published.some(isLessonNote) ? [{ loc: absoluteUrl(LESSON_NOTES_PATH) }] : []),
@@ -121,7 +127,7 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
       lastmod: articleModifiedTime(editorialDateIso(article.publishedAt), editorialDateIso(article.reviewedAt)) ?? asIso(editorialDateIso(article.publishedAt)),
     })),
     ...published
-      .filter((article) => article.contentType !== "GUIDE")
+      .filter((article) => article.contentType !== "GUIDE" && !isMergedArticle(article.slug))
       .map((article) => ({
         loc: absoluteUrl(`/articles/${article.slug}`),
         lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
@@ -172,7 +178,8 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
 export async function resourceSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicResource>("/resources");
   const published = loaded ?? [];
-  const authors = published.flatMap((resource) => [resource.authorProfile?.slug, resource.reviewerProfile?.slug]).filter((slug): slug is string => Boolean(slug));
+  // Author profile URLs are listed once in articles.xml (covering both article
+  // and resource contributors) so no /authors/<slug> URL is duplicated across sitemaps.
   // The free-videos landing page lists only link-cleared external lectures;
   // it is indexable (and so belongs here) only while at least one exists.
   const hasFreeVideos = published.some((resource) => resource.kind === "VIDEO" && Boolean(resource.externalUrl));
@@ -183,7 +190,6 @@ export async function resourceSitemapEntries(): Promise<SitemapCollection> {
       loc: absoluteUrl(`/resources/${resource.slug}`),
       lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
     })),
-    ...authors.map((slug) => ({ loc: absoluteUrl(`/authors/${slug}`) })),
   ]) };
 }
 

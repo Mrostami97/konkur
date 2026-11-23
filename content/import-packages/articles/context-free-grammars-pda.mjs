@@ -162,7 +162,7 @@ export default {
     degrees: ["master", "phd"],
     fields: ["کامپیوتر و IT"],
     subject_codes: ["automata"],
-    topic_codes: [],
+    topic_codes: ["aut-cfl-grammars","aut-pda-pda"],
   },
   seo: {
     title: "گرامر مستقل از متن، فرم نرمال چامسکی و ماشین پشته‌ای برای کنکور",
