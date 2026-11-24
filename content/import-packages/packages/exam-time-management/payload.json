@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-exam-time-management",
+        "alt": "نمودار سود میانگین پاسخ‌گویی در جلسهٔ کنکور ارشد و استراتژی سه دور مدیریت زمان",
+        "caption": "سود میانگین پاسخ دادن به تست در ۵ وضعیت حذف گزینه (از +۰٫۳۳ تا −۰٫۰۷) همراه با قانون سه‌دوری مدیریت زمان جلسه."
+      },
+      {
         "text": "حساب نمرهٔ منفی: کی حدس بزنیم؟",
         "type": "heading",
         "level": 2
@@ -342,6 +348,16 @@
       "producer_name": "بازنویسی با Claude؛ جدول سود میانگین با کد محاسبه شده — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/exam-time-management.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-exam-time-management",
+        "filename": "chart-exam-time-management.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:3f558d66a309e6f1f1cfa33e1e9108e523a5f935de34e2b4479085216cb0c830",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

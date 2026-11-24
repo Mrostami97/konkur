@@ -43,6 +43,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-rank-and-percentage-guide",
+        "alt": "نقشهٔ ۴ بخش راهنمای جامع رتبه و درصد ارشد مهندسی کامپیوتر (۲۰ مطلب)",
+        "caption": "ساختار ۲۰ مطلب راهنمای رتبه و درصد: تبدیل درصد به رتبه، کارنامهٔ هر بازهٔ رتبه، تست خالص لازم و روش‌شناسی داده‌ها."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "از درصد به رتبه"
@@ -510,6 +516,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-rank-and-percentage-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-rank-and-percentage-guide",
+        "filename": "chart-master-computer-rank-and-percentage-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:2ac2d46c77de07de1b499079f6eeb29f9efe17bf903578604125b70a1d5a3dee",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

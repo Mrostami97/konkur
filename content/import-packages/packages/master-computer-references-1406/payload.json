@@ -17,6 +17,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-references-1406",
+        "alt": "نقشهٔ منابع دانشگاهی استاندارد کنکور ارشد کامپیوتر و IT ۱۴۰۶ به تفکیک درس و مجموعه",
+        "caption": "کتاب‌های مرجع اصلی برای هر درس کنکور ارشد ۱۴۰۶ با تفکیک دروس مشترک (۱۲۷۷ و ۱۲۷۶)، اختصاصی ۱۲۷۷ و اختصاصی ۱۲۷۶."
+      },
+      {
         "text": "مرجع درس‌های تخصصی",
         "type": "heading",
         "level": 2
@@ -315,6 +321,16 @@
       "producer_name": "نوشته‌شده با Claude بر پایهٔ پرسش‌های پرتکرار داوطلب‌ها و جدول رسمی ۱۴۰۶ — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-references-1406.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-references-1406",
+        "filename": "chart-master-computer-references-1406.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8d1a76e9ca7161d7fa05c08ef8835ba6d393e4ee54ce492e608d18f368854dae",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

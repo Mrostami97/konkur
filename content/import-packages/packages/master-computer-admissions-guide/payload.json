@@ -43,6 +43,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-admissions-guide",
+        "alt": "نقشهٔ ۴ بخش راهنمای جامع قبولی دانشگاه‌ها و گرایش‌های ارشد کامپیوتر (۲۸ مطلب)",
+        "caption": "ساختار ۲۸ مطلب راهنمای قبولی و انتخاب‌رشته: نمای کلی دانشگاه‌ها، تحلیل ۱۲ دانشگاه برتر، ۷ گرایش اصلی و دوره‌ها."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "نگاه کلی به همهٔ دانشگاه‌ها"
@@ -623,6 +629,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-admissions-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-admissions-guide",
+        "filename": "chart-master-computer-admissions-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:349914ffece1a760a0cd7f3ab7c2b9c1166facdec859e2d75865dc06e2f53484",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

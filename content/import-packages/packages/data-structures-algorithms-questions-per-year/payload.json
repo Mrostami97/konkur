@@ -17,6 +17,12 @@
         "text": "«از داده‌ساختارها و الگوریتم‌ها چند تست می‌آید؟» را با حدس جواب نمی‌دهیم. همهٔ دفترچه‌های ارشد مهندسی کامپیوتر از ۱۳۸۹ تا ۱۴۰۵ و ارشد IT از ۱۳۸۶ تا ۱۴۰۵ را سؤال‌به‌سؤال در بانک سؤال کنکور کامپیوتر وارد کرده‌ایم و هر سؤال را با تصویر اصلی‌اش مقایسه کرده‌ایم. جدول‌های این صفحه شمارش همان دفترچه‌هاست."
       },
       {
+        "type": "image",
+        "media_key": "chart-data-structures-algorithms-questions-per-year",
+        "alt": "نمودار توزیع ۴۶۱ تست داده‌ساختارها و الگوریتم‌ها به تفکیک ۶ فصل سرفصل ۱۴۰۶",
+        "caption": "توزیع فصل‌به‌فصل ۴۶۱ سؤال کنکور ارشد داده‌ساختارها و الگوریتم‌ها (۱۳۸۶ تا ۱۴۰۵) بر پایهٔ سرفصل ۱۴۰۶ و تعداد تست پنج سال اخیر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست داده‌ساختارها و الگوریتم‌ها در هر سال"
@@ -888,6 +894,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/data-structures-algorithms-questions-per-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-data-structures-algorithms-questions-per-year",
+        "filename": "chart-data-structures-algorithms-questions-per-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e429862306e215e40a855cb9cb7a764a333f3565d89b1ffa769dd859a721b326",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

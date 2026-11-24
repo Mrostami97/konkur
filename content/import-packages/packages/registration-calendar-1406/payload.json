@@ -13,6 +13,12 @@
         "text": "برای کنکور ۱۴۰۶ چهار تاریخ مهم است: دو بازهٔ ثبت‌نام و دو روز آزمون. این صفحه هر چهار تاریخ را یک‌جا نشان می‌دهد و بعد سراغ سؤالی می‌رود که تقویم رسمی جوابش را نمی‌دهد: با این تاریخ‌ها، از امروز تا روز آزمون چقدر وقت داری و این وقت را چطور تقسیم کنی."
       },
       {
+        "type": "image",
+        "media_key": "chart-registration-calendar-1406",
+        "alt": "نمودار خط زمانی تقویم رسمی ثبت‌نام و برگزاری کنکور ارشد و دکتری ۱۴۰۶",
+        "caption": "خط زمانی رسمی کنکور دکتری و کارشناسی ارشد ۱۴۰۶ از ۱ مهر ۱۴۰۵ تا روز برگزاری آزمون و فاصلهٔ هفتگی هر مرحله."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "جدول زمان‌بندی اعلام‌شده"
@@ -226,8 +232,8 @@
     "validity": {
       "exam_year": 1406,
       "time_sensitive": true,
-      "source_checked_at": "2026-09-08T00:00:00.000Z",
-      "review_due_at": "2026-10-20T00:00:00.000Z"
+      "source_checked_at": "2026-11-24T08:30:00.000Z",
+      "review_due_at": "2026-12-14T08:30:00.000Z"
     },
     "sources": [
       {
@@ -260,6 +266,16 @@
       "producer_name": "بازنویسی با Claude بر پایهٔ تاریخ‌های منبع‌دار موجود؛ روزهای هفته و فاصله‌ها با کد محاسبه شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content_plan/articles/registration-calendar-1406.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-registration-calendar-1406",
+        "filename": "chart-registration-calendar-1406.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:71e74abbf1bf44b6096553858e38831853f68a47a865912d40ca56cdb7a1ab4a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -17,6 +17,12 @@
         "text": "یک تذکر دربارهٔ روش: کارنامه‌های منتشرشده بیشتر مال رتبه‌های خوب است. پس هرجا از «رتبه‌های خوب» می‌گوییم، از همین کارنامه‌ها می‌گوییم؛ و فرق بین سختی آزمون و قوی‌تر بودن داوطلب‌ها را از داده جدا نمی‌کنیم."
       },
       {
+        "type": "image",
+        "media_key": "chart-exam-1404-analysis",
+        "alt": "نمودار مقایسهٔ تعداد سؤال مؤثر هر دسته درسی کنکور ارشد کامپیوتر ۱۴۰۳ و ۱۴۰۴",
+        "caption": "مقایسهٔ تعداد تست‌های مؤثر شش بستهٔ درسی در کنکور ۱۴۰۳ و ۱۴۰۴ و جهش میانگین وزنی رتبهٔ ۱۰۰ از ۳۵٪ به ۴۳٪."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ در یک نگاه"
@@ -1250,6 +1256,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/exam-1404-analysis.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-exam-1404-analysis",
+        "filename": "chart-exam-1404-analysis.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:23258e2cfdbf544745ff0ed73b83ae10ab8ebf54c35e42988a8393b811d34e7f",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

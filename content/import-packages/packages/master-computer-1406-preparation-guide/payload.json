@@ -43,6 +43,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-1406-preparation-guide",
+        "alt": "نقشهٔ ۴ بخش راهنمای جامع آمادگی کنکور ارشد کامپیوتر ۱۴۰۶ (۲۶ مطلب)",
+        "caption": "ساختار ۲۶ مطلب راهنمای آمادگی ۱۴۰۶ ارشد کامپیوتر در ۴ بخش: تقویم و ضرایب، برنامه و هدف‌گذاری، منابع و ۱۳ درس‌نامهٔ پرتکرار."
+      },
+      {
         "text": "تقویم و ضرایب ۱۴۰۶",
         "type": "heading",
         "level": 2
@@ -617,6 +623,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-1406-preparation-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-1406-preparation-guide",
+        "filename": "chart-master-computer-1406-preparation-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:38e0bea4fb24fe924581c66e8f42f4c472c3465cc35fab666a8a35ce4368150b",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

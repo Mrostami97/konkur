@@ -13,6 +13,12 @@
         "text": "بودجه‌بندی یعنی هر درس چند تست از دفترچه را می‌گیرد. این صفحه بودجه‌بندی واقعی کنکور ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) را برای همهٔ سال‌های ۱۳۸۹ تا ۱۴۰۵ نشان می‌دهد؛ از شمارش سؤال‌به‌سؤال دفترچه‌های سنجش در بانک سؤال کنکور کامپیوتر، نه از تخمین."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-engineering-question-budget",
+        "alt": "نمودار بودجه‌بندی تعداد تست هر درس کنکور ارشد مهندسی کامپیوتر و وضعیت حضور در ۱۴۰۶",
+        "caption": "تعداد سؤال هر ۱۴ درس در دفترچهٔ ۱۴۰۵ (مجموع ۱۱۵ سؤال) با تفکیک ۹ درس حاضر در سرفصل ۱۴۰۶ و ۵ درس حذف‌شده."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "بودجه‌بندی ۱۴۰۰ تا ۱۴۰۵"
@@ -849,6 +855,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-engineering-question-budget.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-engineering-question-budget",
+        "filename": "chart-master-computer-engineering-question-budget.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:474ae35a88ea284f4611c68f02a0584d6e9db4e465f4931cb94e7d68a39214e6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { EditorialPageView } from "../../../components/EditorialPageView";
 import {
   PublicArticleView,
+  articleShareImage,
   publicArticlePath,
   type PublicArticleRecord,
   type RelatedPublicItem,
@@ -53,6 +54,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       type: "article",
       publishedTime: result.article.publishedAt,
       modifiedTime: result.article.reviewedAt,
+      image: articleShareImage(result.article),
     });
   }
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);

@@ -43,6 +43,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-quota-gpa-guide",
+        "alt": "نقشهٔ ۴ بخش راهنمای جامع معدل، سهمیه و دوره‌ها در ارشد کامپیوتر (۹ مطلب)",
+        "caption": "ساختار ۹ مطلب راهنمای معدل و سهمیه‌ها: اثر واقعی معدل بر رتبه، سهمیهٔ ۵٪ ایثارگران، شبانه و پردیس و ورود بدون کنکور."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "معدل"
@@ -367,6 +373,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-quota-gpa-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-quota-gpa-guide",
+        "filename": "chart-master-computer-quota-gpa-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:3d268229659627ae4723a9de6d7cb01a69b1ae90459b2377b0a81bab2d705ce7",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

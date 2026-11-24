@@ -43,6 +43,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-subjects-and-coefficients-guide",
+        "alt": "نقشهٔ ۴ بخش راهنمای جامع دروس و ضرایب ارشد مهندسی کامپیوتر (۲۰ مطلب)",
+        "caption": "ساختار ۲۰ مطلب راهنمای دروس و ضرایب ارشد کامپیوتر: بودجه‌بندی، تغییرات ۱۴۰۶، درصد هر رتبه در هر درس و الگوی کارنامه‌ها."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست و ضرایب"
@@ -527,6 +533,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-subjects-and-coefficients-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-subjects-and-coefficients-guide",
+        "filename": "chart-master-computer-subjects-and-coefficients-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:1898814be8b770e4ec09c7f398cc5a359262ab412989197ee48a0cd3a5997c66",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

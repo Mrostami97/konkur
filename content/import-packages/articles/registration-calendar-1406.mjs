@@ -121,8 +121,8 @@ export default {
   validity: {
     exam_year: 1406,
     time_sensitive: true,
-    source_checked_at: "2026-09-08T00:00:00.000Z",
-    review_due_at: "2026-10-20T00:00:00.000Z",
+    source_checked_at: "2026-11-24T08:30:00.000Z",
+    review_due_at: "2026-12-14T08:30:00.000Z",
   },
   sources: [
     {

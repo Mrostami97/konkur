@@ -1,8 +1,18 @@
 // Overlay of SEO/AEO upgrades (snippet-length title/description, a direct short
 // answer, extra FAQ pairs, extra internal links) applied by build.mjs on top of
 // each article. Kept in seo-upgrades.mjs so the article sources stay readable.
+import { existsSync, readFileSync } from "node:fs";
 import upgrades from "./seo-upgrades.mjs";
 import { PILLARS, pillarOf } from "./lib/pillars.mjs";
+
+const CHARTS_MANIFEST_URL = new URL("./charts/manifest.json", import.meta.url);
+const CHARTS_MANIFEST = existsSync(CHARTS_MANIFEST_URL)
+  ? JSON.parse(readFileSync(CHARTS_MANIFEST_URL, "utf8"))
+  : {};
+
+export function chartForSlug(slug) {
+  return CHARTS_MANIFEST[slug] ?? null;
+}
 
 // Courses live on the site (checked against /api/courses before adding).
 const COURSES = [
@@ -55,6 +65,33 @@ export function applyUpgrade(slug, article) {
   if (!PILLARS.some((p) => p.slug === slug)) {
     const g = blocks.filter((b) => b.type === "link_group").pop();
     if (g) for (const p of pillarOf(slug).slice(0, 2)) if (!g.items.some((i) => i.href === `/guides/${p.slug}`)) g.items.push({ label: `راهنمای کامل: ${p.short}`, href: `/guides/${p.slug}` });
+  }
+  // attach bespoke 1200x675 editorial data chart when generated in charts/manifest.json
+  const chart = chartForSlug(slug);
+  if (chart) {
+    a.assets = Array.isArray(a.assets) ? [...a.assets] : [];
+    const assetEntry = {
+      media_key: chart.media_key,
+      filename: chart.filename,
+      mime_type: chart.mime_type,
+      checksum: chart.checksum,
+      width: chart.width,
+      height: chart.height,
+    };
+    const existingAssetIdx = a.assets.findIndex((item) => item.media_key === chart.media_key);
+    if (existingAssetIdx >= 0) a.assets[existingAssetIdx] = assetEntry;
+    else a.assets.unshift(assetEntry);
+
+    if (!blocks.some((b) => (b.type === "image" || b.type === "chart") && b.media_key === chart.media_key)) {
+      const firstH2 = blocks.findIndex((b) => b.type === "heading" && b.level === 2);
+      const insertAt = firstH2 >= 0 ? firstH2 : Math.min(1, blocks.length);
+      blocks.splice(insertAt, 0, {
+        type: "image",
+        media_key: chart.media_key,
+        alt: chart.alt,
+        caption: chart.caption,
+      });
+    }
   }
   return a;
 }

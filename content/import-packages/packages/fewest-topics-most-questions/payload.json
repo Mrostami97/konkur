@@ -17,6 +17,12 @@
         "text": "برای هفت درس کنکور ارشد مهندسی کامپیوتر و IT، تست‌های ۱۴۰۱ تا ۱۴۰۵ را که زیر مبحث‌های سرفصل ۱۴۰۶ گذاشته‌ایم برداشتیم و مبحث‌ها را از پرتست‌ترین به پایین چیدیم. بعد از بالا آن‌قدر مبحث برداشتیم تا دست‌کم ۶۰٪ تست‌های همان درس پوشش داده شود. نتیجه: ۳۰ مبحث از ۱۰۶ مبحث سرفصل این هفت درس."
       },
       {
+        "type": "image",
+        "media_key": "chart-fewest-topics-most-questions",
+        "alt": "نمودار بازدهی مبحث‌ها: سهم تست‌های ۱۴۰۱ تا ۱۴۰۵ از فهرست کوتاه مباحث هر درس",
+        "caption": "با تسلط بر فهرست کوتاه مباحث پربازده در هر درس، بین ۶۱٪ تا ۷۱٪ تست‌های پنج سال اخیر (۱۴۰۱–۱۴۰۵) پوشش داده می‌شود."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "فهرست کوتاه هر درس در یک جدول"
@@ -633,6 +639,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/fewest-topics-most-questions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-fewest-topics-most-questions",
+        "filename": "chart-fewest-topics-most-questions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:ece4ae36911d7a5287d1be9b56fc773fad45bbb2a91d155cdc04329d7fab4fe4",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

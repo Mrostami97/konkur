@@ -17,6 +17,12 @@
         "text": "این ۱۴۴۱ تست، ۸۸٪ از ۱۶۳۵ تستی است که این هفت درس در دفترچه‌های همین سال‌ها داشته‌اند؛ باقی هنوز مبحث‌بندی نشده‌اند و در شمارش نیستند. برای هر مبحث دو عدد می‌بینی: همهٔ سال‌ها، و پنج سال اخیر (۱۴۰۱ تا ۱۴۰۵)."
       },
       {
+        "type": "image",
+        "media_key": "chart-most-tested-topics-master-computer",
+        "alt": "نمودار سهم پرتکرارترین مبحث هر درس تخصصی در کنکورهای ۱۴۰۱ تا ۱۴۰۵ ارشد کامپیوتر",
+        "caption": "سهم پرتکرارترین مبحث هر یک از ۷ درس تخصصی در کنکورهای ۱۴۰۱ تا ۱۴۰۵ (بیشترین تمرکز: جست‌وجو در هوش مصنوعی با ۴۷٪)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پرتکرارترین مبحث هر درس در یک نگاه"
@@ -848,6 +854,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/most-tested-topics-master-computer.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-most-tested-topics-master-computer",
+        "filename": "chart-most-tested-topics-master-computer.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:574840d33faa4171f15ccb2bce6a62f7bad1e8ae812f4a52e27713bea359413a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
