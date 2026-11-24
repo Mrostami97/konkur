@@ -97,7 +97,11 @@ services:
       BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
 
   certs-init:
-    image: debian:12-slim
+    # Reuse the prebuilt Debian Bookworm API image (which already includes
+    # openssl) so deployments never stall on apt-get against deb.debian.org.
+    image: konkurcom-360-api:latest
+    pull_policy: never
+    user: "0:0"
     volumes:
       - nginx_certs:/certs
       - ./ops/certs-init.sh:/certs-init.sh:ro
@@ -105,7 +109,7 @@ services:
       WEB_DOMAIN: ${WEB_DOMAIN:-localhost}
       API_DOMAIN: ${API_DOMAIN:-api.localhost}
       TLS_MODE: ${TLS_MODE:-auto}
-    command: sh -c "apt-get update -qq && apt-get install -y -qq openssl >/dev/null && sh /certs-init.sh"
+    entrypoint: ["/bin/sh", "/certs-init.sh"]
 
   nginx:
     image: nginx:1.27

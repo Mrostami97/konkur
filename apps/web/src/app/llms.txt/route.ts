@@ -5,7 +5,7 @@ const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
-import { BOOKLET_ARCHIVE_PATH } from "../../lib/booklet-archive-routes";
+import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
 import { LESSON_NOTES_PATH } from "../../lib/lesson-notes";
 import { absoluteUrl } from "../../lib/seo";
 
@@ -99,7 +99,9 @@ export async function GET() {
     ...canonicalArticles.map((item) => `- [${item.title}](${absoluteUrl(`/articles/${item.slug}`)}): ${item.summary}`),
     "",
     "## منابع آموزشی منتشرشده",
-    ...uniqueBySlug(resourceResult.items).map((item) => `- [${item.title}](${absoluteUrl(`/resources/${item.slug}`)}): ${item.summary ?? item.description ?? "منبع آموزشی"}`),
+    // Hosted booklet/answer-key PDFs are noindex resource pages reached from the
+    // booklet archive guide (listed above), so they stay out of this index.
+    ...uniqueBySlug(resourceResult.items.filter((item) => !isBookletArchiveResource(item))).map((item) => `- [${item.title}](${absoluteUrl(`/resources/${item.slug}`)}): ${item.summary ?? item.description ?? "منبع آموزشی"}`),
     "",
     "## دانشگاه‌ها و رشته‌محل‌های دارای منبع رسمی",
     `- [راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر](${absoluteUrl("/admissions")}): مسیر تخمین رتبه، مقایسهٔ دانشگاه‌ها و چیدن انتخاب‌ها`,
