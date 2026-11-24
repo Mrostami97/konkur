@@ -79,3 +79,9 @@ assert.equal(routes.isBookletArchiveResource({ slug: "booklet-1384-computer-engi
 assert.equal(routes.isBookletArchiveResource({ slug: "data-structures-handout", kind: "NOTE" }), false);
 
 console.log(`Booklet archive tests passed: ${allSlugs.size} hosted PDFs across ${archive.bookletYears.length} years (1405..1384), ${routes.bookletArchiveSubpages().length} archive routes verified.`);
+
+// Hosted booklet resource pages are noindex, so llms.txt must not list them.
+const llmsSource = readFileSync(new URL("../src/app/llms.txt/route.ts", import.meta.url), "utf8");
+assert.match(llmsSource, /resourceResult\.items\.filter\(\(item\) => !isBookletArchiveResource\(item\)\)/, "llms.txt must omit noindex booklet resources");
+assert.equal(routes.isBookletArchiveResource({ slug: "booklet-1403-computer-engineering-questions", kind: "QUESTION_BOOKLET" }), true);
+assert.equal(routes.isBookletArchiveResource({ slug: "dsa-handout", kind: "HANDOUT" }), false);
