@@ -13,6 +13,12 @@
         "text": "«اگر جواب را نمی‌دانم حدس بزنم یا خالی بگذارم؟» یکی از پرتکرارترین سؤال‌های تست‌زنی است و جواب‌های رایج معمولاً یا «هیچ‌وقت حدس نزن» است یا «همیشه حدس بزن». جواب درست را می‌شود حساب کرد. اینجا هم حساب را می‌کنیم، هم نشان می‌دهیم در کارنامه‌های واقعی چه اتفاقی برای کسانی افتاد که زیاد غلط زدند."
       },
       {
+        "type": "image",
+        "media_key": "chart-negative-marking-and-guessing",
+        "alt": "نمودار امید ریاضی نمرهٔ منفی و درصد کارنامه‌های دارای درس منفی در گروه‌های رتبهٔ ارشد",
+        "caption": "سمت راست: میانگین تست خالص به ازای هر تست در چهار وضعیت قطعیت · سمت چپ: سهم کارنامه‌های دارای دست‌کم یک درس منفی در هر بازهٔ رتبه."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "نمره منفی دقیقاً چطور حساب می‌شود؟"
@@ -319,6 +325,16 @@
       "producer_name": "محاسبه و تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ قاعده‌های عملی پیشنهاد تحریریه است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/negative-marking-and-guessing.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-negative-marking-and-guessing",
+        "filename": "chart-negative-marking-and-guessing.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e3bbaee820255119538342da94e2db672b87249b921be69c1569bd35585d17c0",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

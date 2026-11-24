@@ -17,6 +17,12 @@
         "text": "داده: ۱٬۴۹۰ کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که رتبهٔ هر چهار کد را داشتند، و ۸۳۶ کارنامهٔ قبولی همراه رشته‌محل. هر کارنامه یک بار شمرده شده است. کارنامه‌ها را داوطلب‌ها منتشر کرده‌اند یا مال شاگردهای کلاس است."
       },
       {
+        "type": "image",
+        "media_key": "chart-coefficient-codes-explained",
+        "alt": "ماتریس ضرایب کدهای ۱ تا ۴ کنکور ارشد مهندسی کامپیوتر برای هر شش بستهٔ درسی",
+        "caption": "ماتریس ضرایب رسمی کدهای ۱ (شبکه)، ۲ (هوش)، ۳ (معماری) و ۴ (نرم‌افزار/علوم داده) به همراه میانهٔ اختلاف رتبه میان کدها."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کد ضریب چه بود؟"
@@ -399,6 +405,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/coefficient-codes-explained.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-coefficient-codes-explained",
+        "filename": "chart-coefficient-codes-explained.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8338d9333872a0e31e501e8cb285b6a608cdcb4e4afaaff2106bf80c4e5bca33",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

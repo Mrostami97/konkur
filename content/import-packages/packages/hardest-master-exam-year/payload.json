@@ -13,6 +13,12 @@
         "text": "«سخت‌ترین کنکور ارشد کامپیوتر کدام سال بود؟» سؤالی است که هر سال بعد از آزمون پرسیده می‌شود و جواب‌هایش بیشتر حس‌اند. ما کارنامه‌های شش سال را کنار هم گذاشتیم تا عدد بدهیم. اول باید بگوییم «سخت» دو معنا دارد و جواب هر کدام فرق می‌کند."
       },
       {
+        "type": "image",
+        "media_key": "chart-hardest-master-exam-year",
+        "alt": "نمودار روند میانگین وزنی لازم برای رتبه‌های ۱۰، ۳۰، ۱۰۰، ۳۰۰ و ۱۰۰۰ در شش سال ۱۴۰۰ تا ۱۴۰۵",
+        "caption": "روند میانگین وزنی لازم برای پنج رتبهٔ شاخص در شش سال اخیر؛ ۱۴۰۱ سخت‌ترین سال (۲۷٪ برای رتبهٔ ۱۰۰) و ۱۴۰۴–۱۴۰۵ بالاترین درصدها (۴۳٪)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "سخت یعنی چه؟"
@@ -343,6 +349,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/hardest-master-exam-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-hardest-master-exam-year",
+        "filename": "chart-hardest-master-exam-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e76e22be1b9e2ca659f10030d6fcd49f63be8eb096bb095aac0f085910986ce2",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

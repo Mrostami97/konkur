@@ -38,6 +38,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-exam-years-guide",
+        "alt": "نقشهٔ ۳ بخش راهنمای جامع تحلیل کنکورهای ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵ (۱۰ مطلب)",
+        "caption": "ساختار ۱۰ مطلب بررسی ۶ دورهٔ کنکور ارشد کامپیوتر (۱۴۰۰ تا ۱۴۰۵)، مقایسهٔ سطح سختی سال‌ها و روند فناوری اطلاعات."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تحلیل تک‌تک سال‌ها"
@@ -361,6 +367,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-exam-years-guide.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-exam-years-guide",
+        "filename": "chart-master-computer-exam-years-guide.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:27cfb46653a028833a4563af2f427232d5886cdac1ecd46bd3aecfe697471e04",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

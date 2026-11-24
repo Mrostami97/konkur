@@ -3,7 +3,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { applyUpgrade } from "./apply-upgrades.mjs";
+import { applyUpgrade, chartForSlug } from "./apply-upgrades.mjs";
 import { existsSync, readFileSync } from "node:fs";
 
 // Articles edited on the live site are pulled back by sync-live.mjs; their published
@@ -46,7 +46,10 @@ for (const slug of slugs) {
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}/payload.json`, JSON.stringify([article], null, 2));
   // Image assets: zip-root filename -> local file, picked up by bundle.mjs.
-  if (mod.files && Object.keys(mod.files).length) await writeFile(`${dir}/assets.json`, JSON.stringify(mod.files, null, 1));
+  const filesMap = { ...(mod.files ?? {}) };
+  const chart = chartForSlug(slug);
+  if (chart) filesMap[chart.filename] = chart.relative_path;
+  if (Object.keys(filesMap).length) await writeFile(`${dir}/assets.json`, JSON.stringify(filesMap, null, 1));
 
   const lines = [`# ${article.title}`, "", `> **پاسخ سریع:** ${article.quick_answer}`, "", `_${article.summary}_`, ""];
   for (const b of article.content_blocks) {

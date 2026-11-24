@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷)، بازهٔ رتبه‌ها با بهترین رتبهٔ هر کارنامه در چهار کد ضریب تعیین شده. تعداد کارنامه در هر سال: ۱۴۰۰: ۲۰، ۱۴۰۱: ۲۷، ۱۴۰۲: ۲۵، ۱۴۰۳: ۳۴، ۱۴۰۴: ۳۹، ۱۴۰۵: ۲۱. فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و شمارش دانشگاه‌ها و گرایش‌ها فقط برای دست‌کم ۵ کارنامه."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-rank-100-report-card",
+        "alt": "نمودار میانه و بازهٔ نیمهٔ وسط درصدهای کارنامهٔ رتبهٔ ۱۰۰ ارشد مهندسی کامپیوتر",
+        "caption": "میانه و بازهٔ چارک اول تا سوم (نیمهٔ وسط) درصدهای داوطلبان رتبهٔ حدود ۱۰۰ در شش دستهٔ درسی کنکور ارشد کامپیوتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "میانگین وزنی لازم برای رتبهٔ ۱۰۰ در هر سال"
@@ -622,6 +628,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-rank-100-report-card.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-rank-100-report-card",
+        "filename": "chart-master-computer-rank-100-report-card.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e150220a06319f3b94dd0717496309031eb6c36cb029ae7429b54854d316693a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

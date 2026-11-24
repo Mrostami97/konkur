@@ -13,6 +13,12 @@
         "text": "این صفحه شمارش جدول‌های ظرفیت علوم کامپیوتر در دفترچهٔ راهنمای انتخاب رشتهٔ کارشناسی ارشد ۱۴۰۵ سازمان سنجش است: ۹۵ کد رشته‌محل، با دوره، گرایش، ظرفیت و توضیحات هر کد. دفترچهٔ انتخاب رشتهٔ ۱۴۰۶ بعد از اعلام کارنامهٔ اولیهٔ ۱۴۰۶ منتشر می‌شود و ظرفیت‌ها هر سال کمی عوض می‌شوند؛ تا آن موقع، این عددها بهترین تصویر از اندازهٔ هر گرایش و هر دانشگاه است."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-science-capacity-1405",
+        "alt": "نمودار ظرفیت پذیرش کنکور ارشد علوم کامپیوتر ۱۴۰۵ به تفکیک دوره و گرایش",
+        "caption": "توزیع ۶۷۰ نفر ظرفیت ارشد علوم کامپیوتر ۱۴۰۵ — بیش از سه‌چهارم کل ظرفیت (۷۷٫۸٪) در دورهٔ روزانه است."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "ظرفیت به تفکیک دوره"
@@ -972,6 +978,16 @@
       "producer_name": "شمارش با Claude روی جدول‌های ظرفیت دفترچهٔ انتخاب رشتهٔ ارشد ۱۴۰۵ سازمان سنجش — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-science-capacity-1405.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-science-capacity-1405",
+        "filename": "chart-master-computer-science-capacity-1405.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:42270fc690868cfa6436b9ea687ac1a31bb79f3ceaabe0e3eb4f286d167a701e",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
