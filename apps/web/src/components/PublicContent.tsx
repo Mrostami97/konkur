@@ -10,12 +10,12 @@ import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { findSubject } from "../content/editorial";
 import { faqPageSchema, groupFaqSections } from "../lib/faq-schema";
-import { absoluteUrl, articleModifiedTime, personReference } from "../lib/seo";
+import { absoluteUrl, articleModifiedTime, personReference, type PageShareImage } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { isLessonNote, LESSON_NOTES_LABEL, LESSON_NOTES_PATH } from "../lib/lesson-notes";
 
 export type PublicContentBlock = { type: string; [key: string]: unknown };
-export type PublicAsset = { media_key: string; checksum: string };
+export type PublicAsset = { media_key: string; checksum: string; width?: number; height?: number };
 
 export interface PublicProfileReference {
   slug: string;
@@ -254,17 +254,60 @@ export function splitPublicContentBlocks(blocks: PublicContentBlock[]) {
   return { intro, sections };
 }
 
+function articleFigureEntries(article: Pick<PublicArticleRecord, "contentBlocks" | "assets">) {
+  const blocks = Array.isArray(article.contentBlocks) ? article.contentBlocks : [];
+  const assets = article.assets ?? [];
+  const entries: { block: PublicContentBlock; asset: PublicAsset; url: string }[] = [];
+  for (const block of blocks) {
+    if ((block.type === "image" || block.type === "chart") && typeof block.media_key === "string") {
+      const asset = assets.find((item) => item.media_key === block.media_key);
+      if (asset) {
+        entries.push({
+          block,
+          asset,
+          url: absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`),
+        });
+      }
+    }
+  }
+  return entries;
+}
+
 /**
- * The image an Article's structured data names: its own first figure (served at
- * /api/media/<checksum> on the site's own origin), or none. The site's logo or
- * share picture is never offered as an article's representative image
- * (test/phase18-routing.mjs): Google wants the image to be the article's own.
+ * The image an Article's structured data names: its own first wide figure
+ * (1200x675 editorial chart when present, else its first figure served at
+ * /api/media/<checksum>), or none. The site's logo or share picture is never
+ * offered as an article's representative image (test/phase18-routing.mjs).
  */
 export function articleImages(article: Pick<PublicArticleRecord, "contentBlocks" | "assets">): string[] {
-  const blocks = Array.isArray(article.contentBlocks) ? article.contentBlocks : [];
-  const figure = blocks.find((block) => (block.type === "image" || block.type === "chart") && typeof block.media_key === "string");
-  const asset = figure ? (article.assets ?? []).find((item) => item.media_key === figure.media_key) : undefined;
-  return asset ? [absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`)] : [];
+  const entries = articleFigureEntries(article);
+  if (entries.length === 0) return [];
+  const wide = entries.find((entry) => (entry.asset.width ?? 0) >= 1000);
+  return [(wide ?? entries[0]).url];
+}
+
+/**
+ * High-resolution share image for Open Graph / Twitter / Google Discover:
+ * only returned when the article has its own wide editorial figure (>= 1000px),
+ * so small cropped exam diagrams do not distort large social cards.
+ */
+export function articleShareImage(
+  article: Pick<PublicArticleRecord, "title" | "contentBlocks" | "assets">,
+): PageShareImage | undefined {
+  const wide = articleFigureEntries(article).find(
+    (entry) => (entry.asset.width ?? 0) >= 1000 && (entry.asset.height ?? 0) >= 500,
+  );
+  if (!wide) return undefined;
+  const alt =
+    (typeof wide.block.alt === "string" && wide.block.alt.trim()) ||
+    (typeof wide.block.caption === "string" && wide.block.caption.trim()) ||
+    article.title;
+  return {
+    url: wide.url,
+    alt,
+    width: wide.asset.width,
+    height: wide.asset.height,
+  };
 }
 
 
@@ -462,7 +505,7 @@ export function PublicArticleView({
 
           {article.contentBlocks.length > 0 ? (
             <div className="editorial-body">
-              {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} />}
+              {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} eagerFirstFigure />}
               {sections.map((section) => section.faq && section.faq.length > 0 ? (
                 // id="faq" matches the FAQPage data's @id (#faq); each answer has its own anchor.
                 <section id={anchorOf(section)} key={section.id} className="editorial-faq" style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>

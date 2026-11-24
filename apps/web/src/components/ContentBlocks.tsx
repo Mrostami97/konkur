@@ -7,10 +7,14 @@ import { VideoPlayer } from "./video/VideoPlayer";
 import { canonicalHref } from "../lib/merged-pages";
 
 type Block = { type: string; [key: string]: unknown };
-type Asset = { media_key: string; checksum: string };
+type Asset = { media_key: string; checksum: string; width?: number; height?: number };
+
+function findAsset(assets: Asset[], mediaKey: string): Asset | undefined {
+  return assets.find((a) => a.media_key === mediaKey);
+}
 
 function mediaUrl(assets: Asset[], mediaKey: string): string | null {
-  const asset = assets.find((a) => a.media_key === mediaKey);
+  const asset = findAsset(assets, mediaKey);
   if (!asset) return null;
   return `${API_URL}/media/${asset.checksum.replace("sha256:", "")}`;
 }
@@ -196,7 +200,7 @@ function AnswerKey({ block }: { block: Block }) {
   );
 }
 
-function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: string) {
+function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: string, eagerFirstFigure = false) {
   switch (block.type) {
     case "heading": {
       const level = typeof block.level === "number" ? block.level : 2;
@@ -215,7 +219,8 @@ function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: s
     case "image":
     case "chart": {
       const mediaKey = String(block.media_key ?? "");
-      const url = mediaUrl(assets, mediaKey);
+      const asset = findAsset(assets, mediaKey);
+      const url = asset ? `${API_URL}/media/${asset.checksum.replace("sha256:", "")}` : null;
       if (!url) {
         // A student sees a plain note; the missing key stays in a tooltip
         // for whoever authored the content.
@@ -226,10 +231,20 @@ function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: s
         );
       }
       const caption = typeof block.caption === "string" ? block.caption : null;
+      const isHeroWide = Boolean(asset?.width && asset.width >= 1000);
+      const eager = eagerFirstFigure && isHeroWide;
       return (
-        <figure key={index} className="cb-figure">
+        <figure key={index} className={isHeroWide ? "cb-figure cb-figure-wide" : "cb-figure"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={url} alt={figureText(block, figureAlt)} loading="lazy" />
+          <img
+            src={url}
+            alt={figureText(block, figureAlt)}
+            width={asset?.width}
+            height={asset?.height}
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
+            decoding="async"
+          />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       );
@@ -342,8 +357,25 @@ function figureText(block: Block, figureAlt?: string) {
   return "";
 }
 
-export function ContentBlocks({ blocks, assets = [], figureAlt }: { blocks: Block[]; assets?: Asset[]; figureAlt?: string }) {
-  return <div className="cb">{blocks.map((block, index) => renderBlock(block, index, assets, figureAlt))}</div>;
+export function ContentBlocks({
+  blocks,
+  assets = [],
+  figureAlt,
+  eagerFirstFigure = false,
+}: {
+  blocks: Block[];
+  assets?: Asset[];
+  figureAlt?: string;
+  eagerFirstFigure?: boolean;
+}) {
+  const firstFigureIdx = eagerFirstFigure
+    ? blocks.findIndex((b) => (b.type === "image" || b.type === "chart") && typeof b.media_key === "string")
+    : -1;
+  return (
+    <div className="cb">
+      {blocks.map((block, index) => renderBlock(block, index, assets, figureAlt, index === firstFigureIdx))}
+    </div>
+  );
 }
 
 /**

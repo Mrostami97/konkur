@@ -70,6 +70,13 @@ export function documentTitle(title: string): NonNullable<Metadata["title"]> {
   return withBrand.length > TITLE_WITH_BRAND_MAX ? { absolute: title } : title;
 }
 
+export interface PageShareImage {
+  url: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+
 export function pageMetadata({
   title,
   description,
@@ -78,6 +85,7 @@ export function pageMetadata({
   noIndex = false,
   publishedTime,
   modifiedTime,
+  image: customImage,
 }: {
   title: string;
   description: string;
@@ -86,9 +94,17 @@ export function pageMetadata({
   noIndex?: boolean;
   publishedTime?: string | null;
   modifiedTime?: string | null;
+  image?: PageShareImage;
 }): Metadata {
   const url = absoluteUrl(path);
-  const image = absoluteUrl(SHARE_IMAGE.url);
+  const ogImage = customImage
+    ? {
+        url: customImage.url.startsWith("http") ? customImage.url : absoluteUrl(customImage.url),
+        ...(customImage.width ? { width: customImage.width } : {}),
+        ...(customImage.height ? { height: customImage.height } : {}),
+        alt: customImage.alt ?? title,
+      }
+    : { ...SHARE_IMAGE, url: absoluteUrl(SHARE_IMAGE.url) };
   const genuineModifiedTime = articleModifiedTime(publishedTime, modifiedTime);
   return {
     title: documentTitle(title),
@@ -107,10 +123,10 @@ export function pageMetadata({
       title,
       description,
       url,
-      images: [{ ...SHARE_IMAGE, url: image }],
+      images: [ogImage],
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && genuineModifiedTime ? { modifiedTime: genuineModifiedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
   };
 }

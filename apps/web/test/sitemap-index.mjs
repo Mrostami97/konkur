@@ -107,4 +107,19 @@ for (const malformed of [null, {}, { reportCards: "0" }]) {
   await mustRetry();
 }
 
-console.log("Sitemap index availability and login crawl-policy tests passed.");
+// Custom share image support in pageMetadata (Google Discover / OG per-article charts)
+const defaultMeta = seo.pageMetadata({ title: "آزمون", description: "توضیح", path: "/articles/sample", type: "article" });
+assert.equal(defaultMeta.openGraph.images[0].url, "https://kunkurcomputer.ir/brand/og-image.jpg");
+const customMeta = seo.pageMetadata({
+  title: "نمودار",
+  description: "توضیح",
+  path: "/articles/sample-chart",
+  type: "article",
+  image: { url: "https://kunkurcomputer.ir/api/media/abc123", alt: "نمودار نمونه", width: 1200, height: 675 },
+});
+assert.equal(customMeta.openGraph.images[0].url, "https://kunkurcomputer.ir/api/media/abc123");
+assert.equal(customMeta.openGraph.images[0].width, 1200);
+assert.equal(customMeta.openGraph.images[0].height, 675);
+assert.equal(customMeta.twitter.images[0], "https://kunkurcomputer.ir/api/media/abc123");
+
+console.log("Sitemap index availability, share-image metadata, and login crawl-policy tests passed.");

@@ -118,10 +118,25 @@ const api = createServer((request, response) => {
   if (path === "/article-kinds") {
     response.end(JSON.stringify([
       { slug: "mock-article", contentType: "ARTICLE" },
+      { slug: "mock-chart-article", contentType: "ARTICLE" },
       { slug: "mock-guide", contentType: "GUIDE" },
       { slug: "mock-reviewed-before-publish", contentType: "ARTICLE" },
       { slug: "mock-reviewed-after-publish", contentType: "ARTICLE" },
     ]));
+    return;
+  }
+  if (path === "/articles/mock-chart-article") {
+    const checksum = "a".repeat(64);
+    response.end(JSON.stringify({
+      ...article("mock-chart-article", "ARTICLE"),
+      contentBlocks: [
+        { type: "image", media_key: "chart-mock", alt: "نمودار آزمایشی", caption: "توضیح نمودار" },
+        { type: "text", text: "متن آزمایشی مقاله." },
+      ],
+      assets: [
+        { media_key: "chart-mock", checksum: `sha256:${checksum}`, width: 1200, height: 675 },
+      ],
+    }));
     return;
   }
   if (path === "/articles/mock-guide") {
@@ -312,6 +327,16 @@ try {
   const afterArticle = afterSchemas.find((item) => item["@type"] === "Article");
   assert.equal(afterArticle?.dateModified, "2026-09-17T00:00:00.000Z", "a real post-publication review remains in Article schema");
   assert.match(datedAfterHtml, /<meta property="article:modified_time" content="2026-09-17T00:00:00.000Z"/, "OG must retain a genuine post-publication review date");
+
+  const chartHtml = await (await fetch(`${baseUrl}/articles/mock-chart-article`)).text();
+  const chartSchemas = [...chartHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  const chartArticle = chartSchemas.find((item) => item["@type"] === "Article");
+  const expectedMediaUrl = `${canonicalOrigin}/api/media/${"a".repeat(64)}`;
+  assert.deepEqual(chartArticle?.image, [expectedMediaUrl], "a wide article chart must be emitted in Article.image JSON-LD");
+  assert.ok(chartHtml.includes(`property="og:image" content="${expectedMediaUrl}"`), "a wide article chart must become the article's og:image");
+  assert.ok(chartHtml.includes(`property="og:image:width" content="1200"`), "og:image:width must be preserved for Discover");
+  assert.ok(chartHtml.includes(`name="twitter:image" content="${expectedMediaUrl}"`), "a wide article chart must become twitter:image");
 
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
