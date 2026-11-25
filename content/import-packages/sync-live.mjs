@@ -4,14 +4,16 @@
 // build.mjs lays the override over articles/<slug>.mjs. Sources are matched to their
 // ContentSource external id by canonical URL or title; if one cannot be matched the
 // override is marked importable:false and bundle-safe.mjs leaves the article out.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const SITE = process.env.SITE_URL || "https://kunkurcomputer.ir";
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 const seed = JSON.parse(readFileSync(`${repo}apps/api/src/seed-data/editorial-drafts.json`, "utf8"));
-const byUrl = new Map(seed.sources.map((s) => [s.canonicalUrl, s.externalId]));
-const byTitle = new Map(seed.sources.map((s) => [s.title, s.externalId]));
+const extraSources = existsSync("live-source-ids.json") ? JSON.parse(readFileSync("live-source-ids.json", "utf8")) : [];
+const allSources = [...seed.sources, ...extraSources];
+const byUrl = new Map(allSources.map((s) => [s.canonicalUrl, s.externalId]));
+const byTitle = new Map(allSources.map((s) => [s.title, s.externalId]));
 mkdirSync("live-overrides", { recursive: true });
 
 for (const slug of process.argv.slice(2)) {

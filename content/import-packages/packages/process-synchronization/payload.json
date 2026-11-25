@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-process-synchronization",
+        "alt": "جدول مقایسهٔ سه تلاش ناحیهٔ بحرانی، الگوریتم پترسون و تلهٔ ترتیب P(empty) و P(mutex) در سمافور",
+        "caption": "مقایسهٔ سه تلاش کلاسیک ناحیهٔ بحرانی (تا الگوریتم پترسون) به همراه خطای رایج جابه‌جایی P(mutex) و P(empty) در مسئلهٔ تولیدکننده و مصرف‌کننده."
+      },
+      {
         "text": "مسئله و سه شرط",
         "type": "heading",
         "level": 2
@@ -237,10 +243,7 @@
       "subject_codes": [
         "operating-systems"
       ],
-      "topic_codes": [
-        "os-sync-critical",
-        "os-sync-monitors"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "همگام‌سازی فرایندها برای کنکور: پترسون و سمافور",
@@ -251,11 +254,25 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "سیستم‌های عامل در بستهٔ تخصصی مجموعه‌های ۱۲۷۷ و ۱۲۷۶",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-d03d051de8b75d990a00",
+        "relation": "SUPPORTS",
+        "locator": "OSTEP، فصل ۲۸، صفحهٔ ۷: Dekker’s and Peterson’s Algorithms",
+        "claim": "الگوریتم پترسون برای دو نخ از متغیرهای پرچم و نوبت استفاده می‌کند؛ شرح کتاب فرض خواندن و نوشتن اتمی در مدل مورد اشاره را تصریح می‌کند.",
+        "order": 1
+      },
+      {
+        "source_external_id": "editorial-source-cdea062f143207e01234",
+        "relation": "SUPPORTS",
+        "locator": "OSTEP، فصل ۳۱، صفحات ۹ و ۱۰: Adding Mutual Exclusion و Avoiding Deadlock",
+        "claim": "در راه‌حل تولیدکننده و مصرف‌کننده، انتظار روی empty یا full بیرون از قفل mutex قرار می‌گیرد تا نخ هنگام انتظار قفل را نگه ندارد و بن‌بست رخ ندهد.",
+        "order": 2
       }
     ],
     "editorial": {
@@ -266,6 +283,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ همهٔ درهم‌آمیختگی‌ها با برنامه بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/process-synchronization.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-process-synchronization",
+        "filename": "chart-process-synchronization.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:209a0b84172c6cd3089c2838ad488a4abae6702bf1344d6b5c6d3b6324efc534",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

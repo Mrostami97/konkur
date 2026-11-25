@@ -1,12 +1,9 @@
 {
  "slug": "process-synchronization",
- "fetchedAt": "2026-10-05T00:15:53.109Z",
+ "fetchedAt": "2026-11-25T22:54:21.843Z",
  "liveVersion": 7,
- "importable": false,
- "unmatchedSources": [
-  "Locks",
-  "Semaphores"
- ],
+ "importable": true,
+ "unmatchedSources": [],
  "title": "همگام‌سازی فرایندها برای کنکور: سه تلاش برای ناحیهٔ بحرانی، سمافور و اشتباه رایج در ترتیب",
  "summary": "سه تلاش معروف برای ناحیهٔ بحرانی را کنار هم می‌گذاریم و با بررسی همهٔ درهم‌آمیختگی‌های ممکن نشان می‌دهیم کدام انحصار را می‌شکند، کدام گیر می‌کند و چرا الگوریتم پترسون درست است. بعد سمافور و مسئلهٔ تولیدکننده و مصرف‌کننده را با اشتباه معروف ترتیب P ها حل می‌کنیم.",
  "quick_answer": "راه‌حل ناحیهٔ بحرانی باید سه شرط داشته باشد: انحصار متقابل، پیشرفت و انتظار محدود. اگر هر فرایند اول پرچم دیگری را بررسی کند و بعد پرچم خودش را بالا ببرد، هر دو ممکن است وارد شوند؛ اگر اول پرچم خودش را بالا ببرد، ممکن است هر دو تا ابد منتظر بمانند. پترسون برای دو فرایند، با فرض خواندن و نوشتن اتمی و سازگاری ترتیبی حافظه، هر سه شرط را برقرار می‌کند. در تولیدکننده و مصرف‌کننده P(empty) باید قبل از P(mutex) بیاید.",
@@ -244,10 +241,7 @@
   "subject_codes": [
    "operating-systems"
   ],
-  "topic_codes": [
-   "os-sync-critical",
-   "os-sync-monitors"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
@@ -258,14 +252,14 @@
    "order": 0
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-d03d051de8b75d990a00",
    "relation": "SUPPORTS",
    "locator": "OSTEP، فصل ۲۸، صفحهٔ ۷: Dekker’s and Peterson’s Algorithms",
    "claim": "الگوریتم پترسون برای دو نخ از متغیرهای پرچم و نوبت استفاده می‌کند؛ شرح کتاب فرض خواندن و نوشتن اتمی در مدل مورد اشاره را تصریح می‌کند.",
    "order": 1
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-cdea062f143207e01234",
    "relation": "SUPPORTS",
    "locator": "OSTEP، فصل ۳۱، صفحات ۹ و ۱۰: Adding Mutual Exclusion و Avoiding Deadlock",
    "claim": "در راه‌حل تولیدکننده و مصرف‌کننده، انتظار روی empty یا full بیرون از قفل mutex قرار می‌گیرد تا نخ هنگام انتظار قفل را نگه ندارد و بن‌بست رخ ندهد.",

@@ -1,11 +1,9 @@
 {
  "slug": "regular-languages-dfa-nfa",
- "fetchedAt": "2026-10-13T07:26:40.245Z",
- "liveVersion": 7,
- "importable": false,
- "unmatchedSources": [
-  "Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata"
- ],
+ "fetchedAt": "2026-11-25T22:54:21.771Z",
+ "liveVersion": 8,
+ "importable": true,
+ "unmatchedSources": [],
  "title": "زبان منظم، DFA و NFA برای کنکور: یک زبان، سه ساخت",
  "summary": "DFA، NFA و عبارت منظم سه راه برای توصیف یک زبان‌اند و قدرتشان برابر است، ولی اندازه‌شان نه. این درس‌نامه هر سه را روی یک زبان می‌سازد، نشان می‌دهد چرا NFA چهار حالته به DFA هشت حالته تبدیل می‌شود و دو اشتباه رایج را باز می‌کند که بسیاری از تست‌های نظریه بر پایه‌شان طرح می‌شوند.",
  "quick_answer": "هر زبان پذیرفته‌شده با DFA با NFA و عبارت منظم هم توصیف می‌شود و برعکس؛ به آن‌ها زبان منظم می‌گویند. تبدیل NFA به DFA با ساخت زیرمجموعه‌ای است و حالت‌ها را تا $2^n$ بالا می‌برد؛ مثلاً «سومین نماد از آخر ۱ است» NFA چهارحالته و کوچک‌ترین DFA هشت‌حالته دارد. نامنظم بودن را با لم تزریق یا مایهیل–نرود ثابت کن.",
@@ -340,11 +338,7 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": [
-   "aut-fa-dfa",
-   "aut-fa-nfa",
-   "aut-regular-expressions"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
@@ -355,7 +349,7 @@
    "order": 0
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-9034ac9264fa463607de",
    "relation": "SUPPORTS",
    "locator": "Lecture 2؛ تعریف NFA، ساخت زیرمجموعه‌ای و خواص بستاری",
    "claim": "DFA و NFA قدرت پذیرش یکسان دارند؛ ساخت زیرمجموعه‌ای DFA را از زیرمجموعه‌های حالات NFA می‌سازد؛ زبان‌های منظم تحت اجتماع، الحاق و ستاره بسته‌اند.",

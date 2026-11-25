@@ -17,6 +17,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-regular-languages-dfa-nfa",
+        "alt": "نمودار انفجار نمایی ۲ به توان k حالت‌ها در تبدیل NFA به DFA برای زبان kامین نماد از آخر ۱ است",
+        "caption": "مقایسهٔ تعداد حالت‌های NFA (رشد خطی k+1) با کوچک‌ترین DFA (رشد نمایی 2^k) برای k = 1 تا 5 به همراه جدول گذار DFA بخش‌پذیری بر ۳."
+      },
+      {
         "text": "سه ابزار، یک قدرت",
         "type": "heading",
         "level": 2
@@ -334,11 +340,7 @@
       "subject_codes": [
         "automata"
       ],
-      "topic_codes": [
-        "aut-fa-dfa",
-        "aut-fa-nfa",
-        "aut-regular-expressions"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "زبان منظم، DFA و NFA برای کنکور ارشد کامپیوتر",
@@ -349,11 +351,18 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "نظریهٔ زبان‌ها و ماشین‌ها در بستهٔ تخصصی مجموعهٔ ۱۲۷۷ و نظریهٔ محاسبه در مجموعهٔ ۱۲۰۹",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-9034ac9264fa463607de",
+        "relation": "SUPPORTS",
+        "locator": "Lecture 2؛ تعریف NFA، ساخت زیرمجموعه‌ای و خواص بستاری",
+        "claim": "DFA و NFA قدرت پذیرش یکسان دارند؛ ساخت زیرمجموعه‌ای DFA را از زیرمجموعه‌های حالات NFA می‌سازد؛ زبان‌های منظم تحت اجتماع، الحاق و ستاره بسته‌اند.",
+        "order": 1
       }
     ],
     "editorial": {
@@ -364,6 +373,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ ادعاهای مربوط به ماشین‌ها با اجرای کد بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/regular-languages-dfa-nfa.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-regular-languages-dfa-nfa",
+        "filename": "chart-regular-languages-dfa-nfa.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:ea1d8d76787cb37c58e0346260acb5df8a5f5f7e914e69c19a4427d0e87a0ea5",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -1,12 +1,9 @@
 {
  "slug": "union-find-linear-sorting",
- "fetchedAt": "2026-10-13T07:26:40.943Z",
- "liveVersion": 9,
- "importable": false,
- "unmatchedSources": [
-  "6.046J Lecture 16: Disjoint-set data structures",
-  "7. Counting Sort, Radix Sort, Lower Bounds for Sorting"
- ],
+ "fetchedAt": "2026-11-25T22:54:20.927Z",
+ "liveVersion": 11,
+ "importable": true,
+ "unmatchedSources": [],
  "title": "یونیون‌فایند و مرتب‌سازی خطی: دو مبحث کوتاه و پرسود با سه تست و سه اشتباه رایج",
  "summary": "مجموعه‌های مجزا و مرتب‌سازی در زمان خطی دو مبحث کوتاه‌اند که با چند ساعت مطالعه تست‌هایشان قابل‌حل می‌شود. این درس‌نامه هر دو را با عدد واقعی توضیح می‌دهد و سه تست کنکوری و سه اشتباه رایج را حل می‌کند.",
  "quick_answer": "با ادغام بر اساس رتبه و فشرده‌سازی مسیر، $m$ عمل یونیون‌فایند در $O(m \\cdot \\alpha(n))$ انجام می‌شود که $\\alpha$ تقریباً ثابت است؛ ادغام بر اساس رتبه ارتفاع را حداکثر $\\lfloor \\log_2 n \\rfloor$ نگه می‌دارد. مرتب‌سازی مقایسه‌ایِ $n$ عنصر متمایز در بدترین حالت دست‌کم $\\lceil \\log_2 n! \\rceil$ مقایسه، یعنی $\\Omega(n \\log n)$ لازم دارد؛ شمارشی $O(n + k)$ و مبنایی $O(d(n + k))$ هستند؛ سطلی با $n$ سطل و کلیدهای مستقل و یکنواخت، امید زمان $O(n)$ دارد.",
@@ -327,16 +324,13 @@
   "subject_codes": [
    "data-structures-algorithms"
   ],
-  "topic_codes": [
-   "dsa-advanced-disjoint-sets",
-   "dsa-sorting-linear"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
    "source_external_id": "editorial-source-72aac1c49c7ed427c66b",
    "relation": "SUPPORTS",
-   "locator": "پست کانال Konkur_answer دربارهٔ تطبیق ۹ سؤال از ۱۲ سؤال داده‌ساختار و الگوریتم",
+   "locator": "پست کانال دربارهٔ تطبیق سؤال‌های داده‌ساختار و الگوریتم با کلاس",
    "claim": "تطبیق سؤال‌های داده‌ساختار و الگوریتم با مطالب کلاس.",
    "order": 0
   },
@@ -348,14 +342,14 @@
    "order": 1
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-c15a13a0eef4dcd9fb72",
    "relation": "SUPPORTS",
    "locator": "قضیهٔ 16.2: جنگل مجموعه‌های مجزا با ادغام بر اساس رتبه و فشرده‌سازی مسیر",
    "claim": "دنبالهٔ m عملیات که n عملیات آن MAKE-SET است، با ادغام بر اساس رتبه و فشرده‌سازی مسیر در O(m·α(n)) زمان اجرا می‌شود.",
    "order": 2
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-ca9d6a03a299e7919231",
    "relation": "SUPPORTS",
    "locator": "رونوشت Lecture 7؛ مدل مقایسه‌ای، کران پایین و مرتب‌سازی شمارشی و مبنایی",
    "claim": "مرتب‌سازی مقایسه‌ای در بدترین حالت به Ω(n log n) زمان نیاز دارد؛ مرتب‌سازی شمارشی و مبنایی در دامنه و مدل محاسبهٔ مناسب از این محدودیت عبور می‌کنند.",

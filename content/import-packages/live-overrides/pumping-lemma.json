@@ -1,11 +1,9 @@
 {
  "slug": "pumping-lemma",
- "fetchedAt": "2026-10-13T07:26:40.363Z",
- "liveVersion": 7,
- "importable": false,
- "unmatchedSources": [
-  "Lecture 3: The Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs"
- ],
+ "fetchedAt": "2026-11-25T22:54:21.572Z",
+ "liveVersion": 8,
+ "importable": true,
+ "unmatchedSources": [],
  "title": "لم تزریق بدون ترس: اثبات نامنظم بودن به‌شکل یک بازی دونفره",
  "summary": "لم تزریق را اگر به‌شکل یک بازی ببینی، دیگر حفظ کردن سورها لازم نیست: حریف p و شکستن رشته را انتخاب می‌کند و تو رشته و تعداد تکرار را. این درس‌نامه پنج بازی کامل را قدم‌به‌قدم انجام می‌دهد و سه اشتباهی را نشان می‌دهد که اثبات را بی‌اعتبار می‌کند.",
  "quick_answer": "اگر $L$ منظم باشد، عددی مثل $p$ هست که هر رشتهٔ $s \\in L$ با $|s| \\ge p$ را می‌شود $xyz$ نوشت با $|xy| \\le p$ و $|y| \\ge 1$، طوری که $xy^i z$ برای هر $i \\ge 0$ در $L$ بماند. برای اثبات نامنظم بودن، آن را یک بازی ببین: حریف $p$ می‌دهد، تو $s$ را انتخاب می‌کنی، حریف شکستن را انتخاب می‌کند و تو $i$ می‌دهی. لم تزریق فقط نامنظم بودن را ثابت می‌کند.",
@@ -281,9 +279,7 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": [
-   "aut-regular-props-pumping"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
@@ -294,7 +290,7 @@
    "order": 0
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-4dad34363b67db0ce58b",
    "relation": "SUPPORTS",
    "locator": "Lecture 3؛ صورت لم تزریق و مثال‌های اثبات نامنظم بودن",
    "claim": "لم تزریق برای هر زبان منظم طولی p می‌دهد؛ بخش قابل‌تزریق غیرتهی در p نماد نخست قرار دارد و تکرار آن باید برای همهٔ توان‌های نامنفی در زبان بماند.",

@@ -1,11 +1,9 @@
 {
  "slug": "recurrences-master-theorem",
- "fetchedAt": "2026-10-13T07:26:40.665Z",
- "liveVersion": 7,
- "importable": false,
- "unmatchedSources": [
-  "Master Theorem: Practice Problems and Solutions"
- ],
+ "fetchedAt": "2026-11-25T22:54:20.755Z",
+ "liveVersion": 9,
+ "importable": true,
+ "unmatchedSources": [],
  "title": "رابطهٔ بازگشتی و قضیهٔ اصلی: از روی شکل رابطه، روش را انتخاب کن",
  "summary": "در تست‌های رابطهٔ بازگشتی، نیمی از کار این است که از روی شکل رابطه بفهمی کدام روش جواب می‌دهد. این درس‌نامه یک جدول تصمیم، قضیهٔ اصلی با حالت گسترش‌یافته، پنج مثال حل‌شده و سه اشتباه رایج را کنار هم می‌گذارد.",
  "quick_answer": "برای $T(n) = aT(n/b) + f(n)$، تابع $f(n)$ را با $n^{\\log_b a}$ مقایسه کن. کوچک‌تر (چندجمله‌ای) یعنی $\\Theta(n^{\\log_b a})$، هم‌اندازه یعنی یک $\\log n$ ضرب می‌شود و بزرگ‌تر (با شرط نظم) یعنی $\\Theta(f(n))$. برای $T(n-1)$ قضیهٔ اصلی کار نمی‌کند و باید رابطه را باز کنی؛ برای رادیکال تغییر متغیر $m = \\log n$ و برای $T(n/3) + T(2n/3)$ درخت بازگشت به کار می‌رود.",
@@ -349,16 +347,13 @@
   "subject_codes": [
    "data-structures-algorithms"
   ],
-  "topic_codes": [
-   "dsa-analysis-recurrences",
-   "dsa-analysis-master"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
    "source_external_id": "editorial-source-72aac1c49c7ed427c66b",
    "relation": "SUPPORTS",
-   "locator": "پست کانال Konkur_answer دربارهٔ تطبیق ۹ سؤال از ۱۲ سؤال داده‌ساختار و الگوریتم",
+   "locator": "پست کانال دربارهٔ تطبیق سؤال‌های داده‌ساختار و الگوریتم با کلاس",
    "claim": "تطبیق سؤال‌های داده‌ساختار و الگوریتم با مطالب کلاس.",
    "order": 0
   },
@@ -370,7 +365,7 @@
    "order": 1
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-a06214da5c85011087d3",
    "relation": "SUPPORTS",
    "locator": "صفحهٔ ۱: صورت سه حالت و شرط نظم؛ صفحات ۲ و ۳: مثال‌های محدودهٔ کاربرد",
    "claim": "قضیهٔ اصلی برای T(n)=aT(n/b)+f(n) سه حالت دارد؛ اختلاف چندجمله‌ای در حالت‌های اول و سوم و شرط نظم در حالت سوم لازم است.",

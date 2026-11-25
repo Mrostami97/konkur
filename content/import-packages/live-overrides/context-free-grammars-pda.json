@@ -1,13 +1,9 @@
 {
  "slug": "context-free-grammars-pda",
- "fetchedAt": "2026-10-13T07:26:40.469Z",
- "liveVersion": 7,
- "importable": false,
- "unmatchedSources": [
-  "Lecture 4: Pushdown Automata, CFG ↔ PDA",
-  "CSC444 Homework #4",
-  "The CYK Algorithm"
- ],
+ "fetchedAt": "2026-11-25T22:54:21.170Z",
+ "liveVersion": 8,
+ "importable": true,
+ "unmatchedSources": [],
  "title": "گرامر مستقل از متن و ماشین پشته‌ای: از پرانتزهای متوازن تا فرم نرمال چامسکی",
  "summary": "گرامر پرانتزهای متوازن را قدم‌به‌قدم به فرم نرمال چامسکی می‌بریم و نشان می‌دهیم هر قدم چرا لازم است. بعد سراغ ابهام، ماشین پشته‌ای و خواص بستاری می‌رویم؛ همان جاهایی که در تست‌های نظریه بیشترین اشتباه رخ می‌دهد.",
  "quick_answer": "زبان مستقل از متن را گرامر مستقل از متن تولید می‌کند و ماشین پشته‌ای غیرقطعی می‌پذیرد. در فرم نرمال چامسکی، برای رشتهٔ غیرتهی با طول $n \\ge 1$ هر اشتقاق دقیقاً $2n - 1$ گام دارد؛ اگر رشتهٔ تهی در زبان باشد، آن حالت جداگانه بررسی می‌شود. الگوریتم CYK برای گرامر ثابت عضویت را در $O(n^3)$ زمان بررسی می‌کند. این زبان‌ها زیر اجتماع، الحاق و ستاره بسته‌اند، ولی زیر اشتراک و مکمل نه.",
@@ -349,10 +345,7 @@
   "subject_codes": [
    "automata"
   ],
-  "topic_codes": [
-   "aut-cfl-grammars",
-   "aut-pda-pda"
-  ]
+  "topic_codes": []
  },
  "sources": [
   {
@@ -363,21 +356,21 @@
    "order": 0
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-8befe471cad2535f0e4a",
    "relation": "SUPPORTS",
    "locator": "Lecture 4؛ تبدیل گرامر مستقل از متن و ماشین پشته‌ای به یکدیگر",
    "claim": "زبان‌های مستقل از متن دقیقاً زبان‌هایی هستند که ماشین پشته‌ای غیرقطعی می‌پذیرد.",
    "order": 1
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-d0e9a6d9fded26cf5f5e",
    "relation": "SUPPORTS",
    "locator": "تمرین ۲، مسئلهٔ 2.26 و طرح اثبات استقرایی زیر آن",
    "claim": "برای رشتهٔ غیرتهی با طول n ≥ 1 در زبان یک گرامر با فرم نرمال چامسکی، هر اشتقاق از نماد شروع دقیقاً 2n − 1 گام دارد.",
    "order": 2
   },
   {
-   "source_external_id": null,
+   "source_external_id": "editorial-source-d472fe988a6b76b06cfb",
    "relation": "SUPPORTS",
    "locator": "تعریف جدول CYK و مراحل ۱ تا ۵؛ فرض ثابت بودن اندازهٔ گرامر",
    "claim": "CYK عضویت رشته در زبان گرامر با فرم نرمال چامسکی را با برنامه‌ریزی پویا روی زیررشته‌ها بررسی می‌کند؛ این شرح اندازهٔ گرامر را ثابت فرض می‌کند.",

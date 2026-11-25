@@ -21,6 +21,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-huffman-code-greedy",
+        "alt": "نمودار طول کد هافمن برای وزن‌های سری هندسی و ترفند محاسبهٔ هزینه از مجموع ادغام‌ها",
+        "caption": "ساختار درخت زنجیری هافمن روی وزن‌های سری هندسی (۱، ۲، ۴، ۸، ۱۶) و مراحل ادغام صف اولویت با ترفند کنکوری هزینه = جمع گره‌های داخلی."
+      },
+      {
         "text": "مسئله دقیقاً چیست؟",
         "type": "heading",
         "level": 2
@@ -296,9 +302,7 @@
       "subject_codes": [
         "data-structures-algorithms"
       ],
-      "topic_codes": [
-        "dsa-off-greedy"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "کد هافمن برای کنکور: الگوریتم حریصانه، هزینه و سری هندسی",
@@ -311,16 +315,23 @@
       {
         "source_external_id": "editorial-source-72aac1c49c7ed427c66b",
         "relation": "SUPPORTS",
-        "locator": "فایل تطبیق تست‌های داده‌ساختار و الگوریتم ارشد مهندسی ۱۴۰۵ با مطالب کلاس",
-        "claim": "نُه تست از ۱۲ تست داده‌ساختار و الگوریتم کنکور ۱۴۰۵ مشابه یا منطبق با مطالب تدریس‌شده بود",
+        "locator": "پست کانال دربارهٔ تطبیق سؤال‌های داده‌ساختار و الگوریتم با کلاس",
+        "claim": "تطبیق سؤال‌های داده‌ساختار و الگوریتم با مطالب کلاس.",
         "order": 0
       },
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "عنوان داده‌ساختارها و الگوریتم‌ها در ۱۲۷۷ و ۱۲۷۶ و طراحی الگوریتم‌ها در ۱۲۰۹",
         "order": 1
+      },
+      {
+        "source_external_id": "editorial-source-8f713caa8b0367981c37",
+        "relation": "SUPPORTS",
+        "locator": "بخش 19.2؛ الگوریتم هافمن، زمان اجرا و اثبات درستی",
+        "claim": "ادغام مکرر دو گرهٔ کم‌وزن یک کد پیشوندی بهینه تولید می‌کند؛ اجرای الگوریتم با هیپ کمینه O(n log n) زمان دارد.",
+        "order": 2
       }
     ],
     "editorial": {
@@ -331,6 +342,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ مثال‌ها با اجرای الگوریتم بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content_plan/articles/huffman-code-greedy.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-huffman-code-greedy",
+        "filename": "chart-huffman-code-greedy.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:7fee8a806546e1b4ecf4bfe3ad8561d12e5244d8e9ff093ca0276a926a5bfa0c",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
