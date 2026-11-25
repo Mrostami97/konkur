@@ -17,6 +17,12 @@
         "text": "سؤال ۸۲ در کلید نهایی حذف شد و علتش در حل آمده است."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-digital-logic-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید مدارهای منطقی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۷۶ تا ۸۲)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال مدارهای منطقی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۷۶ تا ۸۲)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید مدارهای منطقی در یک نگاه"
@@ -403,6 +409,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1405-digital-logic-solutions",
+        "filename": "chart-konkur-1405-digital-logic-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:7efc5a238dbf8769b574bd646c313445880ad0374f2e5e4615cf12ddf3ec3300",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1405-q076-fig1",
         "filename": "konkur1405-q076-fig1.png",

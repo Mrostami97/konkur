@@ -6,7 +6,7 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "سیاست اصلاح، نسخه‌بندی و گزارش خطا",
-  description: "نحوهٔ گزارش، بررسی و ثبت اصلاحات مطالب زمان‌حساس در کنکور کامپیوتر.",
+  description: "چگونه خطای علمی، کلید سؤال یا تغییر دفترچهٔ سنجش را در کنکور کامپیوتر گزارش کنی و چگونه اصلاحات با تاریخ بررسی ثبت و منتشر می‌شوند.",
   path: "/corrections",
 });
 

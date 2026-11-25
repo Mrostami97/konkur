@@ -22,14 +22,14 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
 export default async function GuidesPage() {
   let apiUnavailable = false;
   let published: PublicArticleRecord[] = [];
-  try {
-    published = (await apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
-  } catch {
-    apiUnavailable = true;
-  }
+  const [articlesResult, reviews] = await Promise.all([
+    apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE }).catch(() => null),
+    loadGuideReviews({ revalidate: PUBLIC_PAGE_REVALIDATE }),
+  ]);
+  if (articlesResult === null) apiUnavailable = true;
+  else published = articlesResult;
   const apiGuides = published.filter((item) => item.contentType === "GUIDE" && !isMergedGuide(item.slug));
   const publishedSlugs = new Set(published.map((guide) => guide.slug));
-  const reviews = await loadGuideReviews({ revalidate: PUBLIC_PAGE_REVALIDATE });
   const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages])
     .filter((guide) => !publishedSlugs.has(guide.slug))
     .map((guide) => withReview(guide, reviews.get(guide.slug)));

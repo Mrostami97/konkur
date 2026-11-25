@@ -13,6 +13,12 @@
         "text": "همهٔ ۷ تست معماری کامپیوتر کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (مجموعهٔ ۱۲۷۷، سؤال‌های ۸۳ تا ۸۹)، یکی‌یکی حل شده‌اند. صورت هر سؤال را کلمه‌به‌کلمه با دفترچه مقایسه کرده‌ایم و هر جا سؤال بیش از یک برداشت داشته، هر دو را گفته‌ایم. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1404-computer-architecture-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید معماری کامپیوتر کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال ۸۳ تا ۸۹)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال معماری کامپیوتر در کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال‌های ۸۳ تا ۸۹)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید معماری کامپیوتر در یک نگاه"
@@ -305,6 +311,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1404-computer-architecture-solutions",
+        "filename": "chart-konkur-1404-computer-architecture-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:accbad8beef0bd46b73c0cb70b4ca0087eaaaf0b58dd496c47d4f71fb1eecc2a",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1404-q085-fig1",
         "filename": "konkur1404-q085-fig1.png",

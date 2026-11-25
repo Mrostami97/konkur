@@ -13,6 +13,12 @@
         "text": "همهٔ ۷ تست آمار و احتمال مهندسی کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (مجموعهٔ ۱۲۷۷، سؤال‌های ۳۳ تا ۳۹)، یکی‌یکی حل شده‌اند. صورت هر سؤال را کلمه‌به‌کلمه با دفترچه مقایسه کرده‌ایم و هر جا سؤال بیش از یک برداشت داشته، هر دو را گفته‌ایم. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1404-statistics-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید آمار و احتمال مهندسی کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال ۳۳ تا ۳۹)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال آمار و احتمال مهندسی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال‌های ۳۳ تا ۳۹)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید آمار و احتمال مهندسی در یک نگاه"
@@ -328,6 +334,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1404-statistics-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1404-statistics-solutions",
+        "filename": "chart-konkur-1404-statistics-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:da1629178bbab8d1d519eedb7b7e18fcdb106f06191f0e90df704533a8ef8e47",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
   const searchParams = await pendingSearchParams;
   return pageMetadata({
     title: "درس‌های کنکور کامپیوتر و IT ۱۴۰۶",
-    description: "صفحهٔ جامع هر درس با پیش‌نیازها، مباحث و محتوای آموزشی منتشرشده.",
+    description: "نقشهٔ جامع درس‌های کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶: سرفصل رسمی، پیش‌نیازها، ضرایب، بودجه‌بندی، درس‌نامه و بانک تست.",
     path: "/subjects",
     noIndex: Object.keys(searchParams).length > 0,
   });

@@ -17,6 +17,12 @@
         "text": "این صفحه ۶ تست واقعی کنکور ارشد مهندسی کامپیوتر و علوم کامپیوتر را از ۱۳۸۳ تا ۱۴۰۴ با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-regular-languages-konkur-tests",
+        "alt": "فهرست تصویری ۶ تست کنکور ارشد زبان‌های منظم و DFA (نظریه زبان‌ها و ماشین‌ها) با پاسخ تشریحی",
+        "caption": "نقشهٔ ۶ تست واقعی کنکور ارشد در مبحث زبان‌های منظم و DFA به همراه سال و شمارهٔ هر سؤال در دفترچهٔ سنجش."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پیش از تست‌ها: چه چیزی را باید بلد باشی"
@@ -282,6 +288,16 @@
       "producer_name": "انتخاب تست از بانک سؤال کنکور کامپیوتر و حل تشریحی با Claude، هم‌خوان با کلید هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/regular-languages-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-regular-languages-konkur-tests",
+        "filename": "chart-regular-languages-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:0765254b6b20286aa0d43a10d59e2d4997056adda7dc400994ad5a4d3b73d65c",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

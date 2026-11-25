@@ -17,6 +17,12 @@
         "text": "سؤال ۶۵ در کلید نهایی حذف شد و علتش در حل آمده است."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-data-structures-algorithms-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید داده‌ساختارها و الگوریتم‌ها کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۵۶ تا ۶۷)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۱۲ سؤال داده‌ساختارها و الگوریتم‌ها در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۵۶ تا ۶۷)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید داده‌ساختارها و الگوریتم‌ها در یک نگاه"
@@ -466,6 +472,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1405-data-structures-algorithms-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1405-data-structures-algorithms-solutions",
+        "filename": "chart-konkur-1405-data-structures-algorithms-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:b100f31dd9c86bce0abd15aa5d92b30c4cf5c4cf476736628cddfb7367967885",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

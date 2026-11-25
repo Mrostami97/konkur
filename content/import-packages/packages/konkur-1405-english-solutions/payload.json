@@ -13,6 +13,12 @@
         "text": "همهٔ ۲۵ تست زبان عمومی و تخصصی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (مجموعهٔ ۱۲۷۷، سؤال‌های ۱ تا ۲۵)، یکی‌یکی حل شده‌اند. صورت هر سؤال را با دفترچه مقایسه کرده‌ایم و هر جا کلید نهایی چیزی را عوض کرده، همان‌جا گفته‌ایم چرا. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-english-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید زبان عمومی و تخصصی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۱ تا ۲۵)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۲۵ سؤال زبان عمومی و تخصصی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۱ تا ۲۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید زبان عمومی و تخصصی در یک نگاه"
@@ -862,6 +868,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1405-english-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1405-english-solutions",
+        "filename": "chart-konkur-1405-english-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:1ed427df146abf1082635785e1c4ae2dd9326a2763f189df20951d4dfa8adb99",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

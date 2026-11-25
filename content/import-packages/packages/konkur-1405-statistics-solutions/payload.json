@@ -13,6 +13,12 @@
         "text": "همهٔ ۷ تست آمار و احتمال مهندسی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (مجموعهٔ ۱۲۷۷، سؤال‌های ۳۳ تا ۳۹)، یکی‌یکی حل شده‌اند. صورت هر سؤال را با دفترچه مقایسه کرده‌ایم و هر جا کلید نهایی چیزی را عوض کرده، همان‌جا گفته‌ایم چرا. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-statistics-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید آمار و احتمال مهندسی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۳۳ تا ۳۹)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال آمار و احتمال مهندسی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۳۳ تا ۳۹)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید آمار و احتمال مهندسی در یک نگاه"
@@ -329,6 +335,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1405-statistics-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1405-statistics-solutions",
+        "filename": "chart-konkur-1405-statistics-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:9905d1448da7acb632d72be26342938fd53811171cd264641252887c7652a917",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
