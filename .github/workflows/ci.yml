@@ -731,12 +731,87 @@ jobs:
               ;;
           esac
           PULL_IMAGES
-          run_remote /tmp/pull-images.sh \
+          if ! run_remote /tmp/pull-images.sh \
             "DEPLOY_PATH='$DEPLOY_PATH'" \
             "API_IMAGE='$API_IMAGE'" \
             "WEB_IMAGE='$WEB_IMAGE'" \
             "GHCR_USER='$GHCR_USER'" \
-            "GH_TOKEN='$GH_TOKEN'"
+            "GH_TOKEN='$GH_TOKEN'"; then
+            echo "WARNING: direct GHCR pull from the VPS failed; falling back to SSH-tunneled loopback registry." >&2
+
+            REG_PORT=5050
+            REG_CONTAINER="konkur-deploy-registry-$$"
+            TUNNEL_API_IMAGE="127.0.0.1:${REG_PORT}/konkur-api:${GITHUB_SHA}"
+            TUNNEL_WEB_IMAGE="127.0.0.1:${REG_PORT}/konkur-web:${GITHUB_SHA}"
+
+            cleanup_fallback_registry() {
+              docker rm -f "$REG_CONTAINER" >/dev/null 2>&1 || true
+              docker rmi "$TUNNEL_API_IMAGE" "$TUNNEL_WEB_IMAGE" >/dev/null 2>&1 || true
+            }
+            trap cleanup_fallback_registry EXIT
+
+            cat > /tmp/tunnel-pull.sh <<'TUNNEL_PULL'
+          pull_tunnel_image() {
+            local image="$1" attempt
+            for attempt in 1 2; do
+              if timeout --kill-after=30s 25m $DOCKER pull "$image"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 2 ]; then
+                echo "WARNING: tunnel pull attempt $attempt of 2 failed for $image. Retrying." >&2
+                sleep 10
+              fi
+            done
+            return 1
+          }
+          pull_tunnel_image "$TUNNEL_API_IMAGE"
+          pull_tunnel_image "$TUNNEL_WEB_IMAGE"
+          $DOCKER image inspect "$TUNNEL_API_IMAGE" >/dev/null
+          $DOCKER image inspect "$TUNNEL_WEB_IMAGE" >/dev/null
+          $DOCKER tag "$TUNNEL_API_IMAGE" "$API_IMAGE"
+          $DOCKER tag "$TUNNEL_WEB_IMAGE" "$WEB_IMAGE"
+          $DOCKER tag "$TUNNEL_API_IMAGE" konkurcom-360-api:latest
+          $DOCKER tag "$TUNNEL_WEB_IMAGE" konkurcom-360-web:latest
+          $DOCKER rmi "$TUNNEL_API_IMAGE" "$TUNNEL_WEB_IMAGE" >/dev/null 2>&1 || true
+          TUNNEL_PULL
+
+            TUNNEL_OK=0
+            if docker run -d --rm --name "$REG_CONTAINER" -p "127.0.0.1:${REG_PORT}:5000" public.ecr.aws/docker/library/registry:2 >/dev/null 2>&1 || \
+               docker run -d --rm --name "$REG_CONTAINER" -p "127.0.0.1:${REG_PORT}:5000" registry:2 >/dev/null 2>&1; then
+              for _ in $(seq 1 20); do
+                if curl -sf "http://127.0.0.1:${REG_PORT}/v2/" >/dev/null 2>&1; then
+                  break
+                fi
+                sleep 0.5
+              done
+              docker tag konkurcom-360-api:latest "$TUNNEL_API_IMAGE"
+              docker tag konkurcom-360-web:latest "$TUNNEL_WEB_IMAGE"
+              docker push "$TUNNEL_API_IMAGE" >/dev/null
+              docker push "$TUNNEL_WEB_IMAGE" >/dev/null
+
+              if cat /tmp/prelude.sh /tmp/tunnel-pull.sh | $SSH -o ExitOnForwardFailure=yes -R "127.0.0.1:${REG_PORT}:127.0.0.1:${REG_PORT}" "$REMOTE" \
+                "API_IMAGE='$API_IMAGE' WEB_IMAGE='$WEB_IMAGE' TUNNEL_API_IMAGE='$TUNNEL_API_IMAGE' TUNNEL_WEB_IMAGE='$TUNNEL_WEB_IMAGE' bash -c 'set -euo pipefail; umask 077; deploy_script=\$(mktemp /tmp/konkur-deploy-XXXXXXXX); cleanup() { rm -f -- \"\$deploy_script\"; }; trap cleanup EXIT; trap \"exit 129\" HUP; trap \"exit 130\" INT; trap \"exit 143\" TERM; cat > \"\$deploy_script\"; bash \"\$deploy_script\" < /dev/null'"; then
+                TUNNEL_OK=1
+                echo "SSH-tunneled loopback registry pull succeeded."
+              fi
+            fi
+            cleanup_fallback_registry
+            trap - EXIT
+
+            if [ "$TUNNEL_OK" -ne 1 ]; then
+              echo "WARNING: SSH reverse-tunnel pull unavailable; falling back to compressed SSH docker load." >&2
+              docker save konkurcom-360-api:latest konkurcom-360-web:latest | gzip -6 | \
+                timeout --kill-after=30s 25m $SSH "$REMOTE" \
+                'bash -c '\''set -euo pipefail; SUDO=""; [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && SUDO=sudo; if docker info >/dev/null 2>&1; then D=docker; else D="$SUDO docker"; fi; gzip -dc | $D load'\'''
+              cat > /tmp/tag-loaded.sh <<'TAG_LOADED'
+          $DOCKER image inspect konkurcom-360-api:latest >/dev/null
+          $DOCKER image inspect konkurcom-360-web:latest >/dev/null
+          $DOCKER tag konkurcom-360-api:latest "$API_IMAGE"
+          $DOCKER tag konkurcom-360-web:latest "$WEB_IMAGE"
+          TAG_LOADED
+              run_remote /tmp/tag-loaded.sh "API_IMAGE='$API_IMAGE'" "WEB_IMAGE='$WEB_IMAGE'"
+            fi
+          fi
 
           # ---- 4. start services, then wait for /healthz -------------------
           cat > /tmp/up.sh <<'UP'
