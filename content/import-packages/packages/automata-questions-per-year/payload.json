@@ -13,6 +13,12 @@
         "text": "«از نظریه زبان‌ها و ماشین‌ها چند تست می‌آید؟» را با حدس جواب نمی‌دهیم. همهٔ دفترچه‌های ارشد مهندسی کامپیوتر از ۱۳۸۹ تا ۱۴۰۵ و ارشد IT از ۱۳۸۶ تا ۱۴۰۵ را سؤال‌به‌سؤال در بانک سؤال کنکور کامپیوتر وارد کرده‌ایم و هر سؤال را با تصویر اصلی‌اش مقایسه کرده‌ایم. جدول‌های این صفحه شمارش همان دفترچه‌هاست."
       },
       {
+        "type": "image",
+        "media_key": "chart-automata-questions-per-year",
+        "alt": "نمودار بودجه‌بندی سالانه و فصل‌به‌فصل درس نظریه زبان‌ها و ماشین‌ها در کنکور ارشد کامپیوتر (۱۳۹۶ تا ۱۴۰۵)",
+        "caption": "تعداد تست نظریه زبان‌ها و ماشین‌ها در ۱۰ کنکور اخیر ارشد مهندسی کامپیوتر (۱۲۷۷) به همراه سهم هر فصل سرفصل ۱۴۰۶."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست نظریه زبان‌ها و ماشین‌ها در هر سال"
@@ -706,6 +712,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/automata-questions-per-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-automata-questions-per-year",
+        "filename": "chart-automata-questions-per-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a4d3ed50c702fe706811e61ec1d5539f8236080bb93e85c37cb0fe00ea30a14f",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -12,11 +12,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import { buildPhase4Charts } from "./charts-phase4.mjs";
 
 const execFileAsync = promisify(execFile);
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "../..");
 const OUT_DIR = join(HERE, "charts");
+const PKG_DIR = join(HERE, "packages");
 mkdirSync(OUT_DIR, { recursive: true });
 
 const CHROME_CANDIDATES = [
@@ -1359,25 +1361,37 @@ const CHARTS = [
   },
 ];
 
+const ALL_CHARTS = [
+  ...CHARTS,
+  ...buildPhase4Charts({ pkgDir: PKG_DIR, baseHtml, hbarCard, fa, esc }),
+];
+
+const FORCE_RENDER = process.argv.includes("--force");
+const ONLY_ARG = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
+const ONLY_SET = ONLY_ARG ? new Set(ONLY_ARG.split(",").filter(Boolean)) : null;
+
 async function renderOne(chart) {
   const filename = `chart-${chart.slug}.png`;
   const outPath = join(OUT_DIR, filename);
-  const htmlPath = join(tmpdir(), `konkur-chart-${chart.slug}-${process.pid}.html`);
-  writeFileSync(htmlPath, chart.spec(), "utf8");
-  try {
-    await execFileAsync(CHROME, [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-sandbox",
-      "--hide-scrollbars",
-      "--force-device-scale-factor=1",
-      "--window-size=1200,675",
-      "--virtual-time-budget=2000",
-      `--screenshot=${outPath}`,
-      pathToFileURL(htmlPath).href,
-    ], { timeout: 30_000 });
-  } finally {
-    try { unlinkSync(htmlPath); } catch {}
+  const shouldRender = FORCE_RENDER || !existsSync(outPath) || (ONLY_SET ? ONLY_SET.has(chart.slug) : false);
+  if (shouldRender) {
+    const htmlPath = join(tmpdir(), `konkur-chart-${chart.slug}-${process.pid}.html`);
+    writeFileSync(htmlPath, chart.spec(), "utf8");
+    try {
+      await execFileAsync(CHROME, [
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--hide-scrollbars",
+        "--force-device-scale-factor=1",
+        "--window-size=1200,675",
+        "--virtual-time-budget=2000",
+        `--screenshot=${outPath}`,
+        pathToFileURL(htmlPath).href,
+      ], { timeout: 30_000 });
+    } finally {
+      try { unlinkSync(htmlPath); } catch {}
+    }
   }
   const buf = readFileSync(outPath);
   const width = buf.readUInt32BE(16);
@@ -1398,21 +1412,23 @@ async function renderOne(chart) {
     bytes: buf.length,
     alt: chart.alt,
     caption: chart.caption,
+    rendered: shouldRender,
   };
 }
 
 // Render in batches of 4 parallel headless Chrome invocations
 const manifest = {};
 const CONCURRENCY = 4;
-for (let i = 0; i < CHARTS.length; i += CONCURRENCY) {
-  const batch = CHARTS.slice(i, i + CONCURRENCY);
+for (let i = 0; i < ALL_CHARTS.length; i += CONCURRENCY) {
+  const batch = ALL_CHARTS.slice(i, i + CONCURRENCY);
   const results = await Promise.all(batch.map(renderOne));
   for (const r of results) {
-    manifest[r.slug] = r;
-    console.log(`OK ${r.filename} (${r.width}x${r.height}, ${(r.bytes / 1024).toFixed(1)} KB)`);
+    const { rendered, ...entry } = r;
+    manifest[r.slug] = entry;
+    console.log(`${rendered ? "NEW" : "KEEP"} ${r.filename} (${r.width}x${r.height}, ${(r.bytes / 1024).toFixed(1)} KB)`);
   }
 }
 
 writeFileSync(join(OUT_DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
 const totalKB = Object.values(manifest).reduce((s, x) => s + x.bytes, 0) / 1024;
-console.log(`\nGenerated ${Object.keys(manifest).length} charts (${totalKB.toFixed(1)} KB total) -> charts/manifest.json`);
+console.log(`\nManifest has ${Object.keys(manifest).length} charts (${totalKB.toFixed(1)} KB total) -> charts/manifest.json`);

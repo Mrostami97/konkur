@@ -13,6 +13,12 @@
         "text": "«با رتبهٔ من کجا قبول می‌شوم؟» سؤال اصلی بعد از اعلام نتایج است و جواب‌هایی که معمولاً می‌شنوی یا حدس‌اند یا از یکی دو کارنامه. اینجا ۷۱۲ کارنامهٔ قبولی را کنار هم گذاشتیم و برای هر رشته‌محل پرطرفدار، میانه و بازهٔ رتبهٔ قبول‌شده‌ها را حساب کردیم."
       },
       {
+        "type": "image",
+        "media_key": "chart-admitted-ranks-by-university",
+        "alt": "نمودار میانه و نیمهٔ وسط رتبهٔ قبولی ۱۲ رشته‌محل برتر کنکور ارشد مهندسی کامپیوتر",
+        "caption": "رتبه‌بندی ۱۲ رشته‌محل پررقابت ارشد مهندسی کامپیوتر بر اساس میانهٔ رتبهٔ قبولی و بازهٔ ۵۰٪ میانی کارنامه‌ها (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "اول: رتبهٔ کدام کد ضریب؟"
@@ -471,6 +477,16 @@
       "producer_name": "تحلیل داده با Claude روی کارنامه‌های قبولی منتشرشده؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/admitted-ranks-by-university.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-admitted-ranks-by-university",
+        "filename": "chart-admitted-ranks-by-university.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:d92d76906e94b5dfe7941e7a10bebf57e713db1bd003b2a0fb795ce00405d376",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -13,6 +13,12 @@
         "text": "«از پایگاه داده چند تست می‌آید؟» را با حدس جواب نمی‌دهیم. همهٔ دفترچه‌های ارشد مهندسی کامپیوتر از ۱۳۸۹ تا ۱۴۰۵ و ارشد IT از ۱۳۸۶ تا ۱۴۰۵ را سؤال‌به‌سؤال در بانک سؤال کنکور کامپیوتر وارد کرده‌ایم و هر سؤال را با تصویر اصلی‌اش مقایسه کرده‌ایم. جدول‌های این صفحه شمارش همان دفترچه‌هاست."
       },
       {
+        "type": "image",
+        "media_key": "chart-databases-questions-per-year",
+        "alt": "نمودار بودجه‌بندی سالانه و فصل‌به‌فصل درس پایگاه داده‌ها در کنکور ارشد کامپیوتر (۱۳۹۶ تا ۱۴۰۵)",
+        "caption": "تعداد تست پایگاه داده‌ها در ۱۰ کنکور اخیر ارشد مهندسی کامپیوتر (۱۲۷۷) در مقایسه با فناوری اطلاعات (۱۲۷۶)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست پایگاه داده در هر سال"
@@ -433,6 +439,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/databases-questions-per-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-databases-questions-per-year",
+        "filename": "chart-databases-questions-per-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:c2de2e9b2d98534c209ae4e1324c590e1361624f1ecf367555ff20f8aa2e4172",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

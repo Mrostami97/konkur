@@ -17,6 +17,12 @@
         "text": "داده: ۱۴۳۷ کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که بهترین رتبه‌شان ۳۰۰۰ یا بهتر است، و ۷۱۲ کارنامهٔ قبولی روزانه. «بهترین کد» هر کارنامه کدی است که در آن رتبه‌اش از همه بهتر بود (در صورت تساوی، کد با شمارهٔ کمتر). فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و شمارش‌ها و میانه‌های دانشگاه و گرایش دست‌کم ۵."
       },
       {
+        "type": "image",
+        "media_key": "chart-coefficient-code-2-artificial-intelligence",
+        "alt": "نمودار ضرایب دروس و میانهٔ رتبهٔ قبولی دانشگاه‌ها در کد ضریب ۲ (هوش مصنوعی و رباتیک)",
+        "caption": "سهم هر دسته‌درس در میانگین وزنی کد ضریب ۲ و میانهٔ رتبهٔ قبولی دانشگاه‌های برتر در این کد (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "وزن هر درس در کد ۲"
@@ -665,6 +671,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/coefficient-code-2-artificial-intelligence.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-coefficient-code-2-artificial-intelligence",
+        "filename": "chart-coefficient-code-2-artificial-intelligence.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:3d82027ebbc05d2f4b9a5c531e1c1cf4ed42a664d14aaacc68342fc18d088245",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

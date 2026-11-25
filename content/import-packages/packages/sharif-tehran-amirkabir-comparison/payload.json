@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های قبولی دورهٔ روزانه در سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۴ که داوطلب‌ها همراه رشته‌محل منتشر کرده‌اند. هر نفر یک بار شمرده شده و فقط گروه‌هایی آمده‌اند که دست‌کم ۱۰ کارنامه داشتند. رتبه‌ها، رتبهٔ داخل سهمیه در کد همان گرایش‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-sharif-tehran-amirkabir-comparison",
+        "alt": "مقایسهٔ میانهٔ رتبهٔ قبولی ارشد کامپیوتر در صنعتی شریف، دانشگاه تهران، امیرکبیر و علم و صنعت",
+        "caption": "مقایسهٔ مستقیم میانهٔ رتبهٔ قبولی در ۵ گرایش اصلی میان چهار دانشگاه برتر مهندسی کامپیوتر ایران (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "میانهٔ رتبهٔ قبولی هر گرایش"
@@ -458,6 +464,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/sharif-tehran-amirkabir-comparison.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-sharif-tehran-amirkabir-comparison",
+        "filename": "chart-sharif-tehran-amirkabir-comparison.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:10e5ea63cd853ca552c6fa3d2d11166049d769401a2a879e210e50582d7da94e",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

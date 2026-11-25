@@ -122,4 +122,28 @@ assert.equal(customMeta.openGraph.images[0].width, 1200);
 assert.equal(customMeta.openGraph.images[0].height, 675);
 assert.equal(customMeta.twitter.images[0], "https://kunkurcomputer.ir/api/media/abc123");
 
-console.log("Sitemap index availability, share-image metadata, and login crawl-policy tests passed.");
+// Image sitemap XML extension (only emitted when entries contain editorial images)
+const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
+  "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
+  "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
+  "../content/phase12": { phase12EditorialPages: [] },
+  "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
+  "./api": { apiGetPublic: async () => [] },
+  "./seo": seo,
+  "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
+  "./syllabus": { SYLLABUS: {} },
+  "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
+});
+const plainXml = publicSitemaps.sitemapXml([{ loc: "https://kunkurcomputer.ir/articles/plain", lastmod: "2026-11-24T00:00:00.000Z" }]);
+assert.doesNotMatch(plainXml, /xmlns:image/, "plain sitemaps without images must omit the image namespace");
+const imageXml = publicSitemaps.sitemapXml([
+  {
+    loc: "https://kunkurcomputer.ir/articles/with-chart",
+    lastmod: "2026-11-25T00:00:00.000Z",
+    images: [{ loc: "https://kunkurcomputer.ir/api/media/abc123", title: "نمودار <تست & نمونه>" }],
+  },
+]);
+assert.match(imageXml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/, "image sitemaps must declare the Google image namespace");
+assert.match(imageXml, /<image:image><image:loc>https:\/\/kunkurcomputer\.ir\/api\/media\/abc123<\/image:loc><image:title>نمودار &lt;تست &amp; نمونه&gt;<\/image:title><\/image:image>/, "image sitemap entries must escape XML titles");
+
+console.log("Sitemap index availability, image sitemap XML, share-image metadata, and login crawl-policy tests passed.");

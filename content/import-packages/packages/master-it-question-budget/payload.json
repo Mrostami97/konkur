@@ -13,6 +13,12 @@
         "text": "بودجه‌بندی یعنی هر درس چند تست از دفترچه را می‌گیرد. این صفحه بودجه‌بندی واقعی کنکور ارشد فناوری اطلاعات (مجموعهٔ ۱۲۷۶) را برای همهٔ سال‌های ۱۳۸۶ تا ۱۴۰۵ نشان می‌دهد؛ از شمارش سؤال‌به‌سؤال دفترچه‌های سنجش در بانک سؤال کنکور کامپیوتر، نه از تخمین."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-it-question-budget",
+        "alt": "نمودار بودجه‌بندی کنکور ارشد فناوری اطلاعات (IT 1276) در ۱۴۰۵ به تفکیک دروس باقی‌مانده و حذف‌شده در ۱۴۰۶",
+        "caption": "توزیع ۹۵ تست دفترچهٔ ۱۴۰۵ فناوری اطلاعات (کد ۱۲۷۶) با تفکیک ۶۹ تست دروس باقی‌مانده در سرفصل ۱۴۰۶."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "بودجه‌بندی ۱۳۹۶ تا ۱۴۰۵"
@@ -641,6 +647,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-it-question-budget.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-it-question-budget",
+        "filename": "chart-master-it-question-budget.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8c8835dddf2fb9035b95f30f75698e1cb108b7d3592899edd31089106f7043e6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

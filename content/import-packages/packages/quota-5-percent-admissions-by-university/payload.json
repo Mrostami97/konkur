@@ -17,6 +17,12 @@
         "text": "داده: ۲۵۱ کارنامهٔ قبولی روزانهٔ سهمیهٔ ۵٪ در ۱۴۰۰ تا ۱۴۰۴ (۱۴۰۰: ۴۴، ۱۴۰۱: ۵۰، ۱۴۰۲: ۲۳، ۱۴۰۳: ۵۶، ۱۴۰۴: ۷۸) و ۷۱۲ کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد برای مقایسه. رتبه‌ها داخل هر سهمیه‌اند و با هم قابل مقایسهٔ مستقیم نیستند؛ برای مقایسه از میانگین وزنی استفاده کردیم که از مدل ابزار تخمین رتبه می‌آید (معدل ۱۷٫۵). فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه و شمارش‌ها و میانه‌های دانشگاه و گرایش دست‌کم ۵."
       },
       {
+        "type": "image",
+        "media_key": "chart-quota-5-percent-admissions-by-university",
+        "alt": "مقایسهٔ درصد دروس و میانهٔ رتبهٔ قبولی سهمیهٔ ۵٪ با سهمیهٔ آزاد در دانشگاه‌های برتر",
+        "caption": "مقایسهٔ میانهٔ درصد هر دسته‌درس و میانهٔ رتبهٔ قبولی دانشگاه‌های برتر بین پذیرفته‌شدگان سهمیهٔ ۵٪ و سهمیهٔ آزاد."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "قبول‌شده‌های سهمیهٔ ۵٪ در برابر آزاد"
@@ -591,6 +597,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/quota-5-percent-admissions-by-university.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-quota-5-percent-admissions-by-university",
+        "filename": "chart-quota-5-percent-admissions-by-university.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:bab3e8177e2642cc3f2eef795e6d6216054d925f31b5b0bb2955236b2451e696",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
