@@ -1244,7 +1244,9 @@
         "media_key": "konkur1404-key-335c",
         "filename": "konkur1404-key-335c.png",
         "mime_type": "image/png",
-        "checksum": "sha256:2278baf17b6721603fd9a48244bd88c5594dec3a0b5d15f38e9460da416dea44"
+        "checksum": "sha256:2278baf17b6721603fd9a48244bd88c5594dec3a0b5d15f38e9460da416dea44",
+        "width": 1157,
+        "height": 1638
       }
     ],
     "taxonomy": {

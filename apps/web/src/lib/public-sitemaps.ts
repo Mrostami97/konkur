@@ -60,6 +60,8 @@ type PublicTaxonomy = {
 
 type PublicCourse = {
   slug: string;
+  title?: string | null;
+  coverUrl?: string | null;
   updatedAt?: string | null;
 };
 
@@ -232,10 +234,15 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicCourse>("/courses");
   return {
     complete: loaded !== null,
-    entries: uniqueEntries((loaded ?? []).map((course) => ({
-      loc: absoluteUrl(`/courses/${course.slug}`),
-      lastmod: asIso(course.updatedAt),
-    }))),
+    entries: uniqueEntries((loaded ?? []).map((course) => {
+      const cover = course.coverUrl?.trim();
+      const imageLoc = cover ? (/^https?:\/\//.test(cover) ? cover : absoluteUrl(cover)) : null;
+      return {
+        loc: absoluteUrl(`/courses/${course.slug}`),
+        lastmod: asIso(course.updatedAt),
+        ...(imageLoc ? { images: [{ loc: imageLoc, ...(course.title?.trim() ? { title: course.title.trim() } : {}) }] } : {}),
+      };
+    })),
   };
 }
 

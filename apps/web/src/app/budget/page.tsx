@@ -74,6 +74,9 @@ export default function BudgetPage() {
         <section className="bd-card bd-links" aria-labelledby="bd-next-title">
           <h2 id="bd-next-title">قدم بعدی</h2>
           <ul>
+            <li><Link href="/guides/historical-budget-computer-engineering">تاریخچهٔ بودجه‌بندی ارشد مهندسی کامپیوتر</Link></li>
+            <li><Link href="/guides/historical-budget-information-technology">تاریخچهٔ بودجه‌بندی ارشد فناوری اطلاعات (IT)</Link></li>
+            <li><Link href="/guides/historical-budget-computer-science">تاریخچهٔ بودجه‌بندی ارشد علوم کامپیوتر</Link></li>
             <li><Link href="/articles/konkur-1405-computer-engineering-solutions">پاسخ تشریحی کنکور ۱۴۰۵</Link></li>
             <li><Link href="/articles/master-computer-answer-keys">کلید سؤال‌های ۱۴۰۰ تا ۱۴۰۵</Link></li>
             <li><Link href="/guides/booklets-and-answer-keys">آرشیو دفترچه و کلید کنکور کامپیوتر</Link></li>

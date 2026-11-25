@@ -86,7 +86,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             founder: { "@id": OWNER_PERSON_ID },
             sameAs: ["https://t.me/kunkurcomputer", "https://t.me/kunkurcomputerbot"],
           },
-          { "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "کنکور کامپیوتر", alternateName: "kunkurcomputer", url: absoluteUrl("/"), inLanguage: "fa-IR", publisher: { "@id": absoluteUrl("/#organization") } },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": absoluteUrl("/#website"),
+            name: "کنکور کامپیوتر",
+            alternateName: "kunkurcomputer",
+            url: absoluteUrl("/"),
+            inLanguage: "fa-IR",
+            publisher: { "@id": absoluteUrl("/#organization") },
+            potentialAction: {
+              "@type": "SearchAction",
+              target: `${absoluteUrl("/search")}?q={search_term_string}`,
+              "query-input": "required name=search_term_string",
+            },
+          },
         ]} />
         <PublicChrome>
           <SiteHeader subjects={NAV_SUBJECTS} />

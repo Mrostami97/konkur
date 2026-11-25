@@ -94,12 +94,7 @@ async function loadContributor(slug: string) {
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const result = await loadContributor(params.slug);
-  if (!result.contributor) return pageMetadata({
-    title: "این صفحه پیدا نشد",
-    description: "این پروفایل عمومی پیدا نشد یا سرویس محتوا موقتاً در دسترس نیست.",
-    path: `/authors/${params.slug}`,
-    noIndex: true,
-  });
+  if (!result.contributor) return {};
   return pageMetadata({
     title: `${result.contributor.displayName}؛ نویسندهٔ کنکور کامپیوتر`,
     description:

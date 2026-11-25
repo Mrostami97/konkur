@@ -395,19 +395,25 @@
         "media_key": "konkur1404-q069-fig1",
         "filename": "konkur1404-q069-fig1.png",
         "mime_type": "image/png",
-        "checksum": "sha256:37a6c36542be68b039974dc73744218d3c8259c3ec637f89b0cd3f5a916c8023"
+        "checksum": "sha256:37a6c36542be68b039974dc73744218d3c8259c3ec637f89b0cd3f5a916c8023",
+        "width": 649,
+        "height": 505
       },
       {
         "media_key": "konkur1404-q073-fig1",
         "filename": "konkur1404-q073-fig1.png",
         "mime_type": "image/png",
-        "checksum": "sha256:a8c2e7c5a933ae218c02a89038cc4e60fd9f84a6eac08526fae04416289a45e9"
+        "checksum": "sha256:a8c2e7c5a933ae218c02a89038cc4e60fd9f84a6eac08526fae04416289a45e9",
+        "width": 318,
+        "height": 321
       },
       {
         "media_key": "konkur1404-q074-fig1",
         "filename": "konkur1404-q074-fig1.png",
         "mime_type": "image/png",
-        "checksum": "sha256:e6153e93e25c34eefa0752b5d570cc0eca06b4c579348d6f9291b057cad2fba5"
+        "checksum": "sha256:e6153e93e25c34eefa0752b5d570cc0eca06b4c579348d6f9291b057cad2fba5",
+        "width": 515,
+        "height": 364
       }
     ],
     "taxonomy": {

@@ -6,6 +6,7 @@ import { phase11MasterTracks } from "../../content/phase11";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { SYLLABUS } from "../../lib/syllabus";
 
 interface PublicSubjectSummary {
   code: string;
@@ -145,6 +146,27 @@ export default async function SubjectsPage() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="pg-shell pg-sec pg-sec-line" aria-labelledby="subject-banks-title">
+        <div className="pg-head">
+          <div>
+            <h2 id="subject-banks-title">بانک تست فصل‌به‌فصل هر درس</h2>
+            <p>تست‌های کنکور سال‌های قبل به ترتیب سرفصل ۱۴۰۶، با پاسخ تشریحی و آزمون از هر فصل.</p>
+          </div>
+          <Link className="text-link" href="/questions/subjects">همهٔ فصل‌ها ←</Link>
+        </div>
+        <div className="pg-grid">
+          {legacySubjects
+            .filter((subject) => Boolean(SYLLABUS[subject.slug]))
+            .map((subject) => (
+              <Link className="pg-card" href={`/questions/subjects/${subject.slug}`} key={`bank-${subject.slug}`}>
+                <span className="pg-card-meta">{toPersianDigits(SYLLABUS[subject.slug].filter((c) => !c.offSyllabus).length)} فصل سرفصل ۱۴۰۶</span>
+                <b>تست‌های {subject.title}</b>
+                <small>تمرین فصل‌به‌فصل با پاسخ تشریحی ←</small>
+              </Link>
+            ))}
+        </div>
       </section>
     </main>
   );
