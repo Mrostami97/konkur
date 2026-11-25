@@ -179,7 +179,14 @@ const api = createServer((request, response) => {
     response.end("[]");
     return;
   }
-  if (path === "/articles/mock-unavailable" || path === "/courses/mock-unavailable" || path === "/topics/mock-unavailable") {
+  if (
+    path === "/articles/mock-unavailable" ||
+    path === "/courses/mock-unavailable" ||
+    path === "/topics/mock-unavailable" ||
+    path === "/subjects/mock-unavailable" ||
+    path === "/resources/mock-unavailable" ||
+    path === "/contributors/mock-unavailable"
+  ) {
     response.statusCode = 503;
     response.end(JSON.stringify({ statusCode: 503, message: "Service Unavailable" }));
     return;
@@ -282,6 +289,9 @@ try {
     "/guides/slug-does-not-exist",
     "/courses/slug-does-not-exist",
     "/topics/slug-does-not-exist",
+    "/subjects/slug-does-not-exist",
+    "/resources/slug-does-not-exist",
+    "/authors/slug-does-not-exist",
   ]) {
     const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
     const html = await response.text();
@@ -371,6 +381,9 @@ try {
     "/guides/mock-unavailable",
     "/courses/mock-unavailable",
     "/topics/mock-unavailable",
+    "/subjects/mock-unavailable",
+    "/resources/mock-unavailable",
+    "/authors/mock-unavailable",
   ]) {
     const unavailable = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
     const html = await unavailable.text();

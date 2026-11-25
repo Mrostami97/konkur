@@ -264,7 +264,9 @@
         "media_key": "konkur1405-q046-fig1",
         "filename": "konkur1405-q046-fig1.png",
         "mime_type": "image/png",
-        "checksum": "sha256:96f77a84b28820dcdc6e88511753859a7daeca3c2330f8d28dbda0bad9049400"
+        "checksum": "sha256:96f77a84b28820dcdc6e88511753859a7daeca3c2330f8d28dbda0bad9049400",
+        "width": 829,
+        "height": 256
       }
     ],
     "taxonomy": {

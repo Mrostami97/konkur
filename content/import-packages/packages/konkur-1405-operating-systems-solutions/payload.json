@@ -321,7 +321,9 @@
         "media_key": "konkur1405-q101-fig1",
         "filename": "konkur1405-q101-fig1.png",
         "mime_type": "image/png",
-        "checksum": "sha256:60b80a57900f9515e8304429a1e1da21d2748770e63ac2aa04b2e201b2e3b64d"
+        "checksum": "sha256:60b80a57900f9515e8304429a1e1da21d2748770e63ac2aa04b2e201b2e3b64d",
+        "width": 588,
+        "height": 417
       }
     ],
     "taxonomy": {

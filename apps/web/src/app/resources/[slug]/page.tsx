@@ -45,12 +45,7 @@ async function loadResource(slug: string) {
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const { resource } = await loadResource(params.slug);
-  if (!resource) return pageMetadata({
-    title: "منبع آموزشی در دسترس نیست",
-    description: "این منبع پیدا نشد یا سرویس محتوا موقتاً در دسترس نیست.",
-    path: `/resources/${params.slug}`,
-    noIndex: true,
-  });
+  if (!resource) return {};
   // The summary is the short search snippet; the description is the page's
   // full public text, often several paragraphs for a sold handout.
   return pageMetadata({

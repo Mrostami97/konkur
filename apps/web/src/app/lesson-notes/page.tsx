@@ -137,7 +137,7 @@ export default async function LessonNotesPage() {
           <EmptyState
             title="هنوز درس‌نامه‌ای اینجا نیست"
             description="تا آن موقع، تست‌های هر مبحث در بانک سؤال هست."
-            action={<Link className="ds-btn ds-btn-primary" href="/questions">رفتن به بانک سؤال</Link>}
+            action={<Link className="ds-btn ds-btn-primary" href="/questions/subjects">رفتن به بانک سؤال</Link>}
           />
         )}
 
@@ -181,6 +181,21 @@ export default async function LessonNotesPage() {
             </ol>
           </section>
         ))}
+
+        <section className="ln-subject" aria-labelledby="ln-companions-title">
+          <header className="ln-subject-head">
+            <span className="ln-subject-icon"><Glyph name="book" /></span>
+            <div>
+              <h2 id="ln-companions-title">جزوه‌های کامل و بانک تست همراه درس‌نامه‌ها</h2>
+              <p>برای مرور عمیق‌تر هر درس و تمرین فصل‌به‌فصل تست‌های کنکور</p>
+            </div>
+            <span className="ln-subject-links">
+              <Link href="/resources/automata-theory-handouts">جزوهٔ نظریهٔ زبان‌ها و ماشین‌ها</Link>
+              <Link href="/resources/operating-systems-handout">جزوهٔ سیستم‌های عامل</Link>
+              <Link href="/questions/subjects">بانک تست فصل‌به‌فصل همهٔ درس‌ها</Link>
+            </span>
+          </header>
+        </section>
       </div>
     </main>
   );

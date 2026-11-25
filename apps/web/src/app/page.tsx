@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CourseCard } from "../components/CourseCard";
 import { contentTypeLabel, formatPublicDate, publicArticlePath, type PublicArticleRecord } from "../components/PublicContent";
-import { StructuredData } from "../components/StructuredData";
 import { Icon3D, type Icon3DName } from "../components/Icon3D";
 import { Glyph, SUBJECT_TONE, SubjectGlyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";
@@ -12,7 +11,7 @@ import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phas
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
-import { absoluteUrl, pageMetadata, SITE_NAME } from "../lib/seo";
+import { pageMetadata } from "../lib/seo";
 import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
 import { HeroSearch, type HeroEntry } from "./HeroSearch";
@@ -179,26 +178,8 @@ export default async function HomePage() {
   };
   const searchEntries = unique([...TOOLS, ...articleEntries, ...guideEntries, ...subjectEntries]);
 
-  // Extends the site-wide WebSite entity from the layout (same @id) with the
-  // search box, rather than declaring a second, competing site entity.
-  const structured = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      name: SITE_NAME,
-      url: absoluteUrl("/"),
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${absoluteUrl("/search")}?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
-    },
-  ];
-
   return (
     <main className="h">
-      <StructuredData data={structured} />
 
       {/* What the site is for, a search box, and the two ways in. */}
       <section className="hx-hero">

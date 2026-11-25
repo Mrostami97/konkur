@@ -8372,13 +8372,17 @@
         "media_key": "konkur1405-key-initial-135a",
         "filename": "konkur1405-key-initial-135a.png",
         "mime_type": "image/png",
-        "checksum": "sha256:883ae75a741bc653c495add878bac641206b7705637831fa557307ed89d45aa5"
+        "checksum": "sha256:883ae75a741bc653c495add878bac641206b7705637831fa557307ed89d45aa5",
+        "width": 1282,
+        "height": 1813
       },
       {
         "media_key": "konkur1405-key-final-135b",
         "filename": "konkur1405-key-final-135b.png",
         "mime_type": "image/png",
-        "checksum": "sha256:480e58834547311971a440cbc0847f893b233abe85d43daf7a078a8c7ede3b00"
+        "checksum": "sha256:480e58834547311971a440cbc0847f893b233abe85d43daf7a078a8c7ede3b00",
+        "width": 858,
+        "height": 1172
       }
     ],
     "seo": {

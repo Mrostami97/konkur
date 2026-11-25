@@ -297,8 +297,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   }
   const legacy = findSubject(params.slug);
   if (legacy) return pageMetadata({ title: `${legacy.title} برای کنکور کامپیوتر`, description: subjectSnippet(legacy.title, legacy.description), path: `/subjects/${legacy.slug}` });
-  if (!result.unavailable) notFound();
-  return pageMetadata({ title: "درس در دسترس نیست", description: "این درس پیدا نشد یا سرویس نقشهٔ دانش موقتاً در دسترس نیست.", path: `/subjects/${params.slug}`, noIndex: true });
+  return {};
 }
 
 function toRelatedItems(subject: PublicSubjectDetail): RelatedPublicItem[] {
@@ -477,9 +476,9 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
 
 export default async function SubjectPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
-  const [result, learning] = await Promise.all([loadSubject(params.slug), loadLearning(params.slug)]);
-  if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={learning} />;
-  if (findSubject(params.slug)) return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={learning} />;
+  const result = await loadSubject(params.slug);
+  if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={await loadLearning(params.slug)} />;
+  if (findSubject(params.slug)) return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={await loadLearning(params.slug)} />;
   if (result.unavailable) throw new Error("Public subject service is unavailable");
   notFound();
 }

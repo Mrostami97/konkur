@@ -86,7 +86,18 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       noIndex: true,
     });
   }
-  return pageMetadata({ title: result.course.title, description: result.course.description, path: `/courses/${result.course.slug}` });
+  const coverImage = result.course.coverUrl
+    ? {
+        url: /^https?:\/\//.test(result.course.coverUrl) ? result.course.coverUrl : absoluteUrl(result.course.coverUrl),
+        alt: result.course.title,
+      }
+    : undefined;
+  return pageMetadata({
+    title: result.course.title,
+    description: result.course.description,
+    path: `/courses/${result.course.slug}`,
+    image: coverImage,
+  });
 }
 
 const ACCESS_LABEL = { PUBLIC: "دورهٔ رایگان", ACCOUNT: "ویژهٔ اعضا", ENTITLEMENT: "دورهٔ تخصصی" } as const;

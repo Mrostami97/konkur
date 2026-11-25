@@ -37,11 +37,35 @@ const SECTIONS = [
   [null, 109, 115, "پایگاه داده‌ها"],
 ];
 
+function imageDimensions(buf) {
+  // PNG: 8-byte signature followed by IHDR chunk with 4-byte BE width and height at bytes 16..23.
+  if (buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  // JPEG: scan SOF0/SOF2 markers for height and width.
+  if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) break;
+      const marker = buf[i + 1];
+      const len = buf.readUInt16BE(i + 2);
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+      if (len < 2) break;
+      i += 2 + len;
+    }
+  }
+  return {};
+}
+
 export function fileAsset(mediaKey, file, fallbackSlug) {
   if (existsSync(file)) {
-    const checksum = createHash("sha256").update(readFileSync(file)).digest("hex");
+    const buf = readFileSync(file);
+    const checksum = createHash("sha256").update(buf).digest("hex");
     const ext = path.extname(file).slice(1);
-    return { asset: { media_key: mediaKey, filename: `${mediaKey}.${ext}`, mime_type: ext === "png" ? "image/png" : "image/jpeg", checksum: `sha256:${checksum}` }, file };
+    const dims = imageDimensions(buf);
+    return { asset: { media_key: mediaKey, filename: `${mediaKey}.${ext}`, mime_type: ext === "png" ? "image/png" : "image/jpeg", checksum: `sha256:${checksum}`, ...dims }, file };
   }
   if (fallbackSlug) {
     const existingPath = fileURLToPath(new URL(`../packages/${fallbackSlug}/payload.json`, import.meta.url));
