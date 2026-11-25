@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { RichText } from "../ContentBlocks";
 import "../../app/reading.css";
 
 export type ReadingTone = "teal" | "blue" | "violet" | "amber" | "rose";
@@ -46,8 +47,8 @@ export function ReadingHero({
               {chips.map((chip) => <span key={chip}>{chip}</span>)}
             </div>
           )}
-          <h1>{title}</h1>
-          {deck && <p className="rd-deck">{deck}</p>}
+          <h1><RichText text={title} /></h1>
+          {deck && <p className="rd-deck"><RichText text={deck} /></p>}
           {meta.length > 0 && <div className="rd-meta">{meta}</div>}
           {children}
         </div>

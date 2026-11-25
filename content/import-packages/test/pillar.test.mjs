@@ -33,7 +33,7 @@ test("factorial, decimal values and the final context sentence survive in the pr
   const factorial = linkedAnswer(guide, packageArticle("union-find-linear-sorting"));
   const decimal = linkedAnswer(guide, packageArticle("value-of-a-test-1406"));
   const context = linkedAnswer(guide, packageArticle("context-free-grammars-pda"));
-  assert.match(factorial, /⌈log₂ n!⌉ مقایسه/);
+  assert.match(factorial, /\\lceil\s*\\log_2\s*n!\s*\\rceil\$\s*مقایسه/);
   assert.match(decimal, /۱٫۴۳/);
   assert.match(decimal, /با فرض روش محاسبهٔ سال‌های قبل و تعداد تست ۱۴۰۴/);
   assert.match(context, /زیر اشتراک و مکمل نه\.$/);

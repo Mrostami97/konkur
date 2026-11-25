@@ -6,7 +6,7 @@ import { apiFetch } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { ContentBlocks } from "../../components/ContentBlocks";
 import { Glyph } from "../../components/SubjectIcon";
-import { tidyQuestionBlocks } from "../../lib/question-text";
+import { optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { fieldLabel } from "../account/profile-options";
 import { topicPlace } from "../../lib/syllabus";
 import type { ReadingLink } from "../../content/article-topics";
@@ -66,54 +66,7 @@ export function examLine(question: BankQuestion) {
   }`;
 }
 
-/** Roughly how long an option reads once its formula is typeset. */
-function visibleLength(blocks: Block[]) {
-  return blocks
-    .map((block) => String(block.text ?? ""))
-    .join(" ")
-    // Typewriter text (code in an option) keeps its spaces and sets wide; it never wraps.
-    .replace(/\\texttt\{([^}]*)\}/g, (_, code: string) => code + code.slice(0, Math.ceil(code.length / 2)))
-    .replace(/\\(?:frac|dfrac|tfrac|mathrm|mathbf|text|operatorname)\s*\{?/g, "")
-    .replace(/\\[a-zA-Z]+/g, "x")
-    .replace(/[{}$^_\\]/g, "")
-    .replace(/\s+/g, " ")
-    .trim().length;
-}
-
-/**
- * How the four options sit: one row when all are short («C++», «$\frac56n$»),
- * two by two when medium, one under another when long or holding a figure or
- * code -- so a question with short options never spends a screen on them.
- */
-export function optionLayout(options: QuestionOption[]): "row" | "grid" | "stack" {
-  const texts = options.map((option) => option.blocks.map((block) => String(block.text ?? "")).join("\n"));
-  if (texts.some((text) => text.includes("```"))) {
-    // Code options sit side by side when their lines fit half the card.
-    const widest = Math.max(...texts.flatMap((text) => text.replace(/```[^\n]*/g, "").split("\n").map((line) => line.length)));
-    return widest <= 44 ? "grid" : "stack";
-  }
-  if (texts.some((text) => text.includes("\n"))) return "stack";
-  const longest = Math.max(...options.map((option) => visibleLength(option.blocks)));
-  // A figure option (a cropped formula or line of code) sits two by two unless its text runs long.
-  if (options.some((option) => option.blocks.some((block) => block.type !== "text"))) return "grid";
-  if (longest <= 16) return "row";
-  if (longest <= 48) return "grid";
-  return "stack";
-}
-
-/**
- * An option that carries its booklet crop shows the crop alone: the typed
- * text beside it is a transcription of the same formula or code, and set
- * right-to-left it reads jumbled. The text stays as the image's alt text.
- */
-function optionBlocks(blocks: Block[]): Block[] {
-  if (!blocks.some((block) => block.type === "image")) return blocks;
-  const text = blocks
-    .filter((block) => block.type === "text")
-    .map((block) => String(block.text ?? ""))
-    .join(" ");
-  return blocks.filter((block) => block.type !== "text").map((block) => (block.type === "image" && !block.alt ? { ...block, alt: text } : block));
-}
+export { optionLayout };
 
 export interface CardHandle {
   pick: (option: number) => void;
@@ -366,14 +319,14 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
         <details className="qc-passage" open={passageOpen}>
           <summary>متن مشترک این سؤال</summary>
           <div onClick={onBodyClick}>
-            <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${examLine(question)}`} />
+            <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${examLine(question)}`} figureMode="question" eagerFigures />
           </div>
         </details>
       ) : null}
 
       <div className="qc-body" onClick={onBodyClick}>
         <div className="qc-stem" data-long={longStem || undefined}>
-          <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks ?? [])} assets={question.assets} figureAlt={`شکل صورت تست ${examLine(question)}`} />
+          <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks ?? [])} assets={question.assets} figureAlt={`شکل صورت تست ${examLine(question)}`} figureMode="question" eagerFigures />
         </div>
         <div className="qc-options" data-layout={layout} data-shrink={fit.shrink || undefined} ref={optionsRef} role="radiogroup" aria-label="گزینه‌ها">
           {question.options?.map((option) => {
@@ -395,7 +348,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
                 <span className="sr-only">گزینهٔ {toPersianDigits(option.number)}: </span>
                 <span className="qc-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                 <span className="qc-opt-body">
-                  <ContentBlocks blocks={optionBlocks(option.blocks)} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${examLine(question)}`} />
+                  <ContentBlocks blocks={optionBlocks(option.blocks)} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${examLine(question)}`} figureMode="question" eagerFigures />
                 </span>
               </button>
             );
@@ -507,7 +460,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
           {tab === "solution" && hasSolution && (
             <div className="qc-panel" role="tabpanel" onClick={onBodyClick}>
               {question.labels?.topic && <p className="qc-about">این تست دربارهٔ: {question.labels.topic}</p>}
-              <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${examLine(question)}`} />
+              <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${examLine(question)}`} figureMode="question" eagerFigures />
             </div>
           )}
           {tab === "note" && history && (

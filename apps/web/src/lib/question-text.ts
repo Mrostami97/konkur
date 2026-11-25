@@ -37,3 +37,53 @@ type Block = { type: string; [key: string]: unknown };
 export function tidyQuestionBlocks<T extends Block>(blocks: T[]): T[] {
   return blocks.map((block) => (block.type === "text" && typeof block.text === "string" ? { ...block, text: tidyQuestionText(block.text) } : block));
 }
+
+/**
+ * An option that carries its booklet crop shows the crop alone: the typed
+ * text beside it is a transcription of the same formula or code, and set
+ * right-to-left it reads jumbled. The text stays as the image's alt text.
+ */
+export function optionBlocks<T extends Block>(blocks: T[]): T[] {
+  if (!blocks.some((block) => block.type === "image")) return blocks;
+  const text = blocks
+    .filter((block) => block.type === "text")
+    .map((block) => String(block.text ?? ""))
+    .join(" ")
+    .trim();
+  return blocks
+    .filter((block) => block.type !== "text")
+    .map((block) => (block.type === "image" && !block.alt && text ? { ...block, alt: text } : block));
+}
+
+/** Roughly how long an option reads once its formula is typeset. */
+function visibleLength(blocks: Block[]) {
+  return blocks
+    .map((block) => String(block.text ?? ""))
+    .join(" ")
+    // Typewriter text (code in an option) keeps its spaces and sets wide; it never wraps.
+    .replace(/\\texttt\{([^}]*)\}/g, (_, code: string) => code + code.slice(0, Math.ceil(code.length / 2)))
+    .replace(/\\(?:frac|dfrac|tfrac|mathrm|mathbf|text|operatorname)\s*\{?/g, "")
+    .replace(/\\[a-zA-Z]+/g, "x")
+    .replace(/[{}$^_\\]/g, "")
+    .replace(/\s+/g, " ")
+    .trim().length;
+}
+
+/**
+ * How the four options sit: one row when all are short («C++», «$\frac56n$»),
+ * two by two when medium or holding a figure, one under another when long or
+ * multi-line -- so a question never squeezes tall formulas or wastes a screen.
+ */
+export function optionLayout(options: { blocks: Block[] }[]): "row" | "grid" | "stack" {
+  const texts = options.map((option) => optionBlocks(option.blocks).map((block) => String(block.text ?? "")).join("\n"));
+  if (texts.some((text) => text.includes("```"))) {
+    const widest = Math.max(...texts.flatMap((text) => text.replace(/```[^\n]*/g, "").split("\n").map((line) => line.length)));
+    return widest <= 44 ? "grid" : "stack";
+  }
+  if (texts.some((text) => text.includes("\n"))) return "stack";
+  const longest = Math.max(...options.map((option) => visibleLength(optionBlocks(option.blocks))));
+  if (options.some((option) => optionBlocks(option.blocks).some((block) => block.type !== "text"))) return "grid";
+  if (longest <= 16) return "row";
+  if (longest <= 48) return "grid";
+  return "stack";
+}

@@ -297,6 +297,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   }
   const legacy = findSubject(params.slug);
   if (legacy) return pageMetadata({ title: `${legacy.title} برای کنکور کامپیوتر`, description: subjectSnippet(legacy.title, legacy.description), path: `/subjects/${legacy.slug}` });
+  if (!result.unavailable) notFound();
   return pageMetadata({ title: "درس در دسترس نیست", description: "این درس پیدا نشد یا سرویس نقشهٔ دانش موقتاً در دسترس نیست.", path: `/subjects/${params.slug}`, noIndex: true });
 }
 

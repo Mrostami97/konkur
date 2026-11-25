@@ -12,11 +12,15 @@ export function SampleChoice({
   options,
   accepted,
   solution,
+  layout = "grid",
+  ltr = false,
 }: {
   options: { number: number; content: ReactNode }[];
   /** Every option the final key accepts. */
   accepted: number[];
   solution: ReactNode;
+  layout?: "row" | "grid" | "stack";
+  ltr?: boolean;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
@@ -25,7 +29,7 @@ export function SampleChoice({
 
   return (
     <>
-      <ol className="sq-options" role="list">
+      <ol className="sq-options" data-layout={layout} dir={ltr ? "ltr" : undefined} lang={ltr ? "en" : undefined} role="list">
         {options.map((option) => {
           const state = !answered ? undefined : accepted.includes(option.number) ? "right" : option.number === picked ? "wrong" : "idle";
           return (

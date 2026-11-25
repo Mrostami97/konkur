@@ -8,6 +8,7 @@ import {
   type Phase11SubjectSlug,
 } from "../content/phase11";
 import { toPersianDigits } from "../lib/format";
+import { RichText } from "./ContentBlocks";
 import { SectionHeader } from "./ui";
 
 export function officialPlacements(slug: Phase11SubjectSlug) {
@@ -42,7 +43,7 @@ export function Phase11SubjectEditorial({
     <>
       <aside id="quick-answer" className="answer-first" aria-labelledby="phase11-quick-answer-title" data-phase11="verified-subject-hub">
         <strong id="phase11-quick-answer-title">پاسخ سریع برای آزمون ۱۴۰۶</strong>
-        <p>{content.quickAnswer}</p>
+        <p><RichText text={content.quickAnswer} /></p>
       </aside>
 
       <section id="exam-status" className="track-snapshot" aria-labelledby="phase11-exam-status-title">
@@ -119,20 +120,20 @@ export function Phase11SubjectEditorial({
             <h2 id="phase11-study-path-title">قدم‌های پیشنهادی</h2>
             <ol>
               {content.learningPath.map((step) => (
-                <li key={step.title}><strong>{step.title}:</strong> {step.detail}</li>
+                <li key={step.title}><strong>{step.title}:</strong> <RichText text={step.detail} /></li>
               ))}
             </ol>
           </article>
           <article className="surface-card">
             <span className="eyebrow">تمرکز مطالعه</span>
             <h2>سه محور این هاب</h2>
-            <ul>{subject.focus.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul>{subject.focus.map((item) => <li key={item}><RichText text={item} /></li>)}</ul>
             <Link className="button button-secondary" href={content.ctas.internal.href}>{content.ctas.internal.label}</Link>
           </article>
           <article className="surface-card">
             <span className="eyebrow">اشتباه‌های رایج</span>
             <h2>قبل از تست‌زنی حواست باشد</h2>
-            <ul>{content.commonMistakes.map((mistake) => <li key={mistake}>{mistake}</li>)}</ul>
+            <ul>{content.commonMistakes.map((mistake) => <li key={mistake}><RichText text={mistake} /></li>)}</ul>
             <Link className="button button-primary" href={content.ctas.resource.href}>{content.ctas.resource.label}</Link>
           </article>
         </div>

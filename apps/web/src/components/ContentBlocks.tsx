@@ -33,6 +33,19 @@ function persianTextDigits(value: string) {
   );
 }
 
+const PERSIAN_LETTERS = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
+
+/**
+ * A line that carries formulas (e.g. two equations separated by a comma,
+ * `$D_1 = Q_1^+$, $D_0 = Q_0^+$`) and no Persian prose reads left-to-right;
+ * in an RTL paragraph the comma and second equation would flip backwards.
+ */
+function isLtrMathLine(value: string): boolean {
+  const segments = splitMath(value);
+  if (!segments.some((segment) => segment.kind === "math")) return false;
+  return segments.every((segment) => segment.kind === "math" || !PERSIAN_LETTERS.test(segment.value));
+}
+
 export function RichText({ text }: { text: string }) {
   return (
     <>
@@ -83,7 +96,7 @@ function renderText(text: string, key: number) {
 
 function renderProse(text: string, key: number) {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  if (lines.length <= 1) return <p key={key}><RichText text={text} /></p>;
+  if (lines.length <= 1) return <p key={key} dir={isLtrMathLine(text) ? "ltr" : undefined}><RichText text={text} /></p>;
   const kindOf = (line: string) => (BULLET.test(line) ? "ul" : NUMBERED.test(line) ? "ol" : "p");
   const groups: { kind: "ul" | "ol" | "p"; lines: string[] }[] = [];
   for (const line of lines) {
@@ -96,7 +109,9 @@ function renderProse(text: string, key: number) {
     <Fragment key={key}>
       {groups.map((group, groupIndex) => {
         if (group.kind === "p" || group.lines.length < 2) {
-          return group.lines.map((line, lineIndex) => <p key={`${groupIndex}-${lineIndex}`}><RichText text={line} /></p>);
+          return group.lines.map((line, lineIndex) => (
+            <p key={`${groupIndex}-${lineIndex}`} dir={isLtrMathLine(line) ? "ltr" : undefined}><RichText text={line} /></p>
+          ));
         }
         const marker = group.kind === "ul" ? BULLET : NUMBERED;
         const items = group.lines.map((line) => line.replace(marker, ""));
@@ -200,7 +215,15 @@ function AnswerKey({ block }: { block: Block }) {
   );
 }
 
-function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: string, eagerFirstFigure = false) {
+function renderBlock(
+  block: Block,
+  index: number,
+  assets: Asset[],
+  figureAlt?: string,
+  eagerFirstFigure = false,
+  figureMode: "article" | "question" = "article",
+  eagerFigures = false,
+) {
   switch (block.type) {
     case "heading": {
       const level = typeof block.level === "number" ? block.level : 2;
@@ -231,8 +254,8 @@ function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: s
         );
       }
       const caption = typeof block.caption === "string" ? block.caption : null;
-      const isHeroWide = Boolean(asset?.width && asset.width >= 1000);
-      const eager = eagerFirstFigure && isHeroWide;
+      const isHeroWide = figureMode === "article" && Boolean(asset?.width && asset.width >= 1000);
+      const eager = eagerFigures || (eagerFirstFigure && isHeroWide);
       return (
         <figure key={index} className={isHeroWide ? "cb-figure cb-figure-wide" : "cb-figure"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -242,10 +265,10 @@ function renderBlock(block: Block, index: number, assets: Asset[], figureAlt?: s
             width={asset?.width}
             height={asset?.height}
             loading={eager ? "eager" : "lazy"}
-            fetchPriority={eager ? "high" : undefined}
+            fetchPriority={eagerFirstFigure && isHeroWide ? "high" : undefined}
             decoding="async"
           />
-          {caption && <figcaption>{caption}</figcaption>}
+          {caption && <figcaption><RichText text={caption} /></figcaption>}
         </figure>
       );
     }
@@ -362,18 +385,22 @@ export function ContentBlocks({
   assets = [],
   figureAlt,
   eagerFirstFigure = false,
+  figureMode = "article",
+  eagerFigures = false,
 }: {
   blocks: Block[];
   assets?: Asset[];
   figureAlt?: string;
   eagerFirstFigure?: boolean;
+  figureMode?: "article" | "question";
+  eagerFigures?: boolean;
 }) {
   const firstFigureIdx = eagerFirstFigure
     ? blocks.findIndex((b) => (b.type === "image" || b.type === "chart") && typeof b.media_key === "string")
     : -1;
   return (
     <div className="cb">
-      {blocks.map((block, index) => renderBlock(block, index, assets, figureAlt, index === firstFigureIdx))}
+      {blocks.map((block, index) => renderBlock(block, index, assets, figureAlt, index === firstFigureIdx, figureMode, eagerFigures))}
     </div>
   );
 }
@@ -383,9 +410,25 @@ export function ContentBlocks({
  * wrapper elements, so it can sit inside a button. Anything that is not
  * text or a formula falls back to the full block renderer.
  */
-export function InlineBlocks({ blocks, assets = [], figureAlt }: { blocks: Block[]; assets?: Asset[]; figureAlt?: string }) {
-  if (blocks.some((block) => block.type !== "text" && block.type !== "latex")) return <ContentBlocks blocks={blocks} assets={assets} figureAlt={figureAlt} />;
-  return (
+export function InlineBlocks({
+  blocks,
+  assets = [],
+  figureAlt,
+  figureMode = "question",
+  eagerFigures = false,
+}: {
+  blocks: Block[];
+  assets?: Asset[];
+  figureAlt?: string;
+  figureMode?: "article" | "question";
+  eagerFigures?: boolean;
+}) {
+  if (blocks.some((block) => block.type !== "text" && block.type !== "latex")) {
+    return <ContentBlocks blocks={blocks} assets={assets} figureAlt={figureAlt} figureMode={figureMode} eagerFigures={eagerFigures} />;
+  }
+  const combinedText = blocks.filter((b) => b.type === "text").map((b) => String(b.text ?? "")).join(" ");
+  const hasOnlyMathOrLatin = blocks.some((b) => b.type === "latex" || isLtrMathLine(String(b.text ?? ""))) && !PERSIAN_LETTERS.test(combinedText);
+  const content = (
     <>
       {blocks.map((block, index) =>
         block.type === "latex" ? (
@@ -397,4 +440,5 @@ export function InlineBlocks({ blocks, assets = [], figureAlt }: { blocks: Block
       )}
     </>
   );
+  return hasOnlyMathOrLatin ? <span className="cb-ltr-line" dir="ltr">{content}</span> : content;
 }

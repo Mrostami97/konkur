@@ -1071,8 +1071,10 @@ a.ds-kpi:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .ds-file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ds-file.is-busy { opacity: 0.6; cursor: progress; }
 /* Admin question preview: the same renderer students see, on a sunken panel. */
-.ds-preview { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.ds-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); background: var(--surface-sunken); }
 .ds-preview .cb p:last-child { margin-bottom: 0; }
+.ds-preview .cb-figure img,
+.ds-preview .cb-figure-wide img { width: auto; max-width: 100%; max-height: 16rem; height: auto; object-fit: contain; }
 .ds-preview-options { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
 .ds-preview-options li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
 .ds-preview-options li[data-correct] { border-color: var(--accent); }
@@ -1322,6 +1324,7 @@ ol.cb-list { list-style: persian; }
  * turns the other axis to auto -- and a fraction, taller than the line, then
  * grew scrollbars. Only a display formula scrolls, and only sideways. */
 .cb-imath { unicode-bidi: isolate; }
+.cb-ltr-line { display: inline-block; max-width: 100%; direction: ltr; text-align: left; }
 .cb-dmath { display: block; margin: 0.6rem 0; padding-block: 0.15em; overflow-x: auto; overflow-y: hidden; text-align: center; white-space: normal; }
 .cb-dmath .katex-display { margin: 0; }
 /* Persian digits in a formula: KaTeX's font has none, so the site's draws them. */
@@ -1336,8 +1339,12 @@ ol.cb-list { list-style: persian; }
 .cb-figure { margin: 1rem 0; }
 .cb-figure img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-md); }
 .cb-figure-wide { margin: 1.5rem 0; }
-.cb-figure-wide img { width: 100%; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
+.cb-figure-wide img { width: 100%; border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
 .cb-figure figcaption { margin-top: 0.4rem; color: var(--muted); font-size: var(--text-sm); }
+/* Shared click-to-zoom lightbox for figures inside question cards (FigureZoomBox). */
+.cb-zoom { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: rgba(10, 18, 28, 0.82); cursor: zoom-out; }
+.cb-zoom img { max-width: min(96vw, 70rem); max-height: 90vh; padding: 0.5rem; border-radius: var(--radius-md); background: #fff; object-fit: contain; }
+.cb-zoom-close { position: absolute; top: 0.75rem; inset-inline-end: 0.75rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.16); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .cb-missing { padding: 0.6rem 0.8rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--muted); background: var(--surface-sunken); font-size: var(--text-sm); }
 .cb-video { display: block; width: 100%; border-radius: var(--radius-md); background: var(--ink-900); }
 .cb-table { margin: 1rem 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
