@@ -148,8 +148,14 @@ const api = createServer((request, response) => {
     return;
   }
   if (path === "/articles") {
+    const checksum = "a".repeat(64);
     response.end(JSON.stringify([
       { ...article("mock-reviewed-before-publish", "ARTICLE"), reviewedAt: "2026-09-15T00:00:00.000Z" },
+      {
+        ...article("mock-chart-article", "ARTICLE"),
+        contentBlocks: [{ type: "image", media_key: "chart-mock", alt: "نمودار آزمایشی", caption: "توضیح نمودار" }],
+        assets: [{ media_key: "chart-mock", checksum: `sha256:${checksum}`, width: 1200, height: 675 }],
+      },
       { ...article("mock-guide", "GUIDE"), reviewedAt: "2026-09-15T00:00:00.000Z" },
     ]));
     return;
@@ -337,6 +343,9 @@ try {
   assert.ok(chartHtml.includes(`property="og:image" content="${expectedMediaUrl}"`), "a wide article chart must become the article's og:image");
   assert.ok(chartHtml.includes(`property="og:image:width" content="1200"`), "og:image:width must be preserved for Discover");
   assert.ok(chartHtml.includes(`name="twitter:image" content="${expectedMediaUrl}"`), "a wide article chart must become twitter:image");
+  const articlesSitemapXml = await (await fetch(`${baseUrl}/sitemaps/articles.xml`)).text();
+  assert.ok(articlesSitemapXml.includes(`xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"`), "articles sitemap must declare Google image sitemap namespace when articles have figures");
+  assert.ok(articlesSitemapXml.includes(`<image:image><image:loc>${expectedMediaUrl}</image:loc><image:title>نمودار آزمایشی</image:title></image:image>`), "articles sitemap must emit image:image entries for articles with editorial figures");
 
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

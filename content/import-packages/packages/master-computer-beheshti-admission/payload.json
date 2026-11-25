@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های منتشرشدهٔ قبول‌شده‌ها در بانک‌های عمومی و کارنامه‌های شاگردهای کلاس، هر کارنامه یک بار. رتبه همان رتبهٔ داخل سهمیه در کد ضریب گرایش قبول‌شده است. فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و میانهٔ گروه‌های ۵ تا ۹ کارنامه‌ای با ذکر تعداد آمده. همهٔ قبول‌شده‌ها کارنامه‌شان را منتشر نمی‌کنند، پس این عددها مرز قطعی قبولی نیستند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-beheshti-admission",
+        "alt": "نمودار میانهٔ رتبهٔ قبولی هر گرایش و درصد دروس پذیرفته‌شدگان ارشد کامپیوتر دانشگاه شهید بهشتی",
+        "caption": "رتبهٔ قبولی گرایش‌ها و میانهٔ درصد ۶ دسته‌درس پذیرفته‌شدگان روزانهٔ دانشگاه شهید بهشتی از ۴۸ کارنامهٔ واقعی (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی شهید بهشتی به تفکیک گرایش"
@@ -474,6 +480,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-beheshti-admission.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-beheshti-admission",
+        "filename": "chart-master-computer-beheshti-admission.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:6e45042cedb48fb4563df715f3b6d8821ddaa1c04944947a44fa5f8fedbe7c51",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

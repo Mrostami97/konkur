@@ -13,6 +13,12 @@
         "text": "«از زبان چند تست می‌آید؟» را با حدس جواب نمی‌دهیم. همهٔ دفترچه‌های ارشد مهندسی کامپیوتر از ۱۳۸۹ تا ۱۴۰۵ و ارشد IT از ۱۳۸۶ تا ۱۴۰۵ را سؤال‌به‌سؤال در بانک سؤال کنکور کامپیوتر وارد کرده‌ایم و هر سؤال را با تصویر اصلی‌اش مقایسه کرده‌ایم. جدول‌های این صفحه شمارش همان دفترچه‌هاست."
       },
       {
+        "type": "image",
+        "media_key": "chart-english-questions-per-year",
+        "alt": "نمودار بودجه‌بندی سالانه و فصل‌به‌فصل درس زبان انگلیسی در کنکور ارشد کامپیوتر (۱۳۹۶ تا ۱۴۰۵)",
+        "caption": "تعداد تست زبان انگلیسی در ۱۰ کنکور اخیر ارشد مهندسی کامپیوتر (۱۲۷۷) در مقایسه با فناوری اطلاعات (۱۲۷۶)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست زبان در هر سال"
@@ -391,6 +397,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/english-questions-per-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-english-questions-per-year",
+        "filename": "chart-english-questions-per-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:f72ca9b02a41a919cde218da1d45b86e183b675619b742852621d47f7e66fd90",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

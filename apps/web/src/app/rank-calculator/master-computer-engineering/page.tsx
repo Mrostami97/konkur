@@ -21,7 +21,7 @@ const { sameYearMedianErrorPct, sameYearChecks, nextYearMedianErrorPct } = model
 
 export const metadata: Metadata = pageMetadata({
   title: "تخمین رتبه ارشد مهندسی کامپیوتر با درصد و معدل",
-  description: `رتبه‌ات را در هر چهار کد ضریب ارشد مهندسی کامپیوتر از روی درصدها و معدل تخمین بزن؛ بر پایهٔ ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)}، با بازهٔ رتبه و رشته‌محل‌های قبولی.`,
+  description: `تخمین رتبه در چهار کد ضریب ارشد کامپیوتر از درصد و معدل؛ بر پایهٔ ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)} با بازهٔ رتبه و قبولی‌ها.`,
   path: PATH,
 });
 

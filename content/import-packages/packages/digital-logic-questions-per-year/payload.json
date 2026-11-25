@@ -13,6 +13,12 @@
         "text": "«از مدار منطقی چند تست می‌آید؟» را با حدس جواب نمی‌دهیم. همهٔ دفترچه‌های ارشد مهندسی کامپیوتر از ۱۳۸۹ تا ۱۴۰۵ و ارشد IT از ۱۳۸۶ تا ۱۴۰۵ را سؤال‌به‌سؤال در بانک سؤال کنکور کامپیوتر وارد کرده‌ایم و هر سؤال را با تصویر اصلی‌اش مقایسه کرده‌ایم. جدول‌های این صفحه شمارش همان دفترچه‌هاست."
       },
       {
+        "type": "image",
+        "media_key": "chart-digital-logic-questions-per-year",
+        "alt": "نمودار بودجه‌بندی سالانه و فصل‌به‌فصل درس مدارهای منطقی در کنکور ارشد کامپیوتر (۱۳۹۶ تا ۱۴۰۵)",
+        "caption": "تعداد تست مدارهای منطقی در ۱۰ کنکور اخیر ارشد مهندسی کامپیوتر (۱۲۷۷) به همراه سهم هر فصل سرفصل ۱۴۰۶."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "تعداد تست مدار منطقی در هر سال"
@@ -569,6 +575,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/digital-logic-questions-per-year.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-digital-logic-questions-per-year",
+        "filename": "chart-digital-logic-questions-per-year.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:b6385d35b6a37e2895b7ad174b0240a2c86674604dcdcaab56c434d82888c968",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

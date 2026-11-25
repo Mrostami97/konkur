@@ -145,15 +145,44 @@ export default async function BookletArchivePage({ params }: PageProps) {
     ...(entry && track ? [{ path, label: track.label }] : []),
   ];
 
+  const structured: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name: copy.title,
+      description: copy.description,
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+    },
+    ...(isArchive
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "@id": `${absoluteUrl(BOOKLET_ARCHIVE_PATH)}#dataset`,
+            name: "آرشیو دفترچه‌ها و کلیدهای کنکور ارشد و دکتری کامپیوتر (۱۳۸۴ تا ۱۴۰۵)",
+            description: copy.description,
+            url: absoluteUrl(BOOKLET_ARCHIVE_PATH),
+            inLanguage: "fa-IR",
+            isAccessibleForFree: true,
+            creator: { "@id": absoluteUrl("/#organization") },
+          },
+        ]
+      : []),
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumb.map((item, index) => ({
+        "@type": "ListItem", position: index + 1, name: item.label, item: absoluteUrl(item.path),
+      })),
+    },
+  ];
+
   return (
     <main className="booklet-archive" data-booklet-archive>
-      <StructuredData data={{
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumb.map((item, index) => ({
-          "@type": "ListItem", position: index + 1, name: item.label, item: absoluteUrl(item.path),
-        })),
-      }} />
+      <StructuredData data={structured} />
       <header className="ba-hero">
         <div className="ba-shell ba-hero-content">
           <div>

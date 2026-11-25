@@ -6,7 +6,7 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر",
-  description: "مسیر شفاف تخمین رتبه، مقایسهٔ دانشگاه‌ها و اولویت‌بندی انتخاب‌های ارشد و دکتری کامپیوتر.",
+  description: "مسیر شفاف انتخاب رشته ارشد و دکتری کامپیوتر: تخمین رتبه، بررسی کد رشته‌محل‌ها و ظرفیت دانشگاه‌ها، و مقایسهٔ رتبه‌های قبولی سال‌های گذشته.",
   path: "/admissions",
 });
 

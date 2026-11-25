@@ -17,6 +17,12 @@
         "text": "داده: ۶۷ کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (خوارزمی ۱۷، الزهرا ۱۹، تبریز ۱۴، مالک اشتر ۱۷) در ۱۴۰۰ تا ۱۴۰۴. رتبه، رتبهٔ داخل سهمیه در کد ضریب گرایش قبول‌شده است. فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و میانهٔ گرایش‌ها با دست‌کم ۵ کارنامه با ذکر تعداد آمده. کارنامه‌های منتشرشده همهٔ قبول‌شده‌ها نیستند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-kharazmi-alzahra-tabriz-malekashtar-admission",
+        "alt": "نمودار مقایسهٔ میانهٔ رتبه و میانگین تخصصی قبولی دانشگاه‌های خوارزمی، الزهرا، تبریز و مالک اشتر",
+        "caption": "مقایسهٔ میانهٔ رتبهٔ قبولی و میانگین درصد ۴ دسته‌درس تخصصی در خوارزمی، الزهرا، تبریز و مالک اشتر (۶۷ کارنامه)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی چهار دانشگاه"
@@ -463,6 +469,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-kharazmi-alzahra-tabriz-malekashtar-admission.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-kharazmi-alzahra-tabriz-malekashtar-admission",
+        "filename": "chart-master-computer-kharazmi-alzahra-tabriz-malekashtar-admission.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:34e3bb7618efaec7918c18e1bc57b68733bad81a24958eea6b1c1750e8e9ea7b",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

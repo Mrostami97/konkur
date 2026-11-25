@@ -17,6 +17,12 @@
         "text": "داده: ۱۴۳۷ کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که بهترین رتبه‌شان ۳۰۰۰ یا بهتر است، و ۷۱۲ کارنامهٔ قبولی روزانه. «بهترین کد» هر کارنامه کدی است که در آن رتبه‌اش از همه بهتر بود (در صورت تساوی، کد با شمارهٔ کمتر). فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و شمارش‌ها و میانه‌های دانشگاه و گرایش دست‌کم ۵."
       },
       {
+        "type": "image",
+        "media_key": "chart-coefficient-code-1-network-security",
+        "alt": "نمودار ضرایب دروس و میانهٔ رتبهٔ قبولی دانشگاه‌ها در کد ضریب ۱ (شبکه و رایانش امن)",
+        "caption": "سهم هر دسته‌درس در میانگین وزنی کد ضریب ۱ و میانهٔ رتبهٔ قبولی دانشگاه‌های برتر در این کد (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "وزن هر درس در کد ۱"
@@ -642,6 +648,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/coefficient-code-1-network-security.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-coefficient-code-1-network-security",
+        "filename": "chart-coefficient-code-1-network-security.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8da68e2c169aac11403088b4cdc4b7874a70b7d8eb093da9afd6557919c94bb1",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های منتشرشدهٔ قبول‌شده‌ها در بانک‌های عمومی و کارنامه‌های شاگردهای کلاس، هر کارنامه یک بار. رتبه همان رتبهٔ داخل سهمیه در کد ضریب گرایش قبول‌شده است. فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و میانهٔ گروه‌های ۵ تا ۹ کارنامه‌ای با ذکر تعداد آمده. همهٔ قبول‌شده‌ها کارنامه‌شان را منتشر نمی‌کنند، پس این عددها مرز قطعی قبولی نیستند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-sharif-admission",
+        "alt": "نمودار میانهٔ رتبهٔ قبولی هر گرایش و درصد دروس پذیرفته‌شدگان ارشد کامپیوتر دانشگاه صنعتی شریف",
+        "caption": "رتبهٔ قبولی گرایش‌ها و میانهٔ درصد ۶ دسته‌درس پذیرفته‌شدگان روزانهٔ دانشگاه صنعتی شریف از ۱۵۱ کارنامهٔ واقعی (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی شریف به تفکیک گرایش"
@@ -555,6 +561,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-sharif-admission.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-sharif-admission",
+        "filename": "chart-master-computer-sharif-admission.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:ef57ea450dd25b85f9253840d0aaab7a66971b86e1c63755e57eda8e42108707",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

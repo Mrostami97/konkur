@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های منتشرشدهٔ قبول‌شده‌ها در بانک‌های عمومی و کارنامه‌های شاگردهای کلاس، هر کارنامه یک بار. رتبه همان رتبهٔ داخل سهمیه در کد ضریب گرایش قبول‌شده است. فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و میانهٔ گروه‌های ۵ تا ۹ کارنامه‌ای با ذکر تعداد آمده. همهٔ قبول‌شده‌ها کارنامه‌شان را منتشر نمی‌کنند، پس این عددها مرز قطعی قبولی نیستند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-tehran-admission",
+        "alt": "نمودار میانهٔ رتبهٔ قبولی هر گرایش و درصد دروس پذیرفته‌شدگان ارشد کامپیوتر دانشگاه تهران",
+        "caption": "رتبهٔ قبولی گرایش‌ها و میانهٔ درصد ۶ دسته‌درس پذیرفته‌شدگان روزانهٔ دانشگاه تهران از ۸۰ کارنامهٔ واقعی (۱۴۰۰–۱۴۰۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی دانشگاه تهران به تفکیک گرایش"
@@ -501,6 +507,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-tehran-admission.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-tehran-admission",
+        "filename": "chart-master-computer-tehran-admission.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:4525426d679ecf207328836d120bb9b2d6108ab1846869b0d69feb3e0b03428c",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

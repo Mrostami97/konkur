@@ -17,6 +17,12 @@
         "text": "داده: ۷۱۲ کارنامهٔ قبولی دورهٔ روزانه در سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۴، که داوطلب‌ها همراه رشته‌محل قبولی‌شان منتشر کرده‌اند. هر نفر یک بار شمرده شده و فقط رشته‌محل‌هایی آمده‌اند که دست‌کم ۱۰ کارنامه داشتند. رتبهٔ هر نفر، رتبهٔ داخل سهمیه در کد همان گرایش است."
       },
       {
+        "type": "image",
+        "media_key": "chart-admission-percentages-by-university",
+        "alt": "نمودار میانهٔ درصد دروس تخصصی، ریاضی و زبان برای قبولی در ۱۰ رشته‌محل برتر ارشد کامپیوتر",
+        "caption": "میانهٔ درصد تخصصی، ریاضی و زبان در ۱۰ رشته‌محل برتر ارشد مهندسی کامپیوتر بر اساس کارنامه‌های واقعی ۱۴۰۰ تا ۱۴۰۵."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی ثابت می‌ماند، درصد لازم نه"
@@ -760,6 +766,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/admission-percentages-by-university.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-admission-percentages-by-university",
+        "filename": "chart-admission-percentages-by-university.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e70718c23af80e46dc92fda0c139f6e6d7c994901e468821342307ed0103c32a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

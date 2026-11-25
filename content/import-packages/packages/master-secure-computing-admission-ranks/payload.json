@@ -17,6 +17,12 @@
         "text": "داده: ۴۹ کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد در گرایش رایانش امن، ۱۴۰۰ تا ۱۴۰۴، در ۹ دانشگاه؛ کارنامه‌های منتشرشدهٔ قبول‌شده‌ها در بانک‌های عمومی و کارنامه‌های شاگردهای کلاس، هر کدام یک بار. رتبه، رتبهٔ داخل سهمیه در کد ضریب گرایش است (شبکه و امنیت). فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و میانهٔ گروه‌های ۵ تا ۹ کارنامه‌ای با ذکر تعداد آمده. همهٔ قبول‌شده‌ها کارنامه‌شان را منتشر نمی‌کنند، پس این‌ها مرز قطعی قبولی نیستند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-secure-computing-admission-ranks",
+        "alt": "نمودار میانهٔ رتبهٔ قبولی دانشگاه‌های برتر و درصد دروس گرایش رایانش امن ارشد کامپیوتر",
+        "caption": "مقایسهٔ رتبهٔ قبولی دانشگاه‌ها و میانهٔ درصد دروس پذیرفته‌شدگان روزانهٔ گرایش رایانش امن (۴۹ کارنامه)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی رایانش امن در هر دانشگاه"
@@ -514,6 +520,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-secure-computing-admission-ranks.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-secure-computing-admission-ranks",
+        "filename": "chart-master-secure-computing-admission-ranks.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:d4f7acbf8ebe01ef1898a39165a8657e77cd67e6299262a3278d76a502fa872c",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

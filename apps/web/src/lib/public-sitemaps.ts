@@ -9,9 +9,15 @@ import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
 
+type SitemapImage = {
+  loc: string;
+  title?: string;
+};
+
 type SitemapEntry = {
   loc: string;
   lastmod?: string | null;
+  images?: SitemapImage[];
 };
 
 export type SitemapCollection = {
@@ -19,10 +25,27 @@ export type SitemapCollection = {
   complete: boolean;
 };
 
+type PublicArticleBlock = {
+  type?: string;
+  media_key?: string;
+  alt?: string;
+  caption?: string;
+};
+
+type PublicArticleAsset = {
+  media_key: string;
+  checksum: string;
+  width?: number;
+  height?: number;
+};
+
 type PublicArticle = {
   slug: string;
+  title?: string | null;
   contentType?: string | null;
   taxonomyTags?: string[];
+  contentBlocks?: PublicArticleBlock[] | null;
+  assets?: PublicArticleAsset[] | null;
   publishedAt?: string | null;
   reviewedAt?: string | null;
   updatedAt?: string | null;
@@ -70,11 +93,44 @@ function uniqueEntries(entries: SitemapEntry[]) {
   const result = new Map<string, SitemapEntry>();
   for (const entry of entries) {
     const existing = result.get(entry.loc);
-    if (!existing || (entry.lastmod && (!existing.lastmod || entry.lastmod > existing.lastmod))) {
+    if (!existing) {
       result.set(entry.loc, entry);
+      continue;
     }
+    const useNewLastmod = Boolean(entry.lastmod && (!existing.lastmod || entry.lastmod > existing.lastmod));
+    const images = entry.images?.length ? entry.images : existing.images;
+    result.set(entry.loc, {
+      loc: entry.loc,
+      lastmod: useNewLastmod ? entry.lastmod : existing.lastmod,
+      ...(images?.length ? { images } : {}),
+    });
   }
   return [...result.values()].sort((left, right) => left.loc.localeCompare(right.loc));
+}
+
+function articleSitemapImages(article: PublicArticle): SitemapImage[] {
+  const blocks = Array.isArray(article.contentBlocks) ? article.contentBlocks : [];
+  const assets = Array.isArray(article.assets) ? article.assets : [];
+  if (blocks.length === 0 || assets.length === 0) return [];
+  const found: { loc: string; title?: string; wide: boolean }[] = [];
+  const seen = new Set<string>();
+  for (const block of blocks) {
+    if ((block.type !== "image" && block.type !== "chart") || typeof block.media_key !== "string") continue;
+    const asset = assets.find((item) => item.media_key === block.media_key);
+    if (!asset?.checksum) continue;
+    const loc = absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`);
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    const title =
+      (typeof block.alt === "string" && block.alt.trim()) ||
+      (typeof block.caption === "string" && block.caption.trim()) ||
+      article.title?.trim() ||
+      undefined;
+    found.push({ loc, title, wide: (asset.width ?? 0) >= 1000 && (asset.height ?? 0) >= 500 });
+  }
+  // List wide editorial figures first so crawlers prioritize 1200x675 charts.
+  found.sort((a, b) => Number(b.wide) - Number(a.wide));
+  return found.slice(0, 10).map(({ loc, title }) => (title ? { loc, title } : { loc }));
 }
 
 async function safeList<T>(path: string): Promise<T[] | null> {
@@ -101,10 +157,14 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
     })),
     ...published
       .filter((article) => article.contentType === "GUIDE" && !isMergedGuide(article.slug))
-      .map((article) => ({
-        loc: absoluteUrl(`/guides/${article.slug}`),
-        lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
-      })),
+      .map((article) => {
+        const images = articleSitemapImages(article);
+        return {
+          loc: absoluteUrl(`/guides/${article.slug}`),
+          lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
+          ...(images.length ? { images } : {}),
+        };
+      }),
   ]) };
 }
 
@@ -128,10 +188,14 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
     })),
     ...published
       .filter((article) => article.contentType !== "GUIDE" && !isMergedArticle(article.slug))
-      .map((article) => ({
-        loc: absoluteUrl(`/articles/${article.slug}`),
-        lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
-      })),
+      .map((article) => {
+        const images = articleSitemapImages(article);
+        return {
+          loc: absoluteUrl(`/articles/${article.slug}`),
+          lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
+          ...(images.length ? { images } : {}),
+        };
+      }),
     ...authors.map((slug) => ({ loc: absoluteUrl(`/authors/${slug}`) })),
   ]) };
 }
@@ -260,11 +324,17 @@ export async function admissionsSitemapEntries(): Promise<SitemapCollection> {
 }
 
 export function sitemapXml(entries: SitemapEntry[]) {
-  const urls = uniqueEntries(entries).map((entry) => (
-    `<url><loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `<lastmod>${escapeXml(entry.lastmod)}</lastmod>` : ""}</url>`
-  )).join("");
+  const unique = uniqueEntries(entries);
+  const hasImages = unique.some((entry) => Boolean(entry.images?.length));
+  const urls = unique.map((entry) => {
+    const imagesXml = (entry.images ?? []).map((image) => (
+      `<image:image><image:loc>${escapeXml(image.loc)}</image:loc>${image.title ? `<image:title>${escapeXml(image.title)}</image:title>` : ""}</image:image>`
+    )).join("");
+    return `<url><loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `<lastmod>${escapeXml(entry.lastmod)}</lastmod>` : ""}${imagesXml}</url>`;
+  }).join("");
+  const imageNs = hasImages ? ` xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${imageNs}>${urls}</urlset>`;
 }
 
 // no-store everywhere: the CDN in front of the site (WCDN) ignores s-maxage and kept a sitemap without

@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷)، بازهٔ رتبه‌ها با بهترین رتبهٔ هر کارنامه در چهار کد ضریب تعیین شده. تعداد کارنامه در هر سال: ۱۴۰۰: ۳۲، ۱۴۰۱: ۱۹، ۱۴۰۲: ۱۲، ۱۴۰۳: ۳۴، ۱۴۰۴: ۴۹. فقط آمار تجمیعی می‌آید؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند و شمارش دانشگاه‌ها و گرایش‌ها فقط برای دست‌کم ۵ کارنامه."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-rank-1000-report-card",
+        "alt": "نمودار بازه و میانهٔ درصد دروس و روند ۶ سالهٔ کارنامهٔ رتبهٔ ۱۰۰۰ ارشد کامپیوتر",
+        "caption": "میانه و نیمهٔ وسط درصد هر ۶ دسته‌درس برای رتبهٔ حدود ۱۰۰۰ به همراه روند میانگین وزنی لازم در ۱۴۰۰ تا ۱۴۰۵."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "میانگین وزنی لازم برای رتبهٔ ۱۰۰۰ در هر سال"
@@ -568,6 +574,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-rank-1000-report-card.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-rank-1000-report-card",
+        "filename": "chart-master-computer-rank-1000-report-card.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:9c98ab524c4d5fcaa235da01be536e7c2cd319bd80896177fbb7585fef057e0b",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
