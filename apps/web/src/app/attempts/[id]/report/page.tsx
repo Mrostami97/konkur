@@ -5,7 +5,9 @@ import { use, useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "../../../../lib/api";
 import { konkurPercent, toPersianDigits } from "../../../../lib/format";
 import { ContentBlocks } from "../../../../components/ContentBlocks";
+import { FigureZoomBox } from "../../../../components/FigureZoomBox";
 import { DataState } from "../../../../components/ds";
+import { optionBlocks, tidyQuestionBlocks } from "../../../../lib/question-text";
 import { StandingPanel } from "./StandingPanel";
 import { ReportCard, type CardItem, type CardReport } from "./ReportCard";
 import { DifficultySwarm, ScoreDonut, TimeSwarm } from "./ReportCharts";
@@ -290,15 +292,16 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                         </span>
                       </div>
 
+                      <FigureZoomBox className="rp-q-content">
                       {item.question.passage && (
                         <details className="rp-passage" {...textDirection(item.question.subjectCode)}>
                           <summary>متن مشترک</summary>
-                          <ContentBlocks blocks={item.question.passage.blocks} assets={item.question.assets} />
+                          <ContentBlocks blocks={tidyQuestionBlocks(item.question.passage.blocks)} assets={item.question.assets} figureMode="question" />
                         </details>
                       )}
 
                       <div className="rp-stem" {...textDirection(item.question.subjectCode)}>
-                        <ContentBlocks blocks={item.question.stemBlocks} assets={item.question.assets} />
+                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" />
                       </div>
 
                       <div className="rp-options" {...textDirection(item.question.subjectCode)}>
@@ -314,7 +317,7 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                             >
                               <span className="rp-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                               <span className="rp-opt-body">
-                                <ContentBlocks blocks={option.blocks} assets={item.question.assets} />
+                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" />
                               </span>
                               {isAnswer && <span className="rp-mark">{chosen ? "پاسخ تو، درست" : "پاسخ درست"}</span>}
                               {chosen && !isAnswer && <span className="rp-mark">پاسخ تو</span>}
@@ -327,10 +330,11 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                         <details className="rp-solution" open={outcome !== "correct"}>
                           <summary>راه‌حل</summary>
                           <div className="rp-solution-body">
-                            <ContentBlocks blocks={item.question.solutionBlocks} assets={item.question.assets} />
+                            <ContentBlocks blocks={item.question.solutionBlocks} assets={item.question.assets} figureMode="question" />
                           </div>
                         </details>
                       )}
+                      </FigureZoomBox>
                     </article>
                   ))}
                   {shown.length === 0 && <p className="rp-none">در این دسته سؤالی نیست.</p>}

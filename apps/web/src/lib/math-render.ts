@@ -1,6 +1,20 @@
 import katex from "katex";
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+/**
+ * KaTeX expects ASCII digits inside math mode: Persian/Arabic digits typed
+ * directly into $...$ (e.g. $۴\times۴$ or $\mathbb{R}^۳$) lose math spacing
+ * and skip `.katex-fa` styling. Normalise them to ASCII before rendering;
+ * `persianDigits` turns every rendered digit back into Persian afterwards.
+ */
+function normaliseMathDigits(source: string): string {
+  return source
+    .replace(/([۰-۹٠-٩])٫([۰-۹٠-٩])/g, "$1.$2")
+    .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)));
+}
 
 /**
  * KaTeX writes digits in Latin, in its own font, which has no Persian ones.
@@ -50,7 +64,7 @@ function breakableCode(html: string): string {
 /** The fallback still goes into an HTML sink, so it must contain text only. */
 export function renderLatex(source: string, displayMode = false): string {
   try {
-    return persianDigits(breakableCode(katex.renderToString(source, { throwOnError: false, output: "html", displayMode })));
+    return persianDigits(breakableCode(katex.renderToString(normaliseMathDigits(source), { throwOnError: false, output: "html", displayMode })));
   } catch {
     return source.replace(/[&<>"']/g, (character) => ({
       "&": "&amp;",

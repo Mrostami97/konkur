@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RichText } from "../../components/ContentBlocks";
 import type { PublicArticleRecord } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon";
@@ -160,8 +161,8 @@ export default async function LessonNotesPage() {
                 <li key={note.slug}>
                   <Link href={`/articles/${note.slug}`} className="al-card ln-card">
                     <span className="ln-card-step">{toPersianDigits(index + 1)}</span>
-                    <h3 className="al-card-title">{note.title}</h3>
-                    <p className="al-card-summary">{note.summary}</p>
+                    <h3 className="al-card-title"><RichText text={note.title} /></h3>
+                    <p className="al-card-summary"><RichText text={note.summary} /></p>
                     {note.topics.length > 0 && (
                       <ul className="al-card-tags">
                         {note.topics.map((topic) => <li key={topic}>{topic}</li>)}

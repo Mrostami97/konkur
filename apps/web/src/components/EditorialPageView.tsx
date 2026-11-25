@@ -138,13 +138,24 @@ export function EditorialPageView({
           <div className="editorial-body">
             {page.sections.map((section, index) => (
               <section id={`section-${index + 1}`} key={section.title} style={sectionNumberStyle(index + 1)}>
-                <h2>{section.title}</h2>
-                {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                <h2><RichText text={section.title} /></h2>
+                {section.paragraphs?.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
+                {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}><RichText text={bullet} /></li>)}</ul>}
                 {section.table && (
-                  <div className="responsive-table"><table><thead><tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row.join("-")}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div>
+                  <div className="responsive-table">
+                    <table>
+                      <thead>
+                        <tr>{section.table.headers.map((header) => <th key={header}><RichText text={header} /></th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row.join("-")}>{row.map((cell, cellIndex) => <td key={`${cellIndex}-${cell}`}><RichText text={cell} /></td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
-                {section.note && <aside className="editorial-note"><strong>نکتهٔ مهم</strong><p>{section.note}</p></aside>}
+                {section.note && <aside className="editorial-note"><strong>نکتهٔ مهم</strong><p><RichText text={section.note} /></p></aside>}
                 {section.links && section.links.length > 0 && (
                   <p className="editorial-links">
                     <span>بیشتر بخوان:</span>
@@ -158,8 +169,8 @@ export function EditorialPageView({
                 <h2>پرسش‌های رایج</h2>
                 {faq.map((item) => (
                   <div key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
+                    <h3><RichText text={item.question} /></h3>
+                    <p><RichText text={item.answer} /></p>
                   </div>
                 ))}
               </section>
@@ -221,7 +232,7 @@ export function EditorialPageView({
         <aside className="rd-aside" aria-label="راهنمای صفحه">
           <div className="rd-toc">
             <strong>در این صفحه</strong>
-            <nav aria-label="فهرست مطالب">{page.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}>{section.title}</a>)}{faq.length > 0 && <a href="#faq">پرسش‌های رایج</a>}</nav>
+            <nav aria-label="فهرست مطالب">{page.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}><RichText text={section.title} /></a>)}{faq.length > 0 && <a href="#faq">پرسش‌های رایج</a>}</nav>
           </div>
           <div className="rd-side-cta">
             <strong>آپدیت‌های کنکور را از دست نده</strong>

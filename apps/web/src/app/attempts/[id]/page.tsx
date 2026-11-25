@@ -5,7 +5,9 @@ import { Fragment, use, useCallback, useEffect, useMemo, useRef, useState } from
 import { apiFetch, ApiError } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
 import { ContentBlocks } from "../../../components/ContentBlocks";
+import { FigureZoomBox } from "../../../components/FigureZoomBox";
 import { Alert, Button, ConfirmDialog, DataState } from "../../../components/ds";
+import { optionBlocks, tidyQuestionBlocks } from "../../../lib/question-text";
 import { ExamCoach, PaceSummary, type CoachItem, type PacePoint } from "./ExamCoach";
 import "./attempt.css";
 import "./coach.css";
@@ -586,17 +588,18 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
                         </span>
                       </div>
 
+                      <FigureZoomBox className="at-q-content">
                       {passage && range && (
                         <details className="at-passage" open={firstOfPassage} {...direction}>
                           <summary>
                             متن مشترک سؤال‌های {toPersianDigits(range.first)} تا {toPersianDigits(range.last)}
                           </summary>
-                          <ContentBlocks blocks={passage.blocks} assets={item.question.assets} />
+                          <ContentBlocks blocks={tidyQuestionBlocks(passage.blocks)} assets={item.question.assets} figureMode="question" eagerFigures />
                         </details>
                       )}
 
                       <div className="at-stem" {...direction}>
-                        <ContentBlocks blocks={item.question.stemBlocks} assets={item.question.assets} />
+                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" eagerFigures />
                       </div>
 
                       <div className="at-options" role="radiogroup" aria-labelledby={`q-${index + 1}-n`} {...direction}>
@@ -613,12 +616,13 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
                               />
                               <span className="at-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                               <span className="at-opt-body">
-                                <ContentBlocks blocks={option.blocks} assets={item.question.assets} />
+                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" eagerFigures />
                               </span>
                             </label>
                           );
                         })}
                       </div>
+                      </FigureZoomBox>
                     </section>
                     </Fragment>
                   );

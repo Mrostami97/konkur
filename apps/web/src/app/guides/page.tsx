@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RichText } from "../../components/ContentBlocks";
 import { formatPublicDate, type PublicArticleRecord } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
 import { guides as legacyGuides } from "../../content/editorial";
@@ -82,8 +83,8 @@ export default async function GuidesPage() {
             <Link href={`/guides/${guide.slug}`} className="pg-card" key={guide.slug}>
               <span className="pg-badge">{guide.validForYear ? toDegreeMark(guide.taxonomyDegrees) : "راهنما"}</span>
               <span className="pg-card-meta">{guide.taxonomyFields.join(" · ") || "راهنمای تحریریه"}</span>
-              <b>{guide.title}</b>
-              <small>{guide.summary}</small>
+              <b><RichText text={guide.title} /></b>
+              <small><RichText text={guide.summary} /></small>
               <span className="pg-card-action pg-card-meta">
                 {guide.reviewedAt ? `بررسی ${formatPublicDate(guide.reviewedAt)}` : "تاریخ بررسی منتشرنشده"}
               </span>
@@ -93,8 +94,8 @@ export default async function GuidesPage() {
             <Link href={`/guides/${guide.slug}`} className="pg-card" key={guide.slug}>
               <span className="pg-badge">{staticDegreeMark(guide.degree)}</span>
               <span className="pg-card-meta">{guide.category} · {guide.field}</span>
-              <b>{guide.title}</b>
-              <small>{guide.description}</small>
+              <b><RichText text={guide.title} /></b>
+              <small><RichText text={guide.description} /></small>
               <span className="pg-card-action pg-card-meta">{guide.reviewer === "در انتظار بازبینی انسانی" ? "تاریخ ثبت" : "بررسی"} {guide.reviewedAt}</span>
             </Link>
           ))}

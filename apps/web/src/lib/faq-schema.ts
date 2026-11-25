@@ -24,18 +24,66 @@ function plainFaqText(value: string): string {
         .replace(/\\sqrt\s*\{([^}]+)\}/g, "√($1)")
         .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√$1")
         .replace(/\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "($1)/($2)")
-        .replace(/\\(?:log|ln|lg)\b/g, (m) => m.slice(1))
-        .replace(/\\(?:Theta|Omega|cdot|times|le|ge|ne|approx|infty)\b/g, (m) => ({
+        .replace(/\\binom\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "C($1, $2)")
+        .replace(/\\(?:text|mathrm|mathbf|mathcal|mathbb|operatorname)\s*\{([^}]+)\}/g, "$1")
+        .replace(/\\(?:overline|bar)\s*\{([^}]+)\}/g, "$1")
+        .replace(/\\(?:log|ln|lg|mod|bmod|min|max)(?![A-Za-z])/g, (m) => m.slice(1))
+        .replace(/\\(?:Theta|Omega|Sigma|Delta|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|pi|sigma|omega|varphi|phi|cdot|times|div|le|leq|ge|geq|ne|neq|approx|equiv|infty|to|rightarrow|Rightarrow|lfloor|rfloor|lceil|rceil|ldots|cdots|dots|sum|in|notin|subset|subseteq|cup|cap|prime|lor|land|lnot|neg|mid)(?![A-Za-z])/g, (m) => ({
           "\\Theta": "Θ",
           "\\Omega": "Ω",
+          "\\Sigma": "Σ",
+          "\\Delta": "Δ",
+          "\\alpha": "α",
+          "\\beta": "β",
+          "\\gamma": "γ",
+          "\\delta": "δ",
+          "\\varepsilon": "ε",
+          "\\epsilon": "ε",
+          "\\theta": "θ",
+          "\\lambda": "λ",
+          "\\mu": "μ",
+          "\\pi": "π",
+          "\\sigma": "σ",
+          "\\omega": "ω",
+          "\\varphi": "φ",
+          "\\phi": "φ",
           "\\cdot": "·",
           "\\times": "×",
+          "\\div": "÷",
           "\\le": "≤",
+          "\\leq": "≤",
           "\\ge": "≥",
+          "\\geq": "≥",
           "\\ne": "≠",
+          "\\neq": "≠",
           "\\approx": "≈",
+          "\\equiv": "≡",
           "\\infty": "∞",
+          "\\to": "→",
+          "\\rightarrow": "→",
+          "\\Rightarrow": "⇒",
+          "\\lfloor": "⌊",
+          "\\rfloor": "⌋",
+          "\\lceil": "⌈",
+          "\\rceil": "⌉",
+          "\\ldots": "…",
+          "\\cdots": "…",
+          "\\dots": "…",
+          "\\sum": "∑",
+          "\\in": "∈",
+          "\\notin": "∉",
+          "\\subset": "⊂",
+          "\\subseteq": "⊆",
+          "\\cup": "∪",
+          "\\cap": "∩",
+          "\\prime": "′",
+          "\\lor": "∨",
+          "\\land": "∧",
+          "\\lnot": "¬",
+          "\\neg": "¬",
+          "\\mid": "|",
         })[m] ?? m)
+        .replace(/\\([{}])/g, "$1")
         .replace(/\\[,;! ]/g, " ")
         .replace(/[{}]/g, ""),
     )

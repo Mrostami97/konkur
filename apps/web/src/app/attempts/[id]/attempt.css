@@ -47,16 +47,24 @@
 /* ----------------------------------------------------------------- layout */
 .at-body { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: clamp(1.25rem, 3vw, 2rem); align-items: start; padding-block: 1.5rem 4rem; }
 
-.at-sheet { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.at-sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .at-sheet > .ds-alert { margin: 1rem 1.5rem 0; }
 
 /* --------------------------------------------------------------- question */
-.at-q { position: relative; padding: 1.5rem clamp(1.1rem, 3vw, 2rem) 1.75rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5.5rem; outline: none; }
+.at-q { position: relative; min-width: 0; padding: 1.5rem clamp(1.1rem, 3vw, 2rem) 1.75rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5.5rem; outline: none; }
+.at-q-content { min-width: 0; }
 .at-q[data-current]::before { content: ""; position: absolute; inset-block: 1.25rem; inset-inline-start: 0; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
 .at-q-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
 .at-q-n { color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
 .at-q-tools { display: flex; align-items: center; gap: 0.25rem 1rem; flex-wrap: wrap; }
-.at-stem { color: var(--ink); font-size: var(--text-read); line-height: 2; }
+.at-stem { min-width: 0; color: var(--ink); font-size: var(--text-read); line-height: 2; overflow-wrap: anywhere; }
+.at-q .cb-figure { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin: 0.6rem 0; }
+.at-q .cb-figure img,
+.at-q .cb-figure-wide img {
+  width: auto; max-width: 100%; height: auto; max-height: min(34vh, 18rem); object-fit: contain;
+  padding: 0.25rem; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: #fff; box-shadow: none; cursor: zoom-in;
+}
+.at-q .katex-display, .at-q .cb-math { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 
 .at-tool { padding: 0.25rem 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--text-xs); font-weight: var(--weight-semibold); cursor: pointer; }
 .at-tool:hover { color: var(--ink); }
@@ -87,9 +95,12 @@
   font-size: var(--text-sm); font-weight: var(--weight-bold);
   transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
 }
-.at-opt-body { min-width: 0; flex: 1; color: var(--ink); line-height: 1.9; }
+.at-opt-body { min-width: 0; flex: 1; padding-block: 0.15em; overflow-x: auto; overflow-y: hidden; color: var(--ink); line-height: 1.9; overflow-wrap: anywhere; scrollbar-width: thin; }
 /* Options are short; ContentBlocks wraps them in a div of paragraphs. */
 .at-opt-body p { margin: 0; }
+.at-opt-body .cb-figure { align-items: flex-start; margin: 0.2rem 0; }
+.at-opt-body .cb-figure img,
+.at-opt-body .cb-figure-wide img { max-height: 5.5rem; }
 .at-option[data-on] { border-color: var(--accent); background: var(--accent-soft); }
 .at-option[data-on] .at-opt-n { border-color: var(--accent); color: #fff; background: var(--accent); }
 

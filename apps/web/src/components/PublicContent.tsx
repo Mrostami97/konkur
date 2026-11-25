@@ -193,8 +193,8 @@ export function RelatedContentGrid({
         {items.map((item) => (
           <Link className="article-card" href={item.href} key={`${item.href}-${item.title}`}>
             <span className="article-meta">{item.label}</span>
-            <h3>{item.title}</h3>
-            {item.summary && <p>{item.summary}</p>}
+            <h3><RichText text={item.title} /></h3>
+            {item.summary && <p><RichText text={item.summary} /></p>}
             <span className="text-link">مشاهده ←</span>
           </Link>
         ))}

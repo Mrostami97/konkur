@@ -8,7 +8,7 @@ import { examSetTitle } from "../../lib/admissions";
 import { PUBLIC_CONTENT_TAG, apiGetPublic } from "../../lib/api";
 import { DAILY_COUNT, dayNumber, fitsDailyCard, pickDaily, tehranDay } from "../../lib/daily-quiz";
 import { toPersianDigits } from "../../lib/format";
-import { tidyQuestionBlocks } from "../../lib/question-text";
+import { optionBlocks, tidyQuestionBlocks } from "../../lib/question-text";
 import { PRIVATE_PAGE_METADATA } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
 import { DailyQuiz, type DailyQuestion } from "./DailyQuiz";
@@ -108,13 +108,13 @@ async function dailyQuestions(day: string): Promise<DailyQuestion[]> {
       id: item.id,
       subject: subjects.find((entry) => entry.slug === subject)?.title ?? "",
       source: sourceOf(item),
-      stem: <ContentBlocks key="stem" blocks={tidyQuestionBlocks(item.stemBlocks)} assets={item.assets} />,
-      options: item.options.map((option) => ({ number: option.number, content: <InlineBlocks key={option.number} blocks={option.blocks} assets={item.assets} /> })),
+      stem: <ContentBlocks key="stem" blocks={tidyQuestionBlocks(item.stemBlocks)} assets={item.assets} figureMode="question" eagerFigures />,
+      options: item.options.map((option) => ({ number: option.number, content: <InlineBlocks key={option.number} blocks={optionBlocks(option.blocks)} assets={item.assets} figureMode="question" eagerFigures /> })),
       accepted,
       solution: (
         <div key="solution" className="sq-solution-body">
           <p className="sq-answer">پاسخ: گزینهٔ {accepted.map((n) => toPersianDigits(n)).join(" یا ")}</p>
-          <ContentBlocks blocks={item.solutionBlocks} assets={item.assets} />
+          <ContentBlocks blocks={item.solutionBlocks} assets={item.assets} figureMode="question" />
         </div>
       ),
     };

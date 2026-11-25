@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ContentBlocks, InlineBlocks } from "../ContentBlocks";
+import { FigureZoomBox } from "../FigureZoomBox";
 import { StructuredData } from "../StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { examSetTitle } from "../../lib/admissions";
 import { toPersianDigits } from "../../lib/format";
-import { tidyQuestionBlocks } from "../../lib/question-text";
+import { optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { absoluteUrl } from "../../lib/seo";
 import { SampleChoice } from "./SampleChoice";
 import "./sample-questions.css";
@@ -101,36 +102,70 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
         </p>
       </div>
       <ol className="sq-list">
-        {samples.map((question, index) => (
-          <li key={question.id} className="sq-card">
-            <header className="sq-head">
-              <span className="sq-index">{toPersianDigits(index + 1)}</span>
-              <span className="sq-source">{source(question)}</span>
-              <Link href={`/questions/${question.id}`} className="sq-link" aria-label={`صفحهٔ کامل تست: ${source(question)}`}>صفحهٔ کامل تست</Link>
-            </header>
-            {question.passage && (
-              <div className="sq-passage">
-                <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${source(question)}`} />
-              </div>
-            )}
-            <div className="sq-stem">
-              <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks)} assets={question.assets} figureAlt={`شکل صورت تست ${source(question)}`} />
-            </div>
-            <SampleChoice
-              accepted={accepted(question)}
-              options={question.options.map((option) => ({
-                number: option.number,
-                content: <InlineBlocks blocks={option.blocks} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${source(question)}`} />,
-              }))}
-              solution={
-                <div className="sq-solution-body">
-                  <p className="sq-answer">پاسخ: گزینهٔ {accepted(question).map((n) => toPersianDigits(n)).join(" یا ")}</p>
-                  <ContentBlocks blocks={question.solutionBlocks} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${source(question)}`} />
+        {samples.map((question, index) => {
+          const isEnglish = subjectSlug === "english";
+          const dirProps = isEnglish ? { dir: "ltr" as const, lang: "en" } : {};
+          const layout = optionLayout(question.options);
+          return (
+            <li key={question.id} className="sq-card">
+              <header className="sq-head">
+                <span className="sq-index">{toPersianDigits(index + 1)}</span>
+                <span className="sq-source">{source(question)}</span>
+                <Link href={`/questions/${question.id}`} className="sq-link" aria-label={`صفحهٔ کامل تست: ${source(question)}`}>صفحهٔ کامل تست</Link>
+              </header>
+              <FigureZoomBox className="sq-body">
+                {question.passage && (
+                  <div className="sq-passage" {...dirProps}>
+                    <ContentBlocks
+                      blocks={tidyQuestionBlocks(question.passage.blocks)}
+                      assets={question.assets}
+                      figureAlt={`شکل متن مشترک تست ${source(question)}`}
+                      figureMode="question"
+                      eagerFigures
+                    />
+                  </div>
+                )}
+                <div className="sq-stem" {...dirProps}>
+                  <ContentBlocks
+                    blocks={tidyQuestionBlocks(question.stemBlocks)}
+                    assets={question.assets}
+                    figureAlt={`شکل صورت تست ${source(question)}`}
+                    figureMode="question"
+                    eagerFigures
+                  />
                 </div>
-              }
-            />
-          </li>
-        ))}
+                <SampleChoice
+                  accepted={accepted(question)}
+                  layout={layout}
+                  ltr={isEnglish}
+                  options={question.options.map((option) => ({
+                    number: option.number,
+                    content: (
+                      <InlineBlocks
+                        blocks={optionBlocks(option.blocks)}
+                        assets={question.assets}
+                        figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${source(question)}`}
+                        figureMode="question"
+                        eagerFigures
+                      />
+                    ),
+                  }))}
+                  solution={
+                    <div className="sq-solution-body">
+                      <p className="sq-answer">پاسخ: گزینهٔ {accepted(question).map((n) => toPersianDigits(n)).join(" یا ")}</p>
+                      <ContentBlocks
+                        blocks={question.solutionBlocks}
+                        assets={question.assets}
+                        figureAlt={`شکل پاسخ تشریحی تست ${source(question)}`}
+                        figureMode="question"
+                      />
+                    </div>
+                  }
+                />
+              </FigureZoomBox>
+            </li>
+          );
+        })}
       </ol>
       <div className="sq-more">
         <Link href={`/questions?subject=${encodeURIComponent(subjectSlug)}`} className="sq-more-primary">همهٔ تست‌های {subjectTitle} در بانک سؤال ←</Link>

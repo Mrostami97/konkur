@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { FigureZoomBox } from "../../components/FigureZoomBox";
 import { loadWebApp } from "../../components/TelegramBridge";
 import { currentStreak, finishToday, type Streak } from "../../lib/daily-quiz";
 import { toPersianDigits } from "../../lib/format";
@@ -210,7 +211,7 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
           <button type="button" className="tgq-review" onClick={() => go(0)}>مرور تست‌ها و راه‌حل‌ها</button>
         </div>
       ) : (
-        <div className="tgq-body" key={question.id}>
+        <FigureZoomBox className="tgq-body" key={question.id}>
           <p className="tgq-source">
             <b>{question.subject}</b>
             <span>{question.source}</span>
@@ -243,7 +244,7 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
               </button>
             </>
           )}
-        </div>
+        </FigureZoomBox>
       )}
     </section>
   );

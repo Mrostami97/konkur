@@ -95,3 +95,44 @@ console.log("ContentBlocks: text layout, valid math and escaped exception fallba
   assert.match(html, /دوکلیدی<\/em> بیش از یک گزینه/);
   assert.ok(!/تأثیر مثبت<\/em>/.test(html), "the legend lists only marks the key uses");
 }
+
+// Pure-math lines without Persian prose get dir="ltr" so commas between equations stay ordered.
+{
+  const html = renderToStaticMarkup(
+    React.createElement(mod.exports.ContentBlocks, {
+      blocks: [{ type: "text", text: "$D_1 = Q_1^+$, $D_0 = Q_0^+$" }],
+    }),
+  );
+  assert.match(html, /<p dir="ltr">/);
+  const inlineHtml = renderToStaticMarkup(
+    React.createElement(mod.exports.InlineBlocks, {
+      blocks: [{ type: "text", text: "$D_1 = Q_1^+$, $D_0 = Q_0^+$" }],
+    }),
+  );
+  assert.match(inlineHtml, /<span class="cb-ltr-line" dir="ltr">/);
+}
+
+// Persian digits typed inside $...$ are normalised to ASCII before KaTeX and returned as .katex-fa.
+{
+  const realRenderer = loadMathRenderer(require("katex"));
+  const rendered = realRenderer.renderLatex("T:\\mathbb{R}^۳\\to\\mathbb{R}^۳, ۴\\times۴");
+  assert.ok(!rendered.includes("katex-error"), "Persian digits inside math must render without KaTeX errors");
+  assert.match(rendered, /<span class="katex-fa">۳<\/span>/);
+  assert.match(rendered, /<span class="katex-fa">۴<\/span>/);
+}
+
+// Question figures never adopt the wide article-hero class, and eagerFigures disables lazy loading.
+{
+  const asset = [{ media_key: "fig1", checksum: "sha256:abcd", width: 1200, height: 675 }];
+  const qHtml = renderToStaticMarkup(
+    React.createElement(mod.exports.ContentBlocks, {
+      blocks: [{ type: "image", media_key: "fig1" }],
+      assets: asset,
+      figureMode: "question",
+      eagerFigures: true,
+    }),
+  );
+  assert.match(qHtml, /<figure class="cb-figure">/);
+  assert.ok(!qHtml.includes("cb-figure-wide"), "question figures must not stretch to article hero width");
+  assert.match(qHtml, /loading="eager"/);
+}

@@ -145,14 +145,22 @@ html[data-tg] .tg-hero { margin: -12px -14px 0; padding: 14px 18px 18px; border-
 .tgq-dots button[data-state="right"] { border-color: var(--success); color: #fff; background: var(--success); }
 .tgq-dots button[data-state="wrong"] { border-color: var(--danger); color: #fff; background: var(--danger); }
 
-.tgq-body { display: grid; gap: 12px; animation: tg-rise 0.3s var(--ease, ease) both; }
+.tgq-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; animation: tg-rise 0.3s var(--ease, ease) both; }
 .tgq-source { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 0.76rem; }
 .tgq-source b { padding: 2px 10px; border-radius: 999px; color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .tgq-source span { color: var(--ink-500); }
-.tgq-stem { color: var(--ink-900); font-size: 0.98rem; line-height: 2.05; overflow-wrap: anywhere; }
+.tgq-stem { min-width: 0; color: var(--ink-900); font-size: 0.98rem; line-height: 2.05; overflow-wrap: anywhere; }
 .tgq-stem .cb > :first-child { margin-top: 0; }
 .tgq-stem .cb > :last-child { margin-bottom: 0; }
-.tgq-stem pre { direction: ltr; text-align: left; overflow-x: auto; }
+.tgq-stem pre { direction: ltr; text-align: left; max-width: 100%; overflow-x: auto; }
+.tgq .cb-figure { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin: 0.5rem 0; }
+.tgq .cb-figure img,
+.tgq .cb-figure-wide img {
+  width: auto; max-width: 100%; height: auto; max-height: min(32vh, 16rem); object-fit: contain;
+  padding: 0.25rem; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: #fff; box-shadow: none; cursor: zoom-in;
+}
+.tgq-options .cb-figure img,
+.tgq-options .cb-figure-wide img { max-height: 5rem; }
 .tgq-options { grid-template-columns: minmax(0, 1fr); }
 .tgq-options button { min-height: 3rem; border-radius: 14px; font-size: 0.95rem; }
 .tgq-options button:active:not(:disabled) { transform: scale(0.985); }
