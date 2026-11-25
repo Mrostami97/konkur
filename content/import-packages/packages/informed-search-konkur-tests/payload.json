@@ -21,6 +21,12 @@
         "text": "این صفحه ۷ تست واقعی کنکور ارشد مهندسی کامپیوتر و فناوری اطلاعات را از ۱۴۰۱ تا ۱۴۰۴ با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-informed-search-konkur-tests",
+        "alt": "فهرست تصویری ۷ تست کنکور ارشد جست‌وجو و الگوریتم A* (هوش مصنوعی) با پاسخ تشریحی",
+        "caption": "نقشهٔ ۷ تست واقعی کنکور ارشد در مبحث جست‌وجو و الگوریتم A* به همراه سال و شمارهٔ هر سؤال در دفترچهٔ سنجش."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پیش از تست‌ها: چه چیزی را باید بلد باشی"
@@ -307,6 +313,16 @@
       "producer_name": "انتخاب تست از بانک سؤال کنکور کامپیوتر و حل تشریحی با Claude، هم‌خوان با کلید هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/informed-search-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-informed-search-konkur-tests",
+        "filename": "chart-informed-search-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:f9c5e3a13e29e90d315dfd08128bbd7858572849780b016118db43262c078bda",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

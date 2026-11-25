@@ -13,6 +13,12 @@
         "text": "همهٔ ۸ تست هوش مصنوعی کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (مجموعهٔ ۱۲۷۷، سؤال‌های ۶۸ تا ۷۵)، یکی‌یکی حل شده‌اند. صورت هر سؤال را کلمه‌به‌کلمه با دفترچه مقایسه کرده‌ایم و هر جا سؤال بیش از یک برداشت داشته، هر دو را گفته‌ایم. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1404-artificial-intelligence-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید هوش مصنوعی کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال ۶۸ تا ۷۵)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۸ سؤال هوش مصنوعی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال‌های ۶۸ تا ۷۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید هوش مصنوعی در یک نگاه"
@@ -377,6 +383,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1404-artificial-intelligence-solutions",
+        "filename": "chart-konkur-1404-artificial-intelligence-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:6f5621b4863f4cdc745462f59e356a2adbfe2634cf0ac00096782f9d41a83267",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1404-q069-fig1",
         "filename": "konkur1404-q069-fig1.png",

@@ -17,6 +17,12 @@
         "text": "در سؤال ۷۳ کلید سنجش با برداشت کتاب مرجع نمی‌خواند و هر دو را توضیح داده‌ایم."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-artificial-intelligence-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید هوش مصنوعی کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۶۸ تا ۷۵)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۸ سؤال هوش مصنوعی در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۶۸ تا ۷۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید هوش مصنوعی در یک نگاه"
@@ -359,6 +365,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1405-artificial-intelligence-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1405-artificial-intelligence-solutions",
+        "filename": "chart-konkur-1405-artificial-intelligence-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:d32a3b92a95f66f3fcc53daa1a31f944307953d501625c79f7f02b633046cd87",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

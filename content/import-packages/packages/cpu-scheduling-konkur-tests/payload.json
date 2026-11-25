@@ -17,6 +17,12 @@
         "text": "این صفحه ۶ تست واقعی کنکور ارشد مهندسی کامپیوتر و فناوری اطلاعات را از ۱۳۸۸ تا ۱۴۰۳ با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-cpu-scheduling-konkur-tests",
+        "alt": "فهرست تصویری ۶ تست کنکور ارشد زمان‌بندی پردازنده (سیستم‌های عامل) با پاسخ تشریحی",
+        "caption": "نقشهٔ ۶ تست واقعی کنکور ارشد در مبحث زمان‌بندی پردازنده به همراه سال و شمارهٔ هر سؤال در دفترچهٔ سنجش."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پیش از تست‌ها: چه چیزی را باید بلد باشی"
@@ -282,6 +288,16 @@
       "producer_name": "انتخاب تست از بانک سؤال کنکور کامپیوتر و حل تشریحی با Claude، هم‌خوان با کلید هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/cpu-scheduling-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-cpu-scheduling-konkur-tests",
+        "filename": "chart-cpu-scheduling-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:1212e06d83248c0b712749a4468c6270f9b6af8f71e7771fd98e1a706f2a7514",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

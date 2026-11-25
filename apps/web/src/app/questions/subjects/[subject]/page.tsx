@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { subjects } from "../../../../content/editorial";
 import { SYLLABUS } from "../../../../lib/syllabus";
@@ -12,13 +13,22 @@ import "../../questions.css";
 
 const fa = (n: number) => toPersianDigits(n);
 
-async function chapterStats(code: string): Promise<ChapterStats | null> {
+const chapterStats = cache(async (code: string): Promise<ChapterStats | null> => {
   try {
     return await apiGetPublic<ChapterStats>(`/questions/chapter-stats?subjectCode=${encodeURIComponent(code)}`, { revalidate: 600 });
   } catch {
     return null;
   }
-}
+});
+
+const loadSubjectArticles = cache(async (): Promise<ListedArticle[]> => {
+  try {
+    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?pageSize=200", { revalidate: 600 });
+    return Array.isArray(listed) ? listed : listed?.items ?? [];
+  } catch {
+    return [];
+  }
+});
 
 export function generateStaticParams() {
   return subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ subject: subject.slug }));
@@ -46,15 +56,8 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
   const subject = subjects.find((item) => item.slug === code);
   if (!subject || !SYLLABUS[code]) notFound();
   // Counts are rendered on the server so search engines see them; the student's progress loads in the browser.
-  const stats = await chapterStats(code);
-  // What to read for each chapter: the lesson notes and topic-test articles that teach its topics.
-  let articles: ListedArticle[] = [];
-  try {
-    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?pageSize=200", { revalidate: 600 });
-    articles = Array.isArray(listed) ? listed : listed?.items ?? [];
-  } catch {
-    articles = [];
-  }
+  // Fetch chapter stats and reading articles in parallel; React.cache() reuses chapterStats from generateMetadata.
+  const [stats, articles] = await Promise.all([chapterStats(code), loadSubjectArticles()]);
   const summary = bankSummary(stats, SYLLABUS[code]);
   // Questions people ask about the bank of a subject, answered from the same counts the page shows.
   const faq: { question: string; answer: string }[] = [];

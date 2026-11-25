@@ -17,6 +17,12 @@
         "text": "سؤال ۱۰۲ در کلید نهایی حذف شد و علتش در حل آمده است."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-operating-systems-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید سیستم‌های عامل کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۹۶ تا ۱۰۲)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال سیستم‌های عامل در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۹۶ تا ۱۰۲)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید سیستم‌های عامل در یک نگاه"
@@ -303,6 +309,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1405-operating-systems-solutions",
+        "filename": "chart-konkur-1405-operating-systems-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:f9a09b61aa0e988c81b4f9ca7a32d47ab0fc3a6a8fdfba82b42e05cad24bdf11",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1405-q101-fig1",
         "filename": "konkur1405-q101-fig1.png",

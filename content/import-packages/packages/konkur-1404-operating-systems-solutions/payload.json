@@ -17,6 +17,12 @@
         "text": "در سؤال ۹۸ و ۱۰۰ کلید سنجش با برداشت کتاب مرجع نمی‌خواند و هر دو را توضیح داده‌ایم."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1404-operating-systems-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید سیستم‌های عامل کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال ۹۶ تا ۱۰۲)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۷ سؤال سیستم‌های عامل در کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (سؤال‌های ۹۶ تا ۱۰۲)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید سیستم‌های عامل در یک نگاه"
@@ -332,6 +338,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1404-operating-systems-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1404-operating-systems-solutions",
+        "filename": "chart-konkur-1404-operating-systems-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:439fdce5faad7913650c5cb3b2e7890fd6a46c42e9edde18ab22871e601395d5",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

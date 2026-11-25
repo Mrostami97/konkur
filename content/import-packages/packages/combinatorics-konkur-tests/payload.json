@@ -21,6 +21,12 @@
         "text": "این صفحه ۷ تست واقعی کنکور ارشد مهندسی کامپیوتر و فناوری اطلاعات را از ۱۳۹۸ تا ۱۴۰۵ با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-combinatorics-konkur-tests",
+        "alt": "فهرست تصویری ۷ تست کنکور ارشد شمارش و ترکیبیات (ریاضیات گسسته) با پاسخ تشریحی",
+        "caption": "نقشهٔ ۷ تست واقعی کنکور ارشد در مبحث شمارش و ترکیبیات به همراه سال و شمارهٔ هر سؤال در دفترچهٔ سنجش."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پیش از تست‌ها: چه چیزی را باید بلد باشی"
@@ -307,6 +313,16 @@
       "producer_name": "انتخاب تست از بانک سؤال کنکور کامپیوتر و حل تشریحی با Claude، هم‌خوان با کلید هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/combinatorics-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-combinatorics-konkur-tests",
+        "filename": "chart-combinatorics-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:b4b98a6fd250c0c80a9e602c54f897cd6777c100aa1d45ddbcdca1775ba05ef1",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

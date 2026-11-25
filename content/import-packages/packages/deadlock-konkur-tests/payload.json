@@ -17,6 +17,12 @@
         "text": "این صفحه ۸ تست واقعی کنکور ارشد مهندسی کامپیوتر و فناوری اطلاعات را از ۱۳۹۵ تا ۱۴۰۳ با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-deadlock-konkur-tests",
+        "alt": "فهرست تصویری ۸ تست کنکور ارشد بن‌بست و الگوریتم بانکدار (سیستم‌های عامل) با پاسخ تشریحی",
+        "caption": "نقشهٔ ۸ تست واقعی کنکور ارشد در مبحث بن‌بست و الگوریتم بانکدار به همراه سال و شمارهٔ هر سؤال در دفترچهٔ سنجش."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "پیش از تست‌ها: چه چیزی را باید بلد باشی"
@@ -495,6 +501,16 @@
       "producer_name": "انتخاب تست از بانک سؤال کنکور کامپیوتر و حل تشریحی با Claude، هم‌خوان با کلید هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/deadlock-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-deadlock-konkur-tests",
+        "filename": "chart-deadlock-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:0abb36d8a6be86f6e7e61c07fa360f71f7943a84aa49d8b5d2981a49690d2925",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

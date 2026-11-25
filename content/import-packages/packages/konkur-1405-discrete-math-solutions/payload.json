@@ -13,6 +13,12 @@
         "text": "همهٔ ۶ تست ریاضیات گسسته کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (مجموعهٔ ۱۲۷۷، سؤال‌های ۴۰ تا ۴۵)، یکی‌یکی حل شده‌اند. صورت هر سؤال را با دفترچه مقایسه کرده‌ایم و هر جا کلید نهایی چیزی را عوض کرده، همان‌جا گفته‌ایم چرا. پیشنهاد ما: اول خودت با زمان حل کن، بعد حل را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-discrete-math-solutions",
+        "alt": "پاسخ‌برگ تصویری کلید ریاضیات گسسته کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال ۴۰ تا ۴۵)",
+        "caption": "کلید رسمی و خلاصهٔ پاسخ‌های ۶ سؤال ریاضیات گسسته در کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (سؤال‌های ۴۰ تا ۴۵)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید ریاضیات گسسته در یک نگاه"
@@ -301,6 +307,16 @@
       "producer_name": "حل تشریحی با Claude؛ متن هر سؤال با تصویر دفترچه مقایسه و هر پاسخ مستقل حل شده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/konkur-1405-discrete-math-solutions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-konkur-1405-discrete-math-solutions",
+        "filename": "chart-konkur-1405-discrete-math-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:ff0d0848020f3ec0fff81e1f020d8d6fe0e816c28540984386298d22634d8df6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
