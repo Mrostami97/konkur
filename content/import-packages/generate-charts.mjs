@@ -13,6 +13,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { buildPhase4Charts } from "./charts-phase4.mjs";
+import { buildPhase5Charts } from "./charts-phase5.mjs";
 
 const execFileAsync = promisify(execFile);
 const HERE = fileURLToPath(new URL(".", import.meta.url));
@@ -1364,6 +1365,7 @@ const CHARTS = [
 const ALL_CHARTS = [
   ...CHARTS,
   ...buildPhase4Charts({ pkgDir: PKG_DIR, baseHtml, hbarCard, fa, esc }),
+  ...buildPhase5Charts({ pkgDir: PKG_DIR, baseHtml, hbarCard, fa, esc }),
 ];
 
 const FORCE_RENDER = process.argv.includes("--force");

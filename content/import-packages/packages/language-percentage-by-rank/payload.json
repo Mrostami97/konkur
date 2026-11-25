@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ از این میان ۱٬۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبهٔ هر کارنامه با بهترین رتبه‌اش در چهار کد ضریب تعیین شده. جعبهٔ زبان هر سال ۲۵ تست دارد. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-language-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد زبان انگلیسی به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد زبان انگلیسی در ۵ بازهٔ رتبه همراه با همبستگی هر دسته‌درس با رتبهٔ بهتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد زبان رتبه‌ها در سال‌های مختلف"
@@ -471,6 +477,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/language-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-language-percentage-by-rank",
+        "filename": "chart-language-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:6f41750da57456e184c92acbe01a74a9f5b458b22807d0388b29d8ef9fa59ec4",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

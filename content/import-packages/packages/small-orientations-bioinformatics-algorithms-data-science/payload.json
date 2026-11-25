@@ -17,6 +17,12 @@
         "text": "داده: کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد در ۱۴۰۰ تا ۱۴۰۴: بیوانفورماتیک ۲۳، الگوریتم و محاسبات ۲۳ و علم داده ۱۷ کارنامه. هر سه گروه در کد ضریب ۴ (نرم‌افزار و بقیه) حساب می‌شوند. فقط آمار تجمیعی؛ میانهٔ گروه‌های ۵ تا ۹ کارنامه‌ای با ذکر تعداد آمده و برای هیچ دانشگاهی با کمتر از ۵ کارنامه عددی نمی‌آوریم."
       },
       {
+        "type": "image",
+        "media_key": "chart-small-orientations-bioinformatics-algorithms-data-science",
+        "alt": "مقایسهٔ رتبه و درصد قبولی گرایش‌های بیوانفورماتیک، الگوریتم و محاسبات و علم داده",
+        "caption": "میانهٔ رتبهٔ قبولی و مقایسهٔ درصد ۶ دسته‌درس در سه گرایش کم‌ظرفیت‌تر ارشد مهندسی کامپیوتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبهٔ قبولی هر گرایش"
@@ -444,6 +450,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/small-orientations-bioinformatics-algorithms-data-science.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-small-orientations-bioinformatics-algorithms-data-science",
+        "filename": "chart-small-orientations-bioinformatics-algorithms-data-science.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:84d1d24eb8c6237464304ec195c033769113962fff5fd671029a3ce4eb6c39d6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

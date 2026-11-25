@@ -17,6 +17,12 @@
         "text": "مبنا: آیین‌نامهٔ پذیرش بدون آزمون استعدادهای درخشان در مقطع کارشناسی ارشد، مصوب جلسهٔ ۷۸ شورای هدایت استعدادهای درخشان وزارت علوم، تحقیقات و فناوری در تاریخ ۱۴۰۱/۷/۳۰، که برای پذیرش‌های سال تحصیلی ۱۴۰۲–۱۴۰۳ به بعد اجرا می‌شود. هر دانشگاه هم اطلاعیه و شرایط تکمیلی خودش را دارد؛ ملاک نهایی همان اطلاعیه است."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-without-exam-top-students",
+        "alt": "نمودار سقف ظرفیت پذیرش بدون کنکور (استعداد درخشان) ارشد کامپیوتر در روزانه و غیرروزانه",
+        "caption": "سقف ظرفیت پذیرش استعدادهای درخشان ارشد بر اساس آیین‌نامه: ۴۰٪ ظرفیت باآزمون در روزانه و ۱۰٪ در دوره‌های غیرروزانه."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "چه کسی واجد شرایط است؟"
@@ -238,6 +244,16 @@
       "producer_name": "نوشته‌شده با Claude بر پایهٔ متن آیین‌نامهٔ پذیرش بدون آزمون استعدادهای درخشان (مصوب ۱۴۰۱/۷/۳۰) — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-without-exam-top-students.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-without-exam-top-students",
+        "filename": "chart-master-without-exam-top-students.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:c656cadd29b577e74561c0660f143d54ea71e30b768105b3bf3635ea7db7dc1c",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

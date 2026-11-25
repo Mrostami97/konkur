@@ -58,6 +58,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1404-computer-engineering-solutions",
+        "alt": "نمودار ترکیب سؤالات و کلید کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ به تفکیک ۹ درس",
+        "caption": "تفکیک ۸۴ سؤال تشریح‌شدهٔ کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (شمارهٔ سؤالات، تغییرات کلید سنجش و جایگاه در ۱۴۰۶)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید ۱۴۰۴ در یک نگاه"
@@ -1226,6 +1232,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1404-computer-engineering-solutions",
+        "filename": "chart-konkur-1404-computer-engineering-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:592e01f1ecb372a6b8fcb2f971121247cd9e6a17868cf1e10a1b8f590cad676c",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1404-key-335c",
         "filename": "konkur1404-key-335c.png",

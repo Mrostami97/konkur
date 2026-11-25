@@ -17,6 +17,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-value-of-a-test-1406",
+        "alt": "نمودار مقایسهٔ ارزش هر یک تست زبان، ریاضی و تخصصی قبل از ۱۴۰۶ در برابر کنکور ۱۴۰۶",
+        "caption": "مقایسهٔ اثر هر یک تست درست در میانگین وزنی پیش و پس از تغییر ضرایب ۱۴۰۶ (رشد ۲٫۱ برابری زبان و ریاضی)."
+      },
+      {
         "text": "«تست خالص» و «واحد میانگین وزنی»",
         "type": "heading",
         "level": 2
@@ -268,6 +274,16 @@
       "producer_name": "محاسبه با Claude بر پایهٔ جدول رسمی ۱۴۰۶ و پایگاه کارنامه‌های محمد رستمی؛ فرض‌ها در متن آمده است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/value-of-a-test-1406.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-value-of-a-test-1406",
+        "filename": "chart-value-of-a-test-1406.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:52af66c5bc7b743e80c5278a9077e7cc6e47eea59bb3c62b4bc32c33c95cf6f2",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

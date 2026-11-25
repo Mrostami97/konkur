@@ -17,6 +17,12 @@
         "text": "روش: میانگین وزنی ۱۴۰۶ هر قبول‌شده (زبان + ۲ × ریاضی + ۴ × تخصصی) ÷ ۷، با تخصصی = میانگین چهار دسته‌درس با وزن تعداد تست همان سال؛ بدون معدل. «وزن‌های قدیم» میانگین وزنی همان کد ضریبی است که در آن قبول شده. داده: ۴۰۶ کارنامهٔ قبولی روزانهٔ سهمیهٔ آزاد در ۱۴۰۳ و ۱۴۰۴ (برای ۱۴۰۵ نتیجهٔ قبولی هنوز نداریم). فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-admitted-averages-under-1406-weights",
+        "alt": "مقایسهٔ میانگین وزنی پذیرفته‌شدگان ۱۰ دانشگاه برتر با وزن‌های قدیم در برابر ضرایب ۱۴۰۶",
+        "caption": "بازمحاسبهٔ میانگین وزنی کارنامه‌های قبولی ۱۰ دانشگاه برتر با ساختار ضرایب ۱۴۰۶ (زبان ۱، ریاضی ۲، تخصصی ۴)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "قبول‌شده‌های هر دانشگاه با ضرایب ۱۴۰۶"
@@ -535,6 +541,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/admitted-averages-under-1406-weights.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-admitted-averages-under-1406-weights",
+        "filename": "chart-admitted-averages-under-1406-weights.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:165968380e5aa62517816eed764348b7e2d4bbffa85d722a62ad195bb351a6b6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

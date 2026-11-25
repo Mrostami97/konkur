@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-change-major-to-computer",
+        "alt": "راهنمای تصویری مقایسهٔ سه مجموعهٔ ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹ برای داوطلبان تغییر رشته به ارشد کامپیوتر",
+        "caption": "مقایسهٔ درس‌های تخصصی و تناسب سه مجموعهٔ مهندسی کامپیوتر، IT و علوم کامپیوتر برای داوطلبان تغییررشته‌ای."
+      },
+      {
         "text": "خبر ۱۴۰۶ که بیشتر از همه به تو مربوط است",
         "type": "heading",
         "level": 2
@@ -338,6 +344,16 @@
       "producer_name": "بازنویسی کامل لحن و عمق با Claude — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "apps/api/src/seed-data/editorial-drafts.json:change-major-to-computer"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-change-major-to-computer",
+        "filename": "chart-change-major-to-computer.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:c64f6d5f970608d901d9c7f7af6006f3ad12c9107a4031f8ac7b6b9867561316",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

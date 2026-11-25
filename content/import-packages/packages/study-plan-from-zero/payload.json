@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-study-plan-from-zero",
+        "alt": "نقشهٔ عیب‌یابی پایه و شروع از صفر در ۴ هفتهٔ اول کنکور ارشد کامپیوتر",
+        "caption": "جدول تشخیص نقطهٔ ضعف پایه و اولین گام درست برای داوطلبانی که از صفر یا پس از وقفه شروع می‌کنند."
+      },
+      {
         "text": "پایهٔ ضعیف تو از کدام نوع است؟",
         "type": "heading",
         "level": 2
@@ -376,6 +382,16 @@
       "producer_name": "بازنویسی کامل با Claude بر پایهٔ نسخهٔ فعلی سایت — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "apps/api/src/seed-data/editorial-drafts.json:study-plan-from-zero"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-study-plan-from-zero",
+        "filename": "chart-study-plan-from-zero.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8fabca4adc5a9ae54aeacd3df242c93dc8d2797aea8e58e028a6a4fe460c8515",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

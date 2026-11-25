@@ -1,10 +1,11 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
 import { ComingSoon } from "../../components/ComingSoon";
 import { PublicServiceError } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
-import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { apiGetPublic } from "../../lib/api";
 import { EXAM_SETS } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
@@ -42,16 +43,20 @@ interface Catalog {
   }[];
 }
 
-async function loadCatalog() {
+// The admissions catalog changes at most once per exam cycle and is cleared
+// immediately by /internal/revalidate; React.cache() also deduplicates the
+// generateMetadata + page render calls on the same request.
+const CATALOG_REVALIDATE = 3600;
+const loadCatalog = cache(async () => {
   try {
     return {
-      catalog: await apiGetPublic<Catalog>("/admissions/catalog?degree=master", { revalidate: PUBLIC_PAGE_REVALIDATE }),
+      catalog: await apiGetPublic<Catalog>("/admissions/catalog?degree=master", { revalidate: CATALOG_REVALIDATE }),
       unavailable: false,
     };
   } catch {
     return { catalog: null, unavailable: true };
   }
-}
+});
 
 const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value) ?? "";
 
@@ -131,6 +136,22 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             publisher: { "@id": absoluteUrl("/#organization") },
             offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
           },
+          ...(rows.length > 0
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Dataset",
+                  "@id": `${absoluteUrl("/programs")}#dataset`,
+                  name: `کد رشته‌محل‌ها و ظرفیت‌های ارشد کامپیوتر، IT و علوم کامپیوتر ${toPersianDigits(year)}`,
+                  description: `${formatPersianNumber(rows.length)} کد رشته‌محل و ${formatPersianNumber(totalSeats)} نفر ظرفیت از دفترچهٔ رسمی انتخاب رشتهٔ کارشناسی ارشد سازمان سنجش.`,
+                  url: absoluteUrl("/programs"),
+                  inLanguage: "fa-IR",
+                  isAccessibleForFree: true,
+                  creator: { "@id": absoluteUrl("/#organization") },
+                  ...(catalog.source ? { citation: catalog.source.canonicalUrl } : {}),
+                },
+              ]
+            : []),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

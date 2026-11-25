@@ -21,6 +21,12 @@
         "text": "هشدار مهم: این کارنامه‌ها همهٔ داوطلب‌ها نیستند؛ بیشتر آن‌هایی‌اند که رتبهٔ خوبی گرفته و کارنامه‌شان را منتشر کرده‌اند. پس فقط ترتیب و اندازهٔ نسبی گروه‌ها معنی دارد، نه احتمال. و چون درصدها به هم وابسته‌اند، رابطه‌ها فقط همبستگی‌اند، نه اثر تنهای یک درس."
       },
       {
+        "type": "image",
+        "media_key": "chart-rank-by-math-percentage",
+        "alt": "نمودار میانهٔ رتبه بر اساس درصد ریاضیات و مقایسهٔ ۱۴۰۳ با ۱۴۰۴",
+        "caption": "رابطهٔ درصد ریاضیات با میانه و نیمهٔ وسط رتبه در کارنامه‌های واقعی و مقایسهٔ دو سال ۱۴۰۳ و ۱۴۰۴."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبه به‌ازای درصد ریاضی"
@@ -371,6 +377,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/rank-by-math-percentage.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-rank-by-math-percentage",
+        "filename": "chart-rank-by-math-percentage.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:71b684087f60a862ac5fc53ba7558244bff7be54f4fea05cb276bd3880e6cad8",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

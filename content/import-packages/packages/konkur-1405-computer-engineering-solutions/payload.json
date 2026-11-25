@@ -58,6 +58,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-konkur-1405-computer-engineering-solutions",
+        "alt": "نمودار ترکیب سؤالات و کلید کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ به تفکیک ۹ درس",
+        "caption": "تفکیک ۸۴ سؤال تشریح‌شدهٔ کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ (شمارهٔ سؤالات، تغییرات کلید سنجش و جایگاه در ۱۴۰۶)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید ۱۴۰۵ در یک نگاه"
@@ -1244,6 +1250,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-konkur-1405-computer-engineering-solutions",
+        "filename": "chart-konkur-1405-computer-engineering-solutions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:e8e2c319c07161337671c42d6fe0f68469f8b2c007a80cd59df97940fa5ae369",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1405-key-initial-135a",
         "filename": "konkur1405-key-initial-135a.png",

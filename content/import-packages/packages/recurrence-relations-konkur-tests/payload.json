@@ -13,6 +13,12 @@
         "text": "روابط بازگشتی تقریباً هر سال در تست‌های داده‌ساختارها و الگوریتم‌های کنکور ارشد هستند و در سرفصل ۱۴۰۶ هم («تحلیل الگوریتم: تقسیم‌وحل و قضیهٔ اصلی») مانده‌اند. این صفحه ۷ تست واقعی کنکور ارشد مهندسی کامپیوتر را از ۱۳۹۱ تا ۱۳۹۹ با حل تشریحی آورده است. هر تست یک روش را نشان می‌دهد و جواب هر حل با کلید نهایی سازمان سنجش یکی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-recurrence-relations-konkur-tests",
+        "alt": "نقشهٔ سریع ۶ شکل رابطهٔ بازگشتی و روش حل هر کدام در تست‌های کنکور ارشد کامپیوتر",
+        "caption": "جدول مرجع انتخاب روش حل برای ۶ الگوی پرتکرار روابط بازگشتی در کنکور ارشد مهندسی کامپیوتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "روش‌ها در یک نگاه"
@@ -324,6 +330,16 @@
       "producer_name": "حل تشریحی با Claude، هم‌خوان با کلید نهایی هر تست — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/recurrence-relations-konkur-tests.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-recurrence-relations-konkur-tests",
+        "filename": "chart-recurrence-relations-konkur-tests.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:265c7a3ea42a958fe262c52a6ba670a34d3ebfb6eb652ba6f1b34b8a87329d90",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

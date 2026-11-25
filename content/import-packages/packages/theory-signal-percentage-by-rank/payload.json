@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ ۱۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبه با بهترین رتبهٔ کارنامه در چهار کد ضریب تعیین شده. نظریه و سیگنال در ۱۴۰۴ ۱۰ تست و در ۱۴۰۵ ۱۰ تست داشت. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-theory-signal-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد نظریه زبان‌ها و سیگنال به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد نظریه زبان‌ها و سیگنال در ۵ بازهٔ رتبه همراه با میانهٔ پذیرفته‌شدگان ۸ دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد نظریه و سیگنال رتبه‌ها در سال‌های مختلف"
@@ -667,6 +673,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/theory-signal-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-theory-signal-percentage-by-rank",
+        "filename": "chart-theory-signal-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a095af337069e3b242f2822339f75e1c5787773a480585ea55a457a8f4579ae6",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

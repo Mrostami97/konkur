@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ ۱۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبه با بهترین رتبهٔ کارنامه در چهار کد ضریب تعیین شده. داده‌ساختار، الگوریتم و هوش در ۱۴۰۴ ۲۰ تست و در ۱۴۰۵ ۱۹ تست داشت. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-data-structures-algorithms-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد داده‌ساختار، الگوریتم و هوش به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد داده‌ساختار، الگوریتم و هوش در ۵ بازهٔ رتبه همراه با میانهٔ پذیرفته‌شدگان ۸ دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد داده‌ساختار، الگوریتم و هوش رتبه‌ها در سال‌های مختلف"
@@ -675,6 +681,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/data-structures-algorithms-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-data-structures-algorithms-percentage-by-rank",
+        "filename": "chart-data-structures-algorithms-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:07aa30aa67e4d1ed64391089bfe7f259d8b94e92714683102ecd3a552ea5110a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

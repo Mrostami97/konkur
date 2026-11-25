@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-how-to-choose-study-resources",
+        "alt": "مقایسهٔ نقش فیلم کلاس، کتاب مرجع، جزوه و بانک تست در انتخاب منبع کنکور کامپیوتر",
+        "caption": "کارکرد واقعی چهار نوع منبع کنکور ارشد کامپیوتر و خطایی که باعث کم‌آوردن هر منبع می‌شود."
+      },
+      {
         "text": "هر منبع برای کدام کار است",
         "type": "heading",
         "level": 2
@@ -296,6 +302,16 @@
       "producer_name": "بازنویسی کامل با Claude بر پایهٔ نسخهٔ فعلی سایت — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "apps/api/src/seed-data/editorial-drafts.json:how-to-choose-study-resources"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-how-to-choose-study-resources",
+        "filename": "chart-how-to-choose-study-resources.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:f77530d8077cd9f1dbcf37ab37e4b73589303bf0ff3d319974150d613e159306",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

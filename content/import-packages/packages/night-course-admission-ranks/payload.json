@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های قبولی سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۴ که داوطلب‌ها همراه رشته‌محل قبولی منتشر کرده‌اند: ۷۱۲ قبولی روزانه، ۱۱۸ قبولی شبانه و ۲۸ قبولی پردیس و خودگردان. هر نفر یک بار شمرده شده و رتبهٔ هر نفر، رتبهٔ داخل سهمیه در کد همان گرایش است. فقط رشته‌محل‌هایی آمده‌اند که دست‌کم ۵ کارنامه داشتند."
       },
       {
+        "type": "image",
+        "media_key": "chart-night-course-admission-ranks",
+        "alt": "نمودار مقایسهٔ میانهٔ رتبهٔ قبولی شبانه و پردیس با روزانه در ۷ رشته‌محل ارشد کامپیوتر",
+        "caption": "اختلاف واقعی رتبهٔ قبولی دورهٔ شبانه و پردیس نسبت به روزانه در ۷ رشته‌محل هم‌نام (از ۱٫۴ تا ۲٫۶ برابر)."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "روزانه و شبانه در یک رشته‌محل"
@@ -363,6 +369,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/night-course-admission-ranks.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-night-course-admission-ranks",
+        "filename": "chart-night-course-admission-ranks.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:307b3bb84074e35d43ef721992b8e4fc69313a54887120d0b2ee97ec67987e28",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

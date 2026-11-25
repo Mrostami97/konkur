@@ -13,6 +13,12 @@
         "text": "بعد از کنکور، و حتی قبلش سر آزمون‌های آزمایشی، همه یک سؤال دارند: «با این درصدها چه رتبه‌ای می‌آورم؟». جواب دقیق هیچ‌وقت از یک عدد درنمی‌آید، ولی از هزاران کارنامهٔ سال‌های قبل می‌شود دید هر ترکیب درصد معمولاً به چه بازهٔ رتبه‌ای رسیده است. این مطلب همین کار را در دو قدم انجام می‌دهد."
       },
       {
+        "type": "image",
+        "media_key": "chart-rank-from-percentages",
+        "alt": "جدول تبدیل میانگین وزنی به رتبه در کنکورهای ۱۴۰۰ تا ۱۴۰۴ ارشد کامپیوتر",
+        "caption": "تبدیل هر بازهٔ میانگین وزنی به میانهٔ رتبه در پنج سال ۱۴۰۰ تا ۱۴۰۴ به همراه اثر نمرهٔ معدل."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "قدم اول: میانگین وزنی کد خودت را حساب کن"
@@ -388,6 +394,16 @@
       "producer_name": "تحلیل داده با Claude روی کارنامه‌های منتشرشده؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/rank-from-percentages.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-rank-from-percentages",
+        "filename": "chart-rank-from-percentages.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a6254b0bc458e3e9b5506a401a1117f197f23c0b3e591540aea034b70f882fe3",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

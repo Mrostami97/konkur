@@ -17,6 +17,12 @@
         "text": "داده: ۴۲۳ کارنامهٔ سهمیهٔ ۵٪ (۱۴۰۰: ۶۳، ۱۴۰۱: ۶۲، ۱۴۰۲: ۴۳، ۱۴۰۳: ۹۸، ۱۴۰۴: ۱۴۷، ۱۴۰۵: ۱۰) و ۱۴۹۰ کارنامهٔ سهمیهٔ آزاد از ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) در ۱۴۰۰ تا ۱۴۰۵. گروه رتبه با بهترین رتبهٔ داخل سهمیهٔ هر کارنامه در چهار کد ضریب تعیین شده. فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-quota-5-percent-report-cards-by-rank",
+        "alt": "جدول تصویری درصد دروس کارنامه‌های سهمیه ۵ درصد برای رتبه‌های ۱۰، ۳۰، ۱۰۰ و ۳۰۰",
+        "caption": "میانهٔ درصد هر ۶ دسته‌درس، میانگین ۴ تخصصی و معدل در ۵ بازهٔ رتبهٔ داخل سهمیهٔ ۵٪ ایثارگران."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کارنامهٔ معمول رتبه‌های سهمیهٔ ۵٪"
@@ -576,6 +582,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/quota-5-percent-report-cards-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-quota-5-percent-report-cards-by-rank",
+        "filename": "chart-quota-5-percent-report-cards-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:3a8117c5d73acd6190334f36bc8ff2f21a5a3ba7d4222650e51d233529c6dbcd",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
