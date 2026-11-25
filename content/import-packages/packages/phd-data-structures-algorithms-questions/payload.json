@@ -17,6 +17,12 @@
         "text": "یک نکته پیش از جدول‌ها: بانک ما از دفترچه‌های دکتری فقط بخش داده‌ساختار و الگوریتم را دارد، و برای گرایش معماری بخش مدار منطقی و معماری کامپیوتر را. پس این صفحه تعداد تست همین بخش‌ها را می‌گوید، نه تعداد کل سؤال‌های هر دفترچه."
       },
       {
+        "type": "image",
+        "media_key": "chart-phd-data-structures-algorithms-questions",
+        "alt": "نمودار تعداد تست داده‌ساختار و الگوریتم در مجموعه‌های کنکور دکتری کامپیوتر ۱۴۰۳ تا ۱۴۰۵",
+        "caption": "مقایسهٔ تعداد تست داده‌ساختارها و الگوریتم‌ها در مجموعه‌های دکتری ۲۳۵۴، ۲۳۵۸ و ۲۲۴۷ طی سال‌های ۱۴۰۳ تا ۱۴۰۵."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "۱۴۰۳ تا ۱۴۰۵: ساختار تازهٔ دکتری"
@@ -338,6 +344,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال دکتری کنکور کامپیوتر؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/phd-data-structures-algorithms-questions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-phd-data-structures-algorithms-questions",
+        "filename": "chart-phd-data-structures-algorithms-questions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:5cdec7df8a735b7b1a2516c08b210ae51db5bdb826f2e1219cf14c0786f4b2d5",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

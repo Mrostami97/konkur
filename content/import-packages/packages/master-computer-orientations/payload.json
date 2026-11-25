@@ -13,6 +13,12 @@
         "text": "«گرایش‌های ارشد کامپیوتر کدام‌اند؟» و «کدام گرایش بهتر است؟» از پرتکرارترین سؤال‌هاست و بیشتر جواب‌ها یا فهرست خشک‌اند یا بدون عدد. اینجا سه چیز را کنار هم می‌گذاریم: هر گرایش چه می‌خواند، در کنکور چه فرقی با بقیه دارد، و از کارنامه‌های قبولی واقعی، چقدر پرطرفدار و رقابتی است."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-orientations",
+        "alt": "نمودار سهم هر گرایش از قبولی‌های ارشد کامپیوتر و مقایسهٔ رتبه در شریف، تهران و امیرکبیر",
+        "caption": "توزیع سهم ۸ گرایش ارشد مهندسی کامپیوتر از کل قبولی‌ها به همراه مقایسهٔ میانهٔ رتبه در سه دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "سه مجموعهٔ امتحانی: مهندسی کامپیوتر، فناوری اطلاعات، علوم کامپیوتر"
@@ -402,6 +408,16 @@
       "producer_name": "نوشته‌شده با Claude بر پایهٔ پرسش‌های پرتکرار داوطلب‌ها، جدول رسمی ۱۴۰۶ و پایگاه کارنامه‌های محمد رستمی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-computer-orientations.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-computer-orientations",
+        "filename": "chart-master-computer-orientations.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8ad8725fffadf71bff7f9302eedf6b8eb41820acc7679ecdb130033a9ad80c80",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

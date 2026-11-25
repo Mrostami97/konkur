@@ -17,6 +17,12 @@
         "text": "در این مطلب به‌جای توضیح کلی، یک کارنامهٔ واقعی را با هم می‌خوانیم: کارنامهٔ ارشد مهندسی کامپیوتر ۱۴۰۱ رضا مدرس، شاگرد کلاس‌های داده‌ساختار و الگوریتم و نظریه، که با سهمیهٔ آزاد رتبهٔ ۸ آورد. تصویر کامل این کارنامه در صفحهٔ مستندات منتشر شده است."
       },
       {
+        "type": "image",
+        "media_key": "chart-read-exam-report-card",
+        "alt": "راهنمای تصویری خواندن کارنامهٔ واقعی کنکور ارشد کامپیوتر: درصدها، نمره کل و رتبه در چهار کد",
+        "caption": "نمونهٔ تحلیل‌شدهٔ یک کارنامهٔ واقعی ارشد مهندسی کامپیوتر: رابطهٔ درصد ۶ بخش با تراز و رتبهٔ ۴ کد ضریب."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "بخش اول: درصد هر درس"
@@ -377,6 +383,16 @@
       "producer_name": "بازنویسی با Claude روی کارنامه‌های منتشرشده در /evidence؛ مثال‌های درصد با کد بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content_plan/articles/read-exam-report-card.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-read-exam-report-card",
+        "filename": "chart-read-exam-report-card.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:6e0de50591c060a82eb58a8bc0d5fa731220122d6360346310ce54301536d4e3",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

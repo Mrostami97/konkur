@@ -13,6 +13,12 @@
         "text": "در مطلب‌های «کنکور کامپیوتر» عددهایی مثل «میانهٔ رتبهٔ قبولی شریف ۵۳» یا «۳۹ درصد رتبه‌های زیر ۱۰۰ ریاضی را صفر زدند» می‌بینی. این مطلب می‌گوید آن عددها از کجا می‌آیند، چطور پاک‌سازی و حساب می‌شوند و کجاها نباید به آن‌ها تکیه کرد. اگر به عددی شک داری، اول این مطلب را بخوان."
       },
       {
+        "type": "image",
+        "media_key": "chart-how-we-analyse-report-cards",
+        "alt": "نمودار حجم دیتاست کارنامه‌های واقعی تحلیل‌شده در کنکور کامپیوتر (۲٬۳۲۹ کارنامه یکتا)",
+        "caption": "تفکیک ۴ لایهٔ دیتاست کارنامه‌های واقعی ارشد مهندسی کامپیوتر از ۲٬۳۲۹ کارنامهٔ یکتا تا ۷۱۲ قبولی روزانهٔ آزاد کامل."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "داده از کجا می‌آید؟"
@@ -253,6 +259,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/how-we-analyse-report-cards.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-how-we-analyse-report-cards",
+        "filename": "chart-how-we-analyse-report-cards.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:bec518f81737b8acf7a450639a1a692016588e07ec3ba4b39f7f36f5572b2ea7",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

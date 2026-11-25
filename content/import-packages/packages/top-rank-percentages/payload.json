@@ -13,6 +13,12 @@
         "text": "«برای رتبهٔ زیر ۱۰۰ چند درصد لازم است؟» از پرتکرارترین سؤال‌های داوطلب‌های ارشد کامپیوتر است. جواب‌هایی که معمولاً می‌شنوی یا از یک کارنامهٔ تکی می‌آیند یا از چند سال پیش‌اند. ما به‌جای یک کارنامه، ۱٬۵۱۷ کارنامه را کنار هم گذاشتیم و به‌جای حدس، میانه و بازهٔ درصدها را در هر گروه رتبه حساب کردیم."
       },
       {
+        "type": "image",
+        "media_key": "chart-top-rank-percentages",
+        "alt": "نمودار میانهٔ میانگین تخصصی در ۶ بازهٔ رتبه و قوی‌ترین و ضعیف‌ترین درس رتبه‌های زیر ۱۰۰",
+        "caption": "تحلیل ۱٬۵۱۷ کارنامهٔ واقعی: میانگین درصد تخصصی هر بازهٔ رتبه و فراوانی قوی‌ترین/ضعیف‌ترین درس رتبه‌های برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "این داده از کجا آمده؟"
@@ -419,6 +425,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/top-rank-percentages.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-top-rank-percentages",
+        "filename": "chart-top-rank-percentages.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:79aeb20fe7b911c60455691af7a7828e315227f10aec0e8e53f58efd68b5b9eb",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

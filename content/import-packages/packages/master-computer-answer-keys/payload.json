@@ -57,6 +57,12 @@
         ]
       },
       {
+        "type": "image",
+        "media_key": "chart-master-computer-answer-keys",
+        "alt": "جدول وضعیت کلید اولیه و نهایی کنکور ارشد مهندسی کامپیوتر و IT از ۱۴۰۰ تا ۱۴۰۵",
+        "caption": "مرجع ۶ سالهٔ وضعیت کلیدهای رسمی سازمان سنجش (نهایی و اولیه) همراه با تعداد سؤالات حذف‌شده در ۱۲۷۷ و ۱۲۷۶."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "کلید کنکور ارشد کامپیوتر ۱۴۰۵"
@@ -8354,6 +8360,14 @@
       }
     ],
     "assets": [
+      {
+        "media_key": "chart-master-computer-answer-keys",
+        "filename": "chart-master-computer-answer-keys.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:c691f4c99700248e11b846b30285c752e752bd227d9ae46b2ce32d46984c7aca",
+        "width": 1200,
+        "height": 675
+      },
       {
         "media_key": "konkur1405-key-initial-135a",
         "filename": "konkur1405-key-initial-135a.png",

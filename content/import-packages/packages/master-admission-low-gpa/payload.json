@@ -17,6 +17,12 @@
         "text": "داده: ۸۷۳ کارنامهٔ قبولی دورهٔ روزانه در سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که همراه معدل و رشته‌محل قبولی منتشر شده‌اند. معدل هر کارنامه همان معدلی است که در خود کارنامه آمده است. هر نفر یک بار شمرده شده و فقط دانشگاه‌هایی آمده‌اند که دست‌کم ۱۰ کارنامه داشتند."
       },
       {
+        "type": "image",
+        "media_key": "chart-master-admission-low-gpa",
+        "alt": "نمودار میانهٔ معدل و سهم پذیرفته‌شدگان با معدل زیر ۱۶ و ۱۷ در ۱۲ دانشگاه ارشد کامپیوتر",
+        "caption": "مقایسهٔ میانهٔ معدل کارشناسی و درصد پذیرفته‌شدگان با معدل زیر ۱۶ و زیر ۱۷ در ۱۲ دانشگاه برتر کشور."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "معدل قبول‌شده‌ها در کل"
@@ -349,6 +355,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/master-admission-low-gpa.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-master-admission-low-gpa",
+        "filename": "chart-master-admission-low-gpa.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:4337adbe5f42fab330f5e8caf08bfa95979a7ccec9d0b40cf7289d9992122af5",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

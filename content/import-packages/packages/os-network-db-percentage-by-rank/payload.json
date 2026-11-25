@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ ۱۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبه با بهترین رتبهٔ کارنامه در چهار کد ضریب تعیین شده. سیستم عامل، شبکه و پایگاه داده در ۱۴۰۴ ۲۰ تست و در ۱۴۰۵ ۱۸ تست داشت. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-os-network-db-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد سیستم‌عامل، شبکه و پایگاه داده به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد سیستم‌عامل، شبکه و پایگاه داده در ۵ بازهٔ رتبه همراه با میانهٔ پذیرفته‌شدگان ۸ دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد سیستم عامل، شبکه و پایگاه داده رتبه‌ها در سال‌های مختلف"
@@ -667,6 +673,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/os-network-db-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-os-network-db-percentage-by-rank",
+        "filename": "chart-os-network-db-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a8ebf070390fc9c871f770bd4b92a8c4ade2f913f58264858e613d48a8de6884",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

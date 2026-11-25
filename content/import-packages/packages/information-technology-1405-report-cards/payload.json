@@ -17,6 +17,12 @@
         "text": "داده: ۴۲ کارنامهٔ سهمیهٔ آزاد ارشد فناوری اطلاعات (مجموعهٔ ۱۲۷۶) از ۱۴۰۵ که از تصویر خود کارنامه‌ها خوانده و هر درصدشان با تعداد تست همان سال کنترل شد. همهٔ این کارنامه‌ها رتبهٔ زیر ۱۰۰ دارند، پس این مطلب دربارهٔ رتبه‌های خوب است. کارنامهٔ ۱۴۰۵ چهار دسته‌درس داشت: زبان با ۲۵ تست، دروس مشترک با ۳۰ تست، مدیریت با ۲۰ تست و تخصصی با ۱۹ یا ۲۰ تست."
       },
       {
+        "type": "image",
+        "media_key": "chart-information-technology-1405-report-cards",
+        "alt": "نمودار درصدهای رتبه‌های زیر ۱۰۰ ارشد فناوری اطلاعات (IT) در ۱۴۰۵ و تغییر ضرایب ۱۴۰۶",
+        "caption": "میانهٔ درصد زبان، دروس مشترک، مدیریت و تخصصی در رتبه‌های ۱ تا ۹۹ ارشد فناوری اطلاعات ۱۴۰۵."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبه‌های خوب در هر دسته‌درس چند زدند؟"
@@ -293,6 +299,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/information-technology-1405-report-cards.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-information-technology-1405-report-cards",
+        "filename": "chart-information-technology-1405-report-cards.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:1942698b94cea4fd6b69522da910441645c0ede1db903e9d4fca1933c10e5046",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

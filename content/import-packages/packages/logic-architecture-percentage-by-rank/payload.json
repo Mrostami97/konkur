@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ ۱۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبه با بهترین رتبهٔ کارنامه در چهار کد ضریب تعیین شده. منطقی و معماری در ۱۴۰۴ ۲۰ تست و در ۱۴۰۵ ۱۹ تست داشت. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-logic-architecture-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد مدار منطقی و معماری به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد مدار منطقی و معماری در ۵ بازهٔ رتبه همراه با میانهٔ پذیرفته‌شدگان ۸ دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد منطقی و معماری رتبه‌ها در سال‌های مختلف"
@@ -667,6 +673,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/logic-architecture-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-logic-architecture-percentage-by-rank",
+        "filename": "chart-logic-architecture-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:7648a2d5479d521db2ddd5c231c4f9fff2a46abd5c2689a07a45d2de1c75c07e",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

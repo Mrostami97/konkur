@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-rank-under-100-plan-1406",
+        "alt": "نقشهٔ هدف‌گذاری درصدها و برنامهٔ سه‌فصلی برای کسب رتبهٔ زیر ۱۰۰ ارشد کامپیوتر ۱۴۰۶",
+        "caption": "اهداف عددی درصد تخصصی، ریاضی و زبان بر پایهٔ کارنامه‌های واقعی در کنار برنامهٔ ۳۲ هفته‌ای رسیدن به رتبهٔ زیر ۱۰۰."
+      },
+      {
         "text": "هدف: رتبه‌های زیر ۱۰۰ واقعاً چند زدند؟",
         "type": "heading",
         "level": 2
@@ -312,6 +318,16 @@
       "producer_name": "نوشته‌شده با Claude بر پایهٔ پرسش‌های پرتکرار داوطلب‌ها و پایگاه کارنامه‌های محمد رستمی؛ ترتیب درس‌ها و زمان‌بندی پیشنهاد تحریریه است — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/rank-under-100-plan-1406.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-rank-under-100-plan-1406",
+        "filename": "chart-rank-under-100-plan-1406.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:2e2973d1d5541ddb10ecc6714f77376685470eb9816cff8773e69fb8aed756d9",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

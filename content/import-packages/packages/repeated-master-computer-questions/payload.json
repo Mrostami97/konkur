@@ -13,6 +13,12 @@
         "text": "تکرار تست در کنکور ارشد کامپیوتر را خیلی‌ها با حدس و شایعه می‌گویند. ما بانک سؤال کنکور کامپیوتر را دوبه‌دو مقایسه کردیم: ۳۱۱۸ سؤال متنی کنکورهای ارشد مهندسی کامپیوتر (۱۲۷۷) و IT (۱۲۷۶)، هر درس جدا، با شباهت متن صورت و گزینه‌ها. هر جفتِ مشکوک را بعد خواندیم و کلیدشان را مقایسه کردیم. نتیجه: تکرار عین سؤال نادر است ولی واقعی، و بیشترش در داده‌ساختارها و الگوریتم‌ها (۹ مورد از ۲۰)."
       },
       {
+        "type": "image",
+        "media_key": "chart-repeated-master-computer-questions",
+        "alt": "نمودار توزیع سؤالات تکراری کنکور ارشد کامپیوتر و IT به تفکیک درس و نوع تکرار",
+        "caption": "بررسی ۱۴ تکرار عینی، ۶ تکرار با تغییر عدد/سؤال و ۷ سؤال مشترک بین دفترچهٔ IT و کامپیوتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "سؤال‌هایی که عیناً تکرار شدند"
@@ -457,6 +463,16 @@
       "producer_name": "مقایسهٔ دوبه‌دوی بانک سؤال کنکور کامپیوتر با Claude و خواندن تک‌تک جفت‌ها — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/repeated-master-computer-questions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-repeated-master-computer-questions",
+        "filename": "chart-repeated-master-computer-questions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:3ee99fb56971aa00c353b7b7ab5070ef49a019bd220a91358633a01d0690ee9a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

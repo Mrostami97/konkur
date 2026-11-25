@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که بهترین رتبه‌شان ۱۰۰۰ یا بهتر است (۱ تا ۱۰۰: ۲۷۲، ۱۰۱ تا ۳۰۰: ۳۷۸، ۳۰۱ تا ۱۰۰۰: ۵۲۲). چهار درس تخصصی: نظریه و سیگنال، داده، الگوریتم و هوش، منطقی و معماری، سیستم عامل، شبکه و پایگاه داده. اگر دو درس درصد برابر داشتند، اولی به ترتیب همین فهرست حساب شده. فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-strongest-and-weakest-specialised-subject",
+        "alt": "نمودار قوی‌ترین و ضعیف‌ترین درس تخصصی در کارنامهٔ رتبه‌های ۱ تا ۱۰۰۰ ارشد کامپیوتر",
+        "caption": "سهم هر یک از چهار دسته‌درس تخصصی به‌عنوان قوی‌ترین (راست) و ضعیف‌ترین (چپ) درس در سه بازهٔ رتبه."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "قوی‌ترین درس تخصصی هر کارنامه"
@@ -484,6 +490,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/strongest-and-weakest-specialised-subject.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-strongest-and-weakest-specialised-subject",
+        "filename": "chart-strongest-and-weakest-specialised-subject.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a217aa4a23a60401027835f00cc28d2ef822a1230d6ef767d525f6eb700b3563",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

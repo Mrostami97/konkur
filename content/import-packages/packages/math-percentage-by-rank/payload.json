@@ -17,6 +17,12 @@
         "text": "داده: کارنامه‌های سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵؛ ۱۴۳۷ کارنامه بهترین رتبهٔ داخل سهمیه‌اش ۳۰۰۰ یا بهتر است. گروه رتبه با بهترین رتبهٔ کارنامه در چهار کد ضریب تعیین شده. ریاضی در ۱۴۰۴ ۲۰ تست و در ۱۴۰۵ ۱۹ تست داشت. فقط آمار تجمیعی می‌آید و گروه‌ها دست‌کم ۱۰ کارنامه‌اند."
       },
       {
+        "type": "image",
+        "media_key": "chart-math-percentage-by-rank",
+        "alt": "نمودار میانهٔ درصد ریاضیات به تفکیک بازهٔ رتبه و سال (۱۴۰۰ تا ۱۴۰۵)",
+        "caption": "نقشهٔ ۶ سالهٔ میانهٔ درصد ریاضیات در ۵ بازهٔ رتبه همراه با میانهٔ پذیرفته‌شدگان ۸ دانشگاه برتر."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "درصد ریاضی رتبه‌ها در سال‌های مختلف"
@@ -671,6 +677,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/math-percentage-by-rank.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-math-percentage-by-rank",
+        "filename": "chart-math-percentage-by-rank.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:8450368ea4b48f729cd487d220f4f56a7b7ad9f35c5677dade00f46abb3bb7cf",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

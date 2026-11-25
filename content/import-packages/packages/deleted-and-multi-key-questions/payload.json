@@ -13,6 +13,12 @@
         "text": "اگر تست‌های کنکورهای قبل را با کلید می‌زنی، باید بدانی کدام سؤال در کلید نهایی حذف شد، کدام بیش از یک پاسخ درست داشت و کدام «تأثیر مثبت» گرفت؛ وگرنه درصدی که برای خودت حساب می‌کنی با درصد واقعی آن سال فرق می‌کند. این فهرست از همهٔ دفترچه‌ها و کلیدهای ارشد مهندسی کامپیوتر (۱۳۸۹ تا ۱۴۰۵) و IT (۱۳۸۶ تا ۱۴۰۵) در بانک سؤال کنکور کامپیوتر بیرون آمده است."
       },
       {
+        "type": "image",
+        "media_key": "chart-deleted-and-multi-key-questions",
+        "alt": "نمودار آمار کل سؤالات حذف‌شده، دوکلیدی و تغییرکلید کنکور ارشد کامپیوتر و IT در همه سال‌ها",
+        "caption": "جمع‌بندی ۱۴۷ مورد ثبت‌شده از سؤالات حذفی، دوکلیدی، با تأثیر مثبت و تغییر کلید اولیه به نهایی در ۱۲۷۷ و ۱۲۷۶."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "این سه وضعیت یعنی چه؟"
@@ -1307,6 +1313,16 @@
       "producer_name": "شمارش با Claude روی بانک سؤال کنکور کامپیوتر (دفترچه‌ها و کلیدهای سنجش)؛ فقط شمارش، بدون متن سؤال — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/deleted-and-multi-key-questions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-deleted-and-multi-key-questions",
+        "filename": "chart-deleted-and-multi-key-questions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:73f161f32bff5f416c4ad5ae5d5c858f7858bcccb05afeafa0c3174181c152bb",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

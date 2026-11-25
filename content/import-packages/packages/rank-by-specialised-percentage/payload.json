@@ -21,6 +21,12 @@
         "text": "هشدار مهم: این کارنامه‌ها همهٔ داوطلب‌ها نیستند؛ بیشتر آن‌هایی‌اند که رتبهٔ خوبی گرفته و کارنامه‌شان را منتشر کرده‌اند. پس فقط ترتیب و اندازهٔ نسبی گروه‌ها معنی دارد، نه احتمال. و چون درصدها به هم وابسته‌اند، رابطه‌ها فقط همبستگی‌اند، نه اثر تنهای یک درس."
       },
       {
+        "type": "image",
+        "media_key": "chart-rank-by-specialised-percentage",
+        "alt": "نمودار میانهٔ رتبه بر اساس درصد بستهٔ تخصصی و مقایسهٔ ۱۴۰۳ با ۱۴۰۴",
+        "caption": "رابطهٔ درصد بستهٔ تخصصی با میانه و نیمهٔ وسط رتبه در کارنامه‌های واقعی و مقایسهٔ دو سال ۱۴۰۳ و ۱۴۰۴."
+      },
+      {
         "type": "heading",
         "level": 2,
         "text": "رتبه به‌ازای درصد بستهٔ تخصصی"
@@ -379,6 +385,16 @@
       "producer_name": "تحلیل داده با Claude روی پایگاه کارنامه‌های محمد رستمی؛ فقط آمار تجمیعی — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/rank-by-specialised-percentage.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-rank-by-specialised-percentage",
+        "filename": "chart-rank-by-specialised-percentage.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:0bd1ee6bd7d33fa25e9e92ea8c4ab0b4a2e54e3e67724ca3104d925b88d02da3",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
