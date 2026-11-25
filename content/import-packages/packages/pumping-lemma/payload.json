@@ -17,6 +17,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-pumping-lemma",
+        "alt": "فلوچارت بازی چهارمرحله‌ای لم تزریق و ۵ مثال کلاسیک اثبات نامنظم بودن زبان‌ها",
+        "caption": "قانون ۴ نوبت بازی حریف و تو در لم تزریق همراه با انتخاب برندهٔ رشتهٔ s و مقدار i برای ۵ زبان نامنظم پرتکرار کنکور."
+      },
+      {
         "text": "قانون بازی",
         "type": "heading",
         "level": 2
@@ -275,9 +281,7 @@
       "subject_codes": [
         "automata"
       ],
-      "topic_codes": [
-        "aut-regular-props-pumping"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "لم تزریق برای کنکور: بازی دونفره، مثال‌ها و اشتباه‌ها",
@@ -288,11 +292,18 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "نظریهٔ زبان‌ها و ماشین‌ها در بستهٔ تخصصی مجموعهٔ ۱۲۷۷ و نظریهٔ محاسبه در مجموعهٔ ۱۲۰۹",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-4dad34363b67db0ce58b",
+        "relation": "SUPPORTS",
+        "locator": "Lecture 3؛ صورت لم تزریق و مثال‌های اثبات نامنظم بودن",
+        "claim": "لم تزریق برای هر زبان منظم طولی p می‌دهد؛ بخش قابل‌تزریق غیرتهی در p نماد نخست قرار دارد و تکرار آن باید برای همهٔ توان‌های نامنفی در زبان بماند.",
+        "order": 1
       }
     ],
     "editorial": {
@@ -303,6 +314,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ همهٔ راهبردهای بازی با جست‌وجوی کامل روی شکستن‌ها بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/pumping-lemma.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-pumping-lemma",
+        "filename": "chart-pumping-lemma.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:bd2020a7affd6ffb8b5b72ccf4b72074367b959967f91a6fb881ebb8558e3e2d",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

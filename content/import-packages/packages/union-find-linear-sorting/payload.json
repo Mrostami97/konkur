@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-union-find-linear-sorting",
+        "alt": "نمودار پیچیدگی یونیون‌فایند، کران پایین مرتب‌سازی مقایسه‌ای و مرتب‌سازی‌های زمان خطی",
+        "caption": "رشد کران پایین مقایسه‌ای ⌈log₂(n!)⌉ برای n تا ۱۰، خلاصهٔ پیچیدگی سه مرتب‌سازی خطی و سه سطح بهینه‌سازی یونیون‌فایند."
+      },
+      {
         "text": "یونیون‌فایند: مجموعه‌های مجزا",
         "type": "heading",
         "level": 2
@@ -328,10 +334,7 @@
       "subject_codes": [
         "data-structures-algorithms"
       ],
-      "topic_codes": [
-        "dsa-advanced-disjoint-sets",
-        "dsa-sorting-linear"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "یونیون‌فایند و مرتب‌سازی خطی برای کنکور ارشد",
@@ -344,16 +347,30 @@
       {
         "source_external_id": "editorial-source-72aac1c49c7ed427c66b",
         "relation": "SUPPORTS",
-        "locator": "فایل تطبیق تست‌های داده‌ساختار و الگوریتم ارشد مهندسی ۱۴۰۵ با مطالب کلاس",
-        "claim": "نُه تست از ۱۲ تست داده‌ساختار و الگوریتم کنکور ۱۴۰۵ مشابه یا منطبق با مطالب تدریس‌شده بود",
+        "locator": "پست کانال دربارهٔ تطبیق سؤال‌های داده‌ساختار و الگوریتم با کلاس",
+        "claim": "تطبیق سؤال‌های داده‌ساختار و الگوریتم با مطالب کلاس.",
         "order": 0
       },
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "عنوان داده‌ساختارها و الگوریتم‌ها در ۱۲۷۷ و ۱۲۷۶ و طراحی الگوریتم‌ها در ۱۲۰۹",
         "order": 1
+      },
+      {
+        "source_external_id": "editorial-source-c15a13a0eef4dcd9fb72",
+        "relation": "SUPPORTS",
+        "locator": "قضیهٔ 16.2: جنگل مجموعه‌های مجزا با ادغام بر اساس رتبه و فشرده‌سازی مسیر",
+        "claim": "دنبالهٔ m عملیات که n عملیات آن MAKE-SET است، با ادغام بر اساس رتبه و فشرده‌سازی مسیر در O(m·α(n)) زمان اجرا می‌شود.",
+        "order": 2
+      },
+      {
+        "source_external_id": "editorial-source-ca9d6a03a299e7919231",
+        "relation": "SUPPORTS",
+        "locator": "رونوشت Lecture 7؛ مدل مقایسه‌ای، کران پایین و مرتب‌سازی شمارشی و مبنایی",
+        "claim": "مرتب‌سازی مقایسه‌ای در بدترین حالت به Ω(n log n) زمان نیاز دارد؛ مرتب‌سازی شمارشی و مبنایی در دامنه و مدل محاسبهٔ مناسب از این محدودیت عبور می‌کنند.",
+        "order": 3
       }
     ],
     "editorial": {
@@ -364,6 +381,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ مثال‌ها با اجرای کد بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/union-find-linear-sorting.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-union-find-linear-sorting",
+        "filename": "chart-union-find-linear-sorting.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:a5914a0084aa23fb248f098a1b81c31fbfd373c267b214e5e8b71fb1846bd44e",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

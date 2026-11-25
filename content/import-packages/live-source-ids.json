@@ -1,0 +1,87 @@
+[
+  {
+    "externalId": "editorial-source-a06214da5c85011087d3",
+    "title": "Master Theorem: Practice Problems and Solutions",
+    "canonicalUrl": "https://people.csail.mit.edu/thies/6.046-web/master.pdf"
+  },
+  {
+    "externalId": "editorial-source-bfbca570a86cebcae061",
+    "title": "Hash Tables Study Guide",
+    "canonicalUrl": "https://www.cs.princeton.edu/courses/archive/spring24/cos226/lectures/study/34HashTables.html"
+  },
+  {
+    "externalId": "editorial-source-e2922c7f586825bd866e",
+    "title": "Lecture 10: Open addressing, cryptographic hashing",
+    "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/mit6_006f11_lec10/"
+  },
+  {
+    "externalId": "editorial-source-c15a13a0eef4dcd9fb72",
+    "title": "6.046J Lecture 16: Disjoint-set data structures",
+    "canonicalUrl": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/mit6_046js12_lec16/"
+  },
+  {
+    "externalId": "editorial-source-ca9d6a03a299e7919231",
+    "title": "7. Counting Sort, Radix Sort, Lower Bounds for Sorting",
+    "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/7392afcfcced991eeb067c822e9ace04_Nz1KZXbghj8.pdf"
+  },
+  {
+    "externalId": "editorial-source-9efd243d89f84a2d9c6e",
+    "title": "6.046J Lecture 11: Amortized analysis",
+    "canonicalUrl": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/mit6_046js12_lec11/"
+  },
+  {
+    "externalId": "editorial-source-8befe471cad2535f0e4a",
+    "title": "Lecture 4: Pushdown Automata, CFG ↔ PDA",
+    "canonicalUrl": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec4-1/"
+  },
+  {
+    "externalId": "editorial-source-d0e9a6d9fded26cf5f5e",
+    "title": "CSC444 Homework #4",
+    "canonicalUrl": "https://condor.depaul.edu/glancast/444class/hw/hw4.html"
+  },
+  {
+    "externalId": "editorial-source-d472fe988a6b76b06cfb",
+    "title": "The CYK Algorithm",
+    "canonicalUrl": "https://web.cs.unlv.edu/larmore/Courses/CSC456/cyk.html"
+  },
+  {
+    "externalId": "editorial-source-8f713caa8b0367981c37",
+    "title": "6.046J Lecture 19: Compression and Huffman coding",
+    "canonicalUrl": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/mit6_046js12_lec19/"
+  },
+  {
+    "externalId": "editorial-source-c69c46db94b12fd56607",
+    "title": "Lecture 15: NP-Completeness",
+    "canonicalUrl": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec15-1/"
+  },
+  {
+    "externalId": "editorial-source-5bd343ff553f6e440b17",
+    "title": "Lecture 8: Undecidability",
+    "canonicalUrl": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec8-1/"
+  },
+  {
+    "externalId": "editorial-source-4dad34363b67db0ce58b",
+    "title": "Lecture 3: The Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs",
+    "canonicalUrl": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec3-1/"
+  },
+  {
+    "externalId": "editorial-source-04949aa53f96720ad7e5",
+    "title": "CS 537 - Processes, Part II (Deadlock)",
+    "canonicalUrl": "https://pages.cs.wisc.edu/~solomon/cs537-old/last/deadlock.html"
+  },
+  {
+    "externalId": "editorial-source-9034ac9264fa463607de",
+    "title": "Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata",
+    "canonicalUrl": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec2-1/"
+  },
+  {
+    "externalId": "editorial-source-d03d051de8b75d990a00",
+    "title": "Locks",
+    "canonicalUrl": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+  },
+  {
+    "externalId": "editorial-source-cdea062f143207e01234",
+    "title": "Semaphores",
+    "canonicalUrl": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+  }
+]

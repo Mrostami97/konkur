@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-turing-machines-decidability",
+        "alt": "جدول تصمیم‌پذیری برای DFA، گرامر مستقل از متن و ماشین تورینگ همراه با نقشهٔ زبان‌ها",
+        "caption": "وضعیت تصمیم‌پذیری ۴ مسئلهٔ کلاسیک (پذیرش، تهی بودن، هم‌ارزی و Σ*) در سه مدل محاسباتی همراه با ۶ طبقهٔ نقشهٔ زبان‌ها و قضیهٔ رایس."
+      },
+      {
         "text": "ماشین تورینگ در یک پاراگراف",
         "type": "heading",
         "level": 2
@@ -347,11 +353,7 @@
       "subject_codes": [
         "automata"
       ],
-      "topic_codes": [
-        "aut-computability-tm",
-        "aut-computability-decidability",
-        "aut-computability-halting"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "ماشین تورینگ و تصمیم‌پذیری برای کنکور: قضیهٔ رایس",
@@ -362,11 +364,18 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "نظریهٔ زبان‌ها و ماشین‌ها در بستهٔ تخصصی مجموعهٔ ۱۲۷۷ و نظریهٔ محاسبه در مجموعهٔ ۱۲۰۹",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-5bd343ff553f6e440b17",
+        "relation": "SUPPORTS",
+        "locator": "Lecture 8؛ شناسایی زبان و مکمل آن و تصمیم‌ناپذیری مسئلهٔ توقف",
+        "claim": "اگر زبان و مکملش هر دو قابل‌شناسایی باشند، زبان تصمیم‌پذیر است؛ مسئلهٔ توقف ماشین تورینگ تصمیم‌ناپذیر است.",
+        "order": 1
       }
     ],
     "editorial": {
@@ -377,6 +386,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude بر پایهٔ قضیه‌های استاندارد نظریهٔ محاسبه — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/turing-machines-decidability.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-turing-machines-decidability",
+        "filename": "chart-turing-machines-decidability.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:c816c076513383625cf52b63a129ab70d9d120da09fe727613184c11f39122fc",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

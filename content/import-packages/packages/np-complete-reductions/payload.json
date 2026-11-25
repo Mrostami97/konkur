@@ -3,7 +3,7 @@
     "schema_version": "article.v2",
     "external_id": "kunkurcomputer-lesson-np-complete-reductions",
     "content_type": "article",
-    "title": "NP-کامل و کاهش برای کنکور: زنجیرهٔ کاهش‌های مشهور و مسئله‌های دوقلو",
+    "title": "NP-کامل و کاهش برای کنکور: زنجیرهٔ کاهش‌های مشهور ",
     "slug": "np-complete-reductions",
     "summary": "P، NP، NP-سخت و NP-کامل را با یک جدول از هم جدا می‌کنیم، زنجیرهٔ کاهش‌های مشهور را از SAT تا فروشندهٔ دوره‌گرد دنبال می‌کنیم و «مسئله‌های دوقلو» را می‌بینیم: دو مسئلهٔ شبیه که یکی آسان است و دیگری NP-کامل.",
     "quick_answer": "NP مسئله‌هایی است که جوابشان را در زمان چندجمله‌ای می‌شود بررسی کرد؛ NP-کامل هم در NP است و هر مسئلهٔ NP به آن کاهش می‌یابد. برای اثبات NP-سخت بودن B، یک مسئلهٔ NP-کامل $A$ را به $B$ کاهش بده: $A \\le_p B$. زنجیرهٔ مشهور: SAT → 3-SAT → خوشه → پوشش رأسی → دور همیلتونی → فروشندهٔ دوره‌گرد. ۲-SAT، کوتاه‌ترین مسیر و دور اویلری آسان‌اند؛ ۳-SAT، بلندترین مسیر و دور همیلتونی سخت.",
@@ -15,6 +15,12 @@
       {
         "text": "تست‌های NP-کامل معمولاً اثبات نمی‌خواهند؛ طبقه‌بندی می‌خواهند. «این مسئله در P است یا NP-کامل؟»، «کدام کاهش درست است؟»، «اگر فلان مسئله در P باشد، چه نتیجه‌ای می‌گیریم؟». اگر چهار تعریف را دقیق بدانی، جهت کاهش را درست بگیری و چند مسئلهٔ دوقلو را بشناسی، بیشتر این تست‌ها سریع حل می‌شوند.",
         "type": "text"
+      },
+      {
+        "type": "image",
+        "media_key": "chart-np-complete-reductions",
+        "alt": "زنجیرهٔ کاهش‌های مشهور NP-کامل و جدول ۶ جفت مسئلهٔ دوقلوی P در برابر NP-کامل",
+        "caption": "زنجیرهٔ کاهش چندجمله‌ای از SAT تا فروشندهٔ دوره‌گرد، قاعدهٔ جهت کاهش (A ≤ₚ B) و ۶ جفت مسئلهٔ دوقلو که یکی در P و دیگری NP-کامل است."
       },
       {
         "text": "چهار دسته در یک جدول",
@@ -354,10 +360,7 @@
       "subject_codes": [
         "data-structures-algorithms"
       ],
-      "topic_codes": [
-        "dsa-off-np",
-        "aut-computability-complexity"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "NP-کامل و کاهش برای کنکور ارشد: زنجیرهٔ کاهش‌ها",
@@ -368,11 +371,18 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "عنوان داده‌ساختارها و الگوریتم‌ها در ۱۲۷۷ و ۱۲۷۶ و طراحی الگوریتم‌ها در ۱۲۰۹",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-c69c46db94b12fd56607",
+        "relation": "SUPPORTS",
+        "locator": "Lecture 15؛ تعریف کاهش چندجمله‌ای و NP-کامل و کاهش 3-SAT به CLIQUE",
+        "claim": "برای اثبات NP-کامل بودن مسئلهٔ هدف، عضویت آن در NP و کاهش چندجمله‌ای یک مسئلهٔ شناخته‌شدهٔ NP-کامل به آن لازم است؛ کاهش در جهت مسئلهٔ شناخته‌شده به مسئلهٔ هدف انجام می‌شود.",
+        "order": 1
       }
     ],
     "editorial": {
@@ -383,6 +393,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ کاهش‌ها با جست‌وجوی کامل روی گراف‌های تصادفی بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/np-complete-reductions.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-np-complete-reductions",
+        "filename": "chart-np-complete-reductions.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:87dc60d773bb79b132b0562784ae4cf9ade53519f2356e4815bb306be6216d93",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]

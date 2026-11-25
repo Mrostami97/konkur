@@ -13,6 +13,12 @@
         "type": "text"
       },
       {
+        "type": "image",
+        "media_key": "chart-deadlock-bankers-algorithm",
+        "alt": "نمودار مثال الگوریتم بانکدار، بررسی سه درخواست و چهار شرط بن‌بست همراه با فرمول n(k−1)+1",
+        "caption": "ماتریس نیاز و نتیجهٔ ۳ درخواست الگوریتم بانکدار (رد درخواست P1 با وجود منبع آزاد) به همراه ۴ شرط بن‌بست و فرمول حداقل منبع بدون بن‌بست."
+      },
+      {
         "text": "چهار شرط بن‌بست",
         "type": "heading",
         "level": 2
@@ -338,9 +344,7 @@
       "subject_codes": [
         "operating-systems"
       ],
-      "topic_codes": [
-        "os-sync-deadlock"
-      ]
+      "topic_codes": []
     },
     "seo": {
       "title": "بن‌بست و الگوریتم بانکدار برای کنکور: حالت امن و درخواست‌ها",
@@ -351,11 +355,18 @@
     },
     "sources": [
       {
-        "source_external_id": "editorial-source-50f3b52142efac0715d8",
+        "source_external_id": "editorial-source-45a51ba313803cf5fb76",
         "relation": "SUPPORTS",
         "locator": "اطلاعیه و جدول مجموعه‌های امتحانی کارشناسی ارشد ناپیوسته سال ۱۴۰۶",
         "claim": "سیستم‌های عامل در بستهٔ تخصصی مجموعه‌های ۱۲۷۷ و ۱۲۷۶",
         "order": 0
+      },
+      {
+        "source_external_id": "editorial-source-04949aa53f96720ad7e5",
+        "relation": "SUPPORTS",
+        "locator": "Necessary Conditions و Deadlock Avoidance؛ توضیح الگوریتم بانکدار",
+        "claim": "چهار شرط لازم بن‌بست شامل عدم امکان پس‌گرفتن اجباری منبع است؛ بانکدار حتی با وجود منابع می‌تواند تخصیص را برای جلوگیری از حالت ناامن عقب بیندازد.",
+        "order": 1
       }
     ],
     "editorial": {
@@ -366,6 +377,16 @@
       "producer_name": "درس‌نامهٔ نوشته‌شده با Claude؛ مثال و همهٔ درخواست‌ها با اجرای الگوریتم بررسی شده‌اند — نیازمند بازبینی و تأیید محمد رستمی",
       "source_artifact": "content/import-packages/articles/deadlock-bankers-algorithm.mjs"
     },
-    "review_status": "draft"
+    "review_status": "draft",
+    "assets": [
+      {
+        "media_key": "chart-deadlock-bankers-algorithm",
+        "filename": "chart-deadlock-bankers-algorithm.png",
+        "mime_type": "image/png",
+        "checksum": "sha256:50a33378c057385c5ca58d13cb79534a396cb2d9b8d3ad680e94782238450c2a",
+        "width": 1200,
+        "height": 675
+      }
+    ]
   }
 ]
