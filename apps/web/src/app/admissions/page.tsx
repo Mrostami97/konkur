@@ -19,6 +19,17 @@ const structured = [
     url: absoluteUrl("/admissions"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "مراحل انتخاب‌رشتهٔ کنکور کامپیوتر",
+      numberOfItems: 4,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "دیدن کارنامه‌های قبولی", url: absoluteUrl("/report-cards") },
+        { "@type": "ListItem", position: 2, name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر", url: absoluteUrl("/rank-calculator/master-computer-engineering") },
+        { "@type": "ListItem", position: 3, name: "جست‌وجوی کدها و ظرفیت دانشگاه‌ها", url: absoluteUrl("/programs") },
+        { "@type": "ListItem", position: 4, name: "چینش فهرست انتخاب‌ها", url: absoluteUrl("/choices") },
+      ],
+    },
   },
   {
     "@context": "https://schema.org",

@@ -42,12 +42,23 @@ export default function BudgetPage() {
         data={[
           {
             "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${absoluteUrl("/budget")}#webpage`,
+            name: "بودجه‌بندی هوشمند کنکور ارشد کامپیوتر برای ۱۴۰۶",
+            url: absoluteUrl("/budget"),
+            inLanguage: "fa-IR",
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            mainEntity: { "@id": `${absoluteUrl("/budget")}#dataset` },
+          },
+          {
+            "@context": "https://schema.org",
             "@type": "Dataset",
             "@id": `${absoluteUrl("/budget")}#dataset`,
             name: "بودجه‌بندی کنکور ارشد کامپیوتر",
             description: "تعداد تست هر درس در دفترچه‌های کنکور کارشناسی ارشد مهندسی کامپیوتر (۱۲۷۷)، فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، و میانهٔ درصد بخش‌ها در هر بازهٔ رتبه از کارنامه‌های منتشرشده.",
             url: absoluteUrl("/budget"),
             inLanguage: "fa-IR",
+            isAccessibleForFree: true,
             creator: { "@id": absoluteUrl("/#organization") },
           },
           {

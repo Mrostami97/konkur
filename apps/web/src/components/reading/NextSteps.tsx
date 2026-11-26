@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { SYLLABUS } from "../../lib/syllabus";
 import { Glyph, type GlyphName } from "../SubjectIcon";
 
 /** Where a reader of an article or guide can go next, from the subject it is about. */
 export function readingNextSteps(subject?: { slug: string; shortTitle: string }): NextStep[] {
+  const hasBank = Boolean(subject && SYLLABUS[subject.slug]);
   return [
     subject
       ? { href: `/subjects/${subject.slug}`, icon: "book", title: `صفحهٔ درس ${subject.shortTitle}`, text: "سرفصل، جایگاه در کنکور ۱۴۰۶ و مسیر شروع", tone: "teal" }
       : { href: "/subjects", icon: "book", title: "نقشهٔ درس‌ها", text: "ضریب، پیش‌نیاز و سرفصل هر درس", tone: "teal" },
+    ...(hasBank && subject
+      ? [{ href: `/questions/subjects/${subject.slug}`, icon: "target" as const, title: `بانک تست ${subject.shortTitle}`, text: "تست‌های فصل‌به‌فصل کنکور با پاسخ تشریحی", tone: "blue" as const }]
+      : []),
     { href: "/free-videos", icon: "play", title: "ویدیوی رایگان هر درس", text: "کلاس‌های ضبط‌شدهٔ دانشگاهی برای شروع", tone: "blue" },
     { href: "/courses", icon: "trophy", title: "دوره‌های کنکوری", text: "کلاس کامل درس‌به‌درس تا تست کنکور", tone: "violet" },
     { href: "/consultations", icon: "chat", title: "مشاوره با مدرس", text: "برنامهٔ هفتگی شخصی و رفع اشکال", tone: "amber" },

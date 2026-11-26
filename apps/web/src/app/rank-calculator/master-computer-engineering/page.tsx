@@ -61,13 +61,15 @@ export default function RankCalculatorPage() {
           {
             "@context": "https://schema.org",
             "@type": "WebApplication",
+            "@id": `${url}#app`,
             name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر",
             url,
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
             inLanguage: "fa-IR",
             isAccessibleForFree: true,
-            offers: { "@type": "Offer", price: 0, priceCurrency: "IRR" },
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            offers: { "@type": "Offer", price: 0, priceCurrency: "IRR", availability: "https://schema.org/InStock" },
             provider: { "@id": absoluteUrl("/#organization") },
           },
           {

@@ -398,6 +398,45 @@ try {
     homeSchemas.some((item) => item["@type"] === "WebPage" && item.about?.["@id"]?.endsWith("/#organization")),
     "homepage must emit a connected WebPage schema",
   );
+  assert.ok(
+    homeHtml.includes('href="/questions/subjects"') && !homeHtml.includes('class="hd-item" href="/questions"'),
+    "global header navigation must link to the indexable /questions/subjects bank rather than noindex /questions",
+  );
+
+  const mockArtHtml = await (await fetch(`${baseUrl}/articles/mock-article`)).text();
+  const mockArtSchemas = [...mockArtHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  const mockArtObj = mockArtSchemas.find((item) => item["@type"] === "Article");
+  assert.equal(mockArtObj?.isPartOf?.["@id"], `${canonicalOrigin}/articles#webpage`, "Article must link isPartOf to its collection hub");
+  assert.ok(
+    Array.isArray(mockArtObj?.about) && mockArtObj.about.some((entry) => entry?.["@id"] === `${canonicalOrigin}/subjects/automata#term`),
+    "subject-tagged Article must connect about to its subject DefinedTerm @id",
+  );
+  assert.ok(
+    mockArtHtml.includes('href="/questions/subjects/automata"'),
+    "subject-tagged articles must link to that subject's chapter-by-chapter question bank in NextSteps",
+  );
+  assert.ok(
+    mockArtHtml.includes('href="/articles/mock-chart-article"'),
+    "articles must cross-link sibling topic-clustered articles from the cached catalog",
+  );
+
+  const admissionsHtml = await (await fetch(`${baseUrl}/admissions`)).text();
+  const admissionsSchemas = [...admissionsHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.equal(
+    admissionsSchemas.find((item) => item["@type"] === "CollectionPage")?.mainEntity?.["@type"],
+    "ItemList",
+    "/admissions CollectionPage must expose its journey steps as an ItemList",
+  );
+
+  const budgetHtml = await (await fetch(`${baseUrl}/budget`)).text();
+  const budgetSchemas = [...budgetHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.ok(
+    budgetSchemas.some((item) => item["@type"] === "WebPage" && item.mainEntity?.["@id"] === `${canonicalOrigin}/budget#dataset`),
+    "/budget must emit a connected WebPage linking to its Dataset",
+  );
 
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

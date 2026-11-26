@@ -35,9 +35,7 @@ const TRUST_LINKS = [
  * classes started from, and where the numbers on the site come from.
  */
 export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
-  const learn = LEARN_MENU.columns
-    .flatMap((column) => column.links)
-    .map((link) => (link.href === "/questions" ? { ...link, href: "/questions/subjects" } : link));
+  const learn = LEARN_MENU.columns.flatMap((column) => column.links);
   const guides = GUIDES_MENU.columns[0].links.concat(GUIDES_MENU.columns[1].links.slice(0, 2));
   const tools = TOOLS_MENU.columns.flatMap((column) => column.links).filter((link) => link.href !== "/evidence");
 

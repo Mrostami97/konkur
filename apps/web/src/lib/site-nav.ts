@@ -54,7 +54,7 @@ export const LEARN_MENU: NavMenu = {
     {
       title: "تمرین",
       links: [
-        { href: "/questions", label: "بانک سؤال", hint: "تست‌های کنکور به تفکیک مبحث", glyph: "list" },
+        { href: "/questions/subjects", label: "بانک سؤال", hint: "تست‌های کنکور به تفکیک درس و فصل", glyph: "list" },
         { href: "/exams", label: "آزمون‌ها", hint: "آزمون زمان‌دار با کارنامه", glyph: "target" },
       ],
     },
