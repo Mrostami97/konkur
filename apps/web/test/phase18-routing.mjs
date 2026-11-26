@@ -350,12 +350,32 @@ try {
   const chartArticle = chartSchemas.find((item) => item["@type"] === "Article");
   const expectedMediaUrl = `${canonicalOrigin}/api/media/${"a".repeat(64)}`;
   assert.deepEqual(chartArticle?.image, [expectedMediaUrl], "a wide article chart must be emitted in Article.image JSON-LD");
+  assert.deepEqual(chartArticle?.author, { "@id": `${canonicalOrigin}/#organization` }, "an unattributed DB article must cite the Organization as author rather than omitting author or inventing a person");
   assert.ok(chartHtml.includes(`property="og:image" content="${expectedMediaUrl}"`), "a wide article chart must become the article's og:image");
   assert.ok(chartHtml.includes(`property="og:image:width" content="1200"`), "og:image:width must be preserved for Discover");
   assert.ok(chartHtml.includes(`name="twitter:image" content="${expectedMediaUrl}"`), "a wide article chart must become twitter:image");
   const articlesSitemapXml = await (await fetch(`${baseUrl}/sitemaps/articles.xml`)).text();
   assert.ok(articlesSitemapXml.includes(`xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"`), "articles sitemap must declare Google image sitemap namespace when articles have figures");
   assert.ok(articlesSitemapXml.includes(`<image:image><image:loc>${expectedMediaUrl}</image:loc><image:title>نمودار آزمایشی</image:title></image:image>`), "articles sitemap must emit image:image entries for articles with editorial figures");
+
+  const rssXml = await (await fetch(`${baseUrl}/rss.xml`)).text();
+  assert.ok(rssXml.includes(`xmlns:media="http://search.yahoo.com/mrss/"`), "RSS feed must declare Media RSS namespace");
+  assert.ok(rssXml.includes(`<media:content url="${expectedMediaUrl}" medium="image" type="image/png" width="1200" height="675">`), "RSS items with wide editorial charts must include media:content");
+
+  const evidenceHtml = await (await fetch(`${baseUrl}/evidence`)).text();
+  const evidenceSchemas = [...evidenceHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  const videoSchema = evidenceSchemas.find((item) => item["@type"] === "VideoObject");
+  assert.ok(videoSchema?.contentUrl?.includes("/evidence/phd-student-sources.mp4"), "/evidence must emit VideoObject structured data for the student video");
+  assert.equal(videoSchema?.duration, "PT1M30S");
+
+  const ce1404RawHtml = await (await fetch(`${baseUrl}${bookletsPath}/1404/computer-engineering`)).text();
+  const ce1404Schemas = [...ce1404RawHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  const ce1404Collection = ce1404Schemas.find((item) => item["@type"] === "CollectionPage");
+  assert.equal(ce1404Collection?.mainEntity?.["@type"], "ItemList", "booklet archive pages with PDFs must list them in CollectionPage.mainEntity");
+  assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.["@type"], "DigitalDocument");
+  assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.encodingFormat, "application/pdf");
 
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

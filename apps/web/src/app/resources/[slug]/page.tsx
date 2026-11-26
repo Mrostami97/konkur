@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,14 +34,14 @@ export function generateStaticParams() {
 }
 const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 
-async function loadResource(slug: string) {
+const loadResource = cache(async (slug: string) => {
   try {
     const resource = await apiGetPublic<PublicResourceRecord>(`/resources/${encodeURIComponent(slug)}`, cached);
     return { resource, unavailable: false };
   } catch {
     return { resource: null, unavailable: true };
   }
-}
+});
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;

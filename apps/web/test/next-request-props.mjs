@@ -123,6 +123,8 @@ try {
   const coursePage = await read("/courses/dependency-course");
   assert.equal(coursePage.response.status, 200);
   assert.match(coursePage.body, /"@type":"Course"/);
+  assert.match(coursePage.body, /"availability":"https:\/\/schema\.org\/InStock"/);
+  assert.match(coursePage.body, /"image":"https:\/\/kunkurcomputer\.ir\/brand\/og-image\.jpg"/);
   metadata(coursePage.body, "/courses/dependency-course");
 
   for (const route of ["/articles?subject=cpu", "/guides?subject=cpu", "/subjects?subject=cpu", "/resources?kind=PDF", "/programs?degree=phd", "/results?year=1405", "/report-cards?page=2", "/search?q=cpu"]) {

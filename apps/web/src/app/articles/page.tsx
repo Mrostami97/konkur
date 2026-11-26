@@ -77,6 +77,21 @@ export default async function ArticlesPage() {
       url: absoluteUrl("/articles"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(rows.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "مقاله‌های کنکور کامپیوتر",
+              numberOfItems: rows.length,
+              itemListElement: rows.slice(0, 50).map((row, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: row.title,
+                url: absoluteUrl(`/articles/${row.slug}`),
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

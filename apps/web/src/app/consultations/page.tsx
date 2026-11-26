@@ -131,12 +131,16 @@ export default async function ConsultationsPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
+      "@id": `${absoluteUrl("/consultations")}#service`,
       name: "مشاورهٔ کنکور ارشد و دکتری کامپیوتر",
+      description: "طرح سالانهٔ مشاورهٔ کنکور کامپیوتر با جلسهٔ هفتگی، برنامهٔ اختصاصی و بررسی گزارش هفتگی، و همچنین جلسهٔ مشاورهٔ تکی.",
+      serviceType: "مشاورهٔ تحصیلی کنکور ارشد و دکتری کامپیوتر",
+      areaServed: { "@type": "Country", name: "Iran" },
       provider: { "@id": absoluteUrl("/#organization") },
       url: absoluteUrl("/consultations"),
       offers: [
-        { "@type": "Offer", name: "طرح سالانهٔ مشاوره", price: annualPrice, priceCurrency: "IRR" },
-        { "@type": "Offer", name: "جلسهٔ مشاورهٔ تکی", price: singlePrice, priceCurrency: "IRR" },
+        { "@type": "Offer", name: "طرح سالانهٔ مشاوره", price: annualPrice, priceCurrency: "IRR", availability: "https://schema.org/InStock", url: absoluteUrl("/consultations#plans") },
+        { "@type": "Offer", name: "جلسهٔ مشاورهٔ تکی", price: singlePrice, priceCurrency: "IRR", availability: "https://schema.org/InStock", url: absoluteUrl("/consultations#plans") },
       ],
     },
     {

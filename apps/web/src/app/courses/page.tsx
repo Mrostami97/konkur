@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
@@ -23,30 +24,22 @@ import { courseSubject, courseSubjectTitle } from "./course-visual";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-async function loadCatalog() {
-  let courses: CatalogCourse[] | null;
-  try {
-    courses = await apiGetPublic<CatalogCourse[]>("/courses", { revalidate: PUBLIC_PAGE_REVALIDATE });
-  } catch {
+const loadCatalog = cache(async () => {
+  const [coursesResult, productsResult] = await Promise.allSettled([
+    apiGetPublic<CatalogCourse[]>("/courses", { revalidate: PUBLIC_PAGE_REVALIDATE }),
+    apiGetPublic<CatalogProduct[]>("/products", { revalidate: PUBLIC_PAGE_REVALIDATE }),
+  ]);
+  if (coursesResult.status === "rejected" || !coursesResult.value) {
     return { courses: null, products: [], unavailable: true, productCatalogUnavailable: true };
   }
-
-  if (!courses) {
-    return { courses: null, products: [], unavailable: true, productCatalogUnavailable: true };
-  }
-
-  try {
-    const products = await apiGetPublic<CatalogProduct[]>("/products", { revalidate: PUBLIC_PAGE_REVALIDATE });
-    return {
-      courses,
-      products: products ?? [],
-      unavailable: false,
-      productCatalogUnavailable: products === null,
-    };
-  } catch {
-    return { courses, products: [], unavailable: false, productCatalogUnavailable: true };
-  }
-}
+  const products = productsResult.status === "fulfilled" ? productsResult.value : null;
+  return {
+    courses: coursesResult.value,
+    products: products ?? [],
+    unavailable: false,
+    productCatalogUnavailable: products === null,
+  };
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadCatalog();

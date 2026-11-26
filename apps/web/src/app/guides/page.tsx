@@ -35,6 +35,10 @@ export default async function GuidesPage() {
     .filter((guide) => !publishedSlugs.has(guide.slug))
     .map((guide) => withReview(guide, reviews.get(guide.slug)));
 
+  const guideItems = [
+    ...apiGuides.map((guide) => ({ title: guide.title, slug: guide.slug })),
+    ...staticOnly.map((guide) => ({ title: guide.title, slug: guide.slug })),
+  ];
   const structured = [
     {
       "@context": "https://schema.org",
@@ -44,6 +48,21 @@ export default async function GuidesPage() {
       url: absoluteUrl("/guides"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(guideItems.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "راهنماهای کنکور ارشد و دکتری کامپیوتر",
+              numberOfItems: guideItems.length,
+              itemListElement: guideItems.map((guide, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: guide.title,
+                url: absoluteUrl(`/guides/${guide.slug}`),
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

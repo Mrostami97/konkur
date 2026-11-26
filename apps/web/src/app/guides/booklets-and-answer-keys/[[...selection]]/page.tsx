@@ -155,6 +155,27 @@ export default async function BookletArchivePage({ params }: PageProps) {
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(hostedFiles.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: `فایل‌های PDF ${copy.title}`,
+              numberOfItems: hostedFiles.length,
+              itemListElement: hostedFiles.map((file, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: {
+                  "@type": "DigitalDocument",
+                  name: file.label,
+                  encodingFormat: "application/pdf",
+                  inLanguage: "fa-IR",
+                  isAccessibleForFree: true,
+                  url: absoluteUrl(`/api/resources/${encodeURIComponent(file.slug)}/content?download=1`),
+                },
+              })),
+            },
+          }
+        : {}),
     },
     ...(isArchive
       ? [

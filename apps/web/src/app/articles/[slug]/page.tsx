@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EditorialPageView } from "../../../components/EditorialPageView";
@@ -46,13 +47,13 @@ const examAnalysisLinks: RelatedPublicItem[] = [
   },
 ];
 
-async function loadArticle(slug: string) {
+const loadArticle = cache(async (slug: string) => {
   try {
     return { article: await apiGetPublic<PublicArticleRecord>(`/articles/${encodeURIComponent(slug)}`, cached), unavailable: false };
   } catch {
     return { article: null, unavailable: true };
   }
-}
+});
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
