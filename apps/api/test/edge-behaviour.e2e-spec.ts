@@ -25,14 +25,17 @@ describe("API behaviour behind the CDN (e2e)", () => {
   it("forbids storing responses unless an endpoint allows it", async () => {
     const articles = await request(app.getHttpServer()).get("/articles").expect(200);
     expect(articles.headers["cache-control"]).toBe("private, no-store");
+    expect(articles.headers["x-robots-tag"]).toBe("noindex, nofollow");
     const denied = await request(app.getHttpServer()).get("/me/library").expect(401);
     expect(denied.headers["cache-control"]).toBe("private, no-store");
+    expect(denied.headers["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
   it("answers the session check with 200 and no user when signed out", async () => {
     const session = await request(app.getHttpServer()).get("/auth/session").expect(200);
     expect(session.body).toEqual({ user: null });
     expect(session.headers["cache-control"]).toBe("private, no-store");
+    expect(session.headers["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
   it("rate-limits the visitor, not the proxy in front of the API", async () => {

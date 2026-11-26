@@ -46,7 +46,10 @@ export class ResourcesPublicController {
     response.setHeader("X-Content-Type-Options", "nosniff");
     const haveVersion = request.header("x-have-version") || undefined;
     const result = await this.editorial.getResourceContent(slug, request.user?.id, haveVersion);
-    if (result.type === "json") return response.json(result.value);
+    if (result.type === "json") {
+      response.setHeader("X-Robots-Tag", "noindex, nofollow");
+      return response.json(result.value);
+    }
     if (result.type === "unchanged") {
       response.setHeader("X-Content-Version", result.version);
       return response.status(204).end();

@@ -255,12 +255,19 @@ try {
   const guideIndexHtml = visibleMarkup(await (await fetch(`${baseUrl}/guides`)).text());
   const bookletsPath = "/guides/booklets-and-answer-keys";
   const bookletArchive = await fetch(baseUrl + bookletsPath);
-  const bookletHtml = visibleMarkup(await bookletArchive.text());
+  const bookletRawHtml = await bookletArchive.text();
+  const bookletHtml = visibleMarkup(bookletRawHtml);
   assert.equal(bookletArchive.status, 200);
   assert.match(bookletHtml, /آرشیو دفترچه‌های کنکور کامپیوتر/);
   assert.match(bookletHtml, /سید علی حسینی/);
+  assert.match(bookletHtml, /کلید اولیه و کلید نهایی چه فرقی دارند؟/);
   assert.match(bookletHtml, /href="\/guides\/booklets-and-answer-keys\/1405\/computer-engineering"/);
   assert.match(bookletHtml, /\/api\/resources\/booklet-1405-computer-engineering-questions\/content\?download=1/);
+  const bookletSchemas = [...bookletRawHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  const bookletFaq = bookletSchemas.find((item) => item["@type"] === "FAQPage");
+  assert.equal(bookletFaq?.mainEntity?.length, 4, "main booklet archive must emit FAQPage for its 4 visible FAQs");
+  assert.equal(bookletFaq.mainEntity[0]?.name, "کلید اولیه و کلید نهایی چه فرقی دارند؟");
   const ce1404 = await fetch(`${baseUrl}${bookletsPath}/1404/computer-engineering`);
   const ce1404Html = visibleMarkup(await ce1404.text());
   assert.equal(ce1404.status, 200);
@@ -376,6 +383,7 @@ try {
   assert.equal(ce1404Collection?.mainEntity?.["@type"], "ItemList", "booklet archive pages with PDFs must list them in CollectionPage.mainEntity");
   assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.["@type"], "DigitalDocument");
   assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.encodingFormat, "application/pdf");
+  assert.ok(!ce1404Schemas.some((item) => item["@type"] === "FAQPage"), "booklet subpages without the visible FAQ section must not emit FAQPage");
 
   const topicSchemas = [...validTopicHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });

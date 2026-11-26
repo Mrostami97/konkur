@@ -6,6 +6,7 @@ import { Glyph, type GlyphName } from "../../../../components/SubjectIcon";
 import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../../../../content/exam-booklet-archive";
 import { findPhase12Page } from "../../../../content/phase12";
 import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection, isIndexableBookletSelection } from "../../../../lib/booklet-archive-routes";
+import { faqSchemaFromPairs } from "../../../../lib/faq-schema";
 import { toPersianDigits } from "../../../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
 import { HostedBookletFiles } from "../HostedBookletFiles";
@@ -127,6 +128,8 @@ export default async function BookletArchivePage({ params }: PageProps) {
   const { year, entry, track, path } = selection;
   const yearLabel = toPersianDigits(year);
   const isArchive = path === BOOKLET_ARCHIVE_PATH;
+  const archiveFaq = isArchive ? (findPhase12Page("booklets-and-answer-keys")?.faq ?? []) : [];
+  const faqSchema = isArchive && archiveFaq.length >= 2 ? faqSchemaFromPairs(archiveFaq, absoluteUrl(BOOKLET_ARCHIVE_PATH)) : null;
   const collections = bookletCollectionsForYear(year);
   const featured = entry ?? getBookletEntry(year, collections[0]?.slug ?? "");
   const hostedFiles = track?.hostedFiles ?? featured?.hostedFiles ?? [];
@@ -192,6 +195,7 @@ export default async function BookletArchivePage({ params }: PageProps) {
           },
         ]
       : []),
+    ...(faqSchema ? [faqSchema] : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -355,7 +359,24 @@ export default async function BookletArchivePage({ params }: PageProps) {
             </ul>
           </section>
         )}
-        {isArchive ? <GettingStarted /> : (
+        {isArchive ? (
+          <>
+            <GettingStarted />
+            {archiveFaq.length > 0 && (
+              <section className="ba-panel" aria-labelledby="ba-faq-title" id="faq">
+                <h2 id="ba-faq-title">پرسش‌های پرتکرار دربارهٔ دفترچه و کلید کنکور</h2>
+                <div className="ba-faq-list">
+                  {archiveFaq.map((item) => (
+                    <div className="ba-faq-item" key={item.question}>
+                      <h3>{item.question}</h3>
+                      <p>{item.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        ) : (
           <Link className="text-link" href={BOOKLET_ARCHIVE_PATH + "#matching-keys"}>راهنمای تطبیق دفترچه و کلید ←</Link>
         )}
         <footer className="ba-credit">

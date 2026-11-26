@@ -30,7 +30,8 @@ const record = (contentType = "ARTICLE") => ({
 const course = {
   id: "fixture-course", slug: "dependency-course", title: "دورهٔ آزمایش محلی",
   description: "این دوره فقط در محیط آزمایش وجود دارد.", accessMode: "PUBLIC", updatedAt: "2026-10-01T00:00:00.000Z",
-  modules: [{ id: "fixture-module", title: "فصل آزمایش", order: 1, lessons: [{ id: "fixture-lesson", title: "درس آزمایش", order: 1, isPreview: true }] }],
+  subject: { code: "automata", title: "نظریه زبان‌ها و ماشین‌ها" },
+  modules: [{ id: "fixture-module", title: "فصل آزمایش: ماشین متناهی؛ زبان منظم", order: 1, lessons: [{ id: "fixture-lesson", title: "درس آزمایش", order: 1, isPreview: true }] }],
 };
 const listPaths = new Set(["/subjects", "/topics", "/resources", "/programs", "/universities", "/products", "/instructors", "/consultations", "/exams", "/achievements"]);
 const fixture = createServer((request, response) => {
@@ -122,9 +123,16 @@ try {
   metadata(guide.body, "/guides/dependency-guide");
   const coursePage = await read("/courses/dependency-course");
   assert.equal(coursePage.response.status, 200);
+  assert.match(coursePage.body, /"@type":"WebPage"/);
   assert.match(coursePage.body, /"@type":"Course"/);
+  assert.match(coursePage.body, /"@type":"Syllabus"/);
+  assert.match(coursePage.body, /"educationalLevel":"تحصیلات تکمیلی"/);
+  assert.match(coursePage.body, /"isPartOf":\{"@id":"https:\/\/kunkurcomputer\.ir\/courses#webpage"\}/);
+  assert.match(coursePage.body, /"@id":"https:\/\/kunkurcomputer\.ir\/subjects\/automata#term"/);
   assert.match(coursePage.body, /"availability":"https:\/\/schema\.org\/InStock"/);
   assert.match(coursePage.body, /"image":"https:\/\/kunkurcomputer\.ir\/brand\/og-image\.jpg"/);
+  assert.match(coursePage.body, /href="\/subjects\/automata"/);
+  assert.match(coursePage.body, /href="\/questions\/subjects\/automata"/);
   metadata(coursePage.body, "/courses/dependency-course");
 
   for (const route of ["/articles?subject=cpu", "/guides?subject=cpu", "/subjects?subject=cpu", "/resources?kind=PDF", "/programs?degree=phd", "/results?year=1405", "/report-cards?page=2", "/search?q=cpu"]) {
