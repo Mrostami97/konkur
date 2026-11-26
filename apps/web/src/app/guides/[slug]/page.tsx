@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EditorialPageView } from "../../../components/EditorialPageView";
@@ -35,13 +36,13 @@ export function generateStaticParams() {
 }
 const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 
-async function loadGuide(slug: string) {
+const loadGuide = cache(async (slug: string) => {
   try {
     return { article: await apiGetPublic<PublicArticleRecord>(`/articles/${encodeURIComponent(slug)}`, cached), unavailable: false };
   } catch {
     return { article: null, unavailable: true };
   }
-}
+});
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;

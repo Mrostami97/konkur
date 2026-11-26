@@ -55,6 +55,17 @@ export function EditorialPageView({
   const modifiedAt = reviewPending ? undefined : articleModifiedTime(publishedAt, page.reviewedAtIso ?? editorialDateIso(page.reviewedAt));
   const faq = page.faq ?? [];
   const faqSchema = faqSchemaFromPairs(faq, absoluteUrl(path));
+  const wordCount = [
+    page.quickAnswer ?? "",
+    ...page.sections.flatMap((section) => [
+      section.title,
+      ...(section.paragraphs ?? []),
+      ...(section.bullets ?? []),
+      ...(section.table ? [...section.table.headers, ...section.table.rows.flat()] : []),
+      section.note ?? "",
+    ]),
+    ...faq.flatMap((item) => [item.question, item.answer]),
+  ].join(" ").trim().split(/\s+/).filter(Boolean).length;
 
   return (
     <main className="rd-page">
@@ -70,6 +81,7 @@ export function EditorialPageView({
             description: page.description,
             inLanguage: "fa-IR",
             articleSection: basePath === "/guides" ? "راهنماها" : "مقاله‌ها",
+            ...(wordCount > 0 ? { wordCount } : {}),
             author: authorIsOwner
               ? personReference({ slug: OWNER_PROFILE_SLUG, displayName: OWNER_NAME })
               : { "@type": "Organization", name: page.author, url: absoluteUrl("/") },

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -249,13 +250,13 @@ export function generateStaticParams() {
   return subjects.map(({ slug }) => ({ slug }));
 }
 
-async function loadSubject(slug: string) {
+const loadSubject = cache(async (slug: string) => {
   try {
     return { subject: await apiGetPublic<PublicSubjectDetail>(`/subjects/${encodeURIComponent(slug)}`, { revalidate: PUBLIC_PAGE_REVALIDATE }), unavailable: false };
   } catch {
     return { subject: null, unavailable: true };
   }
-}
+});
 
 function getPhase11Content(slug: string): Phase11SubjectContent | null {
   return Object.hasOwn(phase11SubjectContent, slug)

@@ -83,6 +83,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             description: SITE_DESCRIPTION,
             logo: { "@type": "ImageObject", url: absoluteUrl("/brand/konkurcom-logo.png"), width: 600, height: 600 },
             image: absoluteUrl(SHARE_IMAGE.url),
+            areaServed: "IR",
+            knowsLanguage: "fa-IR",
             founder: { "@id": OWNER_PERSON_ID },
             sameAs: ["https://t.me/kunkurcomputer", "https://t.me/kunkurcomputerbot"],
           },

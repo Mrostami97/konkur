@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
@@ -15,13 +16,13 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-async function loadExams() {
+const loadExams = cache(async () => {
   try {
     return await apiGetPublic<CatalogExam[]>("/exams", { revalidate: PUBLIC_PAGE_REVALIDATE });
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const exams = await loadExams();
@@ -54,6 +55,21 @@ export default async function ExamsPage() {
       url: absoluteUrl("/exams"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(exams && exams.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "آزمون‌های آزمایشی و شبیه‌ساز کنکور کامپیوتر",
+              numberOfItems: exams.length,
+              itemListElement: exams.map((exam, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: exam.title,
+                url: absoluteUrl(`/exams#${exam.id}`),
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

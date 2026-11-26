@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { subjects } from "../../../content/editorial";
 import { SYLLABUS } from "../../../lib/syllabus";
 import { SubjectsIndex, type BankCounts } from "./SubjectsIndex";
@@ -7,13 +8,13 @@ import { StructuredData } from "../../../components/StructuredData";
 import { toPersianDigits } from "../../../lib/format";
 import "../questions.css";
 
-async function bankCounts(): Promise<BankCounts | null> {
+const bankCounts = cache(async (): Promise<BankCounts | null> => {
   try {
     return await apiGetPublic<BankCounts>("/questions/counts", { revalidate: 600 });
   } catch {
     return null;
   }
-}
+});
 
 const withTree = () => subjects.filter((subject) => SYLLABUS[subject.slug]);
 const sumOver = (counts: Record<string, number> | undefined) => withTree().reduce((sum, subject) => sum + (counts?.[subject.slug] ?? 0), 0);

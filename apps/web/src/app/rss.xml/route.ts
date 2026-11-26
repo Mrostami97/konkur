@@ -3,23 +3,26 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
-import { apiGetPublic } from "../../lib/api";
-import { absoluteUrl, SITE_DESCRIPTION } from "../../lib/seo";
+import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { absoluteUrl, SITE_DESCRIPTION, type PageShareImage } from "../../lib/seo";
 
 function xml(value: string) { return value.replace(/[<>&'\"]/g, (character) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[character] ?? character); }
 
-type FeedEntry = { title: string; description: string; path: string; publishedAt: string };
+type FeedEntry = { title: string; description: string; path: string; publishedAt: string; image?: PageShareImage };
 type PublicArticle = {
   slug: string;
   title: string;
   summary: string;
   contentType?: string | null;
   publishedAt?: string | null;
+  contentBlocks?: PublicContentBlock[];
+  assets?: PublicAsset[];
 };
 
 async function publishedArticles() {
   try {
-    const value = await apiGetPublic<PublicArticle[]>("/articles");
+    const value = await apiGetPublic<PublicArticle[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE });
     return { items: value ?? [], complete: Array.isArray(value) };
   } catch {
     return { items: [], complete: false };
@@ -44,14 +47,23 @@ export async function GET() {
       description: item.summary,
       path: `${item.contentType === "GUIDE" ? "/guides" : "/articles"}/${item.slug}`,
       publishedAt: item.publishedAt ?? new Date(0).toISOString(),
+      image: articleShareImage({
+        title: item.title,
+        contentBlocks: Array.isArray(item.contentBlocks) ? item.contentBlocks : [],
+        assets: Array.isArray(item.assets) ? item.assets : [],
+      }),
     })),
   ];
   const unique = new Map(entries.map((entry) => [entry.path, entry]));
   const sorted = [...unique.values()].sort((left, right) => validDate(right.publishedAt).getTime() - validDate(left.publishedAt).getTime());
   const items = sorted.map((item) => {
     const url = absoluteUrl(item.path);
-    return `<item><title>${xml(item.title)}</title><link>${xml(url)}</link><guid isPermaLink="true">${xml(url)}</guid><description>${xml(item.description)}</description><pubDate>${validDate(item.publishedAt).toUTCString()}</pubDate></item>`;
+    const media = item.image
+      ? `<media:content url="${xml(item.image.url)}" medium="image" type="image/png"${item.image.width ? ` width="${item.image.width}"` : ""}${item.image.height ? ` height="${item.image.height}"` : ""}>${item.image.alt ? `<media:description type="plain">${xml(item.image.alt)}</media:description>` : ""}</media:content>`
+      : "";
+    return `<item><title>${xml(item.title)}</title><link>${xml(url)}</link><guid isPermaLink="true">${xml(url)}</guid><description>${xml(item.description)}</description><pubDate>${validDate(item.publishedAt).toUTCString()}</pubDate>${media}</item>`;
   }).join("");
   const latest = sorted[0] ? validDate(sorted[0].publishedAt).toUTCString() : new Date(0).toUTCString();
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>کنکور کامپیوتر</title><link>${absoluteUrl("/")}</link><atom:link href="${absoluteUrl("/rss.xml")}" rel="self" type="application/rss+xml"/><description>${xml(SITE_DESCRIPTION)}</description><language>fa-IR</language><lastBuildDate>${latest}</lastBuildDate>${items}</channel></rss>`, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "no-store" } });
+  const channelImage = `<image><url>${xml(absoluteUrl("/brand/konkurcom-logo.png"))}</url><title>کنکور کامپیوتر</title><link>${xml(absoluteUrl("/"))}</link></image>`;
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>کنکور کامپیوتر</title><link>${absoluteUrl("/")}</link><atom:link href="${absoluteUrl("/rss.xml")}" rel="self" type="application/rss+xml"/><description>${xml(SITE_DESCRIPTION)}</description><language>fa-IR</language><lastBuildDate>${latest}</lastBuildDate>${channelImage}${items}</channel></rss>`, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "no-store" } });
 }

@@ -80,6 +80,19 @@ const jsonLd = [
   },
   {
     "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${absoluteUrl("/evidence")}#video`,
+    name: studentVideo.title,
+    description: studentVideo.description,
+    thumbnailUrl: [absoluteUrl("/evidence/phd-1403-karnameh.jpg")],
+    contentUrl: absoluteUrl(studentVideo.src),
+    duration: "PT1M30S",
+    uploadDate: "2026-09-23T00:00:00+03:30",
+    inLanguage: "fa-IR",
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },

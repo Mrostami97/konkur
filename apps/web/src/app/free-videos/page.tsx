@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
@@ -34,10 +35,10 @@ async function load<T>(path: string): Promise<T | null> {
   }
 }
 
-async function loadVideos(): Promise<LinkedVideo[] | null> {
+const loadVideos = cache(async (): Promise<LinkedVideo[] | null> => {
   const rows = await load<FreeVideo[]>("/resources?kind=VIDEO");
   return rows ? rows.filter((row): row is LinkedVideo => Boolean(row.externalUrl)) : null;
-}
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const videos = await loadVideos();

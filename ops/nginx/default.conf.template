@@ -8,11 +8,13 @@ map $upstream_http_cache_control $web_cache_control {
 }
 
 # The API sends JSON uncompressed; Next compresses its own responses, and
-# nginx never compresses a response twice.
+# nginx never compresses a response twice. Include XML sitemaps and RSS feeds.
 gzip on;
+gzip_vary on;
+gzip_comp_level 5;
 gzip_proxied any;
 gzip_min_length 1024;
-gzip_types application/json text/plain text/css application/javascript image/svg+xml application/manifest+json;
+gzip_types application/json application/xml application/rss+xml text/xml text/plain text/css application/javascript image/svg+xml application/manifest+json;
 server_tokens off;
 proxy_hide_header X-Powered-By;
 
@@ -145,7 +147,7 @@ server {
         include /etc/nginx/templates/security-headers.conf;
     }
 
-    location ~ ^/(brand|evidence|pdfjs)/|^/(icon-[0-9]+\.png|manifest\.json)$ {
+    location ~ ^/(brand|evidence|pdfjs)/|^/(icon-[0-9]+\.png|manifest\.json|favicon\.ico|apple-touch-icon\.png)$ {
         set $upstream http://web:3000;
         proxy_pass $upstream;
         proxy_set_header Host $host;

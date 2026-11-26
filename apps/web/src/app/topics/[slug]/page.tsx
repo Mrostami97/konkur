@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +43,7 @@ interface PublicTopicDetail extends TaxonomyReference {
   };
 }
 
-async function loadTopic(slug: string) {
+const loadTopic = cache(async (slug: string) => {
   try {
     return {
       topic: await apiGetPublic<PublicTopicDetail>(`/topics/${encodeURIComponent(slug)}`, { revalidate: PUBLIC_PAGE_REVALIDATE }),
@@ -51,7 +52,7 @@ async function loadTopic(slug: string) {
   } catch {
     return { topic: null, unavailable: true };
   }
-}
+});
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;

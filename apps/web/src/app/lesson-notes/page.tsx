@@ -79,9 +79,22 @@ export default async function LessonNotesPage() {
   const listSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": `${absoluteUrl(LESSON_NOTES_PATH)}#webpage`,
     name: LESSON_NOTES_LABEL,
     url: absoluteUrl(LESSON_NOTES_PATH),
     inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    mainEntity: {
+      "@type": "ItemList",
+      name: LESSON_NOTES_LABEL,
+      numberOfItems: notes.length,
+      itemListElement: notes.map((note, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: note.title,
+        url: absoluteUrl(`/articles/${note.slug}`),
+      })),
+    },
     hasPart: notes.map((note) => ({ "@type": "Article", headline: note.title, url: absoluteUrl(`/articles/${note.slug}`) })),
   };
 

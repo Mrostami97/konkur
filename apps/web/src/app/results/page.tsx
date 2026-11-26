@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -45,13 +46,13 @@ function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-async function load<T>(path: string): Promise<T | null> {
+const load = cache(async <T,>(path: string): Promise<T | null> => {
   try {
     return await apiGetPublic<T>(path, { revalidate: PUBLIC_PAGE_REVALIDATE });
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<SearchParams> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
@@ -106,6 +107,20 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
       url: absoluteUrl("/results"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(all.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "نتایج و رتبه‌های شاگردان کلاس‌های کنکور کامپیوتر",
+              numberOfItems: all.length,
+              itemListElement: all.slice(0, 50).map((row, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: `${row.displayName} — رتبهٔ ${toPersianDigits(row.rank)} ${degreeLabel(row.degree)} ${row.field} ${toPersianDigits(row.examYear)}`,
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",
@@ -228,7 +243,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
                         <div className="lp-result-photo">
                           {row.photoPath ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={`${API_URL}${row.photoPath}`} alt={row.displayName} loading="lazy" />
+                            <img src={`${API_URL}${row.photoPath}`} alt={row.displayName} width={96} height={96} loading="lazy" />
                           ) : (
                             <span className="lp-result-initial" aria-hidden="true">{row.displayName.trim().slice(0, 1)}</span>
                           )}

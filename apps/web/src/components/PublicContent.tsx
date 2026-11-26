@@ -436,7 +436,9 @@ export function PublicArticleView({
   };
   if (article.publishedAt) articleSchema.datePublished = article.publishedAt;
   if (genuineModifiedTime) articleSchema.dateModified = genuineModifiedTime;
-  if (article.authorProfile) articleSchema.author = personReference(article.authorProfile);
+  articleSchema.author = article.authorProfile
+    ? personReference(article.authorProfile)
+    : { "@id": absoluteUrl("/#organization") };
   if (article.reviewerProfile) webPageSchema.reviewedBy = personReference(article.reviewerProfile);
   if (article.sources.length > 0) {
     articleSchema.citation = article.sources.map((link) => link.source.deepUrl ?? link.source.canonicalUrl);

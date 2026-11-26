@@ -113,6 +113,21 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
       url: absoluteUrl("/resources"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(all.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              name: "جزوه‌ها و منابع کنکور کامپیوتر",
+              numberOfItems: all.length,
+              itemListElement: all.map((resource, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: splitResourceTitle(resource.title).name,
+                url: absoluteUrl(`/resources/${resource.slug}`),
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

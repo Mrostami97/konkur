@@ -1,9 +1,10 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
 import { StructuredData } from "../../components/StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { absoluteUrl, pageMetadata, personReference } from "../../lib/seo";
 
 export const revalidate = 60;
 
@@ -18,13 +19,13 @@ interface Instructor {
   courses: { slug: string; title: string }[];
 }
 
-async function loadInstructors() {
+const loadInstructors = cache(async () => {
   try {
     return await apiGetPublic<Instructor[]>("/instructors", { revalidate: PUBLIC_PAGE_REVALIDATE });
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const instructors = await loadInstructors();
@@ -48,6 +49,19 @@ export default async function InstructorsPage() {
       url: absoluteUrl("/instructors"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
+      ...(instructors && instructors.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: instructors.length,
+              itemListElement: instructors.map((instructor, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: personReference(instructor),
+              })),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

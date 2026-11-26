@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ import { PriceTag } from "../../../components/PriceTag";
 import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
 import { CourseProgressPanel } from "../../../components/CourseProgressPanel";
 import { StructuredData } from "../../../components/StructuredData";
-import { absoluteUrl, pageMetadata } from "../../../lib/seo";
+import { SHARE_IMAGE, absoluteUrl, pageMetadata, personReference } from "../../../lib/seo";
 import { CourseCover } from "../../../components/CourseCover";
 import { Glyph } from "../../../components/SubjectIcon";
 import { courseFormat, courseShortTitle, findDirectCourseProduct, type CatalogProduct, type CourseInstructor } from "../catalog";
@@ -50,7 +51,7 @@ export function generateStaticParams() {
 }
 const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 
-async function loadCourse(slug: string) {
+const loadCourse = cache(async (slug: string) => {
   try {
     return {
       course: await apiGetPublic<Course>(`/courses/${encodeURIComponent(slug)}`, cached),
@@ -59,9 +60,9 @@ async function loadCourse(slug: string) {
   } catch {
     return { course: null, unavailable: true };
   }
-}
+});
 
-async function loadCourseProduct(courseSlug: string) {
+const loadCourseProduct = cache(async (courseSlug: string) => {
   try {
     const products = await apiGetPublic<CatalogProduct[]>("/products", cached);
     return {
@@ -71,21 +72,12 @@ async function loadCourseProduct(courseSlug: string) {
   } catch {
     return { product: null, unavailable: true };
   }
-}
+});
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const result = await loadCourse(params.slug);
-  if (!result.course) {
-    return pageMetadata({
-      title: result.unavailable ? "سرویس دوره‌ها موقتاً در دسترس نیست" : "دوره پیدا نشد",
-      description: result.unavailable
-        ? "دریافت اطلاعات دوره اکنون ممکن نیست؛ لطفاً کمی بعد دوباره تلاش کنید."
-        : "دورهٔ درخواستی پیدا نشد.",
-      path: `/courses/${params.slug}`,
-      noIndex: true,
-    });
-  }
+  if (!result.course) return {};
   const coverImage = result.course.coverUrl
     ? {
         url: /^https?:\/\//.test(result.course.coverUrl) ? result.course.coverUrl : absoluteUrl(result.course.coverUrl),
@@ -142,12 +134,8 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
   const purchasableProduct = accessMode === "ENTITLEMENT" ? product : null;
   const courseImage = course.coverUrl
     ? (/^https?:\/\//.test(course.coverUrl) ? course.coverUrl : absoluteUrl(course.coverUrl))
-    : undefined;
-  const instructors = (course.instructors ?? []).map((inst) => ({
-    "@type": "Person",
-    name: inst.displayName,
-    url: absoluteUrl(`/authors/${inst.slug}`),
-  }));
+    : absoluteUrl(SHARE_IMAGE.url);
+  const instructors = (course.instructors ?? []).map((inst) => personReference(inst));
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -158,7 +146,8 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       url: absoluteUrl(path),
       provider: { "@id": absoluteUrl("/#organization") },
       inLanguage: "fa-IR",
-      ...(courseImage ? { image: courseImage } : {}),
+      image: courseImage,
+      ...(subjectTitle ? { about: subjectTitle } : {}),
       ...(course.durationMinutes ? { timeRequired: isoDuration(course.durationMinutes) } : {}),
       hasCourseInstance: {
         "@type": "CourseInstance",
@@ -173,11 +162,12 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
               category: "Paid",
               price: purchasableProduct.prices[0].amountRial,
               priceCurrency: "IRR",
+              availability: "https://schema.org/InStock",
               url: absoluteUrl(path),
             },
           }
         : accessMode === "PUBLIC"
-          ? { offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "IRR", url: absoluteUrl(path) } }
+          ? { offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "IRR", availability: "https://schema.org/InStock", url: absoluteUrl(path) } }
           : {}),
     },
     {
