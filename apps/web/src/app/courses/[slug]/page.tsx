@@ -10,6 +10,7 @@ import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
 import { CourseProgressPanel } from "../../../components/CourseProgressPanel";
 import { StructuredData } from "../../../components/StructuredData";
 import { SHARE_IMAGE, absoluteUrl, pageMetadata, personReference } from "../../../lib/seo";
+import { SYLLABUS } from "../../../lib/syllabus";
 import { CourseCover } from "../../../components/CourseCover";
 import { Glyph } from "../../../components/SubjectIcon";
 import { courseFormat, courseShortTitle, findDirectCourseProduct, type CatalogProduct, type CourseInstructor } from "../catalog";
@@ -136,7 +137,40 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
     ? (/^https?:\/\//.test(course.coverUrl) ? course.coverUrl : absoluteUrl(course.coverUrl))
     : absoluteUrl(SHARE_IMAGE.url);
   const instructors = (course.instructors ?? []).map((inst) => personReference(inst));
+  const courseAbout = subject
+    ? {
+        "@type": "DefinedTerm",
+        "@id": `${absoluteUrl(`/subjects/${subject}`)}#term`,
+        name: subjectTitle ?? subject,
+        url: absoluteUrl(`/subjects/${subject}`),
+      }
+    : subjectTitle;
+  const syllabusSections = course.modules.map((module) => {
+    const { name, topics } = splitChapter(module.title);
+    const lessonTitles = module.lessons.map((lesson) => lesson.title).filter(Boolean);
+    const description = topics.length > 0
+      ? topics.join("، ")
+      : lessonTitles.length > 0
+        ? lessonTitles.join("، ")
+        : undefined;
+    return {
+      "@type": "Syllabus",
+      name,
+      ...(description ? { description } : {}),
+    };
+  });
   const schemas: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      url: absoluteUrl(path),
+      name: course.title,
+      description: course.description,
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      mainEntity: { "@id": `${absoluteUrl(path)}#course` },
+    },
     {
       "@context": "https://schema.org",
       "@type": "Course",
@@ -145,10 +179,13 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       description: course.description,
       url: absoluteUrl(path),
       provider: { "@id": absoluteUrl("/#organization") },
+      isPartOf: { "@id": `${absoluteUrl("/courses")}#webpage` },
       inLanguage: "fa-IR",
+      educationalLevel: "تحصیلات تکمیلی",
       image: courseImage,
-      ...(subjectTitle ? { about: subjectTitle } : {}),
+      ...(courseAbout ? { about: courseAbout } : {}),
       ...(course.durationMinutes ? { timeRequired: isoDuration(course.durationMinutes) } : {}),
+      ...(syllabusSections.length > 0 ? { syllabusSections } : {}),
       hasCourseInstance: {
         "@type": "CourseInstance",
         courseMode: "online",
@@ -293,6 +330,39 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </section>
+          )}
+
+          {subject && (
+            <section className="cr-handouts" aria-labelledby="cr-subject-links-title">
+              <h2 id="cr-subject-links-title">سرفصل ۱۴۰۶ و بانک تست {subjectTitle ?? courseShortTitle(course.title)}</h2>
+              <p className="cr-handouts-note">در کنار ویدیوهای دوره، نقشهٔ سرفصل و تست‌های کنکور همین درس را هم روی سایت دنبال کن.</p>
+              <ul>
+                <li>
+                  <Link href={`/subjects/${subject}`} className="cr-handout">
+                    <span className="cr-handout-icon" aria-hidden="true">
+                      <Glyph name="book" />
+                    </span>
+                    <span className="cr-handout-text">
+                      <strong>صفحهٔ درس {subjectTitle ?? courseShortTitle(course.title)}</strong>
+                      <small>سرفصل ۱۴۰۶، منابع پیشنهادی، پیش‌نیازها و درس‌نامه‌های مرتبط</small>
+                    </span>
+                  </Link>
+                </li>
+                {SYLLABUS[subject] && (
+                  <li>
+                    <Link href={`/questions/subjects/${subject}`} className="cr-handout">
+                      <span className="cr-handout-icon" aria-hidden="true">
+                        <Glyph name="target" />
+                      </span>
+                      <span className="cr-handout-text">
+                        <strong>بانک سؤال فصل‌به‌فصل {subjectTitle ?? courseShortTitle(course.title)}</strong>
+                        <small>تمرین تست‌های کنکورهای سال‌های گذشته با پاسخ تشریحی</small>
+                      </span>
+                    </Link>
+                  </li>
+                )}
               </ul>
             </section>
           )}

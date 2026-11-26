@@ -188,6 +188,10 @@
 .ba-practice-link { display: inline-block; margin-block-start: .3rem; }
 .ba-details summary { cursor: pointer; font-weight: 750; }
 .ba-details ul { margin: .55rem 0 .2rem; padding-inline-start: 1.35rem; }
+.ba-faq-list { display: grid; gap: .75rem; }
+.ba-faq-item { padding: .8rem .95rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
+.ba-faq-item h3 { margin: 0; font-size: var(--text-base); font-weight: 750; color: var(--ink-900); }
+.ba-faq-item p { margin: .35rem 0 0; color: var(--ink-700); line-height: 1.9; }
 .ba-credit { border-block-start: 1px solid var(--line); padding-block-start: .9rem; }
 .ba-credit a, .ba-details a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: .15em; }
 
