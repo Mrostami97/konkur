@@ -55,14 +55,23 @@ export default async function SubjectsIndexPage() {
           },
           {
             "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: "بانک سؤال کنکور کامپیوتر به تفکیک درس",
-            itemListElement: listed.map((subject, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: `بانک سؤال ${subject.title}`,
-              url: absoluteUrl(`/questions/subjects/${subject.code}`),
-            })),
+            "@type": "CollectionPage",
+            "@id": `${absoluteUrl("/questions/subjects")}#webpage`,
+            name: "بانک تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل",
+            url: absoluteUrl("/questions/subjects"),
+            inLanguage: "fa-IR",
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            mainEntity: {
+              "@type": "ItemList",
+              name: "بانک سؤال کنکور کامپیوتر به تفکیک درس",
+              numberOfItems: listed.length,
+              itemListElement: listed.map((subject, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: `بانک سؤال ${subject.title}`,
+                url: absoluteUrl(`/questions/subjects/${subject.code}`),
+              })),
+            },
           },
         ]}
       />

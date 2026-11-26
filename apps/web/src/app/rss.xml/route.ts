@@ -22,7 +22,7 @@ type PublicArticle = {
 
 async function publishedArticles() {
   try {
-    const value = await apiGetPublic<PublicArticle[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE });
+    const value = await apiGetPublic<PublicArticle[]>("/articles?view=summary", { revalidate: PUBLIC_PAGE_REVALIDATE });
     return { items: value ?? [], complete: Array.isArray(value) };
   } catch {
     return { items: [], complete: false };

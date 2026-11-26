@@ -47,7 +47,7 @@ export default async function LessonNotesPage() {
   let unavailable = false;
   let published: PublicArticleRecord[] = [];
   try {
-    published = (await apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
+    published = (await apiGetPublic<PublicArticleRecord[]>("/articles?view=summary", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     unavailable = true;
   }
@@ -62,7 +62,7 @@ export default async function LessonNotesPage() {
     summary: article.summary,
     // The topic words only: not the «درس‌نامه» tag or the subject's own name.
     topics: article.taxonomyTags.filter((tag) => !LESSON_NOTE_TAGS.includes(tag) && !subjectTitles.has(tag)).slice(0, 3),
-    minutes: readingMinutes(article.contentBlocks),
+    minutes: article.readingMinutes ?? readingMinutes(article.contentBlocks),
   });
 
   const shelves: SubjectShelf[] = subjects
@@ -95,7 +95,6 @@ export default async function LessonNotesPage() {
         url: absoluteUrl(`/articles/${note.slug}`),
       })),
     },
-    hasPart: notes.map((note) => ({ "@type": "Article", headline: note.title, url: absoluteUrl(`/articles/${note.slug}`) })),
   };
 
   const breadcrumbSchema = {

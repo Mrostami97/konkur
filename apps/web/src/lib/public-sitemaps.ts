@@ -91,6 +91,15 @@ function asIso(value?: string | Date | null) {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
+function maxIso(values: (string | null | undefined)[]): string | undefined {
+  let latest: string | undefined;
+  for (const value of values) {
+    const iso = asIso(value);
+    if (iso && (!latest || iso > latest)) latest = iso;
+  }
+  return latest;
+}
+
 function uniqueEntries(entries: SitemapEntry[]) {
   const result = new Map<string, SitemapEntry>();
   for (const entry of entries) {
@@ -145,12 +154,11 @@ async function safeList<T>(path: string): Promise<T[] | null> {
 }
 
 export async function guideSitemapEntries(): Promise<SitemapCollection> {
-  const loaded = await safeList<PublicArticle>("/articles");
+  const loaded = await safeList<PublicArticle>("/articles?view=summary");
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
   const archiveLastmod = "2026-11-23";
-  return { complete: loaded !== null, entries: uniqueEntries([
-    { loc: absoluteUrl("/guides") },
+  const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE").map((guide) => ({
@@ -167,23 +175,40 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
           ...(images.length ? { images } : {}),
         };
       }),
-  ]) };
+  ];
+  return {
+    complete: loaded !== null,
+    entries: uniqueEntries([
+      { loc: absoluteUrl("/guides"), lastmod: maxIso(items.map((item) => item.lastmod)) },
+      ...items,
+    ]),
+  };
 }
 
 export async function articleSitemapEntries(): Promise<SitemapCollection> {
   const [loaded, loadedResources] = await Promise.all([
-    safeList<PublicArticle>("/articles"),
+    safeList<PublicArticle>("/articles?view=summary"),
     safeList<PublicResource>("/resources"),
   ]);
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
-  const authors = [
-    ...published.flatMap((article) => [article.authorProfile?.slug, article.reviewerProfile?.slug]),
-    ...(loadedResources ?? []).flatMap((resource) => [resource.authorProfile?.slug, resource.reviewerProfile?.slug]),
-  ].filter((slug): slug is string => Boolean(slug));
-  return { complete: loaded !== null, entries: uniqueEntries([
-    { loc: absoluteUrl("/articles") },
-    ...(published.some(isLessonNote) ? [{ loc: absoluteUrl(LESSON_NOTES_PATH) }] : []),
+  const authorLastmod = new Map<string, string | undefined>();
+  const recordAuthorDate = (slug: string | undefined, iso: string | undefined) => {
+    if (!slug) return;
+    const prev = authorLastmod.get(slug);
+    if (!authorLastmod.has(slug) || (iso && (!prev || iso > prev))) authorLastmod.set(slug, iso);
+  };
+  for (const article of published) {
+    const iso = articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt);
+    recordAuthorDate(article.authorProfile?.slug, iso);
+    recordAuthorDate(article.reviewerProfile?.slug, iso);
+  }
+  for (const resource of loadedResources ?? []) {
+    const iso = asIso(resource.reviewedAt ?? resource.publishedAt);
+    recordAuthorDate(resource.authorProfile?.slug, iso);
+    recordAuthorDate(resource.reviewerProfile?.slug, iso);
+  }
+  const articleItems: SitemapEntry[] = [
     ...withoutMergedArticles(articles).filter((article) => !publishedTypes.has(article.slug) || publishedTypes.get(article.slug) !== "GUIDE").map((article) => ({
       loc: absoluteUrl(`/articles/${article.slug}`),
       lastmod: articleModifiedTime(editorialDateIso(article.publishedAt), editorialDateIso(article.reviewedAt)) ?? asIso(editorialDateIso(article.publishedAt)),
@@ -198,15 +223,25 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
           ...(images.length ? { images } : {}),
         };
       }),
-    ...authors.map((slug) => ({ loc: absoluteUrl(`/authors/${slug}`) })),
-  ]) };
+  ];
+  const lessonNoteDates = published
+    .filter(isLessonNote)
+    .map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt));
+  return {
+    complete: loaded !== null,
+    entries: uniqueEntries([
+      { loc: absoluteUrl("/articles"), lastmod: maxIso(articleItems.map((item) => item.lastmod)) },
+      ...(lessonNoteDates.length > 0 ? [{ loc: absoluteUrl(LESSON_NOTES_PATH), lastmod: maxIso(lessonNoteDates) }] : []),
+      ...articleItems,
+      ...[...authorLastmod.entries()].map(([slug, lastmod]) => ({ loc: absoluteUrl(`/authors/${slug}`), lastmod })),
+    ]),
+  };
 }
 
 export async function subjectSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicTaxonomy>("/subjects");
   const published = loaded ?? [];
-  return { complete: loaded !== null, entries: uniqueEntries([
-    { loc: absoluteUrl("/subjects") },
+  const subjectItems: SitemapEntry[] = [
     ...subjects.map((subject) => {
       const phase11 = phase11SubjectContent[subject.slug as Phase11SubjectSlug];
       return {
@@ -215,10 +250,17 @@ export async function subjectSitemapEntries(): Promise<SitemapCollection> {
       };
     }),
     ...published.map((subject) => ({ loc: absoluteUrl(`/subjects/${subject.slug}`), lastmod: asIso(subject.updatedAt) })),
-    // The chapter-by-chapter bank: chapters, counts and free samples are public; locked questions are not.
-    { loc: absoluteUrl("/questions/subjects") },
-    ...subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ loc: absoluteUrl(`/questions/subjects/${subject.slug}`) })),
-  ]) };
+  ];
+  return {
+    complete: loaded !== null,
+    entries: uniqueEntries([
+      { loc: absoluteUrl("/subjects"), lastmod: maxIso(subjectItems.map((item) => item.lastmod)) },
+      ...subjectItems,
+      // The chapter-by-chapter bank: chapters, counts and free samples are public; locked questions are not.
+      { loc: absoluteUrl("/questions/subjects") },
+      ...subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ loc: absoluteUrl(`/questions/subjects/${subject.slug}`) })),
+    ]),
+  };
 }
 
 export async function topicSitemapEntries(): Promise<SitemapCollection> {
@@ -253,15 +295,21 @@ export async function resourceSitemapEntries(): Promise<SitemapCollection> {
   // and resource contributors) so no /authors/<slug> URL is duplicated across sitemaps.
   // The free-videos landing page lists only link-cleared external lectures;
   // it is indexable (and so belongs here) only while at least one exists.
-  const hasFreeVideos = published.some((resource) => resource.kind === "VIDEO" && Boolean(resource.externalUrl));
-  return { complete: loaded !== null, entries: uniqueEntries([
-    { loc: absoluteUrl("/resources") },
-    ...(hasFreeVideos ? [{ loc: absoluteUrl("/free-videos") }] : []),
-    ...published.map((resource) => ({
-      loc: absoluteUrl(`/resources/${resource.slug}`),
-      lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
-    })),
-  ]) };
+  const freeVideos = published.filter((resource) => resource.kind === "VIDEO" && Boolean(resource.externalUrl));
+  const resourceItems: SitemapEntry[] = published.map((resource) => ({
+    loc: absoluteUrl(`/resources/${resource.slug}`),
+    lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
+  }));
+  return {
+    complete: loaded !== null,
+    entries: uniqueEntries([
+      { loc: absoluteUrl("/resources"), lastmod: maxIso(resourceItems.map((item) => item.lastmod)) },
+      ...(freeVideos.length > 0
+        ? [{ loc: absoluteUrl("/free-videos"), lastmod: maxIso(freeVideos.map((v) => v.reviewedAt ?? v.publishedAt)) }]
+        : []),
+      ...resourceItems,
+    ]),
+  };
 }
 
 /**

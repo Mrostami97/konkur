@@ -24,7 +24,7 @@ function resolveSubjectParam(raw: string, validCodes: Set<string>): string {
 /** What to read for every syllabus chapter: lesson notes first, then topic-test articles. */
 async function chapterReading(): Promise<Record<string, ReadingLink[]>> {
   try {
-    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?pageSize=200", { revalidate: 600 });
+    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?view=summary", { revalidate: 600 });
     const articles = Array.isArray(listed) ? listed : listed?.items ?? [];
     return readingByChapter(articles, Object.values(SYLLABUS).flat());
   } catch {

@@ -377,6 +377,28 @@ try {
   assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.["@type"], "DigitalDocument");
   assert.equal(ce1404Collection?.mainEntity?.itemListElement?.[0]?.item?.encodingFormat, "application/pdf");
 
+  const topicSchemas = [...validTopicHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.ok(topicSchemas.some((item) => item["@type"] === "WebPage" && item.isPartOf?.["@id"]?.endsWith("/#website")), "/topics/[slug] must connect WebPage to #website");
+  assert.ok(topicSchemas.some((item) => item["@type"] === "DefinedTerm" && item.inLanguage === "fa-IR" && item["@id"]?.endsWith("#term")), "/topics/[slug] must emit @id and inLanguage on DefinedTerm");
+  assert.ok(!topicSchemas.some((item) => item["@type"] === "Course"), "/topics/[slug] must not emit bare Course schemas without offers");
+
+  const bankIndexHtml = await (await fetch(`${baseUrl}/questions/subjects`)).text();
+  const bankIndexSchemas = [...bankIndexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.ok(
+    bankIndexSchemas.some((item) => item["@type"] === "CollectionPage" && item.mainEntity?.["@type"] === "ItemList" && item.isPartOf?.["@id"]?.endsWith("/#website")),
+    "/questions/subjects must wrap its ItemList inside a connected CollectionPage",
+  );
+
+  const homeHtml = await (await fetch(`${baseUrl}/`)).text();
+  const homeSchemas = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.ok(
+    homeSchemas.some((item) => item["@type"] === "WebPage" && item.about?.["@id"]?.endsWith("/#organization")),
+    "homepage must emit a connected WebPage schema",
+  );
+
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });

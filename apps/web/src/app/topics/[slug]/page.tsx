@@ -92,11 +92,26 @@ export default async function TopicPage({ params: pendingParams }: { params: Pro
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name: `${topic.title}؛ آموزش و منابع کنکور`,
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      about: { "@id": `${absoluteUrl(path)}#term` },
+      ...(topic.relatedContent.courses.length > 0
+        ? { relatedLink: topic.relatedContent.courses.map((course) => absoluteUrl(course.href)) }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "DefinedTerm",
+      "@id": `${absoluteUrl(path)}#term`,
       name: topic.title,
       description: topic.description ?? undefined,
       termCode: topic.code,
       url: absoluteUrl(path),
+      inLanguage: "fa-IR",
       inDefinedTermSet: { "@type": "DefinedTermSet", name: topic.subject.title, url: absoluteUrl(`/subjects/${topic.subject.slug}`) },
     },
     {
@@ -104,15 +119,6 @@ export default async function TopicPage({ params: pendingParams }: { params: Pro
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.href ?? path) })),
     },
-    ...topic.relatedContent.courses.map((course) => ({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: course.title,
-      description: course.description,
-      url: absoluteUrl(course.href),
-      provider: { "@id": absoluteUrl("/#organization") },
-      inLanguage: "fa-IR",
-    })),
   ];
 
   return (

@@ -43,7 +43,7 @@ const DAILY_SUBJECTS = [
  */
 const articleLists = unstable_cache(
   async (): Promise<{ fresh: FreshItem[]; live: string[] }> => {
-    const articles = (await apiGetPublic<PublicArticleRecord[]>("/articles")) ?? [];
+    const articles = (await apiGetPublic<PublicArticleRecord[]>("/articles?view=summary")) ?? [];
     const fresh = [...articles]
       .sort((a, b) => Date.parse(b.publishedAt ?? "") - Date.parse(a.publishedAt ?? ""))
       .slice(0, 3)

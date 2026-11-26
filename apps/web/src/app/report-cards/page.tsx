@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
@@ -162,11 +163,9 @@ function quotaLabel(value: string) {
   return match ? `سهمیهٔ منطقهٔ ${toPersianDigits(match[1])}` : toPersianDigits(value.replace(/[-_]+/g, " "));
 }
 
-async function loadPageData(searchParams: ReportCardSearchParams, page: number) {
-  const apiParams = filterQuery(searchParams, page);
-  apiParams.set("limit", "12");
+const loadPageDataByQuery = cache(async (queryString: string) => {
   const [reportResult, programResult] = await Promise.allSettled([
-    apiGetPublic<PublicReportCardsResponse>(`/report-cards?${apiParams.toString()}`),
+    apiGetPublic<PublicReportCardsResponse>(`/report-cards?${queryString}`),
     apiGetPublic<PublicProgramOption[]>("/programs"),
   ]);
   return {
@@ -174,6 +173,12 @@ async function loadPageData(searchParams: ReportCardSearchParams, page: number) 
     reportUnavailable: reportResult.status === "rejected",
     programs: programResult.status === "fulfilled" ? programResult.value ?? [] : [],
   };
+});
+
+async function loadPageData(searchParams: ReportCardSearchParams, page: number) {
+  const apiParams = filterQuery(searchParams, page);
+  apiParams.set("limit", "12");
+  return loadPageDataByQuery(apiParams.toString());
 }
 
 function ReportCard({ report }: { report: PublicReportCard }) {
@@ -247,7 +252,7 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
     {
       "@context": "https://schema.org",
       "@type": "Dataset",
-      name: "کارنامه‌های عمومی کنکور کامپیوتر کنکور کامپیوتر",
+      name: "کارنامه‌های عمومی کنکور کامپیوتر",
       description: "کارنامه‌های ناشناس که رضایت انتشار عمومی آن‌ها در سامانه ثبت شده است.",
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
