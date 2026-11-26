@@ -11,7 +11,8 @@ import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phas
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
-import { pageMetadata } from "../lib/seo";
+import { absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_DESCRIPTION } from "../lib/seo";
+import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
 import { HeroSearch, type HeroEntry } from "./HeroSearch";
@@ -125,7 +126,7 @@ interface Reading {
 
 export default async function HomePage() {
   const [published, courses, products, bank] = await Promise.all([
-    safe<PublicArticleRecord[]>("/articles"),
+    safe<PublicArticleRecord[]>("/articles?view=summary"),
     safe<CatalogCourse[]>("/courses"),
     safe<CatalogProduct[]>("/products"),
     safe<BankCounts>("/questions/counts"),
@@ -178,8 +179,27 @@ export default async function HomePage() {
   };
   const searchEntries = unique([...TOOLS, ...articleEntries, ...guideEntries, ...subjectEntries]);
 
+  const homeWebPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl("/")}#webpage`,
+    url: absoluteUrl("/"),
+    name: "کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ کلاس، بانک تست و منابع",
+    description: SITE_DESCRIPTION,
+    inLanguage: "fa-IR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl(SHARE_IMAGE.url),
+      width: SHARE_IMAGE.width,
+      height: SHARE_IMAGE.height,
+    },
+  };
+
   return (
     <main className="h">
+      <StructuredData data={homeWebPage} />
 
       {/* What the site is for, a search box, and the two ways in. */}
       <section className="hx-hero">

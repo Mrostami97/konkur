@@ -47,6 +47,7 @@ export interface PublicArticleRecord {
   contentType: "ARTICLE" | "GUIDE" | "NEWS" | "CASE_STUDY";
   quickAnswer: string | null;
   contentBlocks: PublicContentBlock[];
+  readingMinutes?: number;
   assets: PublicAsset[];
   taxonomyMajor: string[];
   taxonomyTags: string[];

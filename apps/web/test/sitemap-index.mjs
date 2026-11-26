@@ -146,4 +146,59 @@ const imageXml = publicSitemaps.sitemapXml([
 assert.match(imageXml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/, "image sitemaps must declare the Google image namespace");
 assert.match(imageXml, /<image:image><image:loc>https:\/\/kunkurcomputer\.ir\/api\/media\/abc123<\/image:loc><image:title>نمودار &lt;تست &amp; نمونه&gt;<\/image:title><\/image:image>/, "image sitemap entries must escape XML titles");
 
-console.log("Sitemap index availability, image sitemap XML, share-image metadata, and login crawl-policy tests passed.");
+// Canonical link rewriting: noindex /questions & /questions?subject=<1406-slug> resolve to indexable subject banks.
+const mergedPages = loadTs("../src/lib/merged-pages.ts", {
+  "../content/merged-pages.json": { default: JSON.parse(readFileSync(new URL("../src/content/merged-pages.json", import.meta.url), "utf8")) },
+  "../content/syllabus-tree.json": { default: JSON.parse(readFileSync(new URL("../src/content/syllabus-tree.json", import.meta.url), "utf8")) },
+});
+assert.equal(mergedPages.canonicalHref("/questions"), "/questions/subjects", "bare /questions links must point to the indexable subject bank");
+assert.equal(
+  mergedPages.canonicalHref("/questions?subject=data-structures-algorithms"),
+  "/questions/subjects/data-structures-algorithms",
+  "single-subject /questions?subject links must point to the indexable chapter bank",
+);
+assert.equal(
+  mergedPages.canonicalHref("/questions?sample=1"),
+  "/questions?sample=1",
+  "interactive sample filter links must remain untouched",
+);
+assert.equal(
+  mergedPages.canonicalHref("/questions?subject=data-structures-algorithms&chapter=dsa-basics"),
+  "/questions?subject=data-structures-algorithms&chapter=dsa-basics",
+  "multi-param chapter filter links must remain untouched",
+);
+assert.equal(
+  mergedPages.canonicalHref("/questions?subject=nonexistent-subject"),
+  "/questions?subject=nonexistent-subject",
+  "unknown subject query links must not rewrite to a 404 bank URL",
+);
+
+// Hub lastmod derivation in articleSitemapEntries uses genuine max timestamps from child entries.
+const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
+  "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
+  "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
+  "../content/phase12": { phase12EditorialPages: [] },
+  "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
+  "./api": {
+    apiGetPublic: async (path) => {
+      if (path.startsWith("/articles")) {
+        return [
+          { slug: "a1", contentType: "ARTICLE", publishedAt: "2026-10-01T00:00:00.000Z", reviewedAt: "2026-11-10T00:00:00.000Z", authorProfile: { slug: "mohammad-rostami" } },
+          { slug: "a2", contentType: "ARTICLE", publishedAt: "2026-11-20T00:00:00.000Z", reviewedAt: null, authorProfile: { slug: "mohammad-rostami" } },
+        ];
+      }
+      return [];
+    },
+  },
+  "./seo": seo,
+  "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
+  "./syllabus": { SYLLABUS: {} },
+  "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
+});
+const articleHub = await hubSitemaps.articleSitemapEntries();
+const hubEntry = articleHub.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/articles");
+const authorEntry = articleHub.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/authors/mohammad-rostami");
+assert.equal(hubEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/articles hub must derive its lastmod from the newest article");
+assert.equal(authorEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/authors/<slug> must derive its lastmod from the author's newest content");
+
+console.log("Sitemap index availability, image sitemap XML, hub lastmod, canonicalHref, share-image metadata, and login crawl-policy tests passed.");

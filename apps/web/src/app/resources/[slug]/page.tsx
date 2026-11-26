@@ -101,10 +101,23 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
       description: resource.summary,
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      educationalLevel: "تحصیلات تکمیلی",
       learningResourceType: resourceKindLabel(resource.kind),
+      ...(resource.hostingMode === "HOSTED_PDF" || resource.kind === "PDF" ? { encodingFormat: "application/pdf" } : {}),
       isAccessibleForFree: resource.accessMode !== "ENTITLEMENT",
       provider: { "@id": absoluteUrl("/#organization") },
-      ...(resource.authorProfile ? { author: personReference(resource.authorProfile) } : {}),
+      author: resource.authorProfile ? personReference(resource.authorProfile) : { "@id": absoluteUrl("/#organization") },
+      ...(relatedSubjects.length > 0
+        ? {
+            about: relatedSubjects.map((subject) => ({
+              "@type": "DefinedTerm",
+              "@id": `${absoluteUrl(`/subjects/${subject.slug}`)}#term`,
+              name: subject.title,
+              url: absoluteUrl(`/subjects/${subject.slug}`),
+            })),
+          }
+        : {}),
       ...(resource.publishedAt ? { datePublished: resource.publishedAt } : {}),
       ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
       ...(resource.sources.length > 0 ? { citation: resource.sources.map((item) => item.source.deepUrl ?? item.source.canonicalUrl) } : {}),

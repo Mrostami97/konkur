@@ -24,7 +24,7 @@ export default async function GuidesPage() {
   let apiUnavailable = false;
   let published: PublicArticleRecord[] = [];
   const [articlesResult, reviews] = await Promise.all([
-    apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE }).catch(() => null),
+    apiGetPublic<PublicArticleRecord[]>("/articles?view=summary", { revalidate: PUBLIC_PAGE_REVALIDATE }).catch(() => null),
     loadGuideReviews({ revalidate: PUBLIC_PAGE_REVALIDATE }),
   ]);
   if (articlesResult === null) apiUnavailable = true;

@@ -8,6 +8,7 @@ import { CreateArticleDto } from "./dto/create-article.dto";
 import { SourceLinkDto } from "./dto/editorial.dto";
 import { UpdateArticleDto } from "./dto/update-article.dto";
 import { firstArticlePublishedAt, newestPublicationFirst, publishedArticleHistoryDates } from "./article-publication-dates";
+import { estimateReadingMinutes, summaryMediaBlocks } from "./article-summary";
 
 const EDITABLE_STATUSES: ReviewStatus[] = [ReviewStatus.DRAFT, ReviewStatus.REJECTED];
 const articleEditorialInclude = {
@@ -39,6 +40,11 @@ const publicArticleInclude = {
   reviewerProfile: { select: { slug: true, displayName: true, roleTitle: true, isPublished: true } },
 } satisfies Prisma.ArticleInclude;
 type PublicArticleRecord = Prisma.ArticleGetPayload<{ include: typeof publicArticleInclude }>;
+const publicArticleSummaryInclude = {
+  authorProfile: { select: { slug: true, displayName: true, roleTitle: true, isPublished: true } },
+  reviewerProfile: { select: { slug: true, displayName: true, roleTitle: true, isPublished: true } },
+} satisfies Prisma.ArticleInclude;
+type PublicArticleSummaryRecord = Prisma.ArticleGetPayload<{ include: typeof publicArticleSummaryInclude }>;
 
 @Injectable()
 export class ContentService {
@@ -280,6 +286,23 @@ export class ContentService {
     return newestPublicationFirst(articles.map((article) => this.toPublicArticle(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)))));
   }
 
+  /**
+   * Lightweight public catalog projection for listing hubs, homepage, RSS and
+   * image sitemaps: skips the sources JOIN, computes readingMinutes server-side,
+   * and strips prose/table/formula blocks while keeping image/chart figure refs.
+   */
+  async listPublishedSummary() {
+    const articles = await this.prisma.article.findMany({
+      where: { reviewStatus: ReviewStatus.PUBLISHED },
+      orderBy: { publishedAt: "desc" },
+      include: publicArticleSummaryInclude,
+    });
+    const history = await publishedArticleHistoryDates(this.prisma, articles.map((article) => article.id));
+    return newestPublicationFirst(
+      articles.map((article) => this.toPublicArticleSummary(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)))),
+    );
+  }
+
   async getPublishedBySlug(slug: string) {
     const article = await this.prisma.article.findUnique({ where: { slug }, include: publicArticleInclude });
     if (!article || article.reviewStatus !== ReviewStatus.PUBLISHED) throw new NotFoundException("article not found");
@@ -506,6 +529,45 @@ export class ContentService {
           attributionText: link.source.attributionText,
         },
       })),
+      authorProfile: article.authorProfile?.isPublished
+        ? { slug: article.authorProfile.slug, displayName: article.authorProfile.displayName, roleTitle: article.authorProfile.roleTitle }
+        : null,
+      reviewerProfile: article.reviewerProfile?.isPublished
+        ? { slug: article.reviewerProfile.slug, displayName: article.reviewerProfile.displayName, roleTitle: article.reviewerProfile.roleTitle }
+        : null,
+    };
+  }
+
+  private toPublicArticleSummary(article: PublicArticleSummaryRecord, publishedAt: Date | null) {
+    return {
+      id: article.id,
+      externalId: article.externalId,
+      slug: article.slug,
+      title: article.title,
+      summary: article.summary,
+      contentType: article.contentType,
+      quickAnswer: null,
+      contentBlocks: summaryMediaBlocks(article.contentBlocks),
+      readingMinutes: estimateReadingMinutes(article.contentBlocks),
+      assets: article.assets,
+      taxonomyMajor: article.taxonomyMajor,
+      taxonomyTags: article.taxonomyTags,
+      taxonomyDegrees: article.taxonomyDegrees,
+      taxonomyFields: article.taxonomyFields,
+      subjectCodes: article.subjectCodes,
+      topicCodes: article.topicCodes,
+      seoTitle: article.seoTitle,
+      seoDescription: article.seoDescription,
+      validForYear: article.validForYear,
+      sourceValidatedAt: article.sourceValidatedAt,
+      reviewDueAt: article.reviewDueAt,
+      reviewedAt: article.reviewedAt,
+      reviewStatus: article.reviewStatus,
+      version: article.version,
+      createdAt: article.createdAt,
+      publishedAt,
+      updatedAt: article.updatedAt,
+      sources: [],
       authorProfile: article.authorProfile?.isPublished
         ? { slug: article.authorProfile.slug, displayName: article.authorProfile.displayName, roleTitle: article.authorProfile.roleTitle }
         : null,

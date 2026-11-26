@@ -23,7 +23,7 @@ export function CourseCover({
 }) {
   if (coverUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={`cc-photo ${className ?? ""}`} src={`${API_URL}${coverUrl}`} alt="" loading="lazy" decoding="async" />;
+    return <img className={`cc-photo ${className ?? ""}`} src={`${API_URL}${coverUrl}`} alt="" width={800} height={450} loading="lazy" decoding="async" />;
   }
   return (
     <span className={`cc-plain ${className ?? ""}`}>

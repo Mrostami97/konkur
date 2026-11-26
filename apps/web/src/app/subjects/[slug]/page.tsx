@@ -317,11 +317,26 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name: `${subject.title} برای کنکور کامپیوتر`,
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      about: { "@id": `${absoluteUrl(path)}#term` },
+      ...(subject.relatedContent.courses.length > 0
+        ? { relatedLink: subject.relatedContent.courses.map((course) => absoluteUrl(course.href)) }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "DefinedTerm",
+      "@id": `${absoluteUrl(path)}#term`,
       name: subject.title,
       description: subject.description ?? undefined,
       termCode: subject.code,
       url: absoluteUrl(path),
+      inLanguage: "fa-IR",
       inDefinedTermSet: { "@type": "DefinedTermSet", name: "نقشهٔ دروس کنکور کامپیوتر", url: absoluteUrl("/subjects") },
       ...(phase11 ? { citation: phase11.sources.map((source) => source.url) } : {}),
     },
@@ -330,15 +345,6 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.href ?? path) })),
     },
-    ...subject.relatedContent.courses.map((course) => ({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: course.title,
-      description: course.description,
-      url: absoluteUrl(course.href),
-      provider: { "@id": absoluteUrl("/#organization") },
-      inLanguage: "fa-IR",
-    })),
   ];
 
   // Topics, the learn block and related content sit above the sources, so
@@ -424,10 +430,22 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
   const schemas = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name: `${subject.title} برای کنکور کامپیوتر`,
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      about: { "@id": `${absoluteUrl(path)}#term` },
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "DefinedTerm",
+      "@id": `${absoluteUrl(path)}#term`,
       name: subject.title,
       description: phase11.quickAnswer,
       url: absoluteUrl(path),
+      inLanguage: "fa-IR",
       inDefinedTermSet: { "@type": "DefinedTermSet", name: "نقشهٔ دروس کنکور کامپیوتر", url: absoluteUrl("/subjects") },
       citation: phase11.sources.map((source) => source.url),
     },
@@ -477,9 +495,13 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
 
 export default async function SubjectPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
+  if (findSubject(params.slug)) {
+    const [result, learning] = await Promise.all([loadSubject(params.slug), loadLearning(params.slug)]);
+    if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={learning} />;
+    return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={learning} />;
+  }
   const result = await loadSubject(params.slug);
   if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={await loadLearning(params.slug)} />;
-  if (findSubject(params.slug)) return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={await loadLearning(params.slug)} />;
   if (result.unavailable) throw new Error("Public subject service is unavailable");
   notFound();
 }

@@ -23,7 +23,7 @@ const chapterStats = cache(async (code: string): Promise<ChapterStats | null> =>
 
 const loadSubjectArticles = cache(async (): Promise<ListedArticle[]> => {
   try {
-    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?pageSize=200", { revalidate: 600 });
+    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?view=summary", { revalidate: 600 });
     return Array.isArray(listed) ? listed : listed?.items ?? [];
   } catch {
     return [];
@@ -37,7 +37,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }) {
   const { subject } = await params;
   const title = subjects.find((item) => item.slug === subject)?.title;
-  if (!title) return { title: "بانک سؤال" };
+  if (!title || !SYLLABUS[subject]) return {};
   // The description carries the real counts when the API answers; the wording people search with
   // («سوالات … به تفکیک فصل») is in the title either way.
   const summary = SYLLABUS[subject] ? bankSummary(await chapterStats(subject), SYLLABUS[subject]) : null;
@@ -100,11 +100,26 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
           },
           {
             "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: `فصل‌های بانک سؤال ${subject.title}`,
-            itemListElement: SYLLABUS[code]
-              .filter((chapter) => !chapter.offSyllabus)
-              .map((chapter, index) => ({ "@type": "ListItem", position: index + 1, name: chapter.title, url: `${absoluteUrl(url)}#${chapter.code}` })),
+            "@type": "CollectionPage",
+            "@id": `${absoluteUrl(url)}#webpage`,
+            name: `تست‌های فصل‌به‌فصل ${subject.title} با پاسخ تشریحی`,
+            url: absoluteUrl(url),
+            inLanguage: "fa-IR",
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            about: {
+              "@type": "DefinedTerm",
+              "@id": `${absoluteUrl(`/subjects/${code}`)}#term`,
+              name: subject.title,
+              url: absoluteUrl(`/subjects/${code}`),
+            },
+            mainEntity: {
+              "@type": "ItemList",
+              name: `فصل‌های بانک سؤال ${subject.title}`,
+              numberOfItems: SYLLABUS[code].filter((chapter) => !chapter.offSyllabus).length,
+              itemListElement: SYLLABUS[code]
+                .filter((chapter) => !chapter.offSyllabus)
+                .map((chapter, index) => ({ "@type": "ListItem", position: index + 1, name: chapter.title, url: `${absoluteUrl(url)}#${chapter.code}` })),
+            },
           },
           ...(faq.length
             ? [

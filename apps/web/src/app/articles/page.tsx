@@ -32,7 +32,7 @@ export default async function ArticlesPage() {
   let apiUnavailable = false;
   let published: PublicArticleRecord[] = [];
   try {
-    published = (await apiGetPublic<PublicArticleRecord[]>("/articles", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
+    published = (await apiGetPublic<PublicArticleRecord[]>("/articles?view=summary", { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     apiUnavailable = true;
   }
@@ -54,7 +54,7 @@ export default async function ArticlesPage() {
       shelves: shelvesOf(article.taxonomyTags),
       byline: article.authorProfile?.displayName ?? OWNER_NAME,
       date: article.publishedAt ? formatPublicDate(article.publishedAt) : null,
-      minutes: readingMinutes(article.contentBlocks),
+      minutes: article.readingMinutes ?? readingMinutes(article.contentBlocks),
     })),
     ...legacyOnly.map((article) => ({
       slug: article.slug,

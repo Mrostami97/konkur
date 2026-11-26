@@ -143,7 +143,10 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
     url: absoluteUrl(path),
   };
   // The owner's full description lives on /about; share its @id so every page names one person.
-  if (contributor.slug === OWNER_PROFILE_SLUG) personEntity["@id"] = OWNER_PERSON_ID;
+  if (contributor.slug === OWNER_PROFILE_SLUG) {
+    personEntity["@id"] = OWNER_PERSON_ID;
+    personEntity.worksFor = { "@id": absoluteUrl("/#organization") };
+  }
   if (contributor.roleTitle && contributor.kind === "PERSON") personEntity.jobTitle = contributor.roleTitle;
   if (contributor.shortBio) personEntity.description = contributor.shortBio;
   if (contributor.avatarUrl) {
@@ -163,6 +166,7 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     inLanguage: "fa-IR",
+    ...(contributor.updatedAt ? { dateModified: contributor.updatedAt } : {}),
     isPartOf: { "@id": absoluteUrl("/#website") },
     mainEntity: personEntity,
   };
@@ -241,7 +245,7 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
               <h2 id="author-courses">دوره‌هایی که تدریس می‌کند</h2>
               <p>دوره‌هایی که این مدرس درس می‌دهد.</p>
             </div>
-            <a href="/consultations">رزرو مشاوره ←</a>
+            <Link href="/consultations">رزرو مشاوره ←</Link>
           </div>
           <div className="pg-grid pg-grid-wide">
             {contributor.taughtCourses.map((course) => (

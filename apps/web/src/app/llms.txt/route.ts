@@ -42,7 +42,7 @@ function uniqueBySlug<T extends { slug: string }>(items: T[]) {
 
 export async function GET() {
   const [articleResult, subjectResult, topicResult, resourceResult, universityResult, programResult] = await Promise.all([
-    safeList<PublicArticle>("/articles"),
+    safeList<PublicArticle>("/articles?view=summary"),
     safeList<PublicCatalogItem>("/subjects"),
     safeList<PublicCatalogItem>("/topics"),
     safeList<PublicCatalogItem>("/resources"),
