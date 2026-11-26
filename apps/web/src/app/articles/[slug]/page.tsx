@@ -15,6 +15,7 @@ import { canonicalHref, isMergedArticle, withoutMergedArticles } from "../../../
 
 const articles = withoutMergedArticles(allArticles);
 import { pageMetadata } from "../../../lib/seo";
+import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
 
 interface TaxonomyEntry {
@@ -83,16 +84,19 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   return {};
 }
 
-async function relatedTaxonomy(article: PublicArticleRecord): Promise<RelatedPublicItem[]> {
-  try {
-    const [subjects, topics] = await Promise.all([
-      apiGetPublic<TaxonomyEntry[]>("/subjects", cached),
-      apiGetPublic<TaxonomyEntry[]>("/topics", cached),
-    ]);
-    return relatedTaxonomyItems(article, subjects ?? [], topics ?? []);
-  } catch {
-    return relatedTaxonomyItems(article);
-  }
+async function relatedContent(article: PublicArticleRecord, editorialLinks: RelatedPublicItem[]): Promise<RelatedPublicItem[]> {
+  const [subjects, topics, catalog] = await Promise.all([
+    apiGetPublic<TaxonomyEntry[]>("/subjects", cached).catch(() => []),
+    apiGetPublic<TaxonomyEntry[]>("/topics", cached).catch(() => []),
+    apiGetPublic<RelatedArticleCandidate[]>("/articles?view=summary", cached).catch(() => []),
+  ]);
+  const combined: RelatedPublicItem[] = [
+    ...editorialLinks,
+    ...relatedTaxonomyItems(article, subjects ?? [], topics ?? []),
+    ...relatedArticleItems(article, catalog ?? [], 4),
+  ];
+  const seen = new Set<string>();
+  return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
 }
 
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
@@ -104,7 +108,7 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
-    return <PublicArticleView article={result.article} related={[...editorialLinks, ...(await relatedTaxonomy(result.article))]} />;
+    return <PublicArticleView article={result.article} related={await relatedContent(result.article, editorialLinks)} />;
   }
   const legacy = findEditorialPage(params.slug);
   if (!legacy || !articles.some((item) => item.slug === params.slug)) {

@@ -81,6 +81,7 @@ export function EditorialPageView({
             description: page.description,
             inLanguage: "fa-IR",
             articleSection: basePath === "/guides" ? "راهنماها" : "مقاله‌ها",
+            isPartOf: { "@id": `${absoluteUrl(basePath)}#webpage` },
             ...(wordCount > 0 ? { wordCount } : {}),
             author: authorIsOwner
               ? personReference({ slug: OWNER_PROFILE_SLUG, displayName: OWNER_NAME })
@@ -91,7 +92,17 @@ export function EditorialPageView({
             isAccessibleForFree: true,
             publisher: { "@id": absoluteUrl("/#organization") },
             ...(page.sources.length > 0 ? { citation: page.sources.map((source) => source.url) } : {}),
-            about: [page.degree, page.field, "کنکور تحصیلات تکمیلی"],
+            about: [
+              ...relatedSubjects.map((subject) => ({
+                "@type": "DefinedTerm",
+                "@id": `${absoluteUrl(`/subjects/${subject.slug}`)}#term`,
+                name: subject.title,
+                url: absoluteUrl(`/subjects/${subject.slug}`),
+              })),
+              page.degree,
+              page.field,
+              "کنکور تحصیلات تکمیلی",
+            ],
           },
           {
             "@context": "https://schema.org",
@@ -103,6 +114,8 @@ export function EditorialPageView({
             isPartOf: { "@id": absoluteUrl("/#website") },
             breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
             inLanguage: "fa-IR",
+            datePublished: publishedAt,
+            ...(modifiedAt ? { dateModified: modifiedAt } : {}),
           },
           {
             "@context": "https://schema.org",

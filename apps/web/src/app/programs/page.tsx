@@ -128,13 +128,21 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
           {
             "@context": "https://schema.org",
             "@type": "WebApplication",
+            "@id": `${absoluteUrl("/programs")}#app`,
             name: "انتخاب رشته کنکور کامپیوتر",
             url: absoluteUrl("/programs"),
             applicationCategory: "EducationalApplication",
             operatingSystem: "Web",
             inLanguage: "fa-IR",
+            isAccessibleForFree: true,
+            isPartOf: { "@id": absoluteUrl("/#website") },
             publisher: { "@id": absoluteUrl("/#organization") },
-            offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "IRR",
+              availability: "https://schema.org/InStock",
+            },
           },
           ...(rows.length > 0
             ? [

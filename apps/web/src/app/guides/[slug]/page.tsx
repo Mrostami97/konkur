@@ -19,6 +19,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
 import { pageMetadata } from "../../../lib/seo";
+import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
 
 interface TaxonomyEntry {
@@ -72,16 +73,18 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   return {};
 }
 
-async function relatedTaxonomy(article: PublicArticleRecord): Promise<RelatedPublicItem[]> {
-  try {
-    const [subjects, topics] = await Promise.all([
-      apiGetPublic<TaxonomyEntry[]>("/subjects", cached),
-      apiGetPublic<TaxonomyEntry[]>("/topics", cached),
-    ]);
-    return relatedTaxonomyItems(article, subjects ?? [], topics ?? []);
-  } catch {
-    return relatedTaxonomyItems(article);
-  }
+async function relatedContent(article: PublicArticleRecord): Promise<RelatedPublicItem[]> {
+  const [subjects, topics, catalog] = await Promise.all([
+    apiGetPublic<TaxonomyEntry[]>("/subjects", cached).catch(() => []),
+    apiGetPublic<TaxonomyEntry[]>("/topics", cached).catch(() => []),
+    apiGetPublic<RelatedArticleCandidate[]>("/articles?view=summary", cached).catch(() => []),
+  ]);
+  const combined: RelatedPublicItem[] = [
+    ...relatedTaxonomyItems(article, subjects ?? [], topics ?? []),
+    ...relatedArticleItems(article, catalog ?? [], 4),
+  ];
+  const seen = new Set<string>();
+  return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
 }
 
 export default async function GuidePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
@@ -93,7 +96,7 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
   if (result.article) {
     // An article reached here is redirected to /articles by middleware.ts; if
     // that list was stale, the page still shows it, with its own canonical.
-    const view = <PublicArticleView article={result.article} related={await relatedTaxonomy(result.article)} />;
+    const view = <PublicArticleView article={result.article} related={await relatedContent(result.article)} />;
     return phase12 ? <div data-phase12="verified-guide">{view}</div> : view;
   }
   const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);

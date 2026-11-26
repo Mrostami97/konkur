@@ -407,6 +407,10 @@ export function PublicArticleView({
   const reviewDueAt = formatPublicDate(article.reviewDueAt);
   const genuineModifiedTime = articleModifiedTime(article.publishedAt, article.reviewedAt);
   const wordCount = blockWordCount(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
+  const matchedSubjects = article.subjectCodes.flatMap((code) => {
+    const found = findSubject(code);
+    return found ? [found] : [];
+  });
   const articleSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -417,7 +421,18 @@ export function PublicArticleView({
     inLanguage: "fa-IR",
     isAccessibleForFree: true,
     articleSection: collectionName,
+    isPartOf: { "@id": `${absoluteUrl(collectionPath)}#webpage` },
     ...(wordCount > 0 ? { wordCount } : {}),
+    ...(matchedSubjects.length > 0
+      ? {
+          about: matchedSubjects.map((subject) => ({
+            "@type": "DefinedTerm",
+            "@id": `${absoluteUrl(`/subjects/${subject.slug}`)}#term`,
+            name: subject.title,
+            url: absoluteUrl(`/subjects/${subject.slug}`),
+          })),
+        }
+      : {}),
     mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
     publisher: { "@id": absoluteUrl("/#organization") },
   };
@@ -434,6 +449,8 @@ export function PublicArticleView({
     isPartOf: { "@id": absoluteUrl("/#website") },
     breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
     inLanguage: "fa-IR",
+    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+    ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
   };
   if (article.publishedAt) articleSchema.datePublished = article.publishedAt;
   if (genuineModifiedTime) articleSchema.dateModified = genuineModifiedTime;
