@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "./api";
-import { absoluteUrl, type PageShareImage } from "./seo";
+import { absoluteMediaUrl, absoluteUrl, type PageShareImage } from "./seo";
 
 export interface SummaryArticleMedia {
   slug: string;
@@ -8,7 +8,108 @@ export interface SummaryArticleMedia {
   assets?: { media_key: string; checksum: string; width?: number; height?: number }[] | null;
 }
 
+export interface SummaryCourseCover {
+  slug: string;
+  title?: string | null;
+  coverUrl?: string | null;
+}
+
+export interface ShareableResourceInput {
+  slug: string;
+  title?: string | null;
+  subjectCodes?: readonly string[];
+  courses?: readonly { slug: string }[];
+}
+
 const BUDGET_SLUG_SUFFIX = "-questions-per-year";
+
+/** Explicit handout-to-course mapping for course handouts whose list payload omits `courses`. */
+const RESOURCE_COURSE_SLUGS: Record<string, string> = {
+  "ds-da-handouts": "data-structures-algorithms",
+  "ds-da-handouts-tests": "data-structures-algorithms-tests",
+  "automata-theory-handouts": "theory-of-automata-and-computation",
+  "atoumata-theory-test": "theory-of-automata-and-computation-test",
+};
+
+/**
+ * Infers a canonical subject slug for a handout even when its `subjectCodes`
+ * array is empty in the database (e.g. course-linked handouts).
+ */
+export function inferResourceSubjectSlug(resource: ShareableResourceInput): string | null {
+  const direct = resource.subjectCodes?.find((code) => Boolean(code?.trim()));
+  if (direct) return direct;
+  const courseSlugs = [
+    ...(resource.courses ?? []).map((course) => course.slug),
+    ...(RESOURCE_COURSE_SLUGS[resource.slug] ? [RESOURCE_COURSE_SLUGS[resource.slug]] : []),
+  ];
+  const combined = `${resource.slug} ${courseSlugs.join(" ")}`.toLowerCase();
+  if (combined.includes("data-structures-algorithms") || combined.includes("ds-da")) {
+    return "data-structures-algorithms";
+  }
+  if (combined.includes("automata") || combined.includes("atoumata")) {
+    return "automata";
+  }
+  if (combined.includes("operating-systems")) {
+    return "operating-systems";
+  }
+  return null;
+}
+
+/**
+ * Builds a map from course slug -> absolute working cover URL (`/api/media/...`).
+ */
+export function buildCourseCoverMap(courses: readonly SummaryCourseCover[]): Map<string, PageShareImage> {
+  const result = new Map<string, PageShareImage>();
+  for (const course of courses) {
+    const cover = course.coverUrl?.trim();
+    if (!cover) continue;
+    result.set(course.slug, {
+      url: absoluteMediaUrl(cover),
+      width: 1280,
+      height: 720,
+      alt: course.title?.trim() || undefined,
+    });
+  }
+  return result;
+}
+
+/** Request-cached map of published course covers for handout OG / JSON-LD reuse. */
+export const loadCourseCoverMap = cache(async (): Promise<Map<string, PageShareImage>> => {
+  try {
+    const listed = await apiGetPublic<SummaryCourseCover[]>("/courses", { revalidate: PUBLIC_PAGE_REVALIDATE });
+    return buildCourseCoverMap(Array.isArray(listed) ? listed : []);
+  } catch {
+    return new Map();
+  }
+});
+
+/**
+ * Resolves a bespoke high-res share image for a canonical handout:
+ * 1) its linked course's 1280x720 WebP cover (when available), or
+ * 2) its subject's 1200x675 budget chart.
+ */
+export function resourceShareImage(
+  resource: ShareableResourceInput,
+  subjectImages: ReadonlyMap<string, PageShareImage>,
+  courseCovers?: ReadonlyMap<string, PageShareImage>,
+  altOverride?: string,
+): PageShareImage | undefined {
+  const alt = altOverride?.trim() || resource.title?.trim() || undefined;
+  const courseCandidates = [
+    ...(resource.courses ?? []).map((course) => course.slug),
+    ...(RESOURCE_COURSE_SLUGS[resource.slug] ? [RESOURCE_COURSE_SLUGS[resource.slug]] : []),
+  ];
+  for (const courseSlug of courseCandidates) {
+    const hit = courseCovers?.get(courseSlug);
+    if (hit) return { ...hit, ...(alt ? { alt } : {}) };
+  }
+  const subjectSlug = inferResourceSubjectSlug(resource);
+  if (subjectSlug) {
+    const hit = subjectImages.get(subjectSlug);
+    if (hit) return { ...hit, ...(alt ? { alt } : {}) };
+  }
+  return undefined;
+}
 
 /**
  * Extracts a map from subject slug -> bespoke 1200x675 budget chart image

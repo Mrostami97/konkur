@@ -33,6 +33,12 @@ const course = {
   subject: { code: "automata", title: "نظریه زبان‌ها و ماشین‌ها" },
   modules: [{ id: "fixture-module", title: "فصل آزمایش: ماشین متناهی؛ زبان منظم", order: 1, lessons: [{ id: "fixture-lesson", title: "درس آزمایش", order: 1, isPreview: true }] }],
 };
+const courseWithCover = {
+  ...course,
+  id: "fixture-course-cover",
+  slug: "dependency-course-cover",
+  coverUrl: "/media/fixturecover123",
+};
 const listPaths = new Set(["/subjects", "/topics", "/resources", "/programs", "/universities", "/products", "/instructors", "/consultations", "/exams", "/achievements"]);
 const fixture = createServer((request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
@@ -42,8 +48,9 @@ const fixture = createServer((request, response) => {
   else if (url.pathname === "/article-kinds") data = [{ slug: "dependency-smoke", contentType: "ARTICLE" }, { slug: "dependency-guide", contentType: "GUIDE" }];
   else if (url.pathname === "/articles/dependency-smoke") data = record();
   else if (url.pathname === "/articles/dependency-guide") data = record("GUIDE");
-  else if (url.pathname === "/courses") data = [course];
+  else if (url.pathname === "/courses") data = [course, courseWithCover];
   else if (url.pathname === "/courses/dependency-course") data = course;
+  else if (url.pathname === "/courses/dependency-course-cover") data = courseWithCover;
   else if (url.pathname === "/topics") { data = topics; if (!topicsAvailable) status = 503; }
   else if (url.pathname === "/site/availability") {
     data = { courses: 1, paidCourses: 0, questions: 0, exams: 0, freeVideos: 0, resources: 0, consultations: 0, instructors: 0, results: 0, reportCards, programs: 0, smsLogin: false, otpLogin: false };
@@ -134,6 +141,28 @@ try {
   assert.match(coursePage.body, /href="\/subjects\/automata"/);
   assert.match(coursePage.body, /href="\/questions\/subjects\/automata"/);
   metadata(coursePage.body, "/courses/dependency-course");
+
+  const coveredCourse = await read("/courses/dependency-course-cover");
+  assert.equal(coveredCourse.response.status, 200);
+  assert.match(coveredCourse.body, /property="og:image" content="https:\/\/kunkurcomputer\.ir\/api\/media\/fixturecover123"/);
+  assert.match(coveredCourse.body, /"image":"https:\/\/kunkurcomputer\.ir\/api\/media\/fixturecover123"/);
+  assert.doesNotMatch(coveredCourse.body, /https:\/\/kunkurcomputer\.ir\/media\/fixturecover123/);
+  checks++;
+
+  // Homepage must not load KaTeX CSS, whereas math-capable article pages must load it.
+  async function pageHasKatexCss(html) {
+    const cssPaths = [...html.matchAll(/href="(\/_next\/static\/css\/[^"]+\.css)"/g)].map((m) => m[1]);
+    for (const cssPath of new Set(cssPaths)) {
+      const css = (await read(cssPath)).body;
+      if (css.includes("KaTeX_")) return true;
+    }
+    return false;
+  }
+  const home = await read("/");
+  assert.equal(home.response.status, 200);
+  assert.equal(await pageHasKatexCss(home.body), false, "homepage must not ship render-blocking KaTeX CSS");
+  assert.equal(await pageHasKatexCss(article.body), true, "article pages using ContentBlocks must ship KaTeX CSS");
+  checks++;
 
   for (const route of ["/articles?subject=cpu", "/guides?subject=cpu", "/subjects?subject=cpu", "/resources?kind=PDF", "/programs?degree=phd", "/results?year=1405", "/report-cards?page=2", "/search?q=cpu"]) {
     const page = await read(route);

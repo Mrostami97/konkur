@@ -140,7 +140,7 @@ export function ExamBuilder({ catalog, initialSubject }: { catalog: SubjectOptio
     <main className="qb">
       <header className="qb-top">
         <div className="qb-wrap">
-          <p className="qb-kicker"><Link href="/questions">بانک سؤال</Link></p>
+          <p className="qb-kicker"><Link href="/questions/subjects">بانک سؤال</Link></p>
           <h1>آزمون‌ساز مبحثی</h1>
           <p>
             مبحثی را که خوانده‌ای انتخاب کن تا از تست‌های کنکور همان مبحث آزمون بگیری: زمان‌دار با کارنامه، یا تست‌به‌تست با

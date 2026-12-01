@@ -26,6 +26,12 @@ import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { canonicalHref } from "../../../lib/merged-pages";
 import { parseResourceDescription, splitResourceTitle } from "../../../lib/resource-description";
 import { absoluteUrl, articleModifiedTime, pageMetadata, personReference, SITE_URL } from "../../../lib/seo";
+import {
+  inferResourceSubjectSlug,
+  loadCourseCoverMap,
+  loadSubjectShareImages,
+  resourceShareImage,
+} from "../../../lib/subject-share-image";
 import "../resources.css";
 
 export const revalidate = 60;
@@ -47,13 +53,24 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const params = await pendingParams;
   const { resource } = await loadResource(params.slug);
   if (!resource) return {};
+  const isBooklet = isBookletArchiveResource(resource);
+  const name = splitResourceTitle(resource.title).name;
+  const shareImage = isBooklet
+    ? undefined
+    : resourceShareImage(
+        resource,
+        await loadSubjectShareImages(),
+        await loadCourseCoverMap(),
+        name,
+      );
   // The summary is the short search snippet; the description is the page's
   // full public text, often several paragraphs for a sold handout.
   return pageMetadata({
-    title: splitResourceTitle(resource.title).name,
+    title: name,
     description: resource.summary,
     path: `/resources/${resource.slug}`,
-    noIndex: isBookletArchiveResource(resource),
+    noIndex: isBooklet,
+    image: shareImage,
   });
 }
 
@@ -65,12 +82,23 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
     notFound();
   }
   const resource = result.resource;
+  const isBooklet = isBookletArchiveResource(resource);
   const path = `/resources/${resource.slug}`;
   const { name, tagline } = splitResourceTitle(resource.title);
+  const [subjectImages, courseCovers] = isBooklet
+    ? [new Map(), new Map()]
+    : await Promise.all([loadSubjectShareImages(), loadCourseCoverMap()]);
+  const shareImage = isBooklet ? undefined : resourceShareImage(resource, subjectImages, courseCovers, name);
   const about = parseResourceDescription(resource.description);
   const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "منابع", href: "/resources" }, { name }];
   const relatedGuides = resource.catalogProfile?.relatedGuideSlugs ?? [];
-  const relatedSubjects = resource.subjectCodes.flatMap((code) => {
+  const inferredSubjectCode = !isBooklet ? inferResourceSubjectSlug(resource) : null;
+  const effectiveSubjectCodes = resource.subjectCodes.length > 0
+    ? resource.subjectCodes
+    : inferredSubjectCode
+      ? [inferredSubjectCode]
+      : [];
+  const relatedSubjects = effectiveSubjectCodes.flatMap((code) => {
     const subject = findSubject(code);
     return subject ? [subject] : [];
   });
@@ -102,6 +130,16 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/resources#webpage") },
       mainEntity: { "@id": `${absoluteUrl(path)}#resource` },
+      ...(shareImage
+        ? {
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: shareImage.url,
+              ...(shareImage.width ? { width: shareImage.width } : {}),
+              ...(shareImage.height ? { height: shareImage.height } : {}),
+            },
+          }
+        : {}),
       ...(resource.publishedAt ? { datePublished: resource.publishedAt } : {}),
       ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
     },
@@ -113,6 +151,7 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
       ...(tagline ? { alternativeHeadline: tagline } : {}),
       description: resource.summary,
       url: absoluteUrl(path),
+      ...(shareImage ? { image: shareImage.url } : {}),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
       educationalLevel: "تحصیلات تکمیلی",

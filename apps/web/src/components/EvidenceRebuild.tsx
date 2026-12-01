@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import "katex/dist/katex.min.css";
 import type { AnswerSheetRebuild, EvidenceRebuild, MessageRebuild, QuestionsRebuild, ScorecardRebuild, ScoreValue } from "../content/evidence-rebuilds";
 import { toPersianDigits } from "../lib/format";
 import { renderLatex } from "../lib/math-render";

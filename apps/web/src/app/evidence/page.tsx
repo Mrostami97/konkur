@@ -213,6 +213,7 @@ export default function EvidencePage() {
         </div>
         <div className="evidence-cta-actions">
           <Link className="button button-light" href="/free-videos">ویدیوهای رایگان</Link>
+          <Link className="button evidence-cta-secondary" href="/results">جدول رتبه‌های شاگردان</Link>
           <Link className="button evidence-cta-secondary" href="/consultations">مشاوره با من</Link>
         </div>
       </section>

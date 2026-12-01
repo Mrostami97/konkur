@@ -14,6 +14,8 @@ import {
   findPhase12EditorialPage,
   findPhase12Page,
   phase12EditorialPages,
+  phase12PlanningPages,
+  type Phase12Page,
 } from "../../../content/phase12";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
@@ -87,6 +89,128 @@ async function relatedContent(article: PublicArticleRecord): Promise<RelatedPubl
   return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
 }
 
+const PLANNING_SIBLING_PRIORITY = [
+  "working-candidate-study-plan",
+  "twelve-month-study-plan",
+  "three-month-study-plan",
+  "six-month-study-plan",
+  "weekly-study-plan",
+] as const;
+
+const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
+  "master-computer-engineering-1406": [
+    {
+      href: "/guides/historical-budget-computer-engineering",
+      title: "بودجه‌بندی تاریخی کنکور ارشد مهندسی کامپیوتر",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۷.",
+    },
+    {
+      href: "/subjects/software-engineering",
+      title: "مهندسی نرم‌افزار؛ دانش تکمیلی مسیر کامپیوتر",
+      label: "صفحهٔ درس",
+      summary: "وضعیت درس در دفترچهٔ ۱۴۰۶، پیش‌نیازها و نقش آن در مسیر مهندسی کامپیوتر.",
+    },
+  ],
+  "master-computer-engineering-subjects-1406": [
+    {
+      href: "/guides/historical-budget-computer-engineering",
+      title: "بودجه‌بندی تاریخی کنکور ارشد مهندسی کامپیوتر",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۷.",
+    },
+    {
+      href: "/subjects/software-engineering",
+      title: "مهندسی نرم‌افزار؛ دانش تکمیلی مسیر کامپیوتر",
+      label: "صفحهٔ درس",
+      summary: "وضعیت درس در دفترچهٔ ۱۴۰۶، پیش‌نیازها و نقش آن در مسیر مهندسی کامپیوتر.",
+    },
+  ],
+  "master-information-technology-1406": [
+    {
+      href: "/guides/historical-budget-information-technology",
+      title: "بودجه‌بندی تاریخی کنکور ارشد مهندسی فناوری اطلاعات",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۶.",
+    },
+    {
+      href: "/subjects/it-management",
+      title: "اصول و خدمات فناوری اطلاعات؛ دانش تکمیلی مسیر IT",
+      label: "صفحهٔ درس",
+      summary: "وضعیت درس در دفترچهٔ ۱۴۰۶ و نگاه سازمانی به خدمات و تجارت الکترونیکی.",
+    },
+  ],
+  "master-information-technology-subjects-1406": [
+    {
+      href: "/guides/historical-budget-information-technology",
+      title: "بودجه‌بندی تاریخی کنکور ارشد مهندسی فناوری اطلاعات",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۶.",
+    },
+    {
+      href: "/subjects/it-management",
+      title: "اصول و خدمات فناوری اطلاعات؛ دانش تکمیلی مسیر IT",
+      label: "صفحهٔ درس",
+      summary: "وضعیت درس در دفترچهٔ ۱۴۰۶ و نگاه سازمانی به خدمات و تجارت الکترونیکی.",
+    },
+  ],
+  "master-computer-science-1406": [
+    {
+      href: "/guides/historical-budget-computer-science",
+      title: "بودجه‌بندی تاریخی کنکور ارشد علوم کامپیوتر",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۸.",
+    },
+  ],
+  "master-computer-science-subjects-1406": [
+    {
+      href: "/guides/historical-budget-computer-science",
+      title: "بودجه‌بندی تاریخی کنکور ارشد علوم کامپیوتر",
+      label: "بودجه‌بندی رسمی",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۸.",
+    },
+  ],
+};
+
+function staticGuideRelated(slug: string, phase12?: Phase12Page): RelatedPublicItem[] {
+  const base: RelatedPublicItem[] = (phase12?.internalLinks ?? []).map((item) => ({
+    href: canonicalHref(item.href),
+    title: item.title,
+    label: item.label,
+    summary: item.description,
+  }));
+  const seen = new Set<string>([`/guides/${slug}`, ...base.map((item) => item.href)]);
+  const pushUnique = (item: RelatedPublicItem) => {
+    const href = canonicalHref(item.href);
+    if (seen.has(href)) return;
+    seen.add(href);
+    base.push({ ...item, href });
+  };
+  for (const companion of TRACK_COMPANION_LINKS[slug] ?? []) {
+    pushUnique(companion);
+  }
+  if (phase12?.kind === "PLANNING") {
+    let added = 0;
+    for (const candidateSlug of PLANNING_SIBLING_PRIORITY) {
+      if (added >= 2) break;
+      if (candidateSlug === slug || isMergedGuide(candidateSlug)) continue;
+      const sibling = phase12PlanningPages.find((page) => page.slug === candidateSlug);
+      if (!sibling) continue;
+      const href = canonicalHref(`/guides/${sibling.slug}`);
+      if (seen.has(href)) continue;
+      seen.add(href);
+      base.push({
+        href,
+        title: sibling.title,
+        label: sibling.category,
+        summary: sibling.description,
+      });
+      added += 1;
+    }
+  }
+  return base;
+}
+
 export default async function GuidePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   // next.config.mjs answers these first; this keeps the merge if that layer is bypassed.
@@ -109,12 +233,7 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
     <EditorialPageView
       page={staticGuide}
       basePath="/guides"
-      related={phase12?.internalLinks.map((item) => ({
-        href: canonicalHref(item.href),
-        title: item.title,
-        label: item.label,
-        summary: item.description,
-      }))}
+      related={staticGuideRelated(staticGuide.slug, phase12)}
       showOfficialDisclaimer={!phase12 || phase12.kind === "OFFICIAL"}
     />
   );

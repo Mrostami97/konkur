@@ -14,16 +14,29 @@ export function CourseCover({
   subject,
   label,
   className,
+  priority = false,
 }: {
   coverUrl?: string | null;
   subject: string | null;
   /** What the plain cover says: the subject, or the course's short title. */
   label: string;
   className?: string;
+  priority?: boolean;
 }) {
   if (coverUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className={`cc-photo ${className ?? ""}`} src={`${API_URL}${coverUrl}`} alt="" width={800} height={450} loading="lazy" decoding="async" />;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className={`cc-photo ${className ?? ""}`}
+        src={`${API_URL}${coverUrl}`}
+        alt=""
+        width={800}
+        height={450}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+      />
+    );
   }
   return (
     <span className={`cc-plain ${className ?? ""}`}>

@@ -202,7 +202,13 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
         ];
       }
       if (path === "/courses") {
-        return [{ slug: "dsa-course", previewCount: 2, updatedAt: "2026-11-25T00:00:00.000Z" }];
+        return [{ slug: "data-structures-algorithms", title: "دوره ساختمان داده", coverUrl: "/media/cover123", previewCount: 2, updatedAt: "2026-11-25T00:00:00.000Z" }];
+      }
+      if (path === "/resources") {
+        return [
+          { slug: "ds-da-handouts", title: "جزوه ساختمان داده", kind: "NOTE", subjectCodes: [], publishedAt: "2026-11-21T00:00:00.000Z" },
+          { slug: "automata-theory-handouts", title: "جزوه نظریه", kind: "NOTE", subjectCodes: [], publishedAt: "2026-11-22T00:00:00.000Z" },
+        ];
       }
       if (path === "/subjects") {
         return [{ slug: "automata", updatedAt: "2026-11-18T00:00:00.000Z" }];
@@ -222,9 +228,21 @@ const authorEntry = articleHub.entries.find((entry) => entry.loc === "https://ku
 assert.equal(hubEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/articles hub must derive its lastmod from the newest article");
 assert.equal(authorEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/authors/<slug> must derive its lastmod from the author's newest content");
 
+const courseMap = await hubSitemaps.courseSitemapEntries();
+const dsaCourseEntry = courseMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/courses/data-structures-algorithms");
+assert.equal(
+  dsaCourseEntry?.images?.[0]?.loc,
+  "https://kunkurcomputer.ir/api/media/cover123",
+  "courses.xml must rewrite API-relative /media/<sha> coverUrl to /api/media/<sha>",
+);
+
 const resourceMap = await hubSitemaps.resourceSitemapEntries();
 const freeVideosEntry = resourceMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/free-videos");
 assert.equal(freeVideosEntry?.lastmod, "2026-11-25T00:00:00.000Z", "/free-videos must appear in resources.xml when published courses expose free preview sessions");
+const dsaHandoutEntry = resourceMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/resources/ds-da-handouts");
+const automataHandoutEntry = resourceMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/resources/automata-theory-handouts");
+assert.equal(dsaHandoutEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/cover123", "resources.xml must attach course cover to linked handout");
+assert.equal(automataHandoutEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/bbbb", "resources.xml must attach subject budget chart when course cover is absent");
 
 const subjectMap = await hubSitemaps.subjectSitemapEntries();
 const automataSubjectEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/subjects/automata");

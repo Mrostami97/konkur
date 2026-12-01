@@ -4,7 +4,7 @@ import {
   formatPublicDate,
   resourceKindLabel,
   type PublicResourceRecord,
-} from "../../components/PublicContent";
+} from "../../lib/public-content-meta";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon";
 import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects } from "../../content/editorial";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {
   formatPublicDate,
   type PublicArticleRecord,
-} from "../../components/PublicContent";
+} from "../../lib/public-content-meta";
 import { articles as allLegacyArticles } from "../../content/editorial";
 import { isMergedArticle, withoutMergedArticles } from "../../lib/merged-pages";
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
 import { StructuredData } from "../../components/StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
-import { absoluteUrl, pageMetadata, personReference } from "../../lib/seo";
+import { absoluteUrl, pageMetadata, personReference, publicBio } from "../../lib/seo";
 
 export const revalidate = 60;
 
@@ -108,16 +108,19 @@ export default async function InstructorsPage() {
           />
         ) : (
           <div className="pg-grid pg-grid-wide">
-            {instructors.map((instructor) => (
-              <Link className="pg-card" href={`/authors/${instructor.slug}`} key={instructor.id}>
-                <h3>{instructor.displayName}</h3>
-                {instructor.roleTitle && <span className="pg-card-meta">{instructor.roleTitle}</span>}
-                {instructor.shortBio && <p>{instructor.shortBio}</p>}
-                <span className="pg-card-meta">
-                  {instructor.courses.map((course) => course.title).join("، ")}
-                </span>
-              </Link>
-            ))}
+            {instructors.map((instructor) => {
+              const bio = publicBio(instructor.shortBio);
+              return (
+                <Link className="pg-card" href={`/authors/${instructor.slug}`} key={instructor.id}>
+                  <h3>{instructor.displayName}</h3>
+                  {instructor.roleTitle && <span className="pg-card-meta">{instructor.roleTitle}</span>}
+                  {bio && <p>{bio}</p>}
+                  <span className="pg-card-meta">
+                    {instructor.courses.map((course) => course.title).join("، ")}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>

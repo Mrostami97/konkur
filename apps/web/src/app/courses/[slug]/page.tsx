@@ -9,7 +9,7 @@ import { PriceTag } from "../../../components/PriceTag";
 import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
 import { CourseProgressPanel } from "../../../components/CourseProgressPanel";
 import { StructuredData } from "../../../components/StructuredData";
-import { SHARE_IMAGE, absoluteUrl, pageMetadata, personReference } from "../../../lib/seo";
+import { SHARE_IMAGE, absoluteMediaUrl, absoluteUrl, pageMetadata, personReference } from "../../../lib/seo";
 import { SYLLABUS } from "../../../lib/syllabus";
 import { CourseCover } from "../../../components/CourseCover";
 import { Glyph } from "../../../components/SubjectIcon";
@@ -81,7 +81,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   if (!result.course) return {};
   const coverImage = result.course.coverUrl
     ? {
-        url: /^https?:\/\//.test(result.course.coverUrl) ? result.course.coverUrl : absoluteUrl(result.course.coverUrl),
+        url: absoluteMediaUrl(result.course.coverUrl),
         alt: result.course.title,
       }
     : undefined;
@@ -134,7 +134,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
   const firstPreviewId = lessons.find((lesson) => lesson.isPreview)?.id;
   const purchasableProduct = accessMode === "ENTITLEMENT" ? product : null;
   const courseImage = course.coverUrl
-    ? (/^https?:\/\//.test(course.coverUrl) ? course.coverUrl : absoluteUrl(course.coverUrl))
+    ? absoluteMediaUrl(course.coverUrl)
     : absoluteUrl(SHARE_IMAGE.url);
   const instructors = (course.instructors ?? []).map((inst) => personReference(inst));
   const courseAbout = subject
@@ -264,7 +264,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
             </div>
           </div>
           <div className="cr-hero-art" data-plain={course.coverUrl ? undefined : ""} aria-hidden="true">
-            <CourseCover coverUrl={course.coverUrl} subject={subject} label={subjectTitle ?? courseShortTitle(course.title)} />
+            <CourseCover coverUrl={course.coverUrl} subject={subject} label={subjectTitle ?? courseShortTitle(course.title)} priority />
           </div>
         </div>
       </header>
