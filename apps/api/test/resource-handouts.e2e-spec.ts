@@ -8,7 +8,7 @@ import request from "supertest";
 import { AppModule } from "../src/app.module";
 import { OTP_PROVIDER, OtpProvider } from "../src/modules/identity/otp-provider";
 import { ObjectStorageService } from "../src/modules/ingestion/object-storage.service";
-import { SEALED_MIME, unseal } from "../src/modules/content/pdf-watermark";
+import { SEALED_MIME } from "../src/modules/content/pdf-watermark";
 import { PrismaService } from "../src/prisma/prisma.service";
 import { seed, SEED_ADMIN_PHONE } from "../src/seed";
 import { purchaseProduct } from "./helpers/purchase";
@@ -118,7 +118,7 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
       .expect(400);
   });
 
-  it("gives each buyer their own stamped copy and nobody else the file", async () => {
+  it("gives each buyer the uploaded PDF directly without per-buyer watermarking, and nobody else the file", async () => {
     const original = await samplePdf(3);
     const uploaded = await request(app.getHttpServer())
       .post("/admin/resource-files")
@@ -184,28 +184,24 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
 
     await purchaseProduct(app, { buyerCookie, adminCookie, productId: product.body.id });
 
+    const writesBeforeOpen = storage.puts.length;
     const first = await request(app.getHttpServer()).get(contentPath).set("Cookie", buyerCookie).buffer(true).parse(binary).expect(200);
-    // Sealed for the panel reader: not a PDF, no filename, not cacheable.
-    expect(first.headers["content-type"]).toContain(SEALED_MIME);
-    expect(first.headers["content-disposition"]).toBeUndefined();
+    // Served directly as PDF without per-buyer watermarking.
+    expect(first.headers["content-type"]).toContain("application/pdf");
+    expect(first.headers["content-type"]).not.toContain(SEALED_MIME);
     expect(first.headers["cache-control"]).toContain("no-store");
-    expect((first.body as Buffer).subarray(0, 5).toString("latin1")).not.toBe("%PDF-");
-    const copy = unseal(first.body as Buffer);
+    const copy = first.body as Buffer;
     expect(copy.subarray(0, 5).toString("latin1")).toBe("%PDF-");
-    expect(copy.equals(original)).toBe(false);
-    const stamped = await PDFDocument.load(copy);
-    expect(stamped.getPageCount()).toBe(3);
-    const subject = stamped.getSubject() ?? "";
-    expect(subject).toContain(buyerPhone);
-    const copyCode = subject.match(/Licensed copy ([0-9A-F]{8})/)?.[1];
-    expect(copyCode).toBeDefined();
+    expect(copy.equals(original)).toBe(true);
+    const loaded = await PDFDocument.load(copy);
+    expect(loaded.getPageCount()).toBe(3);
 
-    // The stamped copy is made once and then served from storage.
-    const writes = storage.puts.length;
+    // No watermarked copy is generated or written to storage.
+    expect(storage.puts.length).toBe(writesBeforeOpen);
 
     const again = await request(app.getHttpServer()).get(contentPath).set("Cookie", buyerCookie).buffer(true).parse(binary).expect(200);
-    expect(unseal(again.body as Buffer).equals(copy)).toBe(true);
-    expect(storage.puts.length).toBe(writes);
+    expect((again.body as Buffer).equals(original)).toBe(true);
+    expect(storage.puts.length).toBe(writesBeforeOpen);
 
     // A reader that already holds this version gets an empty answer, after the
     // same access check; someone without access is refused even with it.
@@ -215,7 +211,7 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
     expect(unchanged.status).toBe(204);
     expect(unchanged.headers["cache-control"]).toContain("no-store");
     const stale = await request(app.getHttpServer()).get(contentPath).set("Cookie", buyerCookie).set("X-Have-Version", "sha256:old").buffer(true).parse(binary).expect(200);
-    expect(unseal(stale.body as Buffer).equals(copy)).toBe(true);
+    expect((stale.body as Buffer).equals(original)).toBe(true);
     const outsider = await request(app.getHttpServer()).get(contentPath).set("Cookie", await login(randomPhone())).set("X-Have-Version", version);
     expect(outsider.status).toBe(403);
     const stranger = await request(app.getHttpServer()).get(contentPath).set("X-Have-Version", version);
@@ -224,17 +220,15 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
     const otherPhone = randomPhone();
     const otherCookie = await login(otherPhone);
     await purchaseProduct(app, { buyerCookie: otherCookie, adminCookie, productId: product.body.id });
-    // Another buyer gets a copy carrying their own number, not the first one's.
+    // Another buyer also receives the original PDF directly with the same version.
     const other = await request(app.getHttpServer()).get(contentPath).set("Cookie", otherCookie).buffer(true).parse(binary).expect(200);
-    const otherSubject = (await PDFDocument.load(unseal(other.body as Buffer))).getSubject() ?? "";
-    expect(otherSubject).toContain(otherPhone);
-    expect(otherSubject).not.toContain(buyerPhone);
-    // ...and their copy's version is not the first buyer's.
-    expect(other.headers["x-content-version"]).not.toBe(version);
+    expect(other.headers["content-type"]).toContain("application/pdf");
+    expect((other.body as Buffer).equals(original)).toBe(true);
+    expect(other.headers["x-content-version"]).toBe(version);
+    expect(storage.puts.length).toBe(writesBeforeOpen);
 
     const opened = await prisma.auditLog.findMany({ where: { action: "resource.document_opened", targetId: resource.body.id } });
     expect(opened.length).toBe(5);
-    expect(opened.map((entry) => (entry.metadata as { copyCode?: string }).copyCode)).toContain(copyCode);
   });
   /** Uploads a PDF and publishes it as a resource with the given access. */
   async function publishHandout(label: string, accessMode: "ENTITLEMENT" | "ACCOUNT" | "PUBLIC") {
@@ -359,7 +353,7 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
       courseBuyers.push(buyer);
     }
 
-    // Buying the handout itself as well brings back the stamped copy.
+    // Buying the handout itself also serves the original PDF directly.
     const handoutProduct = await request(app.getHttpServer())
       .post("/admin/products")
       .set("Cookie", adminCookie)
@@ -367,9 +361,10 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
       .expect(201);
     await request(app.getHttpServer()).post(`/admin/products/${handoutProduct.body.id}/prices`).set("Cookie", adminCookie).send({ amountRial: 2_000_000 }).expect(201);
     await purchaseProduct(app, { buyerCookie: courseBuyers[0], adminCookie, productId: handoutProduct.body.id });
-    const stamped = await request(app.getHttpServer()).get(contentPath).set("Cookie", courseBuyers[0]).buffer(true).parse(binary).expect(200);
-    expect(stamped.headers["content-type"]).toContain(SEALED_MIME);
-    expect((await PDFDocument.load(unseal(stamped.body as Buffer))).getPageCount()).toBe(2);
+    const direct = await request(app.getHttpServer()).get(contentPath).set("Cookie", courseBuyers[0]).buffer(true).parse(binary).expect(200);
+    expect(direct.headers["content-type"]).toContain("application/pdf");
+    expect(direct.headers["content-type"]).not.toContain(SEALED_MIME);
+    expect((await PDFDocument.load(direct.body as Buffer)).getPageCount()).toBe(2);
 
     // Taking the handout off the course takes it away from course buyers.
     await request(app.getHttpServer()).put(`/admin/courses/${course.body.id}/materials`).set("Cookie", adminCookie).send({ resourceIds: [] }).expect(200);
@@ -394,12 +389,13 @@ describe("Sold handouts: upload, watermarked personal copies (e2e)", () => {
     const samplePage = await request(app.getHttpServer()).get(`/resources/${sample.slug}`).expect(200);
     expect(samplePage.body.sampleFor).toEqual([{ slug: paid.slug, title: "Handout sampled-handout" }]);
 
-    // Free to any signed-in student, stamped and sealed like a sold copy; the paid one stays closed.
+    // Free to any signed-in student, served directly as PDF; the paid one stays closed.
     await request(app.getHttpServer()).get(`/resources/${sample.slug}/content`).expect(401);
     const student = await login(randomPhone());
     const copy = await request(app.getHttpServer()).get(`/resources/${sample.slug}/content`).set("Cookie", student).buffer(true).parse(binary).expect(200);
-    expect(copy.headers["content-type"]).toContain(SEALED_MIME);
-    expect((await PDFDocument.load(unseal(copy.body as Buffer))).getPageCount()).toBe(2);
+    expect(copy.headers["content-type"]).toContain("application/pdf");
+    expect(copy.headers["content-type"]).not.toContain(SEALED_MIME);
+    expect((await PDFDocument.load(copy.body as Buffer)).getPageCount()).toBe(2);
     await request(app.getHttpServer()).get(`/resources/${paid.slug}/content`).set("Cookie", student).expect(403);
 
     await request(app.getHttpServer()).put(`/admin/resources/${paid.id}/sample`).set("Cookie", adminCookie).send({ sampleResourceId: null }).expect(200);

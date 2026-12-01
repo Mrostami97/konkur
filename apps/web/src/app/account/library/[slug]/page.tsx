@@ -49,7 +49,7 @@ export default function LibraryReaderPage({ params: pendingParams }: { params: P
   return (
     <AccountShell
       title={resource?.title ?? "جزوه"}
-      subtitle="نسخهٔ شخصی تو، با نام و شماره‌ات روی هر صفحه؛ هم همین‌جا خوانده می‌شود و هم دانلود."
+      subtitle="هم همین‌جا در پنل خوانده می‌شود و هم قابل دانلود است."
       action={<Link href="/account/library" className="st-btn st-btn-soft">همهٔ جزوه‌ها</Link>}
     >
       {failed ? (

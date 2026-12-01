@@ -522,7 +522,7 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
     await request(app.getHttpServer()).get("/lessons/" + paidLessonId).set("Cookie", second.cookie).expect(403);
   });
 
-  it("serves paid notes sealed for the panel reader after authorization without exposing storage identifiers", async () => {
+  it("serves paid notes directly as PDF after authorization without exposing storage identifiers", async () => {
     const third = await login(randomPhone());
     await request(app.getHttpServer()).get("/resources/" + paidResourceSlug + "/content").expect(401);
     await request(app.getHttpServer()).get("/resources/" + paidResourceSlug + "/content").set("Cookie", third.cookie).expect(403);
@@ -534,9 +534,9 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
     expect(metadata.body).not.toHaveProperty("storageKey");
     expect(metadata.body).not.toHaveProperty("contentBlocks");
     const content = await request(app.getHttpServer()).get("/resources/" + paidResourceSlug + "/content").set("Cookie", third.cookie).expect(200);
-    // A paid PDF travels sealed, as a per-reader stamped copy: no filename to save.
-    expect(content.headers["content-type"]).toContain("application/vnd.kunkurcomputer.sealed");
-    expect(content.headers["content-disposition"]).toBeUndefined();
+    // Paid PDFs are served directly without per-buyer watermarking or sealing.
+    expect(content.headers["content-type"]).toContain("application/pdf");
+    expect(content.headers["content-disposition"]).toContain("inline;");
     expect(content.headers["cache-control"]).toContain("no-store");
     await request(app.getHttpServer()).get("/media/" + artifactChecksum).expect(404);
 

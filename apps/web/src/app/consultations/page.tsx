@@ -72,7 +72,7 @@ const WEEK = [
 const SERVICES = [
   { href: "/courses", title: "دوره‌ها", text: "درس‌نامه و ویدیوی درس‌ها، به ترتیب سرفصل.", tag: "خرید جداگانه" },
   { href: "/questions/subjects", title: "بانک سؤال", text: "تست‌های کنکورهای گذشته با پاسخ تشریحی.", tag: "خرید جداگانه" },
-  { href: "/resources", title: "جزوه‌ها", text: "جزوه‌ها، در پنلت و به نام خودت.", tag: "خرید جداگانه" },
+  { href: "/resources", title: "جزوه‌ها", text: "جزوه‌ها، در پنل کاربری و قابل دانلود.", tag: "خرید جداگانه" },
   { href: "/rank-calculator/master-computer-engineering", title: "تخمین رتبه و انتخاب رشته", text: "از درصدهای آزمون‌هایت تا رتبه و رشته‌های محتمل.", tag: "رایگان" },
   { href: "/today", title: "برنامهٔ امروز و ثبت مطالعه", text: "کارهای هر روز و سابقهٔ مطالعه‌ات در پنلت.", tag: "رایگان" },
 ];
