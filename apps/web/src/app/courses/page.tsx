@@ -175,7 +175,7 @@ export default async function CoursesPage() {
           <ComingSoon
             icon="play"
             title="دوره‌های کامل به‌زودی منتشر می‌شوند"
-            text="کلاس‌های درس‌به‌درس کنکور کامپیوتر، از مفهوم تا تست کنکور، در حال آماده‌سازی برای سایت‌اند. تا آن موقع، نقشهٔ درس‌ها و راهنمای ۱۴۰۶ در دسترس است."
+            text="کلاس‌های درس‌به‌درس کنکور کامپیوتر، از مفهوم تا تست کنکور، در حال آماده‌سازی برای سایت‌اند. تا آن زمان، نقشهٔ درس‌ها و راهنمای ۱۴۰۶ در دسترس است."
             alternatives={[
               { href: "/subjects", label: "نقشهٔ درس‌ها" },
               { href: "/articles/study-plan-from-zero", label: "شروع از صفر" },
@@ -206,7 +206,7 @@ export default async function CoursesPage() {
       {catalog && catalog.length > 0 && (
         <section className="cl-included" aria-labelledby="cl-included-title">
           <div className="cl-wrap">
-            <h2 id="cl-included-title">هر دوره با خودش چه می‌آورد</h2>
+            <h2 id="cl-included-title">با هر دوره چه امکاناتی می‌گیری</h2>
             <ul>
               {INCLUDED.map((row) => (
                 <li key={row.title}>
@@ -223,7 +223,7 @@ export default async function CoursesPage() {
       <section className="cl-wrap cl-help" aria-labelledby="cl-help-title">
         <div>
           <h2 id="cl-help-title">نمی‌دانی از کدام دوره شروع کنی؟</h2>
-          <p>اگر پایه‌ات ضعیف است از درس‌نامه شروع کن؛ اگر مفهوم را بلدی و سرعت تست کم داری، حل تست. برنامهٔ کامل را در راهنمای شروع از صفر نوشته‌ایم.</p>
+          <p>اگر پایه‌ات ضعیف است از درس‌نامه شروع کن؛ اما اگر مفاهیم را بلدی و به سرعت و مهارت تست‌زنی نیاز داری، سراغ دورهٔ حل تست برو. برنامهٔ کامل را در راهنمای شروع از صفر نوشته‌ایم.</p>
         </div>
         <div className="cl-help-actions">
           <Link className="ds-btn ds-btn-primary" href="/articles/study-plan-from-zero">شروع از صفر</Link>

@@ -103,8 +103,8 @@ export function DocumentReader({ slug, title, variant = "handout" }: { slug: str
         }
         let source = response;
         if (response.status === 204 && kept) source = kept;
-        else if (response.status === 404 && isBooklet) throw new Error("این فایل هنوز روی سرور بارگذاری نشده است. می‌توانید از لینک منبع بیرونی پایین صفحه استفاده کنید یا کمی بعد دوباره امتحان کنید.");
-        else if (!response.ok) throw new Error(`${noun} الان باز نشد. چند لحظهٔ دیگر دوباره امتحان کن.`);
+        else if (response.status === 404 && isBooklet) throw new Error("این فایل هنوز روی سرور بارگذاری نشده است. می‌توانی از لینک منبع بیرونی پایین صفحه استفاده کنی یا کمی بعد دوباره امتحان کنی.");
+        else if (!response.ok) throw new Error(`${noun} فعلاً باز نشد. چند لحظهٔ دیگر دوباره امتحان کن.`);
         const total = Number(source.headers.get("Content-Length")) || null;
         const parts: Uint8Array[] = [];
         let bytes = 0;

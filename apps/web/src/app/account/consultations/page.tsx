@@ -102,7 +102,7 @@ export default function MyConsultationsPage() {
       setAccess(accessList);
       setBookings(bookingList);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "خواندن مشاوره‌های شما ممکن نشد.");
+      setError(err instanceof Error ? err.message : "خواندن مشاوره‌های تو ممکن نشد.");
     } finally {
       setLoading(false);
     }
@@ -143,7 +143,7 @@ export default function MyConsultationsPage() {
           ...(studentNote.trim() ? { studentNote: studentNote.trim() } : {}),
         },
       });
-      return "درخواست شما ثبت شد. مدرس یکی از زمان‌ها را تأیید می‌کند و همین‌جا می‌بینید.";
+      return "درخواستت ثبت شد. مدرس یکی از زمان‌ها را تأیید می‌کند و همین‌جا می‌بینی.";
     });
     if (ok) {
       setBooking(null);
@@ -161,7 +161,7 @@ export default function MyConsultationsPage() {
         method: "POST",
         body: { reason },
       });
-      return "جلسه لغو شد و به سهمیهٔ شما بازگشت.";
+      return "جلسه لغو شد و به سهمیه‌ات بازگشت.";
     });
     if (ok) {
       setCancelling(null);
@@ -178,7 +178,7 @@ export default function MyConsultationsPage() {
   return (
     <AccountShell
       title="مشاوره‌های من"
-      subtitle="سهمیهٔ جلسه‌هایتان و وضعیت هر جلسه. زمان را شما پیشنهاد می‌دهید و مدرس تأیید می‌کند."
+      subtitle="سهمیهٔ جلسه‌ها و وضعیت هر جلسه. زمان را تو پیشنهاد می‌دهی و مدرس تأیید می‌کند."
       chips={
         <>
           <span className="st-chip">{formatPersianNumber(remaining)} جلسهٔ باقی‌مانده</span>
@@ -201,15 +201,15 @@ export default function MyConsultationsPage() {
         error={error}
         isEmpty={nothingAtAll}
         onRetry={load}
-        emptyTitle="هنوز مشاوره‌ای نخریده‌اید"
-        emptyDescription="می‌توانید یک جلسهٔ تکی رزرو کنید یا بسته‌ای که تا کنکور همراهتان باشد."
+        emptyTitle="هنوز مشاوره‌ای نخریده‌ای"
+        emptyDescription="می‌توانی یک جلسهٔ تکی رزرو کنی یا بسته‌ای بگیری که تا کنکور همراهت باشد."
         skeletonRows={3}
       >
         <div className="ds-stack-lg">
           {access.length > 0 && (
             <section className="ds-stack">
               <h2 className="ds-title" style={{ fontSize: "var(--text-lg)" }}>
-                سهمیهٔ شما
+                سهمیهٔ تو
               </h2>
               {access.map((item) => (
                 <Card key={item.entitlementId}>
@@ -271,7 +271,7 @@ export default function MyConsultationsPage() {
             {bookings.length === 0 ? (
               <Card>
                 <p className="ds-subtitle" style={{ margin: 0 }}>
-                  هنوز جلسه‌ای رزرو نکرده‌اید.
+                  هنوز جلسه‌ای رزرو نکرده‌ای.
                 </p>
               </Card>
             ) : (
@@ -299,7 +299,7 @@ export default function MyConsultationsPage() {
                         </p>
                       ) : (
                         <div>
-                          <strong>زمان‌هایی که پیشنهاد دادید:</strong>
+                          <strong>زمان‌هایی که پیشنهاد دادی:</strong>
                           <ul style={{ margin: "var(--sp-2) 0 0", paddingInlineStart: "1.25rem" }}>
                             {item.requestedSlots.map((slot) => (
                               <li key={slot}>{formatDateTime(slot)}</li>
@@ -354,8 +354,8 @@ export default function MyConsultationsPage() {
 
       <ConfirmDialog
         open={booking !== null}
-        title="چه زمان‌هایی برایتان مناسب است؟"
-        description="تا سه زمان پیشنهاد دهید. مدرس یکی از آن‌ها یا زمان دیگری را تأیید می‌کند و همین‌جا به شما نشان داده می‌شود."
+        title="چه زمان‌هایی برایت مناسب است؟"
+        description="تا سه زمان پیشنهاد بده. مدرس یکی از آن‌ها یا زمان دیگری را تأیید می‌کند و همین‌جا به تو نشان داده می‌شود."
         confirmLabel="ثبت درخواست"
         busy={busy === `${booking?.entitlementId}:book`}
         confirmDisabled={slots.every((slot) => !slot.trim())}
@@ -381,7 +381,7 @@ export default function MyConsultationsPage() {
               )}
             </Field>
           ))}
-          <Field label="می‌خواهید در این جلسه روی چه چیزی کار کنید؟" hint="اختیاری، ولی کمک می‌کند جلسه مفیدتر باشد">
+          <Field label="می‌خواهی در این جلسه روی چه چیزی کار کنی؟" hint="اختیاری، ولی کمک می‌کند جلسه مفیدتر باشد">
             {(props) => (
               <Textarea
                 {...props}
@@ -398,7 +398,7 @@ export default function MyConsultationsPage() {
       <ConfirmDialog
         open={cancelling !== null}
         title="این جلسه لغو شود؟"
-        description="جلسه به سهمیهٔ شما بازمی‌گردد و می‌توانید دوباره رزرو کنید."
+        description="جلسه به سهمیه‌ات بازمی‌گردد و می‌توانی دوباره رزرو کنی."
         confirmLabel="لغو کن"
         tone="danger"
         busy={busy === `${cancelling?.id}:cancel`}

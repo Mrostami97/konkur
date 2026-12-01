@@ -142,13 +142,13 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
         </p>
         <div className="bd-pickers">
           <label>
-            الان حدود
+            بازهٔ فعلی
             <select value={from} onChange={(e) => setFrom(Number(e.target.value))}>
               {rank.bands.map((b, i) => <option value={i} key={b.band}>{bandLabel(b.band)}</option>)}
             </select>
           </label>
           <label>
-            هدف
+            بازهٔ هدف
             <select value={to} onChange={(e) => setTo(Number(e.target.value))}>
               {rank.bands.map((b, i) => <option value={i} key={b.band}>{bandLabel(b.band)}</option>)}
             </select>
@@ -187,7 +187,7 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
           </select>
         </header>
         <p className="bd-lede">
-          میانهٔ درصد قبول‌شده‌های {bandLabel(rank.bands[target].band)} در ۱۴۰۴ ({fa(rank.bands[target].n)} کارنامه) و بازهٔ نیمهٔ میانی آن‌ها. «صفر یا منفی» یعنی چند درصد از همین رتبه‌ها آن بخش را صفر یا منفی زده بودند.
+          میانهٔ درصد پذیرفته‌شدگان {bandLabel(rank.bands[target].band)} در ۱۴۰۴ ({fa(rank.bands[target].n)} کارنامه) و بازهٔ نیمهٔ میانی آن‌ها. «صفر یا منفی» یعنی چند درصد از همین رتبه‌ها آن بخش را صفر یا منفی زده بودند.
         </p>
         <div className="bd-heat-wrap">
           <table className="bd-table">

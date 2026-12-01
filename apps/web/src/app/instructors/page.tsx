@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "مدرسان کنکور کامپیوتر",
     description:
-      "مدرسان دوره‌های کنکور ارشد و دکتری کامپیوتر: سوابق، دوره‌هایی که تدریس می‌کنند و امکان رزرو مشاوره.",
+      "آشنایی با مدرسان دوره‌های کنکور ارشد و دکتری کامپیوتر: سوابق تحصیلی و تدریس، دوره‌های منتشرشده و امکان رزرو مشاوره.",
     path: "/instructors",
     noIndex: instructors === null || instructors.length === 0,
   });
@@ -94,12 +94,12 @@ export default async function InstructorsPage() {
         </div>
 
         {instructors === null ? (
-          <p className="pg-eyebrow">فهرست مدرسان در دسترس نیست. کمی بعد دوباره امتحان کنید.</p>
+          <p className="pg-eyebrow">فهرست مدرسان فعلاً در دسترس نیست. کمی بعد دوباره امتحان کن.</p>
         ) : instructors.length === 0 ? (
           <ComingSoon
             icon="building"
             title="صفحهٔ مدرسان به‌زودی"
-            text="هر مدرس با انتشار اولین دوره‌اش صفحهٔ خودش را می‌گیرد: سوابق، دوره‌ها و مشاوره‌ها. تا آن موقع، سوابق تدریس و نتایج کلاس‌ها را در مستندات ببین."
+            text="هر مدرس با انتشار اولین دوره‌اش صفحهٔ خودش را می‌گیرد: سوابق، دوره‌ها و مشاوره‌ها. تا آن زمان، سوابق تدریس و نتایج کلاس‌ها را در مستندات ببین."
             alternatives={[
               { href: "/about", label: "دربارهٔ محمد رستمی" },
               { href: "/evidence", label: "مستندات تدریس" },

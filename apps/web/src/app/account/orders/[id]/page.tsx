@@ -41,7 +41,7 @@ interface Order {
 }
 
 const PAYMENT_LABEL: Record<PaymentStatus, { text: string; tone: "neutral" | "success" | "warning" | "danger" | "info" }> = {
-  PENDING: { text: "در انتظار واریز شما", tone: "warning" },
+  PENDING: { text: "در انتظار واریز", tone: "warning" },
   AWAITING_REVIEW: { text: "در انتظار بررسی", tone: "info" },
   SUCCEEDED: { text: "تأیید شد", tone: "success" },
   REJECTED: { text: "تأیید نشد", tone: "danger" },
@@ -125,7 +125,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
           ...(note.trim() ? { note: note.trim() } : {}),
         },
       });
-      setNotice("رسید شما ثبت شد. بعد از بررسی و تأیید، دسترسی‌تان فعال می‌شود.");
+      setNotice("رسیدت ثبت شد. بعد از بررسی و تأیید، دسترسی‌ات فعال می‌شود.");
       await load();
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : "ثبت رسید ممکن نشد.");
@@ -140,7 +140,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
   return (
     <AccountShell
       title="پرداخت سفارش"
-      subtitle="پرداخت کارت‌به‌کارت است: مبلغ را به کارت زیر واریز کنید و بعد شمارهٔ پیگیری را همین‌جا ثبت کنید."
+      subtitle="پرداخت به‌صورت کارت‌به‌کارت است: مبلغ را به کارت زیر واریز کن و سپس شمارهٔ پیگیری را همین‌جا ثبت کن."
       action={
         <Link className="ds-btn ds-btn-secondary ds-btn-sm" href="/account/orders">
           همهٔ سفارش‌ها
@@ -175,19 +175,19 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
             {payment.status === "SUCCEEDED" && (
               <Alert tone="success">
                 {payment.provider === "discount"
-                  ? "کد تخفیف کل مبلغ را پوشاند و دسترسی‌تان همین حالا فعال شد."
-                  : "پرداخت شما تأیید شد و دسترسی‌تان فعال است."}{" "}
-                می‌توانید از{" "}
+                  ? "کد تخفیف کل مبلغ را پوشش داد و دسترسی‌ات همین حالا فعال شد."
+                  : "پرداختت تأیید شد و دسترسی‌ات فعال است."}{" "}
+                می‌توانی از{" "}
                 <Link href="/account" className="text-link">
                   حساب من
                 </Link>{" "}
-                شروع کنید.
+                شروع کنی.
               </Alert>
             )}
 
             {payment.status === "AWAITING_REVIEW" && (
               <Alert tone="info">
-                رسید شما ثبت شده و در نوبت بررسی است. به‌محض تأیید، دسترسی‌تان فعال می‌شود و همین صفحه
+                رسیدت ثبت شده و در نوبت بررسی است. به‌محض تأیید، دسترسی‌ات فعال می‌شود و همین صفحه
                 به‌روز خواهد شد.
                 {payment.receiptTrackingCode && (
                   <>
@@ -202,8 +202,8 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
               <Alert tone="danger">
                 <span>
                   این رسید تأیید نشد
-                  {payment.rejectionReason ? `: ${payment.rejectionReason}` : "."} می‌توانید اطلاعات را
-                  اصلاح کنید و دوباره ثبت کنید.
+                  {payment.rejectionReason ? `: ${payment.rejectionReason}` : "."} می‌توانی اطلاعات را
+                  اصلاح کنی و دوباره ثبت کنی.
                 </span>
               </Alert>
             )}
@@ -212,7 +212,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
               <>
                 <Card>
                   <h2 className="ds-title" style={{ fontSize: "var(--text-lg)" }}>
-                    ۱. مبلغ را به این کارت واریز کنید
+                    ۱. مبلغ را به این کارت واریز کن
                   </h2>
                   <div className="ds-stack" style={{ marginTop: "var(--sp-4)" }}>
                     <div className="pay-card">
@@ -233,7 +233,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
                         <span className="ds-stat-label">مبلغ دقیق</span>
                         <div className="pay-number">{formatPersianNumber(order.totalAmountRial)}</div>
                         <span className="ds-hint" style={{ margin: 0 }}>
-                          ریال — لطفاً دقیقاً همین مبلغ را واریز کنید
+                          ریال — لطفاً دقیقاً همین مبلغ را واریز کن
                         </span>
                       </div>
                       <Button onClick={() => void copy(String(order.totalAmountRial), "amount")}>
@@ -249,7 +249,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
                             <span className="pay-ref">{payment.referenceCode}</span>
                           </div>
                           <span className="ds-hint" style={{ margin: 0 }}>
-                            اگر بانک شما امکان نوشتن توضیح دارد، این کد را بنویسید تا واریزتان سریع‌تر پیدا
+                            اگر بانکت امکان نوشتن توضیح دارد، این کد را بنویس تا واریزت سریع‌تر پیدا
                             شود.
                           </span>
                         </div>
@@ -263,11 +263,11 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
 
                 <Card>
                   <h2 className="ds-title" style={{ fontSize: "var(--text-lg)" }}>
-                    ۲. رسید واریز را ثبت کنید
+                    ۲. رسید واریز را ثبت کن
                   </h2>
                   <p className="ds-subtitle" style={{ marginTop: "var(--sp-2)", marginBottom: "var(--sp-5)" }}>
-                    شمارهٔ پیگیری همان کدی است که بانک بعد از کارت‌به‌کارت به شما می‌دهد. با همین کد، واریز
-                    شما در صورت‌حساب پیدا و تأیید می‌شود.
+                    شمارهٔ پیگیری همان کدی است که بانک بعد از کارت‌به‌کارت می‌دهد. با همین کد، واریز
+                    تو در صورت‌حساب پیدا و تأیید می‌شود.
                   </p>
 
                   <div className="ds-stack">
@@ -294,7 +294,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
                       </Field>
                     </FieldRow>
 
-                    <Field label="چهار رقم آخر کارتی که از آن واریز کردید" hint="اختیاری، ولی بررسی را سریع‌تر می‌کند">
+                    <Field label="چهار رقم آخر کارتی که از آن واریز کردی" hint="اختیاری، ولی بررسی را سریع‌تر می‌کند">
                       {(props) => (
                         <Input
                           {...props}

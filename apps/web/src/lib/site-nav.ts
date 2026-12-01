@@ -39,7 +39,7 @@ export const LEARN_MENU: NavMenu = {
       title: "یادگیری",
       links: [
         { href: "/courses", label: "دوره‌های کامل", hint: "کلاس درس‌به‌درس تا تست کنکور", glyph: "play" },
-        { href: "/lesson-notes", label: "درس‌نامه‌ها", hint: "مبحث‌به‌مبحث، با تست کنکور و پاسخ", glyph: "book" },
+        { href: "/lesson-notes", label: "درس‌نامه‌ها", hint: "مبحث‌به‌مبحث، همراه با تست و پاسخ", glyph: "book" },
         { href: "/free-videos", label: "ویدیوی رایگان هر درس", hint: "کلاس ضبط‌شدهٔ دانشگاه‌های برتر", glyph: "spark" },
         { href: "/resources", label: "منابع مطالعه", hint: "جزوه، کتاب و منبع بازبینی‌شده", glyph: "book" },
       ],
@@ -48,7 +48,7 @@ export const LEARN_MENU: NavMenu = {
       title: "با مدرس",
       links: [
         { href: "/instructors", label: "مدرسان", hint: "سوابق، دوره‌ها و مشاوره", glyph: "building" },
-        { href: "/consultations", label: "مشاوره و رفع اشکال", hint: "تک‌جلسه‌ای یا سالیانه تا کنکور", glyph: "chat" },
+        { href: "/consultations", label: "مشاوره و رفع اشکال", hint: "تک‌جلسه‌ای یا سالانه تا روز کنکور", glyph: "chat" },
       ],
     },
     {
@@ -101,14 +101,14 @@ export const TOOLS_MENU: NavMenu = {
   id: "tools",
   label: "ابزارها",
   href: "/admissions",
-  allLabel: "مسیر انتخاب‌رشته",
+  allLabel: "مسیر انتخاب رشته",
   columns: [
     {
-      title: "رتبه و انتخاب‌رشته",
+      title: "رتبه و انتخاب رشته",
       links: [
         { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه", hint: "از درصدها به رتبهٔ هر کد", glyph: "target" },
-        { href: "/report-cards", label: "کارنامه‌های قبولی", hint: "درصد، تراز و رتبهٔ پذیرفته‌شده‌ها", glyph: "trophy" },
-        { href: "/admissions", label: "انتخاب‌رشته", hint: "از رتبه تا فهرست نهایی", glyph: "compass" },
+        { href: "/report-cards", label: "کارنامه‌های قبولی", hint: "درصد، تراز و رتبهٔ پذیرفته‌شدگان", glyph: "trophy" },
+        { href: "/admissions", label: "انتخاب رشته", hint: "از رتبه تا فهرست نهایی", glyph: "compass" },
         { href: "/choices", label: "فهرست انتخاب‌های من", hint: "بچین، مرتب کن، ذخیره کن", glyph: "list" },
       ],
     },
@@ -117,7 +117,7 @@ export const TOOLS_MENU: NavMenu = {
       links: [
         { href: "/programs", label: "ظرفیت و گرایش‌ها", hint: "کدام دانشگاه چه گرایشی دارد", glyph: "building" },
         { href: "/today", label: "برنامهٔ امروز من", hint: "کار امروزت را بدان", glyph: "calendar" },
-        { href: "/evidence", label: "مستندات تدریس", hint: "نتیجه‌ها با لینک منبع", glyph: "shield" },
+        { href: "/evidence", label: "مستندات تدریس", hint: "نتایج واقعی همراه با سند", glyph: "shield" },
       ],
     },
   ],

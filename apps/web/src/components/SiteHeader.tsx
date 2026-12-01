@@ -162,7 +162,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
     <Link href="/results" className="hd-promo">
       <span className="hd-promo-icon"><Glyph name="trophy" /></span>
       <strong>نتایج شاگردان کلاس‌ها</strong>
-      <small>رتبه‌ها و قبولی‌های واقعی، با رضایت خود شاگرد</small>
+      <small>رتبه‌ها و قبولی‌های واقعی با رضایت خود شاگردان</small>
       <span className="hd-promo-go">دیدن نتایج ←</span>
     </Link>
   );
@@ -200,7 +200,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
           <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={42} height={42} priority unoptimized />
           <span>
             <strong>کنکور کامپیوتر</strong>
-            <small>کلاس، نتیجه و مسیر کنکور کامپیوتر</small>
+            <small>کلاس، منابع و مسیر کنکور کامپیوتر</small>
           </span>
         </Link>
 

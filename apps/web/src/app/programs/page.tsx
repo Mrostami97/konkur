@@ -80,7 +80,7 @@ export async function generateMetadata({ searchParams: pending }: { searchParams
   const noIndex = Object.keys(searchParams).length > 0 || unavailable || !catalog?.programs.length;
   const year = catalog?.examYear ? toPersianDigits(catalog.examYear) : "";
   return pageMetadata({
-    title: `انتخاب رشته کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
+    title: `انتخاب رشتهٔ کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
     description: "همهٔ کدهای رشته‌محل ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر از دفترچهٔ انتخاب رشته: فیلتر بر اساس گرایش، دوره، شهر و جنسیت، و ساختن فهرست انتخاب‌ها به ترتیب.",
     path: "/programs",
     noIndex,
@@ -129,7 +129,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             "@context": "https://schema.org",
             "@type": "WebApplication",
             "@id": `${absoluteUrl("/programs")}#app`,
-            name: "انتخاب رشته کنکور کامپیوتر",
+            name: "انتخاب رشتهٔ کنکور کامپیوتر",
             url: absoluteUrl("/programs"),
             applicationCategory: "EducationalApplication",
             operatingSystem: "Web",
@@ -175,7 +175,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
         <div className="af-wrap af-hero-grid">
           <div className="af-hero-copy">
             <span className="af-eyebrow">ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر</span>
-            <h1>انتخاب رشته کنکور کامپیوتر</h1>
+            <h1>انتخاب رشتهٔ کنکور کامپیوتر</h1>
             {rows.length > 0 ? (
               <>
                 <p>
@@ -185,7 +185,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                 <ul className="af-hero-facts">
                   <li><b>{formatPersianNumber(rows.length)}</b> کد رشته‌محل</li>
                   <li><b>{formatPersianNumber(new Set(rows.map((row) => row.university)).size)}</b> دانشگاه و مؤسسه</li>
-                  <li><b>{formatPersianNumber(totalSeats)}</b> ظرفیت</li>
+                  <li><b>{formatPersianNumber(totalSeats)}</b> نفر ظرفیت</li>
                 </ul>
                 <div className="af-hero-actions">
                   <a className="af-cta" href="#finder">پیدا کردن کدها</a>

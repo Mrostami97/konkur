@@ -8,6 +8,13 @@ export const pct = (v) => `${int(v)}٪`;
 export const text = (t) => ({ type: "text", text: t });
 export const h2 = (t) => ({ type: "heading", level: 2, text: t });
 export const h3 = (t) => ({ type: "heading", level: 3, text: t });
+export const andList = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join("، ")} و ${items[items.length - 1]}`);
+const ORDINAL_SHORT = [
+  "", "اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم", "نهم", "دهم",
+  "یازدهم", "دوازدهم", "سیزدهم", "چهاردهم", "پانزدهم", "شانزدهم", "هفدهم", "هجدهم", "نوزدهم", "بیستم",
+];
+export const ordinalShort = (n) => ORDINAL_SHORT[n] || `${fa(n)}ام`;
+export const ordinal = (n) => (ORDINAL_SHORT[n] ? `${ORDINAL_SHORT[n]}ین` : `${fa(n)}امین`);
 export const UNI = { "صنعتی شریف": "شریف", "تهران": "دانشگاه تهران", "امیرکبیر": "امیرکبیر", "علم و صنعت": "علم و صنعت", "شهید بهشتی": "شهید بهشتی", "خواجه‌نصیر": "خواجه‌نصیر", "تربیت مدرس": "تربیت مدرس", "فردوسی مشهد": "فردوسی مشهد", "خوارزمی": "خوارزمی", "صنعتی اصفهان": "صنعتی اصفهان", "الزهرا": "الزهرا", "تبریز": "دانشگاه تبریز", "دانشگاه اصفهان": "دانشگاه اصفهان", "مالک اشتر": "مالک اشتر", "شیراز": "دانشگاه شیراز", "آزاد علوم و تحقیقات": "آزاد علوم و تحقیقات", "امیرکبیر (واحد گرمسار)": "امیرکبیر (واحد گرمسار)" };
 export const uni = (u) => UNI[u] || u;
 export const LINKS = {

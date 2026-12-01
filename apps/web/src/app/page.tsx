@@ -71,22 +71,22 @@ const TOOLS: HeroEntry[] = [
   { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
   { title: "ویدیوی رایگان هر درس", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با درصدهایت", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
-  { title: "نتیجهٔ شاگردها، کنار سندش", href: "/evidence", kind: "نتایج" },
+  { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
 
 /** The free tools, each a page of its own. */
 const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
-  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "درصدهایت را بده و ببین کارنامه‌های واقعی با همین درصدها چه رتبه‌ای آورده‌اند." },
+  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "درصدهایت را وارد کن و ببین کارنامه‌های واقعی با همین درصدها چه رتبه‌ای آورده‌اند." },
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
-  { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "از هر درس در کنکورهای قبل چند تست آمده و وقتت را کجا بگذاری." },
-  { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را زیر زمان واقعی بزن و کارنامه به روش کنکور بگیر." },
+  { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
+  { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را در زمان واقعی بزن و کارنامهٔ مشابه کنکور بگیر." },
 ];
 
 /** GET /questions/counts: questions and worked solutions per subject. */
 interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
 
 /** What the search box suggests trying while it is empty. */
-const SEARCH_EXAMPLES = ["درخت AVL", "ضرایب ۱۴۰۶", "الگوریتم دایکسترا", "برنامهٔ شش‌ماهه", "نظریه زبان‌ها", "تخمین رتبه"];
+const SEARCH_EXAMPLES = ["درخت AVL", "ضرایب ۱۴۰۶", "الگوریتم دایکسترا", "برنامهٔ شش‌ماهه", "نظریهٔ زبان‌ها", "تخمین رتبه"];
 
 /** Official 1406 guides shown until enough published articles exist; a
  * published article always comes first. */
@@ -214,7 +214,7 @@ export default async function HomePage() {
               <br />
               <span className="hx-h1-accent">از همین‌جا</span> شروع کن
             </h1>
-            <p className="hx-lede">راهنمای رسمی ۱۴۰۶، ویدیوی رایگان هر درس، دوره‌های کامل، تست و آزمون، و تخمین رتبه؛ همه در یک جا.</p>
+            <p className="hx-lede">راهنمای رسمی ۱۴۰۶، ویدیوی رایگان هر درس، دوره‌های کامل، بانک تست و تخمین رتبه؛ همه در یک جا.</p>
             <div className="hx-actions">
               <Link href={catalog.length > 0 ? "/courses" : "/subjects"} className="hx-btn hx-btn-primary">
                 {catalog.length > 0 ? "دیدن دوره‌ها" : "نقشهٔ درس‌ها"}
@@ -235,7 +235,7 @@ export default async function HomePage() {
               <div>
                 <p className="hc-eyebrow">دوره‌ها</p>
                 <h2 id="hc-courses-title">دوره‌های کامل، از پایه تا تست</h2>
-                <p>درس‌نامه مفهوم را از پایه می‌سازد و حل تست همان را روی سؤال‌های کنکور محک می‌زند.</p>
+                <p>درس‌نامه مفاهیم را از پایه می‌سازد و حل تست، همان‌ها را روی سؤال‌های کنکور محک می‌زند.</p>
               </div>
               <Link href="/courses" className="h-link">همهٔ دوره‌ها ←</Link>
             </header>
@@ -259,7 +259,7 @@ export default async function HomePage() {
                 <br />
                 فصل‌به‌فصل و با پاسخ تشریحی
               </h2>
-              <p className="hb-lede">تست‌های کنکور ارشد و دکتری کامپیوتر به ترتیب سرفصل ۱۴۰۶. تست را بزن، جواب و راه‌حلش را همان‌جا ببین و هر فصل را جدا تمرین کن.</p>
+              <p className="hb-lede">تست‌های کنکور ارشد و دکتری کامپیوتر را به ترتیب سرفصل ۱۴۰۶ بزن، پاسخ تشریحی را همان‌جا ببین و هر فصل را جداگانه تمرین کن.</p>
               <ul className="hb-points">
                 {bankSolved > 0 && <li><Glyph name="hint" /><span><b className="tnum">{toPersianDigits(bankSolved.toLocaleString("en-US")).replace(/,/g, "٬")}</b> تست با پاسخ تشریحی گام‌به‌گام</span></li>}
                 <li><Glyph name="list" /><span>هر درس فصل‌به‌فصل، با سهم هر فصل در کنکورهای اخیر</span></li>

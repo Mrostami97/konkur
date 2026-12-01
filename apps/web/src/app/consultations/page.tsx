@@ -99,7 +99,7 @@ const FAQ = [
   },
   {
     q: "دوره‌ها، جزوه‌ها و بانک سؤال هم در طرح سالانه هست؟",
-    a: "نه. طرح سالانه خودِ مشاوره است: جلسهٔ هفتگی، برنامهٔ هفتگی و بررسی گزارش هفتگی. دوره‌ها، جزوه‌ها و بانک سؤال هر کدام جداگانه تهیه می‌شوند؛ در جلسه با هم می‌سنجیم کدام‌ها واقعاً لازمت است تا چیزی اضافه نخری.",
+    a: "نه. طرح سالانه مخصوص خودِ مشاوره است: جلسهٔ هفتگی، برنامهٔ هفتگی و بررسی گزارش هفتگی. دوره‌ها، جزوه‌ها و بانک سؤال هر کدام جداگانه تهیه می‌شوند؛ در جلسه با هم می‌سنجیم کدام‌ها واقعاً لازمت است تا چیزی اضافه نخری.",
   },
   {
     q: "فرق طرح سالانه با جلسهٔ تکی چیست؟",
@@ -192,7 +192,7 @@ export default async function ConsultationsPage() {
           <h2 id="plans-title">طرح‌ها</h2>
           <p>یا همراهی هفته‌به‌هفته تا کنکور، یا یک جلسه برای اینکه مسیرت را بسنجی.</p>
         </div>
-        {offerings === null && <p className="cs-note">اطلاعات خرید الان در دسترس نیست؛ کمی بعد دوباره سر بزن.</p>}
+        {offerings === null && <p className="cs-note">اطلاعات خرید فعلاً در دسترس نیست؛ کمی بعد دوباره سر بزن.</p>}
         <div className="cs-plans">
           <article className="cs-plan cs-plan-main" aria-labelledby="annual-title">
             <span className="cs-plan-flag">پیشنهاد ما</span>
@@ -211,7 +211,7 @@ export default async function ConsultationsPage() {
               {annual ? (
                 <BuyButton productId={annual.productId} label="ثبت‌نام در طرح سالانه" />
               ) : (
-                <p className="cs-note">ثبت‌نام از همین صفحه به‌زودی باز می‌شود؛ تا آن موقع در <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">کانال @kunkurcomputer</a> پیام بده.</p>
+                <p className="cs-note">ثبت‌نام از همین صفحه به‌زودی باز می‌شود؛ تا آن زمان در <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">کانال @kunkurcomputer</a> پیام بده.</p>
               )}
             </div>
           </article>
@@ -258,7 +258,7 @@ export default async function ConsultationsPage() {
       <section className="pg-shell cs-sec" aria-labelledby="services-title">
         <div className="cs-head">
           <h2 id="services-title">کنار مشاوره، از سایت چه چیزی به کارت می‌آید</h2>
-          <p>مشاوره خودِ مشاوره است. دوره‌ها، جزوه‌ها و بانک سؤال جداگانه تهیه می‌شوند و مشاورت کمک می‌کند فقط همان‌هایی را بگیری که لازم داری.</p>
+          <p>طرح مشاوره شامل جلسه‌های هفتگی و برنامه‌ریزی است. دوره‌ها، جزوه‌ها و بانک سؤال جداگانه تهیه می‌شوند و مشاورت کمک می‌کند فقط همان‌هایی را بگیری که لازم داری.</p>
         </div>
         <div className="cs-services">
           {SERVICES.map((item) => (

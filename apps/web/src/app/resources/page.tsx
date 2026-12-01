@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
   const searchParams = await pendingSearchParams;
   return pageMetadata({
     title: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
-    description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم عامل؛ رایگان یا با نمونهٔ رایگان.",
+    description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ رایگان یا با نمونهٔ رایگان.",
     path: "/resources",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -168,7 +168,7 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
 
       <div className="rs-wrap rs-body">
         {unavailable && (
-          <p className="rs-notice" role="status">فهرست منابع الان باز نمی‌شود. چند دقیقهٔ دیگر دوباره سر بزن.</p>
+          <p className="rs-notice" role="status">فهرست منابع فعلاً در دسترس نیست. چند دقیقهٔ دیگر دوباره سر بزن.</p>
         )}
 
         {(kinds.length > 1 || filedSubjects.length > 1 || hasFilters) && (
@@ -223,7 +223,7 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
         {visible.length === 0 && !unavailable && (
           <div className="rs-empty">
             <strong>{subject ? `هنوز جزوه‌ای برای ${subject.shortTitle} نگذاشته‌ایم` : hasFilters ? "با این انتخاب منبعی پیدا نشد" : "هنوز منبعی منتشر نشده است"}</strong>
-            <p>{subject ? "تا آن موقع تست‌های همین درس و جلسه‌های رایگان کلاس‌ها را ببین." : "همهٔ جزوه‌ها را ببین یا از جلسه‌های رایگان کلاس‌ها شروع کن."}</p>
+            <p>{subject ? "تا آن زمان تست‌های همین درس و جلسه‌های رایگان کلاس‌ها را ببین." : "همهٔ جزوه‌ها را ببین یا از جلسه‌های رایگان کلاس‌ها شروع کن."}</p>
             <div className="rs-empty-actions">
               {hasFilters && <Link className="button button-primary" href="/resources">همهٔ جزوه‌ها</Link>}
               {subject && <Link className="button button-secondary" href={`/questions/subjects/${subject.slug}`}>تست‌های {subject.shortTitle}</Link>}

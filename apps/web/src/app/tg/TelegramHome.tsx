@@ -396,7 +396,7 @@ export function TelegramHome({
             </span>
           </p>
           {streak > 0 && (
-            <span className="tg-streak" title="روزهایی که پشت سر هم تست امروز را زده‌ای">
+            <span className="tg-streak" title="روزهایی که پشت‌سرهم تست امروز را زده‌ای">
               <Glyph name="bolt" />
               <b className="tnum">{fa(streak)}</b> روز پیاپی
             </span>

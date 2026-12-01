@@ -26,7 +26,7 @@ function hubBlocks(year) {
   const kept = rows.filter(([name]) => IN_1406.has(name)).reduce((sum, [, n]) => sum + n, 0);
   const booklet = bookletOf("ce", year);
   const blocks = [h2(`کنکور ارشد مهندسی کامپیوتر ${fa(year)} در یک نگاه`)];
-  blocks.push(text(`${fa(stats.total)} سؤال${booklet ? ` در دفترچهٔ ${booklet}` : ""}، از ${fa(rows.length)} درس. ${fa(kept)} سؤال از درس‌هایی بود که در کنکور ۱۴۰۶ هم هستند؛ همین‌ها بهترین تمرین برای ۱۴۰۶‌اند. ${keyLine("ce", year).replace(/^(کلید[^؛]*)؛ [۰-۹]+ سؤال\./, "کلید این صفحه، $1 است.")}`));
+  blocks.push(text(`این دفترچه ${fa(stats.total)} سؤال${booklet ? ` (دفترچهٔ ${booklet})` : ""} از ${fa(rows.length)} درس داشت که ${fa(kept)} سؤال آن متعلق به درس‌های باقی‌مانده در کنکور ۱۴۰۶ بوده و بهترین منبع تمرین برای آزمون پیشِ رو است. ${keyLine("ce", year).replace(/^(کلید[^؛]*)؛ [۰-۹]+ سؤال\./, "مرجع پاسخ‌های این صفحه، $1 است.")}`));
   blocks.push({
     type: "table",
     headers: ["درس", "تعداد تست", "در کنکور ۱۴۰۶"],

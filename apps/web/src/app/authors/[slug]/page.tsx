@@ -243,7 +243,7 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
           <div className="section-heading">
             <div>
               <h2 id="author-courses">دوره‌هایی که تدریس می‌کند</h2>
-              <p>دوره‌هایی که این مدرس درس می‌دهد.</p>
+              <p>فهرست دوره‌های منتشرشده با تدریس این مدرس روی کنکور کامپیوتر.</p>
             </div>
             <Link href="/consultations">رزرو مشاوره ←</Link>
           </div>

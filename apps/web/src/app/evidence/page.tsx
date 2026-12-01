@@ -11,9 +11,9 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./evidence.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "نتیجهٔ شاگردها و تطبیق کلاس با کنکور، با سند",
+  title: "نتایج شاگردان و تطبیق کلاس با کنکور همراه با سند",
   description:
-    "سؤال تألیفی محمد رستمی در کنکور ۱۴۰۱، تطبیق ۹ از ۱۲ تست داده‌ساختار و الگوریتم ۱۴۰۵ با کلاس و کارنامهٔ شاگردها؛ هرکدام همراه با تصویر سند اصلی.",
+    "سؤال تألیفی محمد رستمی در کنکور ۱۴۰۱، تطبیق ۹ از ۱۲ تست داده‌ساختار و الگوریتم ۱۴۰۵ با کلاس و کارنامهٔ شاگردان؛ هرکدام همراه با تصویر سند اصلی.",
   path: "/evidence",
 });
 
@@ -59,7 +59,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${absoluteUrl("/evidence")}#webpage`,
-    name: "نتیجهٔ شاگردها و تطبیق کلاس با کنکور",
+    name: "نتایج شاگردان و تطبیق کلاس با کنکور",
     url: absoluteUrl("/evidence"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },
@@ -68,7 +68,7 @@ const jsonLd = [
     mainEntity: {
       "@type": "ItemList",
       name: "مستندات کلاس‌های محمد رستمی",
-      description: "نتیجهٔ شاگردها و سؤال‌هایی از کنکور که سر کلاس کار شده بود، هرکدام کنار تصویر سند اصلی‌اش.",
+      description: "نتایج شاگردان و سؤال‌هایی از کنکور که سر کلاس کار شده بود، هرکدام کنار تصویر سند اصلی‌اش.",
       numberOfItems: orderedDocuments.length,
       itemListElement: orderedDocuments.map((item, index) => ({
         "@type": "ListItem",
@@ -111,12 +111,12 @@ export default function EvidencePage() {
           <span className="ev-eyebrow"><Glyph name="shield" />سند، نه ادعا</span>
           <h1 id="evidence-title">هر عددی که از کلاس‌هایم می‌گویم، اینجا کنار سندش است</h1>
           <p>
-            نتیجهٔ شاگردها، سؤال‌هایی از کنکور که پیش‌تر در کلاس کار شده بود، و سؤالی که تألیف کرده بودم و در کنکور ۱۴۰۱
+            نتایج شاگردان، سؤال‌هایی از کنکور که پیش‌تر در کلاس کار شده بود، و سؤالی که تألیف کرده بودم و در کنکور ۱۴۰۱
             آمد؛ از تازه‌ترین سال به قدیمی‌تر. هر کارت، سند اصلی‌اش را همراه دارد. خودت ببین و قضاوت کن.
           </p>
         </div>
         {headline.length > 0 && (
-          <ul className="ev-wall" aria-label="چند نتیجهٔ شاگردها">
+          <ul className="ev-wall" aria-label="چند نتیجهٔ شاگردان">
             {headline.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`}>
@@ -181,7 +181,7 @@ export default function EvidencePage() {
               {group.year === videoYear && (
                 <section className="ev-video" aria-labelledby="student-video">
                   <div>
-                    <span className="ev-eyebrow"><Glyph name="play" />ویدئو · {studentVideo.duration}</span>
+                    <span className="ev-eyebrow"><Glyph name="play" />ویدیو · {studentVideo.duration}</span>
                     <h3 id="student-video">{studentVideo.title}</h3>
                     <p>{studentVideo.description}</p>
                   </div>

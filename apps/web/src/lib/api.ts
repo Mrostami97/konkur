@@ -43,7 +43,7 @@ const KNOWN_REASONS: [RegExp, string][] = [
   [/too many attempts/i, "این کد چند بار اشتباه وارد شد؛ کد تازه بگیر."],
   [/OTP login is not configured/i, "ورود با کد پیامکی فعلاً فعال نیست؛ با رمز عبور وارد شو."],
   [/phone must be a valid phone number/i, "شمارهٔ موبایل را درست وارد کن؛ مثلاً ۰۹۱۲۳۴۵۶۷۸۹."],
-  [/too many requests|throttl/i, "چند بار پشت سر هم امتحان کردی؛ چند دقیقه صبر کن و دوباره امتحان کن."],
+  [/too many requests|throttl/i, "چند بار پشت‌سرهم امتحان کردی؛ چند دقیقه صبر کن و دوباره امتحان کن."],
   [/payload too large|file too large/i, "حجم فایل از سقف مجاز بیشتر است."],
   [/slug already exists/i, "این نشانی (slug) را مورد دیگری دارد؛ نشانی دیگری بنویس."],
   [/not found/i, "موردی که خواستی پیدا نشد؛ شاید حذف شده باشد."],
@@ -59,7 +59,7 @@ function statusMessage(status: number) {
   if (status === 404) return "موردی که خواستی پیدا نشد.";
   if (status === 409) return "این کار با وضعیت فعلی جور درنمی‌آید؛ صفحه را تازه کن و دوباره امتحان کن.";
   if (status === 413) return "حجم فایل از سقف مجاز بیشتر است.";
-  if (status === 429) return "چند بار پشت سر هم امتحان کردی؛ چند دقیقه صبر کن و دوباره امتحان کن.";
+  if (status === 429) return "چند بار پشت‌سرهم امتحان کردی؛ چند دقیقه صبر کن و دوباره امتحان کن.";
   if (status >= 500) return "سرور الان پاسخ نداد؛ کمی بعد دوباره امتحان کن.";
   return "انجام این کار ممکن نشد؛ دوباره امتحان کن.";
 }
@@ -191,10 +191,10 @@ export function apiUpload<T>(
       if (request.status >= 200 && request.status < 300) resolve(body as T);
       else if (request.status === 413) reject(new ApiError(413, "حجم فایل از سقف مجاز بیشتر است."));
       else if (request.status === 502 || request.status === 503 || request.status === 504) {
-        reject(new ApiError(request.status, "سرور در دسترس نبود یا بارگذاری بیش از حد طول کشید. اتصال را بررسی و دوباره تلاش کنید."));
+        reject(new ApiError(request.status, "سرور در دسترس نبود یا بارگذاری بیش از حد طول کشید. اتصال را بررسی کن و دوباره تلاش کن."));
       } else reject(errorFrom(request.status, request.statusText, body));
     };
-    request.onerror = () => reject(new ApiError(0, "اتصال در میانهٔ بارگذاری قطع شد. دوباره تلاش کنید."));
+    request.onerror = () => reject(new ApiError(0, "اتصال در میانهٔ بارگذاری قطع شد. دوباره تلاش کن."));
     request.onabort = () => reject(new ApiError(0, "بارگذاری لغو شد."));
     request.send(formData);
   });

@@ -122,7 +122,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   if (!result.program) {
     return pageMetadata({
       title: "رشته‌محل در دسترس نیست",
-      description: "این رشته‌محل منبع رسمی فعال ندارد، پیدا نشد یا سرویس انتخاب‌رشته در دسترس نیست.",
+      description: "این رشته‌محل منبع رسمی فعال ندارد، پیدا نشد یا سرویس انتخاب رشته در دسترس نیست.",
       path: `/programs/${encodeURIComponent(params.code)}`,
       noIndex: true,
     });
@@ -156,7 +156,7 @@ export default async function ProgramPage({ params: pendingParams }: { params: P
   const path = `/programs/${encodeURIComponent(program.code)}`;
   const breadcrumbs = [
     { name: "خانه", href: "/" },
-    { name: "انتخاب‌رشته", href: "/admissions" },
+    { name: "انتخاب رشته", href: "/admissions" },
     { name: "رشته‌محل‌ها", href: "/programs" },
     { name: program.university.title, href: `/universities/${encodeURIComponent(program.university.code)}` },
     { name: program.title },
@@ -241,7 +241,7 @@ export default async function ProgramPage({ params: pendingParams }: { params: P
 
       <div className="stats-grid" aria-label="مشخصات رشته‌محل">
         <StatCard label="مقطع" value={degreeLabel(program.degree)} detail={fieldLabel(program.field)} />
-        <StatCard label="نوع دوره" value={program.period ? periodLabel(program.period) : tuitionLabel(program.tuitionType)} detail={program.hasDormitory ? "خوابگاه در دادهٔ این رکورد ثبت شده" : "وضعیت مثبت خوابگاه ثبت نشده"} tone="blue" />
+        <StatCard label="نوع دوره" value={program.period ? periodLabel(program.period) : tuitionLabel(program.tuitionType)} detail={program.hasDormitory ? "خوابگاه در دادهٔ این رکورد ثبت شده" : "اطلاعات خوابگاه ثبت نشده"} tone="blue" />
         <StatCard label="رکورد ظرفیت" value={formatPersianNumber(program.capacities.length)} detail={years.length > 0 ? `سال‌های ${years.map(toPersianDigits).join("، ")}` : "هنوز ظرفیتی ثبت نشده"} tone="purple" />
       </div>
 
@@ -258,7 +258,7 @@ export default async function ProgramPage({ params: pendingParams }: { params: P
               <tr><th scope="row">گرایش</th><td>{program.orientation ?? fieldLabel(program.field)}</td></tr>
               <tr><th scope="row">دوره</th><td>{program.period ? `${periodLabel(program.period)} (${tuitionLabel(program.tuitionType)})` : tuitionLabel(program.tuitionType)}</td></tr>
               {program.gender && program.gender !== "ANY" && <tr><th scope="row">پذیرش</th><td>{GENDER_LABEL[program.gender]}</td></tr>}
-              <tr><th scope="row">خوابگاه</th><td>{program.hasDormitory ? "در دادهٔ رسمی این رکورد ثبت شده" : "وضعیت مثبت در این رکورد ثبت نشده"}</td></tr>
+              <tr><th scope="row">خوابگاه</th><td>{program.hasDormitory ? "در دادهٔ رسمی این رکورد ثبت شده" : "اطلاعات خوابگاه در این رکورد ثبت نشده"}</td></tr>
             </tbody>
           </table>
         </div>
@@ -269,7 +269,7 @@ export default async function ProgramPage({ params: pendingParams }: { params: P
         {program.capacities.length === 0 ? (
           <EmptyState
             title="ظرفیت رسمی برای این رشته‌محل ثبت نشده است"
-            description="نبودن رکورد در این صفحه به معنی ظرفیت صفر نیست. برای تصمیم نهایی دفترچه و اصلاحیهٔ رسمی را بررسی کنید."
+            description="نبودن رکورد در این صفحه به معنای ظرفیت صفر نیست. برای تصمیم نهایی، دفترچه و اصلاحیهٔ رسمی را بررسی کن."
           />
         ) : (
           <div className="responsive-table">
@@ -299,7 +299,7 @@ export default async function ProgramPage({ params: pendingParams }: { params: P
       </section>
 
       <section className="surface-card" aria-labelledby="program-next-step-title">
-        <div className="section-heading"><div><h2 id="program-next-step-title">این داده را وارد تصمیم کن</h2><p>ابتدا نمونه‌های دارای رضایت را ببین، بعد تخمین را بازه‌ای تفسیر کن و در پایان گزینه را اولویت بده.</p></div></div>
+        <div className="section-heading"><div><h2 id="program-next-step-title">این داده را وارد تصمیم کن</h2><p>ابتدا کارنامه‌های واقعی مرتبط را ببین، بعد با تخمین بازه‌ای شانس خودت را بسنج و در پایان این کد را در فهرست انتخاب‌هایت اولویت‌بندی کن.</p></div></div>
         <div className="about-actions">
           <Link className="button button-secondary" href={`/report-cards?${reportCardQuery.toString()}`}>کارنامه‌های مرتبط</Link>
           <Link className="button button-secondary" href="/rank-estimate">تخمین بازه‌ای رتبه</Link>

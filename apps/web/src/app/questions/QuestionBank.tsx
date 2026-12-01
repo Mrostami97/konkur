@@ -339,7 +339,7 @@ export function QuestionBank({
                   <strong className="tnum">{formatPersianNumber(bankTotal)}</strong> تست از کنکورهای ارشد و دکتری سال‌های قبل
                   {bankSolved ? (
                     <>
-                      ؛ <strong className="tnum">{formatPersianNumber(bankSolved)}</strong> تا با حل تشریحی
+                      ؛ <strong className="tnum">{formatPersianNumber(bankSolved)}</strong> تست با حل تشریحی
                     </>
                   ) : null}
                   .
@@ -460,7 +460,7 @@ export function QuestionBank({
             )}
           </div>
           <p className="qb-count" aria-live="polite">
-            {loading ? "در حال آوردن تست‌ها…" : `${formatPersianNumber(total)} تست`}
+            {loading ? "در حال بارگذاری تست‌ها…" : `${formatPersianNumber(total)} تست`}
           </p>
           {open.length > 0 && (
             <button type="button" className="qb-focus-btn" onClick={() => setFocus(true)} title="حالت تمرکز (F)">

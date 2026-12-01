@@ -42,7 +42,7 @@ const typeLabels: Record<SearchResultType, string> = {
   RESOURCE: "منبع آموزشی",
   SUBJECT: "درس",
   TOPIC: "مبحث",
-  CONTRIBUTOR: "نویسنده یا بازبین",
+  CONTRIBUTOR: "نویسنده",
 };
 
 function firstValue(value: string | string[] | undefined) {
@@ -169,7 +169,7 @@ export default async function SearchPage({ searchParams: pendingSearchParams }: 
       </form>
 
       {!query ? (
-        <EmptyState title="عبارت جست‌وجو را وارد کنید" description="می‌توانید نام درس، مبحث، نوع منبع یا نام نویسنده را جست‌وجو کنید." />
+        <EmptyState title="عبارت جست‌وجو را وارد کن" description="می‌توانی نام درس، مبحث، نوع منبع یا نام نویسنده را جست‌وجو کنی." />
       ) : unavailable && visibleItems.length === 0 ? (
         <PublicServiceError label="جست‌وجو" />
       ) : visibleItems.length === 0 ? (

@@ -195,7 +195,7 @@ export function SubjectBank({
 
         {stats && subjectTotal === 0 && (
           <p className="sb-note">
-            تست‌های این درس هنوز به فصل‌ها و مبحث‌های سرفصل ۱۴۰۶ نسبت داده نشده‌اند؛ تا آن موقع می‌توانی{" "}
+            تست‌های این درس هنوز به فصل‌ها و مبحث‌های سرفصل ۱۴۰۶ نسبت داده نشده‌اند؛ تا آن زمان می‌توانی{" "}
             <Link href={`/questions?subject=${encodeURIComponent(code)}`}>همهٔ تست‌های این درس را در بانک ببینی</Link>.
           </p>
         )}

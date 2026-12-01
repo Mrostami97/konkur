@@ -140,7 +140,7 @@ export function KonkurEstimateCard({ attempts, gpa, compact = false }: { attempt
 
           {lever && lever.rank !== null && lever.rank < estimate.best.rank && (
             <p className="ke-lever">
-              بیشترین اثر: اگر درصد <b>{lever.box.title}</b> را ۱۰ بالا ببری، رتبهٔ کد {toPersianDigits(estimate.best.code)} حدود{" "}
+              بیشترین اثر: اگر درصد <b>{lever.box.title}</b> را ۱۰ واحد بالا ببری، رتبهٔ کد {toPersianDigits(estimate.best.code)} حدود{" "}
               <b className="tnum">{faRank(lever.rank)}</b> می‌شود.
             </p>
           )}

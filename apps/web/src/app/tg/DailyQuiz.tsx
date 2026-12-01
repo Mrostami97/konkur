@@ -203,7 +203,7 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
             <span>از {fa(total)} درست</span>
           </p>
           <p className="tgq-verdict">{verdict(rightCount, total)}</p>
-          {streak > 1 && <p className="tgq-run">{fa(streak)} روز پشت سر هم تست امروز را زده‌ای.</p>}
+          {streak > 1 && <p className="tgq-run">{fa(streak)} روز پشت‌سرهم تست امروز را زده‌ای.</p>}
           <div className="tgq-actions">
             <Link className="tgq-btn tgq-btn-primary" href="/questions/subjects">ادامه در بانک سؤال</Link>
             <button type="button" className="tgq-btn" onClick={share}>برای دوستت بفرست</button>

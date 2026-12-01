@@ -189,7 +189,7 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
     } catch (err) {
       submittingRef.current = false;
       setConfirming(false);
-      setSubmitError(err instanceof Error ? err.message : "ثبت آزمون ناموفق بود. دوباره تلاش کنید.");
+      setSubmitError(err instanceof Error ? err.message : "ثبت آزمون انجام نشد. دوباره تلاش کن.");
     }
   }, [flushActivity, params.id, retryUnsaved, router]);
 

@@ -20,7 +20,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "درس‌نامه‌های کنکور ارشد کامپیوتر، درس‌به‌درس",
-  description: "درس‌نامه‌های داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها و سیستم عامل؛ هر مبحث با مثال، تست کنکور و پاسخ تشریحی.",
+  description: "درس‌نامه‌های داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ هر مبحث با مثال، تست کنکور و پاسخ تشریحی.",
   path: LESSON_NOTES_PATH,
 });
 
@@ -140,7 +140,7 @@ export default async function LessonNotesPage() {
         {unavailable && (
           <div className="ds-alert ds-alert-warning">
             <span>
-              <strong>درس‌نامه‌ها الان باز نمی‌شوند.</strong> چند دقیقهٔ دیگر دوباره سر بزن.
+              <strong>درس‌نامه‌ها فعلاً در دسترس نیستند.</strong> چند دقیقهٔ دیگر دوباره سر بزن.
             </span>
           </div>
         )}
@@ -148,7 +148,7 @@ export default async function LessonNotesPage() {
         {!unavailable && shelves.length === 0 && (
           <EmptyState
             title="هنوز درس‌نامه‌ای اینجا نیست"
-            description="تا آن موقع، تست‌های هر مبحث در بانک سؤال هست."
+            description="تا آن زمان، تست‌های هر مبحث در بانک سؤال در دسترس است."
             action={<Link className="ds-btn ds-btn-primary" href="/questions/subjects">رفتن به بانک سؤال</Link>}
           />
         )}
@@ -203,7 +203,7 @@ export default async function LessonNotesPage() {
             </div>
             <span className="ln-subject-links">
               <Link href="/resources/automata-theory-handouts">جزوهٔ نظریهٔ زبان‌ها و ماشین‌ها</Link>
-              <Link href="/resources/operating-systems-handout">جزوهٔ سیستم‌های عامل</Link>
+              <Link href="/resources/operating-systems-handout">جزوهٔ سیستم‌عامل</Link>
               <Link href="/questions/subjects">بانک تست فصل‌به‌فصل همهٔ درس‌ها</Link>
             </span>
           </header>

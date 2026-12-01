@@ -29,7 +29,7 @@ export function AddChoiceButton({ programId }: { programId: string }) {
         disabled={state === "saving" || state === "saved"}
       >
         {state === "saving"
-          ? "در حال افزودن..."
+          ? "در حال افزودن…"
           : state === "saved"
             ? "به انتخاب‌ها اضافه شد"
             : "افزودن به انتخاب‌ها"}
@@ -42,10 +42,10 @@ export function AddChoiceButton({ programId }: { programId: string }) {
         )}
         {state === "login" && (
           <p className="form-error">
-            برای ذخیرهٔ انتخاب باید <Link href="/login">وارد حساب شوید</Link>.
+            برای ذخیرهٔ انتخاب باید <Link href="/login">وارد حساب شوی</Link>.
           </p>
         )}
-        {state === "error" && <p className="form-error">افزودن این انتخاب انجام نشد؛ دوباره تلاش کنید.</p>}
+        {state === "error" && <p className="form-error">افزودن این انتخاب انجام نشد؛ دوباره تلاش کن.</p>}
       </div>
     </div>
   );

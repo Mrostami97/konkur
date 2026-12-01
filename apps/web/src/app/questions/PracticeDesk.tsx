@@ -93,7 +93,7 @@ export function PracticeDesk({
               : "هدف امروز: ۱۰ تست."}
         </p>
         <p className="pd-sub">
-          {today && today.streak > 1 ? <span className="pd-streak">{toPersianDigits(today.streak)} روز پشت سر هم تمرین کرده‌ای</span> : null}
+          {today && today.streak > 1 ? <span className="pd-streak">{toPersianDigits(today.streak)} روز پشت‌سرهم تمرین کرده‌ای</span> : null}
           {today && today.review > 0 ? <span>{toPersianDigits(today.review)} تست غلط قبلی برای مرور</span> : null}
           {addedThisWeek ? <span>{formatPersianNumber(addedThisWeek)} تست این هفته به بانک اضافه شد</span> : null}
         </p>

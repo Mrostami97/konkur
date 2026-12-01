@@ -38,7 +38,7 @@ export function ComingSoon({
       </a>
       {alternatives.length > 0 && (
         <div className="soon-alt">
-          <small>تا آن موقع:</small>
+          <small>تا آن زمان:</small>
           {alternatives.map((item) => (
             <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}

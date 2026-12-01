@@ -176,7 +176,7 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
       {pace && (
         <section className="rc-block" aria-labelledby="rx-pace-title">
           <div className="rc-head">
-            <h2 id="rx-pace-title">ریتم پاسخ‌دادن</h2>
+            <h2 id="rx-pace-title">ریتم پاسخ دادن</h2>
             <p>
               هر پله یک پاسخ است، در لحظه‌ای که آخرین بار ثبتش کردی؛ خط‌چین ریتم یکنواختی است که با پایان وقت همهٔ سؤال‌ها را تمام می‌کند.
             </p>
@@ -219,7 +219,7 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                   <div className="rp-lead-text">
                     <h2 id="rp-score-title">درصد به روش کنکور</h2>
                     <strong className="tnum">{percent(konkurPercent(report.score))}</strong>
-                    <p>هر پاسخ نادرست یک‌سوم یک پاسخ درست کم می‌کند؛ همان حسابی که سنجش می‌کند.</p>
+                    <p>هر پاسخ نادرست یک‌سوم از یک پاسخ درست کم می‌کند؛ دقیقاً مطابق فرمول رسمی سازمان سنجش.</p>
                   </div>
                 </div>
                 <div className="rp-split">

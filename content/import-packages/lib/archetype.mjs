@@ -15,10 +15,10 @@ export function archetypeArticle({ key, slug, band, title, seoTitle, intro, note
 
   blocks.push(text(intro));
   blocks.push(text(
-    `داده: ${int(d.n)} کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) از ۱۴۰۰ تا ۱۴۰۵ که بهترین رتبهٔ داخل سهمیه‌شان ${band} است. هر کارنامه را با دو آستانه به یکی از چهار نوع تقسیم کردیم: ریاضی «قوی» یعنی ${int(c.math)}٪ یا بیشتر و زبان «قوی» یعنی ${int(c.lang)}٪ یا بیشتر. آستانه‌ها عدد گرد و نزدیک میانهٔ همین گروه‌اند و قانون رسمی نیستند. فقط آمار تجمیعی؛ گروه‌ها دست‌کم ۱۰ کارنامه‌اند.`,
+    `این دسته‌بندی از روی ${int(d.n)} کارنامهٔ سهمیهٔ آزاد ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) در سال‌های ۱۴۰۰ تا ۱۴۰۵ انجام شده که بهترین رتبهٔ آن‌ها ${band} بوده است. برای مقایسهٔ روشن‌تر، هر کارنامه را با دو آستانه در یکی از چهار گروه قرار داده‌ایم: ریاضی ${int(c.math)}٪ به بالا و زبان ${int(c.lang)}٪ به بالا را عملکرد قوی گرفته‌ایم. این مرزها عددهای گرد و نزدیک به میانهٔ همین گروه‌اند (نه قانون رسمی) و تنها آمار تجمیعی گروه‌های دارای دست‌کم ۱۰ کارنامه گزارش شده است.`,
   ));
 
-  blocks.push(h2("چهار نوع کارنامه"));
+  blocks.push(h2("چهار الگوی اصلی کارنامه"));
   blocks.push({
     type: "table",
     headers: ["نوع کارنامه", "تعداد", "سهم", "میانهٔ رتبه", "میانگین چهار تخصصی", "میانهٔ ریاضی", "میانهٔ زبان", "میانهٔ معدل"],
@@ -29,8 +29,8 @@ export function archetypeArticle({ key, slug, band, title, seoTitle, intro, note
   });
   blocks.push(text(notes.types));
 
-  blocks.push(h2("این ترکیب در سال‌ها عوض شد"));
-  blocks.push(text(`سهم هر نوع در ۱۴۰۰ تا ۱۴۰۳ (${int(d.early)} کارنامه) و در ۱۴۰۴ و ۱۴۰۵ (${int(d.late)} کارنامه):`));
+  blocks.push(h2("تغییر این ترکیب در سال‌های اخیر"));
+  blocks.push(text(`در جدول زیر می‌توانی سهم هر الگو را در سال‌های ۱۴۰۰ تا ۱۴۰۳ (${int(d.early)} کارنامه) با سال‌های ۱۴۰۴ و ۱۴۰۵ (${int(d.late)} کارنامه) مقایسه کنی:`));
   blocks.push({
     type: "table",
     headers: ["نوع کارنامه", "۱۴۰۰ تا ۱۴۰۳", "۱۴۰۴ و ۱۴۰۵"],
@@ -39,14 +39,14 @@ export function archetypeArticle({ key, slug, band, title, seoTitle, intro, note
   blocks.push(text(notes.shift));
   if (d.perYear) {
     const few = (n) => (n < 5 ? "کمتر از ۵" : int(n));
-    blocks.push(text("و سال‌به‌سال (سال‌هایی با دست‌کم ۱۰ کارنامه؛ شمارش‌های کمتر از ۵ دقیق نیامده):"));
+    blocks.push(text("آمار سال‌به‌سال برای سال‌هایی که دست‌کم ۱۰ کارنامه داشته‌اند نیز در جدول زیر آمده است (تعدادهای کمتر از ۵ دقیق گزارش نشده‌اند):"));
     blocks.push({ type: "table", headers: ["سال", "تعداد", ...T.map((t) => t[1])], rows: Object.entries(d.perYear).map(([y, v]) => [fa(y), int(v.n), ...T.map(([t]) => few(v[t]))]) });
   }
 
   const CODE = { 1: "شبکه", 2: "هوش مصنوعی", 3: "معماری", 4: "نرم‌افزار" };
   const SP = ["نظریه و سیگنال", "داده‌ساختار، الگوریتم و هوش", "منطقی و معماری", "سیستم عامل، شبکه و پایگاه داده"];
-  blocks.push(h2("هر نوع در درس‌های تخصصی چه شکلی است؟"));
-  blocks.push(text("میانهٔ چهار دسته‌درس تخصصی هر نوع، و کدی که بیشتر از همه بهترین رتبهٔ آن نوع را داد:"));
+  blocks.push(h2("عملکرد هر گروه در درس‌های تخصصی"));
+  blocks.push(text("در این جدول، میانهٔ چهار بخش تخصصی هر الگو و کدی را می‌بینی که بیشترین بهترین رتبه را برای آن گروه ساخته است:"));
   blocks.push({
     type: "table",
     headers: ["نوع کارنامه", ...SP, "رایج‌ترین بهترین کد"],
@@ -57,30 +57,30 @@ export function archetypeArticle({ key, slug, band, title, seoTitle, intro, note
   });
   if (notes.boxes) blocks.push(text(notes.boxes));
 
-  blocks.push(h2("از این تقسیم‌بندی چه بگیریم؟"));
+  blocks.push(h2("از این دسته‌بندی چه نتیجه‌ای بگیریم؟"));
   blocks.push(text(notes.use));
 
   blocks.push(h2("پرسش‌های پرتکرار"));
   for (const [q, a] of notes.faq || []) { blocks.push(h3(q)); blocks.push(text(a)); }
-  blocks.push(h3(`رتبه‌های ${band} بیشتر چه کارنامه‌ای دارند؟`));
+  blocks.push(h3(`در رتبه‌های ${band} کدام الگوی کارنامه رایج‌تر است؟`));
   const big = T.map(([t, label]) => [t, label]).sort((a, b) => d.types[b[0]].share - d.types[a[0]].share)[0];
-  blocks.push(text(`بزرگ‌ترین گروه «${big[1]}» است: ${int(d.types[big[0]].n)} از ${int(d.n)} کارنامه (${pct(share(big[0]))}).`));
-  blocks.push(h3(`چند درصد رتبه‌های ${band} ریاضی و زبان هر دو را ضعیف دارند؟`));
-  blocks.push(text(`${pct(share("neither"))} در کل شش سال؛ ${pct(early("neither"))} در ۱۴۰۰ تا ۱۴۰۳ و ${pct(late("neither"))} در ۱۴۰۴ و ۱۴۰۵.`));
-  blocks.push(h3(`چند درصد هر دو را قوی دارند؟`));
-  blocks.push(text(`${pct(share("both"))} در کل؛ ${pct(early("both"))} در ۱۴۰۰ تا ۱۴۰۳ و ${pct(late("both"))} در ۱۴۰۴ و ۱۴۰۵.`));
-  blocks.push(h3("ریاضی قوی و زبان ضعیف چطور؟"));
-  blocks.push(text(`${pct(share("math"))} کارنامه‌ها؛ میانهٔ رتبه‌شان ${d.types.math.rank ? int(d.types.math.rank[1]) : "—"}.`));
-  blocks.push(h3("این آستانه‌ها معیار رسمی‌اند؟"));
-  blocks.push(text(`نه. ریاضی ${int(c.math)}٪ و زبان ${int(c.lang)}٪ را چون نزدیک میانهٔ همین گروه‌اند انتخاب کردیم؛ آستانه‌های دیگر تقسیم را کمی عوض می‌کند.`));
-  blocks.push(h3("چند کارنامه پشت این عددها است؟"));
-  blocks.push(text(`${int(d.n)} کارنامه (${int(d.early)} از ۱۴۰۰ تا ۱۴۰۳ و ${int(d.late)} از ۱۴۰۴ و ۱۴۰۵). نمونه فقط کارنامه‌های منتشرشده است.`));
+  blocks.push(text(`بزرگ‌ترین گروه، «${big[1]}» است که ${int(d.types[big[0]].n)} کارنامه از مجموع ${int(d.n)} کارنامه (${pct(share(big[0]))}) را شامل می‌شود.`));
+  blocks.push(h3(`چند درصد رتبه‌های ${band} هم ریاضی و هم زبان ضعیف داشته‌اند؟`));
+  blocks.push(text(`در مجموع شش سال، ${pct(share("neither"))} کارنامه‌ها در این گروه قرار داشته‌اند. این سهم از ${pct(early("neither"))} در سال‌های ۱۴۰۰ تا ۱۴۰۳ به ${pct(late("neither"))} در ۱۴۰۴ و ۱۴۰۵ رسیده است.`));
+  blocks.push(h3("چند درصد هر دو درس ریاضی و زبان را قوی زده‌اند؟"));
+  blocks.push(text(`در کل شش سال، سهم این گروه برابر ${pct(share("both"))} بوده است که از ${pct(early("both"))} در ۱۴۰۰ تا ۱۴۰۳ به ${pct(late("both"))} در ۱۴۰۴ و ۱۴۰۵ تغییر کرده است.`));
+  blocks.push(h3("وضعیت کارنامه‌های با ریاضی قوی و زبان ضعیف چطور بوده است؟"));
+  blocks.push(text(`این الگو ${pct(share("math"))} از کارنامه‌ها را تشکیل می‌دهد و میانهٔ رتبهٔ آن‌ها برابر ${d.types.math.rank ? int(d.types.math.rank[1]) : "—"} بوده است.`));
+  blocks.push(h3("آیا این آستانه‌های درصد معیار رسمی سنجش‌اند؟"));
+  blocks.push(text(`نه، آستانه‌های ${int(c.math)}٪ برای ریاضی و ${int(c.lang)}٪ برای زبان صرفاً عددهای گرد و نزدیک به میانهٔ همین گروه‌ها هستند و با تغییر آستانه، درصد سهم‌ها کمی جابه‌جا می‌شود.`));
+  blocks.push(h3("این آمار از روی چند کارنامه محاسبه شده است؟"));
+  blocks.push(text(`مجموعاً ${int(d.n)} کارنامهٔ منتشرشده بررسی شده است که ${int(d.early)} کارنامه مربوط به ۱۴۰۰ تا ۱۴۰۳ و ${int(d.late)} کارنامه مربوط به ۱۴۰۴ و ۱۴۰۵ است.`));
 
   blocks.push(h2("قدم بعدی"));
-  blocks.push(text("ببین کارنامه‌ات به کدام نوع نزدیک‌تر است و با ضرایب ۱۴۰۶ چه تغییری می‌کند. برای برنامه‌ریزی بر اساس نوع کارنامه‌ات در مشاوره کنارت هستیم."));
+  blocks.push(text("ببین کارنامهٔ فعلی تو به کدام یک از این چهار الگو نزدیک‌تر است و با تغییر ضرایب ۱۴۰۶ چه تأثیری می‌گیرد. اگر می‌خواهی بر اساس همین نقاط قوت و ضعف برنامه بچینی، در بخش مشاوره همراه تو هستیم."));
   blocks.push({ type: "link_group", items: [LINKS.calc, { label: "ضرایب ۱۴۰۶: چه کسانی جلو می‌افتند؟", href: "/articles/who-wins-under-1406-weights" }, LINKS.skip, LINKS.lang, LINKS.top, LINKS.consult] });
 
-  const answer = `در کارنامه‌های ۱۴۰۰ تا ۱۴۰۵، ${pct(share("neither"))} رتبه‌های ${band} ریاضی (زیر ${int(c.math)}٪) و زبان (زیر ${int(c.lang)}٪) هر دو را ضعیف داشتند و ${pct(share("both"))} هر دو را قوی. این ترکیب عوض شد: ریاضی و زبانِ هر دو ضعیف از ${pct(early("neither"))} در ۱۴۰۰ تا ۱۴۰۳ به ${pct(late("neither"))} در ۱۴۰۴ و ۱۴۰۵ رسید و هر دو قوی از ${pct(early("both"))} به ${pct(late("both"))}.`;
+  const answer = `در کارنامه‌های ۱۴۰۰ تا ۱۴۰۵، ${pct(share("neither"))} از رتبه‌های ${band} هر دو درس ریاضی (زیر ${int(c.math)}٪) و زبان (زیر ${int(c.lang)}٪) را ضعیف و ${pct(share("both"))} هر دو را قوی زده بودند. این الگو در دو سال اخیر عوض شده است: سهم گروه «هر دو ضعیف» از ${pct(early("neither"))} در ۱۴۰۰ تا ۱۴۰۳ به ${pct(late("neither"))} در ۱۴۰۴ و ۱۴۰۵ رسید و سهم «هر دو قوی» از ${pct(early("both"))} به ${pct(late("both"))} تغییر کرد.`;
 
   return envelope({
     slug,

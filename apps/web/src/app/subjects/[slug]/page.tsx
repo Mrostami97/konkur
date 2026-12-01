@@ -278,7 +278,7 @@ function getPhase11Content(slug: string): Phase11SubjectContent | null {
 const SNIPPET_MAX = 160;
 function subjectSnippet(title: string, description?: string | null) {
   const lead = description?.trim().replace(/[.؛،\s]+$/, "");
-  const tail = `سرفصل ۱۴۰۶، ضریب و جایگاه ${title} در کنکور ارشد و دکتری کامپیوتر، با منابع و تست‌های کنکور با پاسخ تشریحی.`;
+  const tail = `سرفصل ۱۴۰۶، ضریب و جایگاه ${title} در کنکور ارشد و دکتری کامپیوتر، همراه با منابع و تست‌های پاسخ‌تشریحی.`;
   if (!lead) return tail;
   for (const candidate of [`${lead}. ${tail}`, `${lead}. تست‌های کنکور ${title} با پاسخ تشریحی و سرفصل ۱۴۰۶.`]) {
     if (candidate.length <= SNIPPET_MAX) return candidate;

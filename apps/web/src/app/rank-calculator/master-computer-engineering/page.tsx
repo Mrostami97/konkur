@@ -20,7 +20,7 @@ const freeShifts = model.years.filter((year) => year.quota === "free").map((year
 const { sameYearMedianErrorPct, sameYearChecks, nextYearMedianErrorPct } = model.accuracy;
 
 export const metadata: Metadata = pageMetadata({
-  title: "تخمین رتبه ارشد مهندسی کامپیوتر با درصد و معدل",
+  title: "تخمین رتبهٔ ارشد مهندسی کامپیوتر با درصد و معدل",
   description: `تخمین رتبه در چهار کد ضریب ارشد کامپیوتر از درصد و معدل؛ بر پایهٔ ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)} با بازهٔ رتبه و قبولی‌ها.`,
   path: PATH,
 });
@@ -82,7 +82,7 @@ export default function RankCalculatorPage() {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: SITE_NAME, item: absoluteUrl("/") },
-              { "@type": "ListItem", position: 2, name: "انتخاب‌رشته", item: absoluteUrl("/admissions") },
+              { "@type": "ListItem", position: 2, name: "انتخاب رشته", item: absoluteUrl("/admissions") },
               { "@type": "ListItem", position: 3, name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر", item: url },
             ],
           },
@@ -91,7 +91,7 @@ export default function RankCalculatorPage() {
 
       <header className="rc-hero">
         <div className="rc-wrap">
-          <PublicBreadcrumbs items={[{ name: "خانه", href: "/" }, { name: "انتخاب‌رشته", href: "/admissions" }, { name: "تخمین رتبه" }]} />
+          <PublicBreadcrumbs items={[{ name: "خانه", href: "/" }, { name: "انتخاب رشته", href: "/admissions" }, { name: "تخمین رتبه" }]} />
           <p className="rc-kicker">ابزار رایگان · ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷)</p>
           <h1>تخمین رتبهٔ ارشد مهندسی کامپیوتر با درصدهایت</h1>
           <p className="rc-lead">
@@ -118,7 +118,7 @@ export default function RankCalculatorPage() {
           <section aria-labelledby="rc-how">
             <h2 id="rc-how">این تخمین چطور ساخته شده است؟</h2>
             <p>
-              پایهٔ ابزار {fa(cardCount)} کارنامهٔ ارشد مهندسی کامپیوتر است: کارنامه‌هایی که داوطلب‌ها در بانک‌های عمومی کارنامه منتشر کرده‌اند، کارنامه‌های شاگردهای کنکور کامپیوتر و کارنامه‌های ۱۴۰۵ که از روی تصویر خود کارنامه خوانده و درصدهایشان با تعداد تست همان سال کنترل شد. کارنامه‌ای که در چند منبع آمده بود، یک بار حساب شد.
+              پایهٔ ابزار {fa(cardCount)} کارنامهٔ ارشد مهندسی کامپیوتر است: کارنامه‌هایی که داوطلبان در بانک‌های عمومی کارنامه منتشر کرده‌اند، کارنامه‌های شاگردان کنکور کامپیوتر و کارنامه‌های ۱۴۰۵ که از روی تصویر خود کارنامه خوانده و درصدهایشان با تعداد تست همان سال کنترل شد. کارنامه‌ای که در چند منبع آمده بود، یک بار حساب شد.
             </p>
             <p>
               رتبهٔ هر کد از میانگین وزنی درصدها با ضرایب همان کد ساخته می‌شود. این ضرایب را از خود کارنامه‌ها بیرون کشیدیم و بدون خطا با میانگین‌های چاپ‌شده در کارنامه‌ها جور درآمدند:
@@ -154,9 +154,9 @@ export default function RankCalculatorPage() {
             <h2 id="rc-limits">محدودیت‌ها را جدی بگیر</h2>
             <ul>
               <li>سال‌ها با هم فرق زیادی دارند. مثلاً در ۱۴۰۴ یک میانگین وزنی ثابت رتبهٔ بدتری از همهٔ سال‌های قبل گرفت؛ جدول سال‌ها را کنار هم ببین.</li>
-              <li>کارنامه‌های {toPersianDigits(lastYear)} بیشتر مال رتبه‌های زیر چند صد است؛ برای رتبه‌های بالاتر در آن سال، ابزار می‌گوید داده کافی نیست.</li>
-              <li>کارنامه‌های منتشرشده بیشتر مال کسانی است که نتیجهٔ خوبی گرفته‌اند. رتبه‌های چند هزار هم در داده هست، ولی کمتر.</li>
-              <li>رتبه تضمین قبولی نیست؛ ظرفیت و رفتار انتخاب‌رشتهٔ هر سال فرق می‌کند.</li>
+              <li>کارنامه‌های {toPersianDigits(lastYear)} بیشتر مربوط به رتبه‌های زیر چند صد است؛ برای رتبه‌های بالاتر در آن سال، ابزار می‌گوید داده کافی نیست.</li>
+              <li>کارنامه‌های منتشرشده بیشتر مربوط به کسانی است که نتیجهٔ خوبی گرفته‌اند. رتبه‌های چند هزار هم در داده هست، ولی کمتر.</li>
+              <li>رتبه تضمین قبولی نیست؛ ظرفیت و رفتار انتخاب رشتهٔ هر سال فرق می‌کند.</li>
             </ul>
           </section>
 
@@ -176,7 +176,7 @@ export default function RankCalculatorPage() {
               <li><Link href="/articles/admitted-ranks-by-university">با چه رتبه‌ای کجا قبول شدند؟ رتبهٔ قبولی در ۲۶ رشته‌محل</Link></li>
               <li><Link href="/articles/read-exam-report-card">کارنامهٔ کنکور ارشد را چطور بخوانیم؟</Link></li>
               <li><Link href="/guides/master-computer-engineering-1406">راهنمای ارشد مهندسی کامپیوتر ۱۴۰۶</Link></li>
-              <li><Link href="/admissions">مسیر انتخاب‌رشته</Link></li>
+              <li><Link href="/admissions">مسیر انتخاب رشته</Link></li>
             </ul>
           </section>
         </article>

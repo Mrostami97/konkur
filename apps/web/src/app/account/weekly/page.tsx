@@ -171,7 +171,7 @@ export default function WeeklyReportPage() {
 
             <TextField label="چه چیزی خوب پیش رفت؟" hint="مبحثی که تمام شد، آزمونی که بهتر از قبل شد، عادتی که حفظ شد." value={draft.wentWell} onChange={(wentWell) => setDraft({ ...draft, wentWell })} />
             <TextField label="کجا گیر کردی یا عقب ماندی؟" hint="مبحث سخت، روزهایی که نشد بخوانی و دلیلش، کارهای برنامه که ماند." value={draft.obstacles} onChange={(obstacles) => setDraft({ ...draft, obstacles })} />
-            <TextField label="سؤال‌هایت برای جلسهٔ این هفته" hint="هر چه می‌خواهی در جلسه با مشاورت درباره‌اش حرف بزنی." value={draft.questions} onChange={(questions) => setDraft({ ...draft, questions })} />
+            <TextField label="سؤال‌هایت برای جلسهٔ این هفته" hint="هرچه می‌خواهی در جلسه با مشاورت درباره‌اش حرف بزنی." value={draft.questions} onChange={(questions) => setDraft({ ...draft, questions })} />
 
             {error && <p className="st-alert st-alert-danger">{error}</p>}
             {notice && <p className="st-alert st-alert-success">{notice}</p>}

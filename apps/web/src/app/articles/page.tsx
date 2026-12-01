@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
   const searchParams = await pendingSearchParams;
   return pageMetadata({
     title: "مقاله‌ها و راهنماهای کنکور کامپیوتر",
-    description: "مقاله‌های منبع‌دار دربارهٔ برنامه‌ریزی، منابع، کارنامه و تغییرات کنکور ارشد و دکتری کامپیوتر.",
+    description: "مقاله‌های مستند دربارهٔ برنامه‌ریزی، انتخاب منابع، تحلیل کارنامه‌ها، ظرفیت دانشگاه‌ها و تغییرات کنکور ارشد و دکتری کامپیوتر.",
     path: "/articles",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -121,7 +121,7 @@ export default async function ArticlesPage() {
         <div className="al-wrap al-offline">
           <div className="ds-alert ds-alert-warning">
             <span>
-              <strong>بخشی از مطالب الان باز نمی‌شود.</strong> فعلاً مطالب اصلی را می‌بینی؛ چند دقیقهٔ دیگر دوباره سر بزن.
+              <strong>بخشی از مطالب فعلاً در دسترس نیست.</strong> اکنون مطالب اصلی را می‌بینی؛ چند دقیقهٔ دیگر دوباره سر بزن.
             </span>
           </div>
         </div>

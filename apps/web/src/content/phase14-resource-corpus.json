@@ -202,7 +202,7 @@
       "slug": "amortized-analysis-telegram-4014",
       "title": "تحلیل استهلاکی ساختمان داده",
       "summary": "نمونهٔ ثبت‌شده از آموزش تحلیل استهلاکی در آرشیو پیشین مدرس.",
-      "description": "نوع «ویدئو / تحلیل سؤال» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
+      "description": "نوع «ویدیو / تحلیل سؤال» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
       "kind": "TELEGRAM_POST",
       "accessMode": "PUBLIC",
       "hostingMode": "EXTERNAL_LINK",
@@ -216,7 +216,7 @@
       "metadata": {
         "channelRole": "LEGACY_EVIDENCE",
         "catalog": {
-          "learningType": "ویدئو / تحلیل سؤال",
+          "learningType": "ویدیو / تحلیل سؤال",
           "startLevel": "نیازمند بازبینی تحریریه",
           "coverage": "تحلیل استهلاکی ساختمان داده",
           "volume": "ثبت نشده",
@@ -288,8 +288,8 @@
       "externalId": "phase14-resource-legacy-4544",
       "slug": "minimum-spanning-tree-telegram-4544",
       "title": "درخت پوشای کمینه؛ آموزش و حل تمرین",
-      "summary": "نمونهٔ ثبت‌شده از ویدئو یا حل تمرین MST در آرشیو پیشین مدرس.",
-      "description": "نوع «ویدئو / حل تمرین» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
+      "summary": "نمونهٔ ثبت‌شده از ویدیو یا حل تمرین MST در آرشیو پیشین مدرس.",
+      "description": "نوع «ویدیو / حل تمرین» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
       "kind": "TELEGRAM_POST",
       "accessMode": "PUBLIC",
       "hostingMode": "EXTERNAL_LINK",
@@ -303,7 +303,7 @@
       "metadata": {
         "channelRole": "LEGACY_EVIDENCE",
         "catalog": {
-          "learningType": "ویدئو / حل تمرین",
+          "learningType": "ویدیو / حل تمرین",
           "startLevel": "نیازمند بازبینی تحریریه",
           "coverage": "درخت پوشای کمینه (MST)",
           "volume": "ثبت نشده",
@@ -375,8 +375,8 @@
       "externalId": "phase14-resource-legacy-4979",
       "slug": "automata-telegram-4979",
       "title": "آموزش نظریه زبان‌ها و ماشین‌ها",
-      "summary": "نمونهٔ ثبت‌شده از ویدئو یا جزوهٔ نظریه زبان‌ها در آرشیو پیشین مدرس.",
-      "description": "نوع «ویدئو / جزوه» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
+      "summary": "نمونهٔ ثبت‌شده از ویدیو یا جزوهٔ نظریه زبان‌ها در آرشیو پیشین مدرس.",
+      "description": "نوع «ویدیو / جزوه» از فهرست ارائه‌شده توسط مالک ثبت شده است؛ قالب و جزئیات پست باید پیش از انتشار نهایی بازبینی شود.",
       "kind": "TELEGRAM_POST",
       "accessMode": "PUBLIC",
       "hostingMode": "EXTERNAL_LINK",
@@ -390,7 +390,7 @@
       "metadata": {
         "channelRole": "LEGACY_EVIDENCE",
         "catalog": {
-          "learningType": "ویدئو / جزوه",
+          "learningType": "ویدیو / جزوه",
           "startLevel": "نیازمند بازبینی تحریریه",
           "coverage": "نظریه زبان‌ها و ماشین‌ها",
           "volume": "ثبت نشده",

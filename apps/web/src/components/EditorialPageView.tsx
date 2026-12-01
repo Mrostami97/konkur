@@ -260,8 +260,8 @@ export function EditorialPageView({
             <nav aria-label="فهرست مطالب">{page.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}><RichText text={section.title} /></a>)}{faq.length > 0 && <a href="#faq">پرسش‌های رایج</a>}</nav>
           </div>
           <div className="rd-side-cta">
-            <strong>آپدیت‌های کنکور را از دست نده</strong>
-            <p>خبرهای اصلی و تحلیل‌ها در کانال رسمی کنکور کامپیوتر منتشر می‌شوند.</p>
+            <strong>خبرها و اصلاحیه‌های کنکور را از دست نده</strong>
+            <p>خبرهای رسمی، تحلیل‌ها و اصلاحیه‌ها در کانال رسمی کنکور کامپیوتر منتشر می‌شوند.</p>
             <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
             <Link href="/free-videos">ویدیوی رایگان هر درس</Link>
           </div>

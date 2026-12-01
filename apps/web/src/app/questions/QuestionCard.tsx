@@ -459,7 +459,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
           )}
           {tab === "solution" && hasSolution && (
             <div className="qc-panel" role="tabpanel" onClick={onBodyClick}>
-              {question.labels?.topic && <p className="qc-about">این تست دربارهٔ: {question.labels.topic}</p>}
+              {question.labels?.topic && <p className="qc-about">مبحث این تست: {question.labels.topic}</p>}
               <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${examLine(question)}`} figureMode="question" eagerFigures />
             </div>
           )}

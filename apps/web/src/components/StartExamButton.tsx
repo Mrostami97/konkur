@@ -39,7 +39,7 @@ export function StartExamButton({ examId }: { examId: string }) {
   return (
     <div className="start-exam">
       <button className="button button-primary" onClick={start} disabled={loading}>
-        {loading ? "در حال شروع..." : "شروع آزمون"}
+        {loading ? "در حال شروع…" : "شروع آزمون"}
       </button>
       {error && (
         <p className="start-exam-error" role="alert">

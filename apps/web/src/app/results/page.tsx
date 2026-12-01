@@ -147,7 +147,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
           </p>
           <h1>رتبه‌هایی که از همین کلاس‌ها بیرون آمد</h1>
           <p className="lp-lede">
-            هر کارت یک شاگرد واقعی است که خودش رضایت داده نام و نتیجه‌اش اینجا دیده شود. نتیجه‌ها اول در کانال
+            هر کارت یک شاگرد واقعی است که خودش رضایت داده نام و نتیجه‌اش اینجا دیده شود. نتایج اول در کانال
             تلگرام منتشر شده‌اند و هر جا پست اصلی‌اش را داریم، کنار کارت لینک شده است.
           </p>
           {summary && summary.total > 0 && (
@@ -165,7 +165,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
       <div className="h-wrap lp-body">
         {rows === null ? (
           <div className="lp-empty">
-            <h2>فهرست نتایج الان در دسترس نیست</h2>
+            <h2>فهرست نتایج فعلاً در دسترس نیست</h2>
             <p>چند دقیقهٔ دیگر دوباره سر بزن.</p>
             <a className="h-btn h-btn-primary" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
               کانال تلگرام ‎@kunkurcomputer
@@ -175,7 +175,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
           <ComingSoon
             icon="trophy"
             title="نتایج شاگردان به‌زودی اینجا منتشر می‌شود"
-            text="نتیجهٔ هر شاگرد فقط بعد از رضایت خودش در سایت می‌آید. تا آن موقع، نتیجه‌ها با تصویر سند اصلی در مستندات تدریس آمده‌اند."
+            text="نتیجهٔ هر شاگرد فقط بعد از رضایت خودش در سایت می‌آید. تا آن زمان، نتایج همراه با تصویر سند اصلی در صفحهٔ مستندات تدریس آمده‌اند."
             alternatives={[
               { href: "/evidence", label: "مستندات تدریس و نتایج" },
               { href: "/about", label: "دربارهٔ محمد رستمی" },
@@ -224,7 +224,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
             {shown.length === 0 && (
               <div className="lp-empty">
                 <h2>با این فیلتر نتیجه‌ای ثبت نشده</h2>
-                <p>فیلتر را بردار تا همهٔ نتیجه‌ها را ببینی.</p>
+                <p>فیلتر را بردار تا همهٔ نتایج را ببینی.</p>
                 <Link href="/results" className="h-btn h-btn-primary">همهٔ نتایج</Link>
               </div>
             )}
@@ -286,10 +286,10 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
             })}
 
             <aside className="lp-note">
-              <strong>این نتیجه‌ها چطور اینجا آمده‌اند؟</strong>
+              <strong>این نتایج چطور منتشر می‌شوند؟</strong>
               <p>
-                هر ردیف را ادمین با رضایت ثبت‌شدهٔ خود شاگرد منتشر می‌کند و شاگرد هر وقت بخواهد می‌تواند حذفش را
-                بخواهد. آمار بالای صفحه از همین ردیف‌ها حساب می‌شود، نه عددی که دستی نوشته شده باشد. مستندات دیگر
+                هر ردیف پس از ثبت رضایت خود شاگرد منتشر می‌شود و او هر زمان بخواهد می‌تواند درخواست حذفش را
+                بدهد. آمار بالای صفحه از همین ردیف‌ها حساب می‌شود، نه عددی که دستی نوشته شده باشد. مستندات دیگر
                 تدریس را در <Link href="/evidence">صفحهٔ مستندات</Link> ببین.
               </p>
             </aside>

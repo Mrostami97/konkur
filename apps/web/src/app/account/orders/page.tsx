@@ -66,8 +66,8 @@ export default function MyOrdersPage() {
             error={error}
             isEmpty={orders.length === 0}
             onRetry={load}
-            emptyTitle="هنوز سفارشی ثبت نکرده‌اید"
-            emptyDescription="دوره‌ها، بانک سؤال و مشاوره‌ها را می‌توانید از صفحه‌های خودشان سفارش دهید."
+            emptyTitle="هنوز سفارشی ثبت نکرده‌ای"
+            emptyDescription="دوره‌ها، بانک سؤال و مشاوره‌ها را می‌توانی از صفحه‌های خودشان سفارش بدهی."
             skeletonRows={4}
           >
             <TableWrap>
