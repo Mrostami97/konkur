@@ -48,7 +48,7 @@ export interface BankQuestion {
   /** Every option the final key accepts, when more than one. */
   acceptedOptions?: number[];
   /** DELETED: the board removed it; POSITIVE_EFFECT: a wrong answer costs nothing;
-   * NO_CORRECT_OPTION: none of the options is right (correctOption is the official key). */
+   * NO_CORRECT_OPTION: the options cannot be scored. A known official key is shown for reference. */
   keyState?: "NORMAL" | "DELETED" | "POSITIVE_EFFECT" | "NO_CORRECT_OPTION";
   solutionBlocks?: Block[];
   solutionHint?: string | null;
@@ -258,8 +258,11 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
     }
   }
 
+  const officialOption = question.keySource === "official" ? question.correctOption : undefined;
   const verdict = noOption
-    ? `جواب درست در هیچ‌کدام از گزینه‌ها نیست. کلید رسمی گزینهٔ ${toPersianDigits(question.correctOption ?? 0)} را اعلام کرده بود؛ دلیلش را در پاسخ تشریحی ببین.`
+    ? typeof officialOption === "number"
+      ? `جواب درست در هیچ‌کدام از گزینه‌ها نیست. کلید رسمی گزینهٔ ${toPersianDigits(officialOption)} را اعلام کرده بود؛ دلیلش را در پاسخ تشریحی ببین.`
+      : "برای این سؤال گزینه‌ای به‌عنوان پاسخ درست ثبت نشده است. دلیل را در پاسخ تشریحی ببین."
     : deleted
       ? "این تست در کلید نهایی حذف شد؛ برای هیچ پاسخی نمره‌ای داده یا کم نشد."
       : correct
