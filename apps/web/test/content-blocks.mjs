@@ -29,6 +29,7 @@ function loadMathRenderer(renderer) {
 const renderer = { renderToString: (latex) => `[${latex}]` };
 const stubs = {
   "next/link": { __esModule: true, default: (props) => React.createElement("a", { href: props.href }, props.children) },
+  "katex/dist/katex.min.css": {},
   "../lib/math-render": loadMathRenderer(renderer),
   "../lib/api": { API_URL: "" },
   "../lib/math-text": mathModule.exports,

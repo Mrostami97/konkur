@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CourseCard } from "../components/CourseCard";
-import { contentTypeLabel, formatPublicDate, publicArticlePath, type PublicArticleRecord } from "../components/PublicContent";
+import { contentTypeLabel, formatPublicDate, publicArticlePath, type PublicArticleRecord } from "../lib/public-content-meta";
 import { Icon3D, type Icon3DName } from "../components/Icon3D";
 import { Glyph, SUBJECT_TONE, SubjectGlyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";

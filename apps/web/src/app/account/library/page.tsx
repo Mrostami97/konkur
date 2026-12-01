@@ -89,7 +89,7 @@ export default function LibraryPage() {
                   <span className="st-card-icon"><Glyph name="list" /></span>
                   بانک سؤال فعال
                 </h2>
-                <Link href="/questions" className="st-link">بانک سؤال ←</Link>
+                <Link href="/questions/subjects" className="st-link">بانک سؤال ←</Link>
               </header>
               <p className="st-card-lead">
                 دسترسی کامل به سؤال‌های {toPersianDigits(library.questionBankSubjects.length)} درس، همراه با پاسخ و راه‌حل.

@@ -32,10 +32,40 @@ export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Turns an API-relative media path (`/media/<sha256>`) into the public
+ * `/api/media/<sha256>` path that nginx proxies to the API. Absolute HTTP(S)
+ * URLs and local static paths (`/brand/...`) pass through unchanged.
+ */
+export function publicMediaSrc(rawPath: string) {
+  const trimmed = rawPath.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const normalized = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  if (normalized.startsWith("/media/")) return `/api${normalized}`;
+  return normalized;
+}
+
+/** Absolute public URL for an uploaded media asset (OG, JSON-LD, Image Sitemap). */
+export function absoluteMediaUrl(rawPath: string) {
+  const src = publicMediaSrc(rawPath);
+  return /^https?:\/\//i.test(src) ? src : absoluteUrl(src);
+}
+
+/**
+ * Strips internal seed-placeholder bios («… برای تکمیل و تأیید پیش از انتشار عمومی»)
+ * so editor notes never appear on public author or instructor pages.
+ */
+export function publicBio(value?: string | null) {
+  const bio = value?.trim();
+  return bio && !/پیش از انتشار عمومی|در انتظار (?:تکمیل|تأیید)/.test(bio) ? bio : null;
+}
+
 // The owner is described once, on /about. Articles he writes point at the same
 // @id so search and answer engines see one person, not two.
 export const OWNER_PROFILE_SLUG = "mohammad-rostami";
 export const OWNER_PERSON_ID = absoluteUrl("/about#mohammad-rostami");
+export const OWNER_AVATAR_URL = "/brand/mohammad-rostami-avatar.webp";
+export const OWNER_PHOTO_URL = "/brand/mohammad-rostami.png";
 
 export function personReference(profile: { slug: string; displayName: string }) {
   return {

@@ -4,8 +4,8 @@ import { phase12EditorialPages } from "../content/phase12";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
-import { absoluteUrl, articleModifiedTime } from "./seo";
-import { buildSubjectShareImageMap } from "./subject-share-image";
+import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
+import { buildCourseCoverMap, buildSubjectShareImageMap, resourceShareImage } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
@@ -69,7 +69,9 @@ type PublicCourse = {
 
 type PublicResource = {
   slug: string;
+  title?: string | null;
   kind?: string;
+  subjectCodes?: string[];
   externalUrl?: string | null;
   publishedAt?: string | null;
   reviewedAt?: string | null;
@@ -315,7 +317,7 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
     complete: loaded !== null,
     entries: uniqueEntries((loaded ?? []).map((course) => {
       const cover = course.coverUrl?.trim();
-      const imageLoc = cover ? (/^https?:\/\//.test(cover) ? cover : absoluteUrl(cover)) : null;
+      const imageLoc = cover ? absoluteMediaUrl(cover) : null;
       return {
         loc: absoluteUrl(`/courses/${course.slug}`),
         lastmod: asIso(course.updatedAt),
@@ -326,21 +328,29 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
 }
 
 export async function resourceSitemapEntries(): Promise<SitemapCollection> {
-  const [loaded, loadedCourses] = await Promise.all([
+  const [loaded, loadedCourses, loadedArticles] = await Promise.all([
     safeList<PublicResource>("/resources"),
     safeList<PublicCourse>("/courses"),
+    safeList<PublicArticle>("/articles?view=summary"),
   ]);
   const published = (loaded ?? []).filter((resource) => !isBookletArchiveResource(resource));
+  const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
+  const subjectImages = buildSubjectShareImageMap(loadedArticles ?? [], titleBySlug);
+  const courseCovers = buildCourseCoverMap(loadedCourses ?? []);
   // Author profile URLs are listed once in articles.xml (covering both article
   // and resource contributors) so no /authors/<slug> URL is duplicated across sitemaps.
   // The free-videos landing page is indexable whenever external free lectures OR
   // published course free-preview sessions exist.
   const freeVideos = published.filter((resource) => resource.kind === "VIDEO" && Boolean(resource.externalUrl));
   const previewCourses = (loadedCourses ?? []).filter((course) => (course.previewCount ?? 0) > 0);
-  const resourceItems: SitemapEntry[] = published.map((resource) => ({
-    loc: absoluteUrl(`/resources/${resource.slug}`),
-    lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
-  }));
+  const resourceItems: SitemapEntry[] = published.map((resource) => {
+    const shareImage = resourceShareImage(resource, subjectImages, courseCovers, resource.title ?? undefined);
+    return {
+      loc: absoluteUrl(`/resources/${resource.slug}`),
+      lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
+      ...(shareImage ? { images: [{ loc: shareImage.url, ...(shareImage.alt ? { title: shareImage.alt } : {}) }] } : {}),
+    };
+  });
   return {
     complete: loaded !== null,
     entries: uniqueEntries([

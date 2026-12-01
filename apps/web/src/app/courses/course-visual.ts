@@ -1,13 +1,14 @@
 import { OWNER_NAME } from "../../components/OwnerByline";
 import { SUBJECT_GLYPH, SUBJECT_TONE } from "../../components/SubjectIcon";
 import { subjects } from "../../content/editorial";
+import { OWNER_AVATAR_URL, OWNER_PROFILE_SLUG, publicMediaSrc } from "../../lib/seo";
 import type { CatalogCourse, CourseInstructor } from "./catalog";
 
 /** A course's publisher when none is set on it: the site's owner. */
 export const OWNER_PUBLISHER: CourseInstructor & { href: string } = {
   slug: "",
   displayName: OWNER_NAME,
-  avatarUrl: "/brand/mohammad-rostami-avatar.webp",
+  avatarUrl: OWNER_AVATAR_URL,
   href: "/about",
 };
 
@@ -17,7 +18,15 @@ export const OWNER_PUBLISHER: CourseInstructor & { href: string } = {
  * (owner, 2026-10-06; courses by other publishers get their own profile).
  */
 export function coursePublishers(course: Pick<CatalogCourse, "instructors">): (CourseInstructor & { href: string })[] {
-  const set = (course.instructors ?? []).map((person) => ({ ...person, href: `/authors/${person.slug}` }));
+  const set = (course.instructors ?? []).map((person) => ({
+    ...person,
+    avatarUrl: person.avatarUrl
+      ? publicMediaSrc(person.avatarUrl)
+      : person.slug === OWNER_PROFILE_SLUG
+        ? OWNER_AVATAR_URL
+        : null,
+    href: `/authors/${person.slug}`,
+  }));
   return set.length > 0 ? set : [OWNER_PUBLISHER];
 }
 

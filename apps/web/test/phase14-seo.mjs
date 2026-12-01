@@ -40,7 +40,10 @@ for (const id of referencedIds) {
 const shareMod = await loadTs("../src/lib/subject-share-image.ts", [
   [/import \{ cache \} from "react";\r?\n/, "const cache = (fn) => fn;\n"],
   [/import \{ PUBLIC_PAGE_REVALIDATE, apiGetPublic \} from "\.\/api";\r?\n/, "const PUBLIC_PAGE_REVALIDATE = 60;\nconst apiGetPublic = async () => [];\n"],
-  [/import \{ absoluteUrl, type PageShareImage \} from "\.\/seo";\r?\n/, 'const absoluteUrl = (p) => `https://kunkurcomputer.ir${p.startsWith("/") ? p : "/" + p}`;\n'],
+  [
+    /import \{ absoluteMediaUrl, absoluteUrl, type PageShareImage \} from "\.\/seo";\r?\n/,
+    'const absoluteUrl = (p) => `https://kunkurcomputer.ir${p.startsWith("/") ? p : "/" + p}`;\nconst absoluteMediaUrl = (p) => /^https?:\\/\\//i.test(p) ? p : absoluteUrl(p.startsWith("/media/") ? `/api${p}` : p);\n',
+  ],
 ]);
 const chartMap = shareMod.buildSubjectShareImageMap(
   [

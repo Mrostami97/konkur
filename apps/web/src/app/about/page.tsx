@@ -225,6 +225,10 @@ export default function AboutPage() {
         کانال رسمی:{" "}
         <a className="text-link" href={telegramUrl} target="_blank" rel="noreferrer">‎@kunkurcomputer</a>
         {" · "}
+        <Link className="text-link" href="/instructors">مدرسان دوره‌ها</Link>
+        {" · "}
+        <Link className="text-link" href="/results">نتایج شاگردان</Link>
+        {" · "}
         <Link className="text-link" href="/editorial-policy">نویسندهٔ مطالب</Link>
       </p>
       {/* The icon sets' licences ask for credit (Solar: CC BY 4.0; Fluent Emoji: MIT). */}

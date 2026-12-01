@@ -16,8 +16,19 @@ import {
 import { StructuredData } from "../../../components/StructuredData";
 import { EmptyState } from "../../../components/ui";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
+import { isBookletArchiveResource } from "../../../lib/booklet-archive-routes";
 import { toPersianDigits } from "../../../lib/format";
-import { OWNER_PERSON_ID, OWNER_PROFILE_SLUG, absoluteUrl, pageMetadata } from "../../../lib/seo";
+import {
+  OWNER_AVATAR_URL,
+  OWNER_PERSON_ID,
+  OWNER_PHOTO_URL,
+  OWNER_PROFILE_SLUG,
+  absoluteMediaUrl,
+  absoluteUrl,
+  pageMetadata,
+  publicBio,
+  publicMediaSrc,
+} from "../../../lib/seo";
 
 interface ContributorArticle {
   slug: string;
@@ -62,16 +73,6 @@ interface PublicContributor {
   authoredResources: ContributorResource[];
   reviewedResources: ContributorResource[];
   taughtCourses: TaughtCourse[];
-}
-
-/**
- * A profile created by the seed carries a note to the editor in place of a
- * bio («… برای تکمیل و تأیید پیش از انتشار عمومی»). It is not a bio: shown as
- * one, it was the page's text, its search snippet and its Person description.
- */
-function publicBio(value: string | null) {
-  const bio = value?.trim();
-  return bio && !/پیش از انتشار عمومی|در انتظار (?:تکمیل|تأیید)/.test(bio) ? bio : null;
 }
 
 export const revalidate = 60;
@@ -149,8 +150,15 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
   }
   if (contributor.roleTitle && contributor.kind === "PERSON") personEntity.jobTitle = contributor.roleTitle;
   if (contributor.shortBio) personEntity.description = contributor.shortBio;
+  const avatarSrc = contributor.avatarUrl
+    ? publicMediaSrc(contributor.avatarUrl)
+    : contributor.slug === OWNER_PROFILE_SLUG
+      ? OWNER_AVATAR_URL
+      : null;
   if (contributor.avatarUrl) {
-    personEntity.image = /^https?:\/\//.test(contributor.avatarUrl) ? contributor.avatarUrl : absoluteUrl(contributor.avatarUrl);
+    personEntity.image = absoluteMediaUrl(contributor.avatarUrl);
+  } else if (contributor.slug === OWNER_PROFILE_SLUG) {
+    personEntity.image = absoluteUrl(OWNER_PHOTO_URL);
   }
   if (contributor.sameAs.length > 0) personEntity.sameAs = contributor.sameAs;
   if (contributor.thesisUrl) {
@@ -180,14 +188,17 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
       item: absoluteUrl(item.href ?? path),
     })),
   };
-  // One list of the writer's pages: a separate "reviewed" list reads as "a machine wrote it,
-  // a person checked it" (owner, 2026-10-24).
+  // One list of the writer's canonical pages: omit noindex booklet-archive PDFs
+  // (310+ archive rows belong in /guides/booklets-and-answer-keys, not on the
+  // author profile) and avoid splitting into separate written/reviewed grids.
+  const canonicalResources = (items: ContributorResource[]) =>
+    items.filter((item) => !isBookletArchiveResource(item));
   const seen = new Set<string>();
   const authored = [
     ...articleItems(contributor.authoredArticles),
-    ...resourceItems(contributor.authoredResources),
+    ...resourceItems(canonicalResources(contributor.authoredResources)),
     ...articleItems(contributor.reviewedArticles),
-    ...resourceItems(contributor.reviewedResources),
+    ...resourceItems(canonicalResources(contributor.reviewedResources)),
   ].filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
 
   return (
@@ -196,11 +207,11 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
       <PublicBreadcrumbs items={breadcrumbs} />
 
       <section className="surface-card profile-card" aria-labelledby="author-name">
-        {contributor.avatarUrl ? (
+        {avatarSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             className="author-avatar author-avatar-large"
-            src={contributor.avatarUrl}
+            src={avatarSrc}
             alt={`تصویر ${contributor.displayName}`}
             width={64}
             height={64}
@@ -245,7 +256,10 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
               <h2 id="author-courses">دوره‌هایی که تدریس می‌کند</h2>
               <p>فهرست دوره‌های منتشرشده با تدریس این مدرس روی کنکور کامپیوتر.</p>
             </div>
-            <Link href="/consultations">رزرو مشاوره ←</Link>
+            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
+              <Link href="/instructors">فهرست مدرسان ←</Link>
+              <Link href="/consultations">رزرو مشاوره ←</Link>
+            </div>
           </div>
           <div className="pg-grid pg-grid-wide">
             {contributor.taughtCourses.map((course) => (

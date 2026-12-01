@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment, type JSX } from "react";
+import "katex/dist/katex.min.css";
 import { API_URL } from "../lib/api";
 import { splitMath } from "../lib/math-text";
 import { renderLatex } from "../lib/math-render";
