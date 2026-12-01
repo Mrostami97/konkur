@@ -26,7 +26,8 @@
       "@istanbuljs/load-nyc-config>js-yaml": "4.3.2",
       "handlebars@4": "4.7.10",
       "fast-xml-parser@5": "5.12.0",
-      "cross-spawn@7": "7.1.2"
+      "cross-spawn@7": "7.1.2",
+      "terser@5": "5.51.3"
     },
     "patchedDependencies": {
       "braces@3.0.3": "patches/braces@3.0.3.patch",

@@ -30,11 +30,11 @@ function check(feed, changes = {}, nextPolicy = policy) {
   return checkAudit(feed, nextPolicy, { now, auditStatus: Object.keys(feed.advisories).length ? 1 : 0, featureState: cleanState, ...changes });
 }
 
-test("accepts a clean full audit and the ten exact reviewed unused-feature exceptions", () => {
+test("accepts a clean full audit and the eleven exact reviewed unused-feature exceptions", () => {
   assert.equal(check(audit()).passed, true);
   const result = check(audit(policy.exceptions.map((exception) => record(exception))));
   assert.equal(result.passed, true);
-  assert.equal(result.accepted.length, 10);
+  assert.equal(result.accepted.length, 11);
 });
 test("deepmerge is accepted only through build and test tooling and only while application code does not import it", () => {
   const exception = policy.exceptions.find((item) => item.moduleName === "deepmerge");

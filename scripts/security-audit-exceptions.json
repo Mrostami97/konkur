@@ -121,6 +121,18 @@
       "expiresOn": "2026-12-10",
       "reason": "minimatch 9.0.9 is reached only through the Nest CLI glob and the typescript-eslint 7.18.0 lint toolchain, none of it in the production image. The amplification needs an attacker-supplied pattern and optimizationLevel 2 or more; these tools match repository-owned patterns at the default level, and application source does not import minimatch. The fix is minimatch 11, a major these tools do not accept.",
       "source": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    {
+      "advisoryId": "GHSA-c859-jr93-m5j4",
+      "moduleName": "minimatch",
+      "severity": "moderate",
+      "versions": [
+        "9.0.9"
+      ],
+      "guard": "tooling-only-glob",
+      "expiresOn": "2026-12-10",
+      "reason": "minimatch 9.0.9 is reached only through the Nest CLI glob and the typescript-eslint 7.18.0 lint toolchain, none of it in the production image. The advisory affects minimatch.escape() on attacker-controlled input; these dev tools match repository-owned configuration patterns and application source does not import minimatch. The fix is minimatch 11.0.8, a major these tools do not accept.",
+      "source": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
     }
   ]
 }
