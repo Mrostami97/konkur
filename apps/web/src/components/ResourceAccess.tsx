@@ -73,9 +73,9 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
     </p>
   );
 
-  // A paid handout’s free chapters, read in the panel like any kept file.
+  // A paid handout’s free chapters, downloadable via the profile.
   const sampleLink = !resource.canAccess && resource.sample && (
-    <Link className="button button-secondary" href={`/account/library/${resource.sample.slug}`}>خواندن نمونهٔ رایگان ←</Link>
+    <Link className="button button-secondary" href={`/account/library/${resource.sample.slug}`}>دانلود نمونهٔ رایگان ←</Link>
   );
   // On the sample itself: the way back to the whole handout.
   const fullHandouts = (resource.sampleFor ?? []).length > 0 && (
@@ -105,18 +105,18 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
           <a className="button button-primary" href="#resource-content">شروع مطالعه ↓</a>
         ) : resource.canAccess && protectedFile ? (
           <>
-            <p>این جزوه در پنلت باز می‌شود و قابل دانلود است.</p>
-            <Link className="button button-primary" href={`/account/library/${resource.slug}`}>مطالعه و دانلود جزوه ←</Link>
+            <p>این جزوه در پروفایلت فعال است و می‌توانی فایل PDF آن را دانلود کنی.</p>
+            <a className="button button-primary" href={`${contentHref}?download=1`}>دانلود فایل PDF ↓</a>
           </>
         ) : resource.canAccess && resource.hostingMode !== "METADATA_ONLY" ? (
           <a className="button button-primary" href={contentHref}>مشاهدهٔ محتوا در سایت ←</a>
         ) : resource.accessMode === "ACCOUNT" ? (
-          <Link className="button button-primary" href={loginHref}>ورود برای خواندن این جزوه ←</Link>
+          <Link className="button button-primary" href={loginHref}>ورود برای دانلود این جزوه ←</Link>
         ) : resource.accessMode === "ENTITLEMENT" && offer ? (
           <>
             <p>
               قیمت: <b>{formatRial(offer.prices[0].amountRial)}</b>
-              {protectedFile && " · بعد از خرید در پنلت باز می‌شود و قابل دانلود است."}
+              {protectedFile && " · بعد از خرید از داخل پروفایلت قابل دانلود است."}
             </p>
             <div className="resource-actions">
               <BuyButton productId={offer.id} label="خرید جزوه" />

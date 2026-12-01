@@ -2,40 +2,32 @@
 
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
-import { DocumentReader } from "../../../../components/DocumentReader";
+import { Glyph } from "../../../../components/SubjectIcon";
 import type { PublicResourceRecord } from "../../../../components/PublicContent";
-import { apiFetch, ApiError } from "../../../../lib/api";
+import { apiFetch, ApiError, API_URL } from "../../../../lib/api";
 import { AccountShell } from "../../AccountShell";
 import { READABLE_HOSTING } from "../../data";
 
 /**
- * A handout read inside the student panel. Whether this student may read it
- * is the resource's own answer (bought, or open to members); the file itself
- * is fetched by the reader, which receives a copy stamped with this
- * student's name and number and can save that copy.
- */
-/**
  * On a free sample (e.g. the first chapters): which paid handout it comes
- * from, and the way to get all of it -- once above the reader and again
- * after the last page.
+ * from, and the way to get all of it.
  */
-function SampleCta({ resource, end = false }: { resource: PublicResourceRecord; end?: boolean }) {
+function SampleCta({ resource }: { resource: PublicResourceRecord }) {
   const paid = resource.sampleFor ?? [];
   if (paid.length === 0) return null;
   return (
-    <div className="st-sample-cta" data-end={end || undefined}>
+    <div className="st-sample-cta">
       <p>
-        {end ? "نمونه تمام شد. " : "این نمونهٔ رایگان است. "}
-        جزوهٔ کامل: <b>{paid[0].title}</b>
+        این نمونهٔ رایگان است. جزوهٔ کامل: <b>{paid[0].title}</b>
       </p>
       <Link href={`/resources/${paid[0].slug}`} className="st-btn st-btn-primary">
-        {end ? "تهیهٔ جزوهٔ کامل" : "دیدن جزوهٔ کامل"}
+        دیدن جزوهٔ کامل
       </Link>
     </div>
   );
 }
 
-export default function LibraryReaderPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
+export default function LibraryDownloadPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = use(pendingParams);
   const [resource, setResource] = useState<PublicResourceRecord | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
@@ -46,10 +38,12 @@ export default function LibraryReaderPage({ params: pendingParams }: { params: P
       .catch((error) => (error instanceof ApiError && error.status === 404 ? setResource(null) : setFailed(true)));
   }, [params.slug]);
 
+  const downloadHref = resource ? `${API_URL}/resources/${encodeURIComponent(resource.slug)}/content?download=1` : "";
+
   return (
     <AccountShell
       title={resource?.title ?? "جزوه"}
-      subtitle="هم همین‌جا در پنل خوانده می‌شود و هم قابل دانلود است."
+      subtitle="فایل PDF این جزوه آمادهٔ دانلود است."
       action={<Link href="/account/library" className="st-btn st-btn-soft">همهٔ جزوه‌ها</Link>}
     >
       {failed ? (
@@ -67,22 +61,31 @@ export default function LibraryReaderPage({ params: pendingParams }: { params: P
         <div className="st-card">
           <div className="st-empty st-empty-lg">
             <strong>این جزوه هنوز برای تو باز نشده</strong>
-            <p>اگر خریده‌ای و پرداختت هنوز تأیید نشده، بعد از تأیید همین‌جا باز می‌شود.</p>
+            <p>اگر خریده‌ای و هنوز در پروفایلت درج نشده، به ادمین کانال پیام بده تا فعال شود.</p>
             <Link href={`/resources/${resource.slug}`} className="st-btn st-btn-primary">صفحهٔ جزوه</Link>
           </div>
         </div>
       ) : !READABLE_HOSTING.has(resource.hostingMode) ? (
         <div className="st-card">
           <div className="st-empty st-empty-lg">
-            <strong>این منبع فایل قابل خواندن ندارد</strong>
+            <strong>این منبع فایل قابل دانلود ندارد</strong>
             <Link href={`/resources/${resource.slug}`} className="st-btn st-btn-primary">صفحهٔ منبع</Link>
           </div>
         </div>
       ) : (
         <>
           <SampleCta resource={resource} />
-          <DocumentReader slug={resource.slug} title={resource.title} />
-          <SampleCta resource={resource} end />
+          <div className="st-card">
+            <div className="st-empty st-empty-lg">
+              <span className="st-empty-icon"><Glyph name="book" /></span>
+              <strong>{resource.title}</strong>
+              {resource.summary && <p>{resource.summary}</p>}
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+                <a href={downloadHref} className="st-btn st-btn-primary">دانلود فایل PDF</a>
+                <Link href={`/resources/${resource.slug}`} className="st-btn st-btn-soft">صفحهٔ جزوه</Link>
+              </div>
+            </div>
+          </div>
         </>
       )}
     </AccountShell>

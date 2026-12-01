@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Glyph } from "../../../components/SubjectIcon";
-import { apiFetch } from "../../../lib/api";
+import { apiFetch, API_URL } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
 import { AccountShell } from "../AccountShell";
 import { faDate, READABLE_HOSTING, RESOURCE_KIND_LABEL, type Library } from "../data";
@@ -49,24 +49,36 @@ export default function LibraryPage() {
             </div>
           ) : (
             <div className="st-library">
-              {library.resources.map((resource) => (
-                <Link
-                  key={resource.id}
-                  href={READABLE_HOSTING.has(resource.hostingMode) ? `/account/library/${resource.slug}` : `/resources/${resource.slug}`}
-                  className="st-doc"
-                >
-                  <span className="st-doc-icon">
-                    <Glyph name={resource.kind === "VIDEO" ? "play" : "book"} />
-                  </span>
-                  <span className="st-doc-body">
-                    <span className="st-badge st-badge-info">{RESOURCE_KIND_LABEL[resource.kind] ?? "منبع"}</span>
-                    <strong>{resource.title}</strong>
-                    {resource.summary && <small className="st-doc-summary">{resource.summary}</small>}
-                    <small>{resource.course ? `همراه دورهٔ ${resource.course.title}` : `تهیه‌شده در ${faDate(resource.acquiredAt)}`}</small>
-                  </span>
-                  <span className="st-doc-open">{READABLE_HOSTING.has(resource.hostingMode) ? "مطالعه ←" : "مشاهده ←"}</span>
-                </Link>
-              ))}
+              {library.resources.map((resource) => {
+                const isDownloadable = READABLE_HOSTING.has(resource.hostingMode);
+                const cardBody = (
+                  <>
+                    <span className="st-doc-icon">
+                      <Glyph name={resource.kind === "VIDEO" ? "play" : "book"} />
+                    </span>
+                    <span className="st-doc-body">
+                      <span className="st-badge st-badge-info">{RESOURCE_KIND_LABEL[resource.kind] ?? "منبع"}</span>
+                      <strong>{resource.title}</strong>
+                      {resource.summary && <small className="st-doc-summary">{resource.summary}</small>}
+                      <small>{resource.course ? `همراه دورهٔ ${resource.course.title}` : `تهیه‌شده در ${faDate(resource.acquiredAt)}`}</small>
+                    </span>
+                    <span className="st-doc-open">{isDownloadable ? "دانلود PDF ↓" : "مشاهده ←"}</span>
+                  </>
+                );
+                return isDownloadable ? (
+                  <a
+                    key={resource.id}
+                    href={`${API_URL}/resources/${encodeURIComponent(resource.slug)}/content?download=1`}
+                    className="st-doc"
+                  >
+                    {cardBody}
+                  </a>
+                ) : (
+                  <Link key={resource.id} href={`/resources/${resource.slug}`} className="st-doc">
+                    {cardBody}
+                  </Link>
+                );
+              })}
             </div>
           )}
 

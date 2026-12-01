@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Glyph, type GlyphName } from "../../components/SubjectIcon";
-import { apiFetch } from "../../lib/api";
+import { apiFetch, API_URL } from "../../lib/api";
 import { isoDay, type CoachItem, type CoachPlan } from "../../lib/coach";
 import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
 import { formatRial, toPersianDigits } from "../../lib/format";
@@ -12,6 +12,7 @@ import { CoachTask } from "./CoachTask";
 import {
   faDate,
   minutesLabel,
+  READABLE_HOSTING,
   RESOURCE_KIND_LABEL,
   type CourseRecommendation,
   type LearningProgress,
@@ -319,17 +320,27 @@ export default function DashboardPage() {
               <p className="st-card-note">جزوه‌ها و منابعی که بخری، بعد از تأیید پرداخت همین‌جا می‌آیند.</p>
             ) : (
               <ul className="st-docs-mini">
-                {library.data.resources.slice(0, 3).map((resource) => (
-                  <li key={resource.id}>
-                    <Link href={`/resources/${resource.slug}`}>
+                {library.data.resources.slice(0, 3).map((resource) => {
+                  const isDownloadable = READABLE_HOSTING.has(resource.hostingMode);
+                  const inner = (
+                    <>
                       <span className="st-doc-icon st-doc-icon-sm"><Glyph name="book" /></span>
                       <span>
                         <strong>{resource.title}</strong>
-                        <small>{RESOURCE_KIND_LABEL[resource.kind] ?? "منبع"}</small>
+                        <small>{isDownloadable ? "دانلود PDF" : (RESOURCE_KIND_LABEL[resource.kind] ?? "منبع")}</small>
                       </span>
-                    </Link>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={resource.id}>
+                      {isDownloadable ? (
+                        <a href={`${API_URL}/resources/${encodeURIComponent(resource.slug)}/content?download=1`}>{inner}</a>
+                      ) : (
+                        <Link href={`/resources/${resource.slug}`}>{inner}</Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </Panel>
