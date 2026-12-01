@@ -644,7 +644,10 @@
       "fields": [
         "کامپیوتر و IT"
       ],
-      "subject_codes": [],
+      "subject_codes": [
+        "data-structures-algorithms",
+        "artificial-intelligence"
+      ],
       "topic_codes": []
     },
     "seo": {

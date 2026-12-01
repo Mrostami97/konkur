@@ -521,10 +521,6 @@
             "href": "/subjects/artificial-intelligence"
           },
           {
-            "label": "تست‌های هوش مصنوعی در بانک سؤال",
-            "href": "/questions?subject=artificial-intelligence"
-          },
-          {
             "label": "بانک فصل‌به‌فصل هوش مصنوعی",
             "href": "/questions/subjects/artificial-intelligence"
           },

@@ -87,7 +87,7 @@ _تعداد تست پایگاه داده در همهٔ دفترچه‌های ا�
 ## قدم بعدی
 
 - [صفحهٔ درس پایگاه داده](/subjects/databases)
-- [تست‌های پایگاه داده در بانک سؤال](/questions?subject=databases)
+- [بانک فصل‌به‌فصل پایگاه داده](/questions/subjects/databases)
 - [درصد این درس در رتبه‌های مختلف](/articles/os-network-db-percentage-by-rank)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)

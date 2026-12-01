@@ -440,7 +440,9 @@
       "fields": [
         "کامپیوتر و IT"
       ],
-      "subject_codes": [],
+      "subject_codes": [
+        "english"
+      ],
       "topic_codes": []
     },
     "seo": {

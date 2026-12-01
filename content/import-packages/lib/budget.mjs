@@ -206,8 +206,8 @@ export function subjectBudgetArticle(subject) {
   blocks.push(h2("قدم بعدی"));
   const links = [
     { label: `صفحهٔ درس ${subject}`, href: `/subjects/${meta.page}` },
-    { label: `تست‌های ${subject} در بانک سؤال`, href: `/questions?subject=${meta.code}` },
-    ...(topical ? [{ label: `بانک فصل‌به‌فصل ${subject}`, href: `/questions/subjects/${meta.code}` }, ...chapterBankLinks(topical.budget, meta.code)] : []),
+    { label: `بانک فصل‌به‌فصل ${subject}`, href: `/questions/subjects/${meta.code}` },
+    ...(topical ? chapterBankLinks(topical.budget, meta.code) : []),
     ...(topical ? [{ label: "پرتکرارترین مبحث‌های هر درس", href: "/articles/most-tested-topics-master-computer" }] : []),
     ...(meta.course ? [{ label: `دورهٔ ${subject}`, href: meta.course }] : []),
     ...(meta.lessons ?? []).map(([label, s]) => ({ label, href: `/articles/${s}` })),

@@ -19,7 +19,7 @@ const YEARS = ["1400", "1401", "1402", "1403", "1404", "1405"];
 const ORDER = Object.entries(STATS).sort((a, b) => b[1].corr - a[1].corr).map(([k]) => k);
 
 import { ordinal, ordinalShort, uni } from "./fmt.mjs";
-export function subjectArticle({ idx, slug, name, seoName, tag, intro, note, y1406, perTest, lessons = [], faq = [] }) {
+export function subjectArticle({ idx, slug, name, seoName, tag, subjectCodes = [], intro, note, y1406, perTest, lessons = [], faq = [] }) {
   const d = STATS[String(idx)];
   const R = d.recent, O = d.old;
   const blocks = [];
@@ -138,7 +138,7 @@ export function subjectArticle({ idx, slug, name, seoName, tag, intro, note, y14
     summary: `رتبه‌های ۱ تا ۳۰۰۰ ارشد مهندسی کامپیوتر در ${name} چند درصد زده‌اند؟ میانه، چارک‌ها، تست خالص و سهم صفر در ۱۴۰۰ تا ۱۴۰۵ از ${int(d.nAll)} کارنامه.`,
     quick_answer: answer,
     content_blocks: blocks,
-    taxonomy: { major: ["کامپیوتر و IT"], tags: [tag, "کارنامه و رتبه", "تحلیل داده"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: [], topic_codes: [] },
+    taxonomy: { major: ["کامپیوتر و IT"], tags: [tag, "کارنامه و رتبه", "تحلیل داده"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: subjectCodes, topic_codes: [] },
     seo: {
       title: `درصد ${seoName || name} رتبه‌های ارشد کامپیوتر: ${int(d.nAll)} کارنامه`,
       description: `رتبه‌های زیر ۱۰۰ و ۳۰۰ ارشد مهندسی کامپیوتر در ${name} چند درصد زدند؟ میانه، چارک‌ها و تست خالص ۱۴۰۰ تا ۱۴۰۵ و تغییر ۱۴۰۶.`,

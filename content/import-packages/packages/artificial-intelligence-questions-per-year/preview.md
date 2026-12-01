@@ -128,7 +128,6 @@ _تعداد تست هوش مصنوعی در همهٔ دفترچه‌های ار�
 ## قدم بعدی
 
 - [صفحهٔ درس هوش مصنوعی](/subjects/artificial-intelligence)
-- [تست‌های هوش مصنوعی در بانک سؤال](/questions?subject=artificial-intelligence)
 - [بانک فصل‌به‌فصل هوش مصنوعی](/questions/subjects/artificial-intelligence)
 - [تست‌های فصل «عامل و جست‌وجو» در بانک](/questions/subjects/artificial-intelligence#ai-search)
 - [تست‌های فصل «قید و منطق» در بانک](/questions/subjects/artificial-intelligence#ai-logic)

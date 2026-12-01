@@ -43,7 +43,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
       <header className="qb-top">
         <div className="qb-wrap qb-top-grid">
           <div className="qb-top-copy">
-            <p className="qb-kicker"><Link href="/questions">بانک سؤال</Link></p>
+            <p className="qb-kicker"><Link href="/">خانه</Link> › بانک سؤال فصل‌به‌فصل</p>
             <h1>بانک سؤال کنکور کامپیوتر، فصل‌به‌فصل</h1>
             <p>
               تست‌های کنکور ارشد و دکتری کامپیوتر، به ترتیب فصل‌های سرفصل ۱۴۰۶. هر درس را باز کن تا ببینی هر فصل چند تست دارد و در

@@ -26,6 +26,14 @@ const nextConfig = {
     // content can change under the same path are served unoptimized.
     minimumCacheTTL: 60 * 60 * 24 * 7,
   },
+  async headers() {
+    return [
+      {
+        source: "/icons/solar-sprite.v1.svg",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     // 301 rather than Next's default 308: the classic permanent redirect every crawler handles.
     return mergedPages.redirects.map(({ from, to }) => ({ source: from, destination: to, statusCode: 301 }));

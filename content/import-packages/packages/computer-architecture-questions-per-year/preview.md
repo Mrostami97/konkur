@@ -121,7 +121,6 @@ _تعداد تست معماری کامپیوتر در همهٔ دفترچه‌ه
 ## قدم بعدی
 
 - [صفحهٔ درس معماری کامپیوتر](/subjects/computer-architecture)
-- [تست‌های معماری کامپیوتر در بانک سؤال](/questions?subject=computer-architecture)
 - [بانک فصل‌به‌فصل معماری کامپیوتر](/questions/subjects/computer-architecture)
 - [تست‌های فصل «ساختار پردازنده» در بانک](/questions/subjects/computer-architecture#arch-cpu)
 - [تست‌های فصل «کارایی و خط لوله» در بانک](/questions/subjects/computer-architecture#arch-perf)

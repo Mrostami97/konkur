@@ -117,7 +117,6 @@ _تعداد تست ریاضیات گسسته در همهٔ دفترچه‌های
 ## قدم بعدی
 
 - [صفحهٔ درس ریاضیات گسسته](/subjects/discrete-math)
-- [تست‌های ریاضیات گسسته در بانک سؤال](/questions?subject=discrete-math)
 - [بانک فصل‌به‌فصل ریاضیات گسسته](/questions/subjects/discrete-math)
 - [تست‌های فصل «منطق و اثبات» در بانک](/questions/subjects/discrete-math#dm-logic)
 - [تست‌های فصل «مجموعه، تابع و عدد» در بانک](/questions/subjects/discrete-math#dm-sets)

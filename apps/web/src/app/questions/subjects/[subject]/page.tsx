@@ -6,12 +6,15 @@ import { SubjectBank, type ChapterStats } from "./SubjectBank";
 import { apiGetPublic } from "../../../../lib/api";
 import { readingByChapter, solutionArticles, type ListedArticle } from "../../../../content/article-topics";
 import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
+import { buildSubjectShareImageMap, subjectShareImageFor, type SummaryArticleMedia } from "../../../../lib/subject-share-image";
 import { StructuredData } from "../../../../components/StructuredData";
 import { toPersianDigits } from "../../../../lib/format";
 import { bankSummary } from "../../bank-summary";
 import "../../questions.css";
 
 const fa = (n: number) => toPersianDigits(n);
+
+type SubjectBankArticle = ListedArticle & SummaryArticleMedia;
 
 const chapterStats = cache(async (code: string): Promise<ChapterStats | null> => {
   try {
@@ -21,17 +24,20 @@ const chapterStats = cache(async (code: string): Promise<ChapterStats | null> =>
   }
 });
 
-const loadSubjectArticles = cache(async (): Promise<ListedArticle[]> => {
+const loadSubjectArticles = cache(async (): Promise<SubjectBankArticle[]> => {
   try {
-    const listed = await apiGetPublic<ListedArticle[] | { items: ListedArticle[] }>("/articles?view=summary", { revalidate: 600 });
+    const listed = await apiGetPublic<SubjectBankArticle[] | { items: SubjectBankArticle[] }>("/articles?view=summary", { revalidate: 600 });
     return Array.isArray(listed) ? listed : listed?.items ?? [];
   } catch {
     return [];
   }
 });
 
+// Rendered on first request and cached for 60s so Docker builds without the API
+// never bake empty offline shells (zero counts / missing FAQ / default og:image).
+export const revalidate = 60;
 export function generateStaticParams() {
-  return subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ subject: subject.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }) {
@@ -40,13 +46,16 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   if (!title || !SYLLABUS[subject]) return {};
   // The description carries the real counts when the API answers; the wording people search with
   // («سوالات … به تفکیک فصل») is in the title either way.
-  const summary = SYLLABUS[subject] ? bankSummary(await chapterStats(subject), SYLLABUS[subject]) : null;
+  const [stats, articles] = await Promise.all([chapterStats(subject), loadSubjectArticles()]);
+  const summary = SYLLABUS[subject] ? bankSummary(stats, SYLLABUS[subject]) : null;
+  const shareImage = subjectShareImageFor(buildSubjectShareImageMap(articles), subject, title);
   return pageMetadata({
     title: `تست‌های فصل‌به‌فصل ${title} با پاسخ تشریحی`,
     description: summary
       ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، با تمرین تست‌به‌تست و آزمون زمان‌دار از هر فصل.`
       : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
     path: `/questions/subjects/${subject}`,
+    image: shareImage,
   });
 }
 

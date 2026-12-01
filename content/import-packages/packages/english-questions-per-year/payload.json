@@ -301,8 +301,8 @@
             "href": "/subjects/english"
           },
           {
-            "label": "تست‌های زبان در بانک سؤال",
-            "href": "/questions?subject=english"
+            "label": "بانک فصل‌به‌فصل زبان",
+            "href": "/questions/subjects/english"
           },
           {
             "label": "درصد این درس در رتبه‌های مختلف",

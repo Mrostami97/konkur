@@ -24,8 +24,11 @@ async function refresh() {
     const list = (await response.json()) as { slug: string; contentType: string }[];
     kinds = { bySlug: new Map(list.map((item) => [item.slug, item.contentType])), at: Date.now() };
   } catch {
-    // Keep what we had (or nothing) and try again after the TTL.
-    kinds = { bySlug: kinds?.bySlug ?? new Map(), at: Date.now() };
+    // Keep what we had (or nothing); if we have never loaded once, retry soon
+    // instead of holding an empty redirect map for the full minute.
+    kinds = kinds
+      ? { bySlug: kinds.bySlug, at: Date.now() }
+      : { bySlug: new Map(), at: Date.now() - TTL_MS + 1_000 };
   } finally {
     loading = null;
   }

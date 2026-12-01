@@ -750,10 +750,6 @@
             "href": "/subjects/data-structures-algorithms"
           },
           {
-            "label": "تست‌های داده‌ساختارها و الگوریتم‌ها در بانک سؤال",
-            "href": "/questions?subject=data-structures-algorithms"
-          },
-          {
             "label": "بانک فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها",
             "href": "/questions/subjects/data-structures-algorithms"
           },

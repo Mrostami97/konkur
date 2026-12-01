@@ -5,7 +5,7 @@ import { int, pct, text, h2, h3, LINKS, envelope, SRC_1406, load } from "./fmt.m
 
 const S = load("../analysis/metric_stats.json", import.meta.url);
 
-export function metricArticle({ key, slug, name, seoName, bandLabels, intro, note, y1406, faqLead, lessons = [], faq = [] }) {
+export function metricArticle({ key, slug, name, seoName, subjectCodes = [], bandLabels, intro, note, y1406, faqLead, lessons = [], faq = [] }) {
   const rows = S[key];
   const ok = rows.map((r, i) => ({ ...r, label: bandLabels[i] })).filter((r) => r.rank);
   const small = rows.map((r, i) => ({ ...r, label: bandLabels[i] })).filter((r) => !r.rank);
@@ -73,6 +73,7 @@ export function metricArticle({ key, slug, name, seoName, bandLabels, intro, not
     answer,
     blocks,
     tags: [name, "تحلیل داده"],
+    subjectCodes,
     seoTitle: `رتبه به‌ازای درصد ${seoName || name}: ارشد کامپیوتر`,
     seoDescription: `با چند درصد ${name} چه رتبه‌ای در ارشد کامپیوتر می‌آوردند؟ میانهٔ رتبه و نیمهٔ وسط هر دسته از ${int(S.n)} کارنامهٔ ۱۴۰۳ و ۱۴۰۴.`,
     claim: `میانهٔ رتبهٔ کارنامه‌ها به تفکیک درصد ${name}`,

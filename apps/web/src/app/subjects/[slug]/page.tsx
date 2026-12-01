@@ -16,7 +16,7 @@ import { ReadingHero } from "../../../components/reading/ReadingHero";
 import { ReadingProgress } from "../../../components/reading/ReadingProgress";
 import { StructuredData } from "../../../components/StructuredData";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
-import { articles, findSubject, guides, subjects, type SubjectPage as EditorialSubject } from "../../../content/editorial";
+import { articles, findSubject, guides, type SubjectPage as EditorialSubject } from "../../../content/editorial";
 import { withoutMergedArticles } from "../../../lib/merged-pages";
 import {
   phase11SubjectContent,
@@ -26,7 +26,9 @@ import {
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadSamples, SubjectSamples, type SampleQuestion } from "../../../components/samples/SubjectSamples";
 import { toPersianDigits } from "../../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../../lib/seo";
+import { absoluteUrl, pageMetadata, type PageShareImage } from "../../../lib/seo";
+import { buildSubjectFaq, type SubjectFaqItem } from "../../../lib/subject-faq";
+import { loadSubjectShareImages, subjectShareImageFor } from "../../../lib/subject-share-image";
 import { SYLLABUS } from "../../../lib/syllabus";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
@@ -127,8 +129,27 @@ const TOC = [
   { href: "#syllabus", label: "سرفصل و مباحث" },
   { href: "#study-path", label: "از کجا شروع کنم؟" },
   { href: "#learn", label: "یادگیری این درس" },
+  { href: "#faq", label: "پرسش‌های پرتکرار" },
   { href: "#sources", label: "منابع" },
 ];
+
+function SubjectFaqSection({ items }: { items: SubjectFaqItem[] }) {
+  if (items.length < 2) return null;
+  return (
+    <section id="faq" className="rd-block editorial-faq" aria-labelledby="subject-faq-title">
+      <div className="rd-block-head">
+        <span className="eyebrow">پرسش‌های پرتکرار</span>
+        <h2 id="subject-faq-title">پرسش‌های پرتکرار</h2>
+      </div>
+      {items.map((item) => (
+        <div key={item.question}>
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 /** Start here: the free lecture, the full course and a consultant, side by side. */
 function LearnBlock({ title, learning }: { title: string; learning: SubjectLearning }) {
@@ -246,8 +267,12 @@ function HeroActions({ learning }: { learning: SubjectLearning }) {
   );
 }
 
+// Rendered on a page's first request and then served from cache for 60s.
+// Returning [] avoids prerendering offline API fallbacks during Docker build
+// (when the API is not running), so the first live request immediately serves
+// sample questions, courses, FAQs and the bespoke 1200x675 og:image.
 export function generateStaticParams() {
-  return subjects.map(({ slug }) => ({ slug }));
+  return [];
 }
 
 const loadSubject = cache(async (slug: string) => {
@@ -288,16 +313,24 @@ function subjectSnippet(title: string, description?: string | null) {
 
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
-  const result = await loadSubject(params.slug);
+  const [result, shareImages] = await Promise.all([loadSubject(params.slug), loadSubjectShareImages()]);
   if (result.subject) {
     return pageMetadata({
       title: `${result.subject.title} برای کنکور کامپیوتر`,
       description: subjectSnippet(result.subject.title, result.subject.description),
       path: `/subjects/${result.subject.slug}`,
+      image: subjectShareImageFor(shareImages, result.subject.slug, result.subject.title),
     });
   }
   const legacy = findSubject(params.slug);
-  if (legacy) return pageMetadata({ title: `${legacy.title} برای کنکور کامپیوتر`, description: subjectSnippet(legacy.title, legacy.description), path: `/subjects/${legacy.slug}` });
+  if (legacy) {
+    return pageMetadata({
+      title: `${legacy.title} برای کنکور کامپیوتر`,
+      description: subjectSnippet(legacy.title, legacy.description),
+      path: `/subjects/${legacy.slug}`,
+      image: subjectShareImageFor(shareImages, legacy.slug, legacy.title),
+    });
+  }
   return {};
 }
 
@@ -309,11 +342,37 @@ function toRelatedItems(subject: PublicSubjectDetail): RelatedPublicItem[] {
   ];
 }
 
-function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDetail; learning: SubjectLearning }) {
+function placementSummaryLines(slug: Phase11SubjectSlug): string[] {
+  return officialPlacements(slug).map(
+    ({ track, bundle }) =>
+      `مجموعهٔ ${toPersianDigits(track.collectionCode)} (${track.officialName}) در بستهٔ «${bundle.title}» با ${coefficientLabel(bundle)}`,
+  );
+}
+
+function CanonicalSubjectPage({
+  subject,
+  learning,
+  shareImage,
+}: {
+  subject: PublicSubjectDetail;
+  learning: SubjectLearning;
+  shareImage?: PageShareImage;
+}) {
   const path = `/subjects/${subject.slug}`;
   const legacy = findSubject(subject.slug);
   const phase11 = getPhase11Content(subject.slug);
   const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "درس‌ها", href: "/subjects" }, { name: subject.title }];
+  const faq = buildSubjectFaq({
+    title: subject.title,
+    quickAnswer: phase11?.quickAnswer ?? subject.description,
+    placementSummaries: phase11 ? placementSummaryLines(phase11.slug) : [],
+    syllabusTitles: (legacy?.syllabus ?? []).map((item) => item.title),
+    prerequisiteTitles: subject.prerequisites.length > 0
+      ? subject.prerequisites.map((item) => item.title)
+      : (legacy?.prerequisites ?? []).map(findSubject).filter(Boolean).map((item) => item!.title),
+    sampleCount: learning.samples.length,
+    hasBank: Boolean(SYLLABUS[subject.slug]),
+  });
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -324,6 +383,16 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
       about: { "@id": `${absoluteUrl(path)}#term` },
+      ...(shareImage
+        ? {
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: shareImage.url,
+              ...(shareImage.width ? { width: shareImage.width } : {}),
+              ...(shareImage.height ? { height: shareImage.height } : {}),
+            },
+          }
+        : {}),
       ...(subject.relatedContent.courses.length > 0
         ? { relatedLink: subject.relatedContent.courses.map((course) => absoluteUrl(course.href)) }
         : {}),
@@ -345,9 +414,25 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.href ?? path) })),
     },
+    ...(faq.length >= 2
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": `${absoluteUrl(path)}#faq`,
+            isPartOf: { "@id": `${absoluteUrl(path)}#webpage` },
+            inLanguage: "fa-IR",
+            mainEntity: faq.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 
-  // Topics, the learn block and related content sit above the sources, so
+  // Topics, the learn block, related content and FAQs sit above the sources, so
   // the page ends on its citations whichever renderer draws the rest.
   const extras = (
     <>
@@ -373,6 +458,7 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
         description="دوره‌ها، مقاله‌ها و منابعی که برای همین درس آماده کرده‌ایم."
         items={toRelatedItems(subject)}
       />
+      <SubjectFaqSection items={faq} />
     </>
   );
   const tone = SUBJECT_TONE[subject.slug] ?? "blue";
@@ -414,7 +500,17 @@ function CanonicalSubjectPage({ subject, learning }: { subject: PublicSubjectDet
   );
 }
 
-function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; apiUnavailable: boolean; learning: SubjectLearning }) {
+function LegacySubjectPage({
+  slug,
+  apiUnavailable,
+  learning,
+  shareImage,
+}: {
+  slug: string;
+  apiUnavailable: boolean;
+  learning: SubjectLearning;
+  shareImage?: PageShareImage;
+}) {
   const subject = findSubject(slug);
   if (!subject) notFound();
   const phase11 = getPhase11Content(slug);
@@ -427,7 +523,16 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
     { name: "درس‌ها", item: absoluteUrl("/subjects") },
     { name: subject.title, item: absoluteUrl(path) },
   ];
-  const schemas = [
+  const faq = buildSubjectFaq({
+    title: subject.title,
+    quickAnswer: phase11.quickAnswer,
+    placementSummaries: placementSummaryLines(phase11.slug),
+    syllabusTitles: (subject.syllabus ?? []).map((item) => item.title),
+    prerequisiteTitles: prerequisites.map((item) => item!.title),
+    sampleCount: learning.samples.length,
+    hasBank: Boolean(SYLLABUS[subject.slug]),
+  });
+  const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -437,6 +542,16 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
       about: { "@id": `${absoluteUrl(path)}#term` },
+      ...(shareImage
+        ? {
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: shareImage.url,
+              ...(shareImage.width ? { width: shareImage.width } : {}),
+              ...(shareImage.height ? { height: shareImage.height } : {}),
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",
@@ -454,6 +569,22 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
     },
+    ...(faq.length >= 2
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": `${absoluteUrl(path)}#faq`,
+            isPartOf: { "@id": `${absoluteUrl(path)}#webpage` },
+            inLanguage: "fa-IR",
+            mainEntity: faq.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          },
+        ]
+      : []),
   ];
   return (
     <main className="rd-page">
@@ -478,7 +609,12 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
           <Phase11SubjectEditorial
             subject={subject}
             content={phase11}
-            beforeSources={<LearnBlock title={subject.title} learning={learning} />}
+            beforeSources={(
+              <>
+                <LearnBlock title={subject.title} learning={learning} />
+                <SubjectFaqSection items={faq} />
+              </>
+            )}
           />
           {related.length > 0 && (
             <section className="rd-block" aria-labelledby="related-guides-title">
@@ -496,12 +632,40 @@ function LegacySubjectPage({ slug, apiUnavailable, learning }: { slug: string; a
 export default async function SubjectPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   if (findSubject(params.slug)) {
-    const [result, learning] = await Promise.all([loadSubject(params.slug), loadLearning(params.slug)]);
-    if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={learning} />;
-    return <LegacySubjectPage slug={params.slug} apiUnavailable={result.unavailable} learning={learning} />;
+    const [result, learning, shareImages] = await Promise.all([
+      loadSubject(params.slug),
+      loadLearning(params.slug),
+      loadSubjectShareImages(),
+    ]);
+    if (result.subject) {
+      return (
+        <CanonicalSubjectPage
+          subject={result.subject}
+          learning={learning}
+          shareImage={subjectShareImageFor(shareImages, result.subject.slug, result.subject.title)}
+        />
+      );
+    }
+    const legacy = findSubject(params.slug);
+    return (
+      <LegacySubjectPage
+        slug={params.slug}
+        apiUnavailable={result.unavailable}
+        learning={learning}
+        shareImage={legacy ? subjectShareImageFor(shareImages, legacy.slug, legacy.title) : undefined}
+      />
+    );
   }
-  const result = await loadSubject(params.slug);
-  if (result.subject) return <CanonicalSubjectPage subject={result.subject} learning={await loadLearning(params.slug)} />;
+  const [result, shareImages] = await Promise.all([loadSubject(params.slug), loadSubjectShareImages()]);
+  if (result.subject) {
+    return (
+      <CanonicalSubjectPage
+        subject={result.subject}
+        learning={await loadLearning(params.slug)}
+        shareImage={subjectShareImageFor(shareImages, result.subject.slug, result.subject.title)}
+      />
+    );
+  }
   if (result.unavailable) throw new Error("Public subject service is unavailable");
   notFound();
 }

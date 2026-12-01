@@ -5,6 +5,7 @@ export default metricArticle({
   "slug": "rank-by-math-percentage",
   "name": "ریاضی",
   "seoName": "ریاضی",
+  "subjectCodes": ["discrete-math", "statistics", "linear-algebra"],
   "bandLabels": [
     "صفر یا منفی",
     "بیشتر از صفر تا ۱۰٪",

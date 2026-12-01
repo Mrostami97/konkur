@@ -444,10 +444,6 @@
             "href": "/subjects/discrete-math"
           },
           {
-            "label": "تست‌های ریاضیات گسسته در بانک سؤال",
-            "href": "/questions?subject=discrete-math"
-          },
-          {
             "label": "بانک فصل‌به‌فصل ریاضیات گسسته",
             "href": "/questions/subjects/discrete-math"
           },

@@ -5,6 +5,7 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteUrl, articleModifiedTime } from "./seo";
+import { buildSubjectShareImageMap } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
@@ -240,17 +241,35 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
 }
 
 export async function subjectSitemapEntries(): Promise<SitemapCollection> {
-  const loaded = await safeList<PublicTaxonomy>("/subjects");
+  const [loaded, loadedArticles] = await Promise.all([
+    safeList<PublicTaxonomy>("/subjects"),
+    safeList<PublicArticle>("/articles?view=summary"),
+  ]);
   const published = loaded ?? [];
+  const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
+  const shareImages = buildSubjectShareImageMap(loadedArticles ?? [], titleBySlug);
+  const imageFor = (slug: string): SitemapImage[] | undefined => {
+    const chart = shareImages.get(slug);
+    return chart ? [{ loc: chart.url, ...(chart.alt ? { title: chart.alt } : {}) }] : undefined;
+  };
   const subjectItems: SitemapEntry[] = [
     ...subjects.map((subject) => {
       const phase11 = phase11SubjectContent[subject.slug as Phase11SubjectSlug];
+      const images = imageFor(subject.slug);
       return {
         loc: absoluteUrl(`/subjects/${subject.slug}`),
         lastmod: phase11 ? asIso(phase11DateIso(phase11.reviewedAt)) : undefined,
+        ...(images ? { images } : {}),
       };
     }),
-    ...published.map((subject) => ({ loc: absoluteUrl(`/subjects/${subject.slug}`), lastmod: asIso(subject.updatedAt) })),
+    ...published.map((subject) => {
+      const images = imageFor(subject.slug);
+      return {
+        loc: absoluteUrl(`/subjects/${subject.slug}`),
+        lastmod: asIso(subject.updatedAt),
+        ...(images ? { images } : {}),
+      };
+    }),
   ];
   const subjectLastmodBySlug = new Map<string, string | undefined>();
   for (const item of subjectItems) {
@@ -269,10 +288,14 @@ export async function subjectSitemapEntries(): Promise<SitemapCollection> {
       { loc: absoluteUrl("/questions/subjects"), lastmod: latestSubjectLastmod },
       ...subjects
         .filter((subject) => SYLLABUS[subject.slug])
-        .map((subject) => ({
-          loc: absoluteUrl(`/questions/subjects/${subject.slug}`),
-          lastmod: subjectLastmodBySlug.get(subject.slug) ?? latestSubjectLastmod,
-        })),
+        .map((subject) => {
+          const images = imageFor(subject.slug);
+          return {
+            loc: absoluteUrl(`/questions/subjects/${subject.slug}`),
+            lastmod: subjectLastmodBySlug.get(subject.slug) ?? latestSubjectLastmod,
+            ...(images ? { images } : {}),
+          };
+        }),
     ]),
   };
 }

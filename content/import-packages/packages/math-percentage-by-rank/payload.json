@@ -640,7 +640,11 @@
       "fields": [
         "کامپیوتر و IT"
       ],
-      "subject_codes": [],
+      "subject_codes": [
+        "discrete-math",
+        "statistics",
+        "linear-algebra"
+      ],
       "topic_codes": []
     },
     "seo": {

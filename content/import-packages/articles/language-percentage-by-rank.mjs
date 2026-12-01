@@ -168,7 +168,7 @@ export default {
     tags: ["زبان", "کارنامه و رتبه", "تحلیل داده"],
     degrees: ["master"],
     fields: ["کامپیوتر و IT"],
-    subject_codes: [],
+    subject_codes: ["english"],
     topic_codes: [],
   },
   seo: {
