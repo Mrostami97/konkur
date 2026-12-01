@@ -51,8 +51,12 @@ export class ResourcesPublicController {
       return response.json(result.value);
     }
     if (result.type === "unchanged") {
+      response.setHeader("X-Robots-Tag", "noindex, nofollow");
       response.setHeader("X-Content-Version", result.version);
       return response.status(204).end();
+    }
+    if (result.sealed || !result.isPublic) {
+      response.setHeader("X-Robots-Tag", "noindex, nofollow");
     }
     if (result.version) response.setHeader("X-Content-Version", result.version);
     response.setHeader("Content-Type", result.mimeType);

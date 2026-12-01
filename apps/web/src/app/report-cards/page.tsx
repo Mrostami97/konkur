@@ -251,7 +251,18 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
   const schemas = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name: "بانک کارنامه‌های عمومی کنکور کامپیوتر",
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      mainEntity: { "@id": `${absoluteUrl(path)}#dataset` },
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "Dataset",
+      "@id": `${absoluteUrl(path)}#dataset`,
       name: "کارنامه‌های عمومی کنکور کامپیوتر",
       description: "کارنامه‌های ناشناس که رضایت انتشار عمومی آن‌ها در سامانه ثبت شده است.",
       url: absoluteUrl(path),

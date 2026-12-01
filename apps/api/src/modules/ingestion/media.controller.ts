@@ -79,7 +79,7 @@ export class MediaController {
       const isPublic = achievementUses.some((use) => use.isPublished);
       const isAdmin = req.user?.roles.includes(Role.ADMIN) && !req.user.roles.includes(Role.STUDENT);
       if (!isPublic && !isAdmin) throw new NotFoundException("media not found");
-      await this.send(artifact, req, res);
+      await this.send(artifact, req, res, "private, no-store", !isPublic);
       return;
     }
 
@@ -107,14 +107,15 @@ export class MediaController {
     }
 
     // Published article figures are public, immutable by SHA-256 checksum, and safe to cache.
-    // Videos stay private so CDN caching does not interfere with 206 byte-range seeking.
-    const cacheControl = accessResult.isPublicArticleImage && artifact.mimeType.startsWith("image/")
-      ? "public, max-age=86400"
-      : "private, no-store";
-    await this.send(artifact, req, res, cacheControl);
+    // Public sample-question figures stay uncached (in case sample flags change) but remain indexable.
+    // Videos and permission-gated media stay private and noindex.
+    const isPublicArticleImage = accessResult.isPublicArticleImage && artifact.mimeType.startsWith("image/");
+    const isPublicSampleImage = accessResult.isPublicSampleImage && artifact.mimeType.startsWith("image/");
+    const cacheControl = isPublicArticleImage ? "public, max-age=86400" : "private, no-store";
+    await this.send(artifact, req, res, cacheControl, !(isPublicArticleImage || isPublicSampleImage));
   }
 
-  private async contentMediaAccess(checksum: string, userId?: string): Promise<{ allowed: boolean; isPublicArticleImage: boolean }> {
+  private async contentMediaAccess(checksum: string, userId?: string): Promise<{ allowed: boolean; isPublicArticleImage: boolean; isPublicSampleImage: boolean }> {
     const assets = { array_contains: [{ checksum }] };
     const [article, questions, lessons, ownAttempt] = await Promise.all([
       this.prisma.article.findFirst({
@@ -134,22 +135,23 @@ export class MediaController {
         select: { id: true },
       }) : null,
     ]);
-    if (article) return { allowed: true, isPublicArticleImage: true };
-    if (ownAttempt || questions.some((question) => question.isSample)) return { allowed: true, isPublicArticleImage: false };
+    if (article) return { allowed: true, isPublicArticleImage: true, isPublicSampleImage: false };
+    if (questions.some((question) => question.isSample)) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: true };
+    if (ownAttempt) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
     if (lessons.some((lesson) => lesson.isPreview || lesson.courseModule.course.accessMode === AccessMode.PUBLIC)) {
-      return { allowed: true, isPublicArticleImage: false };
+      return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
     }
-    if (!userId) return { allowed: false, isPublicArticleImage: false };
+    if (!userId) return { allowed: false, isPublicArticleImage: false, isPublicSampleImage: false };
     if (lessons.some((lesson) => lesson.courseModule.course.accessMode === AccessMode.ACCOUNT)) {
-      return { allowed: true, isPublicArticleImage: false };
+      return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
     }
     const subjects = await this.access.accessibleQuestionBankSubjects(userId, questions.map((question) => question.subjectCode));
-    if (subjects.size > 0) return { allowed: true, isPublicArticleImage: false };
+    if (subjects.size > 0) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
     const courseIds = [...new Set(lessons.map((lesson) => lesson.courseModule.course.id))];
     for (const courseId of courseIds) {
-      if (await this.access.hasActiveCourseAccess(userId, courseId)) return { allowed: true, isPublicArticleImage: false };
+      if (await this.access.hasActiveCourseAccess(userId, courseId)) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
     }
-    return { allowed: false, isPublicArticleImage: false };
+    return { allowed: false, isPublicArticleImage: false, isPublicSampleImage: false };
   }
 
   /**
@@ -163,11 +165,18 @@ export class MediaController {
    * Only a file that is public by nature (a published course's cover) passes
    * a cacheable `cacheControl`.
    */
-  private async send(artifact: { storageKey: string; mimeType: string; size: number }, req: RequestWithUser, res: Response, cacheControl = "private, no-store") {
+  private async send(
+    artifact: { storageKey: string; mimeType: string; size: number },
+    req: RequestWithUser,
+    res: Response,
+    cacheControl = "private, no-store",
+    noIndex = false,
+  ) {
     const total = artifact.size;
     res.setHeader("Content-Type", artifact.mimeType);
     res.setHeader("Accept-Ranges", "bytes");
     res.setHeader("Cache-Control", cacheControl);
+    if (noIndex) res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
 

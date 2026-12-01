@@ -40,14 +40,18 @@ const loadVideos = cache(async (): Promise<LinkedVideo[] | null> => {
   return rows ? rows.filter((row): row is LinkedVideo => Boolean(row.externalUrl)) : null;
 });
 
+const loadCourses = cache(async (): Promise<Course[] | null> => load<Course[]>("/courses"));
+
 export async function generateMetadata(): Promise<Metadata> {
-  const videos = await loadVideos();
+  const [videos, courses] = await Promise.all([loadVideos(), loadCourses()]);
+  const hasVideos = Boolean(videos && videos.length > 0);
+  const hasSamples = Boolean(courses && courses.some((course) => (course.previewCount ?? 0) > 0));
   return pageMetadata({
     title: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
     description:
-      "کلاس‌های ضبط‌شدهٔ رایگان دانشگاه شریف و استادان برتر برای هر درس کنکور ارشد کامپیوتر و IT: مدار منطقی، ساختمان داده، معماری، آمار، گسسته، هوش مصنوعی و برنامه‌سازی.",
+      "جلسه‌های رایگان دوره‌های کنکور کامپیوتر و کلاس‌های ضبط‌شدهٔ دانشگاهی برای ارشد کامپیوتر و IT؛ بدون ثبت‌نام ببین و از پایهٔ درست شروع کن.",
     path: "/free-videos",
-    noIndex: videos === null || videos.length === 0,
+    noIndex: (videos === null && courses === null) || (!hasVideos && !hasSamples),
   });
 }
 
@@ -60,7 +64,7 @@ function courseFor(courses: Course[], slug: string, titles: string[]) {
 }
 
 export default async function FreeVideosPage() {
-  const [videos, courses] = await Promise.all([loadVideos(), load<Course[]>("/courses")]);
+  const [videos, courses] = await Promise.all([loadVideos(), loadCourses()]);
   const list = videos ?? [];
   const catalogue = courses ?? [];
 
@@ -82,6 +86,17 @@ export default async function FreeVideosPage() {
   const covered = new Set(list.flatMap((video) => video.subjectCodes));
   const uncovered = subjects.filter((subject) => !covered.has(subject.slug));
 
+  const itemListEntries = [
+    ...samples.map((course) => ({
+      name: `${course.title} (${toPersianDigits(course.previewCount ?? 0)} جلسهٔ رایگان)`,
+      url: absoluteUrl(`/courses/${course.slug}`),
+    })),
+    ...list.map((video) => ({
+      name: video.title,
+      url: absoluteUrl(`/resources/${video.slug}`),
+    })),
+  ];
+
   const structured: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -91,17 +106,17 @@ export default async function FreeVideosPage() {
       url: absoluteUrl("/free-videos"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
-      ...(list.length > 0
+      ...(itemListEntries.length > 0
         ? {
             mainEntity: {
               "@type": "ItemList",
               name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
-              numberOfItems: list.length,
-              itemListElement: list.map((video, index) => ({
+              numberOfItems: itemListEntries.length,
+              itemListElement: itemListEntries.map((item, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                name: video.title,
-                url: absoluteUrl(`/resources/${video.slug}`),
+                name: item.name,
+                url: item.url,
               })),
             },
           }

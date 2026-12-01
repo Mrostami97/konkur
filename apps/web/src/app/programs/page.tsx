@@ -127,6 +127,16 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
         data={[
           {
             "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${absoluteUrl("/programs")}#webpage`,
+            name: "انتخاب رشتهٔ کنکور کامپیوتر؛ کدها و ظرفیت‌های رشته‌محل",
+            url: absoluteUrl("/programs"),
+            inLanguage: "fa-IR",
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            mainEntity: { "@id": `${absoluteUrl("/programs")}#app` },
+          },
+          {
+            "@context": "https://schema.org",
             "@type": "WebApplication",
             "@id": `${absoluteUrl("/programs")}#app`,
             name: "انتخاب رشتهٔ کنکور کامپیوتر",
