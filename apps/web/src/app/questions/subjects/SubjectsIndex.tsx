@@ -143,7 +143,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
           <Link href="/exams" className="sb-way">
             <span className="sb-way-icon"><Glyph name="trophy" /></span>
             <strong>شبیه‌ساز کنکور</strong>
-            <small>دفترچهٔ کامل یک سال، با زمان و کارنامه به روش کنکور.</small>
+            <small>دفترچهٔ کامل یک سال، با زمان استاندارد و کارنامهٔ کنکوری.</small>
           </Link>
         </section>
       </div>

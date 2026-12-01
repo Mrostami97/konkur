@@ -68,9 +68,9 @@ export function Phase11SubjectEditorial({
             </Link>
           )) : (
             <div className="track-snapshot-card track-snapshot-card-muted">
-              <span>سه مجموعهٔ ارشد این فاز</span>
+              <span>مجموعه‌های ارشد کامپیوتر</span>
               <strong>درس مستقل نیست</strong>
-              <small>کاربرد این هاب تکمیلی است؛ توضیح دقیق و استثناها را در پاسخ سریع بخوان.</small>
+              <small>این درس در کنکور ۱۴۰۶ نقش تکمیلی دارد؛ جزئیات و استثناها را در پاسخ سریع بخوان.</small>
             </div>
           )}
         </div>
@@ -112,7 +112,7 @@ export function Phase11SubjectEditorial({
       <section id="study-path" className="rd-study" aria-labelledby="phase11-study-path-title">
         <SectionHeader
           title="از کجا شروع کنم؟"
-          description="یک ترتیب پیشنهادی برای تبدیل سرفصل به مسیر مطالعه؛ نه برنامهٔ یکسان برای همه."
+          description="ترتیبی پیشنهادی برای تبدیل سرفصل به برنامهٔ مطالعه؛ بسته به سطح و زمان خودت می‌توانی آن را تنظیم کنی."
         />
         <div className="subject-journey">
           <article className="surface-card">
@@ -126,7 +126,7 @@ export function Phase11SubjectEditorial({
           </article>
           <article className="surface-card">
             <span className="eyebrow">تمرکز مطالعه</span>
-            <h2>سه محور این هاب</h2>
+            <h2>سه محور اصلی این درس</h2>
             <ul>{subject.focus.map((item) => <li key={item}><RichText text={item} /></li>)}</ul>
             <Link className="button button-secondary" href={content.ctas.internal.href}>{content.ctas.internal.label}</Link>
           </article>

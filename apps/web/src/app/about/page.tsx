@@ -52,7 +52,7 @@ const personJsonLd = [
     knowsAbout: [
       "طراحی الگوریتم",
       "ساختمان داده",
-      "نظریه زبان‌ها و ماشین‌ها",
+      "نظریهٔ زبان‌ها و ماشین‌ها",
       "کنکور کارشناسی ارشد مهندسی کامپیوتر",
     ],
     subjectOf: {
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <div className="subject-tags">
             <span>طراحی الگوریتم</span>
             <span>ساختمان داده</span>
-            <span>نظریه زبان‌ها و ماشین‌ها</span>
+            <span>نظریهٔ زبان‌ها و ماشین‌ها</span>
           </div>
           <div className="about-actions">
             <Link className="button button-primary" href="/free-videos">ویدیوهای رایگان را ببین</Link>
@@ -177,7 +177,7 @@ export default function AboutPage() {
               <span>۰۱</span>
               <div>
                 <strong><Link href="/courses">دوره‌ها</Link></strong>
-                <small>سرفصل کامل {EXAM_DATES.master1406.label}، از مباحث پایه تا حل تست. دوره‌ها به‌زودی روی همین سایت منتشر می‌شوند؛ تا آن موقع ویدیوی چند جلسه از کلاس‌هایم رایگان در کانال تلگرام هست تا ببینی با روش من کنار می‌آیی یا نه.</small>
+                <small>سرفصل کامل {EXAM_DATES.master1406.label}، از مباحث پایه تا حل تست؛ همراه با چند جلسهٔ نمونهٔ رایگان تا ببینی با روش تدریس من کنار می‌آیی یا نه.</small>
               </div>
             </li>
             <li>
@@ -210,7 +210,7 @@ export default function AboutPage() {
       <section className="about-cta">
         <div>
           <span className="eyebrow">سند، نه ادعا</span>
-          <h2>نتایج دانشجوها و سؤال‌هایی که درست پیش‌بینی شد</h2>
+          <h2>نتایج دانشجویان و سؤال‌هایی که در کلاس کار شده بود</h2>
           <p>
             از جمله سؤالی که خودم تألیف کرده بودم و در کنکور ۱۴۰۱ آمد. همه با تصویر سند اصلی، تا خودت
             ببینی و قضاوت کنی.

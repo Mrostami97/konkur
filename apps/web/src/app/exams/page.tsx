@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const exams = await loadExams();
   return pageMetadata({
     title: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
-    description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های خود کنکور: زمان‌دار، با ترتیب و بخش‌های دفترچه، کارنامه با درصد به روش کنکور، تراز و رتبه بین شرکت‌کننده‌ها.",
+    description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های واقعی کنکور: آزمون زمان‌دار با ساختار دفترچه، کارنامه با درصد کنکوری، تراز و رتبه بین شرکت‌کنندگان.",
     path: "/exams",
     // Until an exam is published this is a "coming soon" page, not one to rank.
     noIndex: exams === null || exams.length === 0,
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** What an exam here gives, beyond a list of questions. */
 const PROMISES: { icon: GlyphName; title: string; text: string }[] = [
   { icon: "pace", title: "مثل جلسهٔ کنکور", text: "زمان‌دار، با همان ترتیب و همان بخش‌های دفترچه." },
-  { icon: "trophy", title: "کارنامهٔ واقعی", text: "درصد به روش کنکور، تراز و رتبه بین شرکت‌کننده‌ها." },
+  { icon: "trophy", title: "کارنامهٔ واقعی", text: "درصد کنکوری، تراز و رتبه بین شرکت‌کنندگان." },
   { icon: "hint", title: "تحلیل بعد از آزمون", text: "زمانی که گذاشتی، سؤال‌های آسانِ ازدست‌رفته و راه‌حل هر سؤال." },
 ];
 
@@ -88,7 +88,7 @@ export default async function ExamsPage() {
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">سنجش آمادگی</p>
           <h1>آزمون آزمایشی و شبیه‌ساز کنکور کامپیوتر</h1>
-          <p className="pg-lede">با سؤال‌های خود کنکور و زیر زمان واقعی آزمون بده؛ بعد ببین کجا ایستاده‌ای و قدم بعدی‌ات چیست.</p>
+          <p className="pg-lede">با سؤال‌های واقعی کنکور و در زمان استاندارد آزمون بده؛ بعد ببین کجا ایستاده‌ای و قدم بعدی‌ات چیست.</p>
           <p><Link className="text-link" href="/guides/booklets-and-answer-keys">دفترچه و کلید کنکور کامپیوتر سال‌های قبل</Link></p>
           {exams && exams.length > 0 && (
             <dl className="xc-hero-stats">
@@ -123,7 +123,7 @@ export default async function ExamsPage() {
           <ComingSoon
             icon="target"
             title="آزمون‌های آزمایشی به‌زودی"
-            text="آزمون‌های زمان‌دار با کارنامه، درصد به روش کنکور و رتبه بین شرکت‌کننده‌ها در حال آماده‌سازی است. بعد از انتشار، از همین صفحه و از پنل خودت شرکت می‌کنی."
+            text="آزمون‌های زمان‌دار با کارنامه، درصد کنکوری و رتبه بین شرکت‌کنندگان در حال آماده‌سازی است. بعد از انتشار، از همین صفحه و از پنل خودت شرکت می‌کنی."
             alternatives={[
               { href: "/guides/exam-time-management", label: "مدیریت زمان سر جلسه" },
               { href: "/subjects", label: "نقشهٔ درس‌ها" },

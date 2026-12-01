@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const steps = [
-  { key: "evidence", number: "۱", title: "دیدن کارنامه‌ها", description: "ببین داوطلب‌های سال‌های قبل با چه درصدی کجا قبول شدند.", href: "/report-cards" },
+  { key: "evidence", number: "۱", title: "دیدن کارنامه‌ها", description: "ببین داوطلبان سال‌های قبل با چه درصدی کجا قبول شدند.", href: "/report-cards" },
   { key: "estimate", number: "۲", title: "تخمین رتبه", description: "درصدهای خودت را با کارنامه‌های واقعی سال‌های قبل مقایسه کن.", href: "/rank-calculator/master-computer-engineering" },
   { key: "programs", number: "۳", title: "جست‌وجوی دانشگاه", description: "ظرفیت و رشته‌محل‌های هر دانشگاه را از دفترچهٔ رسمی ببین.", href: "/programs" },
   { key: "choices", number: "۴", title: "چینش انتخاب‌ها", description: "رشته‌محل‌ها را به ترتیب علاقه و شانس قبولی بچین.", href: "/choices" },

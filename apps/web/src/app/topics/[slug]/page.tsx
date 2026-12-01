@@ -63,7 +63,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   if (!result.topic) notFound();
   return pageMetadata({
     title: `${result.topic.title}؛ آموزش و منابع کنکور`,
-    description: result.topic.description ?? `پیش‌نیازها و محتوای منتشرشدهٔ مبحث ${result.topic.title}.`,
+    description: result.topic.description ?? `پیش‌نیازها، درس‌نامه‌ها، منابع و آموزش‌های منتشرشده برای مبحث ${result.topic.title} در کنکور ارشد و دکتری کامپیوتر.`,
     path: `/topics/${result.topic.slug}`,
   });
 }
@@ -148,7 +148,7 @@ export default async function TopicPage({ params: pendingParams }: { params: Pro
         items={relatedItems(topic)}
       />
       {relatedItems(topic).length === 0 && (
-        <div className="empty-state"><strong>هنوز برای این مبحث مطلبی ننوشته‌ایم.</strong></div>
+        <div className="empty-state"><strong>هنوز برای این مبحث مطلبی منتشر نشده است.</strong></div>
       )}
     </main>
   );

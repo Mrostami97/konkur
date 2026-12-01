@@ -17,8 +17,8 @@ export default function NotFound() {
         description="ممکن است نشانی تغییر کرده باشد یا محتوای موردنظر هنوز منتشر نشده باشد."
       />
       <EmptyState
-        title="از یک مسیر معتبر ادامه بدهید"
-        description="از صفحهٔ اصلی یا راهنماهای به‌روز کنکور، مسیر مناسب را پیدا کنید."
+        title="از یک مسیر معتبر ادامه بده"
+        description="از صفحهٔ اصلی یا راهنماهای به‌روز کنکور، صفحه‌ای را که دنبالش هستی پیدا کن."
         action={(
           <div className="button-row">
             <Link className="button button-primary" href="/">بازگشت به خانه</Link>

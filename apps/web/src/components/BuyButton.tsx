@@ -60,7 +60,7 @@ export function BuyButton({
       router.push(`/account/orders/${order.id}`);
     } catch (err) {
       if (toLogin(err)) return;
-      setError(err instanceof Error ? err.message : "ثبت سفارش ناموفق بود");
+      setError(err instanceof Error ? err.message : "ثبت سفارش انجام نشد.");
     } finally {
       setLoading(false);
     }

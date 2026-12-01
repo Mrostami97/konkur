@@ -274,7 +274,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
         <section className="cr-main" aria-labelledby="cr-outline-title">
           <h2 id="cr-outline-title">سرفصل‌ها</h2>
           {course.modules.length === 0 ? (
-            <p className="cr-empty">سرفصل‌ها بعد از انتشار درس‌ها همین‌جا می‌آیند.</p>
+            <p className="cr-empty">سرفصل‌ها به‌محض انتشار درس‌ها همین‌جا نمایش داده می‌شوند.</p>
           ) : (
             <ol className="cr-outline">
               {course.modules.map((module, moduleIndex) => (
@@ -315,7 +315,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
           {materials.length > 0 && (
             <section className="cr-handouts" aria-labelledby="cr-handouts-title">
               <h2 id="cr-handouts-title">جزوه‌های دوره</h2>
-              <p className="cr-handouts-note">با تهیهٔ دوره، این جزوه‌ها هم در پنلت باز می‌شوند، بدون هزینهٔ اضافه.</p>
+              <p className="cr-handouts-note">با تهیهٔ دوره، این جزوه‌ها هم بدون هزینهٔ اضافه در پنلت باز می‌شوند.</p>
               <ul>
                 {materials.map((material) => (
                   <li key={material.slug}>

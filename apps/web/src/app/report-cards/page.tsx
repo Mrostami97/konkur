@@ -135,7 +135,7 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
   const result = await loadPageData(searchParams, page);
   return pageMetadata({
     title: page > 1 ? `بانک کارنامه‌های عمومی؛ صفحهٔ ${toPersianDigits(page)}` : "بانک کارنامه‌های عمومی کنکور کامپیوتر",
-    description: "نمونه‌های ناشناس و رضایت‌دار کارنامه‌های کنکور کامپیوتر، همراه با حجم نمونه و محدودیت‌های مقایسه.",
+    description: "کارنامه‌های واقعی و ناشناس کنکور ارشد و دکتری کامپیوتر با رضایت داوطلبان، همراه با درصد درس‌ها، رتبه، حجم نمونه و محدودیت‌های مقایسه.",
     path: "/report-cards",
     // An empty bank is a "coming soon" page, not one to rank.
     noIndex: hasQuery || result.reportUnavailable || result.reportData?.total === 0,
@@ -204,7 +204,7 @@ function ReportCard({ report }: { report: PublicReportCard }) {
         </table>
       </div>
       {report.admissions.length > 0 && (
-        <div className="subject-tags" aria-label="نتیجه‌های انتخاب رشته">
+        <div className="subject-tags" aria-label="نتایج انتخاب رشته">
           {report.admissions.map((admission, index) => (
             <span key={`${admission.program_code}-${admission.status}-${index}`}>
               {admission.program ? (
@@ -282,7 +282,7 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
       />
       <aside className="official-disclaimer">
         <strong>این بانک چگونه خوانده شود؟</strong>
-        <p>این نمونه‌ها تضمین رتبه یا قبولی مشابه نیستند. سال آزمون، سهمیه، رشته و اندازهٔ نمونه را کنار هر مقایسه ببینید.</p>
+        <p>این نمونه‌ها تضمین رتبه یا قبولی مشابه نیستند. سال آزمون، سهمیه، رشته و اندازهٔ نمونه را کنار هر مقایسه ببین.</p>
       </aside>
 
       <form className="surface-card" action="/report-cards" method="get">
@@ -330,11 +330,11 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
         <ComingSoon
           icon="trophy"
           title="بانک کارنامه‌ها به‌زودی"
-          text="کارنامه‌های قبولی با درصد، تراز و رتبه، فقط با رضایت صاحب کارنامه و بدون اطلاعات شناسایی، در حال آماده‌سازی است. تا آن موقع، بودجه‌بندی سال‌های قبل و مستندات نتایج را ببین."
+          text="کارنامه‌های قبولی با درصد، تراز و رتبه، فقط با رضایت صاحب کارنامه و بدون اطلاعات شناسایی، در حال آماده‌سازی است. تا آن زمان، بودجه‌بندی سال‌های قبل و مستندات نتایج را ببین."
           alternatives={[
             { href: "/guides/historical-budget-computer-engineering", label: "بودجه‌بندی سال‌های قبل" },
             { href: "/evidence", label: "مستندات تدریس و نتایج" },
-            { href: "/admissions", label: "مسیر انتخاب‌رشته" },
+            { href: "/admissions", label: "مسیر انتخاب رشته" },
           ]}
         />
       ) : data.items.length === 0 ? (

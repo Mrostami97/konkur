@@ -137,7 +137,7 @@ export function accessModeLabel(mode: string) {
 export function resourceKindLabel(kind: string) {
   return ({
     NOTE: "جزوه",
-    VIDEO: "ویدئو",
+    VIDEO: "ویدیو",
     PDF: "فایل PDF",
     EXTERNAL_LINK: "لینک آموزشی",
     OFFICIAL_NOTICE: "اطلاعیهٔ رسمی",
@@ -207,7 +207,7 @@ export function RelatedContentGrid({
 export function PublicContentLoading({ label = "محتوا" }: { label?: string }) {
   return (
     <main className="page-container" aria-live="polite" aria-busy="true">
-      <EmptyState title={`${label} در حال بارگذاری است`} description="چند لحظه صبر کنید." />
+      <EmptyState title={`${label} در حال بارگذاری است`} description="چند لحظه صبر کن." />
     </main>
   );
 }
@@ -216,7 +216,7 @@ export function PublicServiceError({ label = "محتوا" }: { label?: string })
   return (
     <EmptyState
       title={`${label} فعلاً در دسترس نیست`}
-      description="اتصال به سرویس محتوا برقرار نشد. کمی بعد دوباره امتحان کنید."
+      description="اتصال به سرویس محتوا برقرار نشد. کمی بعد دوباره امتحان کن."
     />
   );
 }
@@ -518,7 +518,7 @@ export function PublicArticleView({
 
           {reviewDueAt && (
             <aside className="official-disclaimer">
-              <strong>تاریخ‌ها را با اطلاعیهٔ سنجش چک کن</strong>
+              <strong>تاریخ‌ها را با اطلاعیهٔ سنجش تطبیق بده</strong>
               <p>دفترچه و اطلاعیه‌های تازهٔ سازمان سنجش ملاک نهایی است؛ این صفحه را هم با هر اطلاعیه به‌روز می‌کنیم.</p>
             </aside>
           )}
@@ -543,7 +543,7 @@ export function PublicArticleView({
               ))}
             </div>
           ) : (
-            <EmptyState title="متن کامل هنوز در دسترس نیست" description="این صفحه فقط اطلاعات انتشارِ تأییدشده را نمایش می‌دهد." />
+            <EmptyState title="متن کامل هنوز در دسترس نیست" description="این صفحه فقط پس از تأیید نهایی متن کامل، منتشر می‌شود." />
           )}
 
           {article.authorProfile || article.reviewerProfile ? (
@@ -566,7 +566,7 @@ export function PublicArticleView({
           )}
 
           <PublicSourceList sources={article.sources ?? []} />
-          <RelatedContentGrid items={related} description="پیوندهای تأییدشده بر اساس درس، مبحث و پروندهٔ همین محتوا." />
+          <RelatedContentGrid items={related} description="مطلب‌های مرتبط بر اساس همین درس و مبحث." />
           <NextSteps
             lead="خواندن کافی نیست؛ از همین‌جا مطالعه را شروع کن."
             steps={readingNextSteps(leadSubject ? { slug: leadSubject.slug, shortTitle: leadSubject.shortTitle } : undefined)}
@@ -584,7 +584,7 @@ export function PublicArticleView({
           )}
           <div className="rd-side-cta">
             <strong>کانال رسمی کنکور کامپیوتر</strong>
-            <p>خبرها، آموزش‌ها و اصلاحیه‌های مطالب را از منبع رسمی دنبال کنید.</p>
+            <p>خبرها، آموزش‌ها و اصلاحیه‌های کنکور را از کانال رسمی دنبال کن.</p>
             <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
             <Link href="/free-videos">ویدیوی رایگان هر درس</Link>
           </div>

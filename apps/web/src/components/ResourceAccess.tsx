@@ -138,7 +138,7 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
             {sampleLink}
           </>
         ) : (
-          <p>این رکورد فعلاً فقط اطلاعات منبع را نمایش می‌دهد.</p>
+          <p>این صفحه فعلاً فقط اطلاعات منبع را نمایش می‌دهد.</p>
         )}
         {!loading && fullHandouts}
       </section>

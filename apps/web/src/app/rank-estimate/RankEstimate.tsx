@@ -133,7 +133,7 @@ export function RankEstimate({ subjects }: { subjects: SubjectOption[] }) {
           {noEvidence && (
             <p className="soon-banner" role="status">
               <span className="soon-pill">به‌زودی</span>
-              کارنامه‌های مرجع هنوز منتشر نشده‌اند؛ تا آن موقع ممکن است بازه‌ای ساخته نشود.
+              کارنامه‌های مرجع هنوز منتشر نشده‌اند؛ تا آن زمان ممکن است بازه‌ای ساخته نشود.
             </p>
           )}
 
@@ -251,7 +251,7 @@ export function RankEstimate({ subjects }: { subjects: SubjectOption[] }) {
                 <summary>این بازه را چطور بخوانم؟</summary>
                 <ul>
                   <li>بازه‌ها صدک‌های کارنامه‌های مشابه‌اند، نه فاصلهٔ اطمینان آماری یا تضمین قبولی.</li>
-                  <li>سختی آزمون، ظرفیت و رفتار انتخاب‌رشته هر سال فرق می‌کند.</li>
+                  <li>سختی آزمون، ظرفیت و رفتار انتخاب رشته هر سال فرق می‌کند.</li>
                   <li>
                     سال‌های داده:{" "}
                     {estimate.comparableYears.length > 0

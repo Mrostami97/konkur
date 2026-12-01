@@ -40,7 +40,7 @@ export function topicTestsArticle(spec) {
   const blocks = [];
   blocks.push(text(spec.intro));
   if (spec.frequency) blocks.push(text(spec.frequency));
-  blocks.push(text(`این صفحه ${fa(tests.length)} تست واقعی کنکور ارشد ${tracks.map((k) => TRACK[k]).join(" و ")} را از ${fa(years[0])} تا ${fa(years.at(-1))} با حل قدم‌به‌قدم آورده است. صورت و گزینه‌ها از دفترچهٔ همان سال است و جواب هر حل با کلید سازمان سنجش یکی است.`));
+  blocks.push(text(`در این صفحه ${fa(tests.length)} تست واقعی از کنکورهای ارشد ${tracks.map((k) => TRACK[k]).join(" و ")} (سال‌های ${fa(years[0])} تا ${fa(years.at(-1))}) را با حل قدم‌به‌قدم آورده‌ایم. صورت و گزینه‌ها عیناً از دفترچهٔ همان سال نقل شده و پاسخ هر حل با کلید رسمی سازمان سنجش منطبق است.`));
   if (spec.methods?.length) {
     blocks.push(h2("پیش از تست‌ها: چه چیزی را باید بلد باشی"));
     blocks.push(text(spec.methods.map((m) => `• ${m}`).join("\n")));

@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams: pendingSearchParams }: { 
   const searchParams = await pendingSearchParams;
   return pageMetadata({
     title: "راهنمای برنامه‌ریزی و کنکور ۱۴۰۶ کامپیوتر",
-    description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی و اطلاعات رسمی ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر.",
+    description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
     path: "/guides",
     noIndex: Object.keys(searchParams).length > 0,
   });

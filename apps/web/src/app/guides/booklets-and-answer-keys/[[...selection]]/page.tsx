@@ -40,8 +40,8 @@ function copyFor({ year, entry, track, path }: ArchiveSelection) {
   return {
     title: `دفترچه و کلید ${label} ${yearLabel}`,
     description: track
-      ? `مشاهدهٔ آنلاین و دانلود PDF دفترچهٔ سؤالات و کلید ${label} در آزمون ${yearLabel}.`
-      : `مشاهدهٔ آنلاین و دانلود PDF دفترچهٔ آزمون ${label} ${yearLabel}، کلید موجود و تمرین‌های مرتبط.`,
+      ? `مشاهدهٔ آنلاین و دانلود رایگان PDF دفترچهٔ سؤالات و کلید ${label} در آزمون ${yearLabel}، همراه با امکان مطالعهٔ مستقیم روی سایت.`
+      : `مشاهدهٔ آنلاین و دانلود رایگان PDF دفترچهٔ سؤالات و کلید آزمون ${label} ${yearLabel}، همراه با لینک تحلیل و تمرین‌های مرتبط.`,
   };
 }
 

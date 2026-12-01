@@ -249,7 +249,7 @@ function BankOffer({ subjectCode }: { subjectCode: string }) {
       {offers.whole && (
         <span className="qv-offer">
           <span className="qv-locked-price tnum">{formatRial(offers.whole.prices![0].amountRial)}</span>
-          <BuyButton productId={offers.whole.id} label="کل بانک سؤال، همهٔ دروس" />
+          <BuyButton productId={offers.whole.id} label="کل بانک سؤال، همهٔ درس‌ها" />
         </span>
       )}
       {samples}

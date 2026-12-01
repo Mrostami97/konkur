@@ -53,7 +53,7 @@ export function VideoLicensePanel({ courseId }: { courseId: string }) {
     try {
       setStatus(await apiFetch<VideoStatus>(`/courses/${courseId}/video-license`, { method: "POST", body: {} }));
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 403 ? "برای دریافت لایسنس ویدیو، ابتدا باید این دوره را تهیه کنید." : err instanceof Error ? err.message : "ثبت درخواست ممکن نشد.");
+      setError(err instanceof ApiError && err.status === 403 ? "برای دریافت لایسنس ویدیو، ابتدا باید این دوره را تهیه کنی." : err instanceof Error ? err.message : "ثبت درخواست ممکن نشد.");
     } finally {
       setBusy(false);
     }
@@ -81,19 +81,19 @@ export function VideoLicensePanel({ courseId }: { courseId: string }) {
         تماشا در اسپات‌پلیر
       </h2>
       <p className="ds-subtitle" style={{ marginTop: "var(--sp-2)" }}>
-        ویدیوهای این دوره در اسپات‌پلیر پخش می‌شوند؛ برنامه را نصب کنید و لایسنس زیر را در آن وارد کنید.
-        لایسنس به نام شماست و روی ویدیو واترمارک می‌خورد، پس آن را با کسی به اشتراک نگذارید.
+        ویدیوهای این دوره در اسپات‌پلیر پخش می‌شوند؛ برنامه را نصب کن و لایسنس زیر را در آن وارد کن.
+        لایسنس به نام توست و روی ویدیو واترمارک می‌خورد، پس آن را با کسی به اشتراک نگذار.
       </p>
 
       {!status.hasAccess ? (
         <div style={{ marginTop: "var(--sp-4)" }}>
-          <Alert tone="info">برای دریافت لایسنس ویدیو، ابتدا باید این دوره را تهیه کنید.</Alert>
+          <Alert tone="info">برای دریافت لایسنس ویدیو، ابتدا باید این دوره را تهیه کنی.</Alert>
         </div>
       ) : license ? (
         <div className="ds-stack" style={{ marginTop: "var(--sp-4)" }}>
           <div className="pay-card">
             <div>
-              <span className="ds-stat-label">کد لایسنس شما</span>
+              <span className="ds-stat-label">کد لایسنس تو</span>
               <div className="pay-number" style={{ letterSpacing: ".06em", fontSize: "var(--text-md)" }}>
                 {license.licenseKey}
               </div>
@@ -109,8 +109,8 @@ export function VideoLicensePanel({ courseId }: { courseId: string }) {
       ) : status.request?.status === "PENDING" ? (
         <div style={{ marginTop: "var(--sp-4)" }}>
           <Alert tone="info">
-            درخواست لایسنس شما ثبت شد. لایسنس به‌زودی صادر می‌شود و همین‌جا نمایش داده می‌شود. اگر از قبل لایسنس
-            اسپات‌پلیر از ما دارید، همان لایسنس برای این دوره هم فعال می‌شود.
+            درخواست لایسنس تو ثبت شد. لایسنس به‌زودی صادر می‌شود و همین‌جا نمایش داده می‌شود. اگر از قبل لایسنس
+            اسپات‌پلیر از ما داری، همان لایسنس برای این دوره هم فعال می‌شود.
           </Alert>
         </div>
       ) : (

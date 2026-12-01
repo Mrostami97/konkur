@@ -62,7 +62,7 @@ export default function CorrectionsPage() {
       </div>
 
       <div className="policy-steps policy-note">
-        <section className="surface-card"><span>۱</span><h2>دریافت</h2><p>نشانی صفحه و جمله‌ای که به نظرت غلط است را برایمان بفرست.</p></section>
+        <section className="surface-card"><span>۱</span><h2>دریافت</h2><p>نشانی صفحه و جمله‌ای را که به نظرت نادرست است برایمان بفرست.</p></section>
         <section className="surface-card"><span>۲</span><h2>بررسی</h2><p>متن را با منبعش و اگر سند تازه‌تری آمده با همان سند مقایسه می‌کنیم.</p></section>
         <section className="surface-card"><span>۳</span><h2>تصمیم</h2><p>اگر حق با تو باشد متن را درست می‌کنیم؛ اگر نه، دلیلش را برایت می‌نویسیم.</p></section>
         <section className="surface-card"><span>۴</span><h2>انتشار</h2><p>متن اصلاح‌شده با تاریخ تازه منتشر می‌شود و اگر عدد یا نتیجه‌ای عوض شده باشد، همان‌جا می‌گوییم چه چیزی عوض شد.</p></section>

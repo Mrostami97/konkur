@@ -186,7 +186,7 @@ export default function LoginPage() {
               <span className="soon-pill">به‌زودی</span>
               <strong>ورود و ثبت‌نام با پیامک به‌زودی فعال می‌شود</strong>
               <p>
-                سرویس پیامک سایت هنوز راه‌اندازی نشده، پس کد ورود به گوشی کسی نمی‌رسد. زمان راه‌اندازی در کانال
+                سرویس پیامک سایت هنوز راه‌اندازی نشده و فعلاً امکان ارسال کد پیامکی وجود ندارد. زمان راه‌اندازی در کانال
                 تلگرام اعلام می‌شود.
               </p>
               <a className="lg-submit" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">کانال تلگرام @kunkurcomputer</a>
@@ -233,7 +233,7 @@ export default function LoginPage() {
         <h2>یک جا برای برنامه، تمرین و نتیجه</h2>
         <ul>
           <li><b>برنامهٔ امروز</b><span>کار هر روز، کوتاه و مشخص</span></li>
-          <li><b>آزمون و کارنامه</b><span>درصد به روش کنکور و رتبه بین شرکت‌کننده‌ها</span></li>
+          <li><b>آزمون و کارنامه</b><span>درصد کنکوری و رتبه بین شرکت‌کنندگان</span></li>
           <li><b>دوره‌ها و جزوه‌ها</b><span>هر چه تهیه کرده‌ای، در پنل خودت</span></li>
         </ul>
         <p className="lg-side-foot">

@@ -87,7 +87,7 @@ export default async function SubjectsPage() {
       {apiUnavailable && (
         <div className="pg-shell pg-band">
           <div className="ds-alert ds-alert-warning">
-            <strong>نسخهٔ آفلاین.</strong>&nbsp;سرویس نقشهٔ دانش در دسترس نیست؛ درس‌های پایه نمایش داده می‌شوند و ممکن است آخرین ویرایش taxonomy هنوز در دسترس نباشد.
+            <strong>نسخهٔ آفلاین.</strong>&nbsp;سرویس نقشهٔ دانش در دسترس نیست؛ درس‌های پایه نمایش داده می‌شوند و ممکن است آخرین به‌روزرسانی دسته‌بندی مباحث هنوز در دسترس نباشد.
           </div>
         </div>
       )}
@@ -114,7 +114,7 @@ export default async function SubjectsPage() {
         <div className="pg-head">
           <div>
             <h2>{toPersianDigits(totalSubjects)} درس در دسترس</h2>
-            <p>هر صفحه از جدول رسمی آزمون و سرفصل دانشگاهی تفکیک می‌کند تا عنوان آزمونی با دامنهٔ آموزش اشتباه نشود.</p>
+            <p>در هر صفحه، جدول رسمی آزمون از سرفصل دانشگاهی تفکیک شده است تا عنوان آزمونی با دامنهٔ مطالعه اشتباه نشود.</p>
           </div>
         </div>
         {totalSubjects === 0 ? (

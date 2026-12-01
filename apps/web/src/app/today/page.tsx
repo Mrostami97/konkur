@@ -132,7 +132,7 @@ function GoalForm({ onSaved, initialDegree, initialGoal }: { onSaved: () => void
           <option value="INTERMEDIATE">متوسط</option>
           <option value="ADVANCED">پیشرفته</option>
         </select></label>
-        <p className="muted-copy">این انتخاب فقط برای نقطهٔ شروع برنامه است و به‌معنای سنجش یا اثبات تسلط علمی نیست.</p>
+        <p className="muted-copy">این انتخاب فقط برای نقطهٔ شروع برنامه است و به معنای سنجش یا اثبات تسلط علمی نیست.</p>
         <button className="button button-primary" type="submit" disabled={saving || selfReportedLevel === "UNKNOWN"}>{saving ? "در حال ثبت…" : initialGoal ? "ذخیره و بازسازی برنامه" : "ثبت هدف و ساخت برنامه"}</button>
         {error && <p className="form-error" role="alert">{error}</p>}
       </form>
@@ -190,7 +190,7 @@ export default function TodayPage() {
       await load();
       setMessage("برنامه بر پایهٔ اطلاعات و محتوای واقعی حساب به‌روز شد.");
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "ساخت برنامه ناموفق بود");
+      setMessage(err instanceof Error ? err.message : "ساخت برنامه انجام نشد.");
     }
   }
 
@@ -204,7 +204,7 @@ export default function TodayPage() {
       await load();
       setMessage("کارهای قابل‌انجام دوباره با زمان امروز هماهنگ شدند.");
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "بازبرنامه‌ریزی ناموفق بود");
+      setMessage(err instanceof Error ? err.message : "بازبرنامه‌ریزی انجام نشد.");
     }
   }
 

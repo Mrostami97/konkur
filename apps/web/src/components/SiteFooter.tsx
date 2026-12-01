@@ -44,8 +44,8 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
       <div className="ft-cta">
         <div>
           <p className="ft-cta-kicker">کانال رسمی کنکور کامپیوتر</p>
-          <h2>نتیجه‌ها، جزوه‌ها و خبرهای کنکور را از خود کانال بگیر</h2>
-          <p>هر رتبه‌ای که در سایت می‌بینی اول همان‌جا منتشر شده؛ اطلاعیه‌های سنجش هم با منبع می‌آید.</p>
+          <h2>نتایج، جزوه‌ها و خبرهای کنکور را از کانال رسمی بگیر</h2>
+          <p>هر رتبه‌ای که در سایت می‌بینی اول همان‌جا منتشر شده و اطلاعیه‌های سنجش هم با منبع رسمی می‌آید.</p>
         </div>
         <a className="ft-cta-btn" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" /><path d="m9 13 8-6" /></svg>
@@ -62,10 +62,10 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
               <small dir="ltr">kunkurcomputer.ir</small>
             </span>
           </Link>
-          <p>کلاس درس‌به‌درس، ویدیوی رایگان، راهنمای رسمی ۱۴۰۶ و ابزار انتخاب‌رشته برای ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.</p>
+          <p>کلاس درس‌به‌درس، ویدیوی رایگان، راهنمای رسمی ۱۴۰۶ و ابزار انتخاب رشته برای ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.</p>
           <ul className="ft-badges">
-            <li><Glyph name="shield" /> هر عدد با منبعش</li>
-            <li><Glyph name="trophy" /> نتیجهٔ شاگرد فقط با رضایت خودش</li>
+            <li><Glyph name="shield" /> هر عدد همراه با سند</li>
+            <li><Glyph name="trophy" /> انتشار رتبه فقط با رضایت خود داوطلب</li>
           </ul>
           <div className="ft-enamad" dangerouslySetInnerHTML={{ __html: ENAMAD_SEAL }} />
         </div>

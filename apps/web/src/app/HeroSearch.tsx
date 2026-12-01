@@ -155,7 +155,7 @@ export function HeroSearch({ entries, examples, rows }: { entries: HeroEntry[]; 
                 submit(query);
               }}
             >
-              همهٔ نتیجه‌ها برای «{query}» ←
+              همهٔ نتایج برای «{query}» ←
             </li>
           </ul>
         )}

@@ -232,7 +232,7 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
           {(relatedSubjects.length > 0 || relatedGuides.length > 0) && (
             <section className="rd-block" aria-labelledby="resource-next-step-title">
               <div className="rd-block-head">
-                <span className="eyebrow">قدم بعد</span>
+                <span className="eyebrow">قدم بعدی</span>
                 <h2 id="resource-next-step-title">این منبع کجای مسیر مطالعه است؟</h2>
                 <p>صفحهٔ درس، سرفصل و ترتیب خواندن را نشان می‌دهد؛ راهنما کمک می‌کند منبع را با برنامه‌ات جور کنی.</p>
               </div>

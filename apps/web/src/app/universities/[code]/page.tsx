@@ -118,7 +118,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   if (!result.university) {
     return pageMetadata({
       title: "دانشگاه در دسترس نیست",
-      description: "این دانشگاه منبع رسمی فعال ندارد، پیدا نشد یا سرویس انتخاب‌رشته در دسترس نیست.",
+      description: "این دانشگاه منبع رسمی فعال ندارد، پیدا نشد یا سرویس انتخاب رشته در دسترس نیست.",
       path: `/universities/${encodeURIComponent(params.code)}`,
       noIndex: true,
     });
@@ -147,7 +147,7 @@ export default async function UniversityPage({ params: pendingParams }: { params
   const path = `/universities/${encodeURIComponent(university.code)}`;
   const breadcrumbs = [
     { name: "خانه", href: "/" },
-    { name: "انتخاب‌رشته", href: "/admissions" },
+    { name: "انتخاب رشته", href: "/admissions" },
     { name: "رشته‌محل‌ها", href: "/programs" },
     { name: university.title },
   ];
@@ -222,7 +222,7 @@ export default async function UniversityPage({ params: pendingParams }: { params
       </div>
 
       <section>
-        <SectionHeader title="رشته‌محل‌های منبع‌دار" description="برای دیدن سال، سهمیه و سند ظرفیت وارد صفحهٔ هر رشته‌محل شوید." />
+        <SectionHeader title="رشته‌محل‌های منبع‌دار" description="برای دیدن سال، سهمیه و سند ظرفیت، وارد صفحهٔ هر رشته‌محل شو." />
         {university.programs.length === 0 ? (
           <EmptyState
             title="هنوز رشته‌محل عمومی برای این دانشگاه ثبت نشده است"
@@ -260,7 +260,7 @@ export default async function UniversityPage({ params: pendingParams }: { params
                     <span>{fieldLabel(program.field)}</span>
                   </div>
                   <h3><Link href={`/programs/${encodeURIComponent(program.code)}`}>{program.title}</Link></h3>
-                  <p>{tuitionLabel(program.tuitionType)}{program.hasDormitory ? " · وضعیت مثبت خوابگاه ثبت شده" : ""}</p>
+                  <p>{tuitionLabel(program.tuitionType)}{program.hasDormitory ? " · خوابگاه در منبع رسمی ثبت شده" : ""}</p>
                   <p className="muted-copy">
                     منبع رشته‌محل: <a href={program.source.canonicalUrl} target="_blank" rel="noreferrer">{program.source.publisher}</a>
                     {formatPublicDate(program.source.checkedAt) ? ` · بررسی ${formatPublicDate(program.source.checkedAt)}` : ""}

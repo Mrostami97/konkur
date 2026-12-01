@@ -260,7 +260,7 @@ export function ChoiceFinder({ rows, year, initial }: { rows: CatalogRow[]; year
       </div>
       {seats > 0 && (
         <div className="af-seatbar">
-          <div className="af-seatbar-track" role="group" aria-label="ظرفیت این نتیجه‌ها به تفکیک دوره">
+          <div className="af-seatbar-track" role="group" aria-label="ظرفیت این نتایج به تفکیک دوره">
             {bySeat.map((p) => (
               <button
                 key={p.id}
@@ -346,7 +346,7 @@ export function ChoiceFinder({ rows, year, initial }: { rows: CatalogRow[]; year
           {formatPersianNumber(Math.min(PAGE, results.length - shown))} کد دیگر ({formatPersianNumber(results.length - shown)} باقی‌مانده)
         </button>
       )}
-      <p className="af-footnote">ظرفیت‌ها مال سال {toPersianDigits(year)} است.</p>
+      <p className="af-footnote">ظرفیت‌ها مربوط به دفترچهٔ سال {toPersianDigits(year)} است.</p>
 
       {choices.status === "ready" && choices.ids.size > 0 && (
         <Link href="/choices" className="af-tray">

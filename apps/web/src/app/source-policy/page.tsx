@@ -6,7 +6,7 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "سیاست منبع، استناد و حق نشر",
-  description: "معیار انتخاب منبع، شیوهٔ انتساب و رویکرد کنکور کامپیوتر به نقل، بازنویسی و حق نشر.",
+  description: "معیار انتخاب منبع، شیوهٔ استناد، رویکرد کنکور کامپیوتر به نقل‌قول، بازنویسی و حق نشر، و نحوهٔ ارسال درخواست اصلاح یا حذف محتوا.",
   path: "/source-policy",
 });
 
