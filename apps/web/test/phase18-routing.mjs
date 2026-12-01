@@ -248,7 +248,7 @@ web.stderr.on("data", (chunk) => { output = `${output}${chunk}`.slice(-12_000); 
 const baseUrl = `http://127.0.0.1:${webPort}`;
 
 try {
-  await waitForWeb(`${baseUrl}/articles/phase18-readiness-probe`, () => output);
+  await waitForWeb(`${baseUrl}/robots.txt`, () => output);
 
   const gateway = await fetch(`${baseUrl}/api/articles/mock-article`);
   assert.equal(gateway.status, 200, "the same-origin /api gateway must proxy to the API");
@@ -536,6 +536,9 @@ try {
   console.log(
     `Phase 18 routing tests passed (${serverMode}): status codes, article dates, source attribution, sitemaps and subject links verified.`,
   );
+} catch (error) {
+  if (output) console.error(output);
+  throw error;
 } finally {
   stopProcess(web);
   await new Promise((resolve) => api.close(resolve));
