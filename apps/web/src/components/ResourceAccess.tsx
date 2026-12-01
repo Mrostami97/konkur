@@ -105,8 +105,8 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
           <a className="button button-primary" href="#resource-content">شروع مطالعه ↓</a>
         ) : resource.canAccess && protectedFile ? (
           <>
-            <p>این جزوه در پنلت باز می‌شود.</p>
-            <Link className="button button-primary" href={`/account/library/${resource.slug}`}>مطالعهٔ جزوه ←</Link>
+            <p>این جزوه در پنلت باز می‌شود و قابل دانلود است.</p>
+            <Link className="button button-primary" href={`/account/library/${resource.slug}`}>مطالعه و دانلود جزوه ←</Link>
           </>
         ) : resource.canAccess && resource.hostingMode !== "METADATA_ONLY" ? (
           <a className="button button-primary" href={contentHref}>مشاهدهٔ محتوا در سایت ←</a>
@@ -116,7 +116,7 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
           <>
             <p>
               قیمت: <b>{formatRial(offer.prices[0].amountRial)}</b>
-              {protectedFile && " · بعد از خرید در پنلت، به نام خودت، خوانده می‌شود."}
+              {protectedFile && " · بعد از خرید در پنلت باز می‌شود و قابل دانلود است."}
             </p>
             <div className="resource-actions">
               <BuyButton productId={offer.id} label="خرید جزوه" />

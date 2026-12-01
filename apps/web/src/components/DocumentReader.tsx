@@ -336,7 +336,7 @@ export function DocumentReader({ slug, title, variant = "handout" }: { slug: str
           </span>
         )}
         <div className="dr-zoom" role="group" aria-label="بزرگ‌نمایی">
-          <button type="button" className="dr-download" onClick={download} title={isBooklet ? "دانلود فایل PDF" : "دانلود PDF، با نام و شمارهٔ تو روی هر صفحه"}>
+          <button type="button" className="dr-download" onClick={download} title="دانلود فایل PDF">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
             </svg>
