@@ -130,6 +130,16 @@ export default async function ConsultationsPage() {
   const schemas = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl("/consultations")}#webpage`,
+      name: "مشاورهٔ کنکور کامپیوتر: طرح سالانه و جلسهٔ تکی",
+      url: absoluteUrl("/consultations"),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      mainEntity: { "@id": `${absoluteUrl("/consultations")}#service` },
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${absoluteUrl("/consultations")}#service`,
       name: "مشاورهٔ کنکور ارشد و دکتری کامپیوتر",

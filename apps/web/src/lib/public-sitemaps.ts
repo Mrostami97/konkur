@@ -62,6 +62,7 @@ type PublicCourse = {
   slug: string;
   title?: string | null;
   coverUrl?: string | null;
+  previewCount?: number | null;
   updatedAt?: string | null;
 };
 
@@ -251,14 +252,27 @@ export async function subjectSitemapEntries(): Promise<SitemapCollection> {
     }),
     ...published.map((subject) => ({ loc: absoluteUrl(`/subjects/${subject.slug}`), lastmod: asIso(subject.updatedAt) })),
   ];
+  const subjectLastmodBySlug = new Map<string, string | undefined>();
+  for (const item of subjectItems) {
+    const slug = item.loc.split("/subjects/")[1];
+    if (!slug) continue;
+    const prev = subjectLastmodBySlug.get(slug);
+    if (!prev || (item.lastmod && item.lastmod > prev)) subjectLastmodBySlug.set(slug, item.lastmod ?? undefined);
+  }
+  const latestSubjectLastmod = maxIso(subjectItems.map((item) => item.lastmod));
   return {
     complete: loaded !== null,
     entries: uniqueEntries([
-      { loc: absoluteUrl("/subjects"), lastmod: maxIso(subjectItems.map((item) => item.lastmod)) },
+      { loc: absoluteUrl("/subjects"), lastmod: latestSubjectLastmod },
       ...subjectItems,
       // The chapter-by-chapter bank: chapters, counts and free samples are public; locked questions are not.
-      { loc: absoluteUrl("/questions/subjects") },
-      ...subjects.filter((subject) => SYLLABUS[subject.slug]).map((subject) => ({ loc: absoluteUrl(`/questions/subjects/${subject.slug}`) })),
+      { loc: absoluteUrl("/questions/subjects"), lastmod: latestSubjectLastmod },
+      ...subjects
+        .filter((subject) => SYLLABUS[subject.slug])
+        .map((subject) => ({
+          loc: absoluteUrl(`/questions/subjects/${subject.slug}`),
+          lastmod: subjectLastmodBySlug.get(subject.slug) ?? latestSubjectLastmod,
+        })),
     ]),
   };
 }
@@ -289,13 +303,17 @@ export async function courseSitemapEntries(): Promise<SitemapCollection> {
 }
 
 export async function resourceSitemapEntries(): Promise<SitemapCollection> {
-  const loaded = await safeList<PublicResource>("/resources");
+  const [loaded, loadedCourses] = await Promise.all([
+    safeList<PublicResource>("/resources"),
+    safeList<PublicCourse>("/courses"),
+  ]);
   const published = (loaded ?? []).filter((resource) => !isBookletArchiveResource(resource));
   // Author profile URLs are listed once in articles.xml (covering both article
   // and resource contributors) so no /authors/<slug> URL is duplicated across sitemaps.
-  // The free-videos landing page lists only link-cleared external lectures;
-  // it is indexable (and so belongs here) only while at least one exists.
+  // The free-videos landing page is indexable whenever external free lectures OR
+  // published course free-preview sessions exist.
   const freeVideos = published.filter((resource) => resource.kind === "VIDEO" && Boolean(resource.externalUrl));
+  const previewCourses = (loadedCourses ?? []).filter((course) => (course.previewCount ?? 0) > 0);
   const resourceItems: SitemapEntry[] = published.map((resource) => ({
     loc: absoluteUrl(`/resources/${resource.slug}`),
     lastmod: asIso(resource.reviewedAt ?? resource.publishedAt),
@@ -304,8 +322,16 @@ export async function resourceSitemapEntries(): Promise<SitemapCollection> {
     complete: loaded !== null,
     entries: uniqueEntries([
       { loc: absoluteUrl("/resources"), lastmod: maxIso(resourceItems.map((item) => item.lastmod)) },
-      ...(freeVideos.length > 0
-        ? [{ loc: absoluteUrl("/free-videos"), lastmod: maxIso(freeVideos.map((v) => v.reviewedAt ?? v.publishedAt)) }]
+      ...(freeVideos.length > 0 || previewCourses.length > 0
+        ? [
+            {
+              loc: absoluteUrl("/free-videos"),
+              lastmod: maxIso([
+                ...freeVideos.map((v) => v.reviewedAt ?? v.publishedAt),
+                ...previewCourses.map((c) => c.updatedAt),
+              ]),
+            },
+          ]
         : []),
       ...resourceItems,
     ]),

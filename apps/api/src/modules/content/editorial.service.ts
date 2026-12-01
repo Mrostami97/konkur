@@ -636,7 +636,7 @@ export class EditorialService {
     haveVersion?: string,
   ): Promise<
     | { type: "json"; value: { contentBlocks?: unknown; externalUrl?: string } }
-    | { type: "stream"; stream: Readable; mimeType: string; filename: string; sealed?: boolean; version?: string }
+    | { type: "stream"; stream: Readable; mimeType: string; filename: string; sealed?: boolean; isPublic?: boolean; version?: string }
     | { type: "unchanged"; version: string }
   > {
     const resource = await this.prisma.resource.findUnique({
@@ -679,6 +679,7 @@ export class EditorialService {
         stream: await this.storage.getObjectStream(resource.sourceArtifact.storageKey),
         mimeType: resource.sourceArtifact.mimeType,
         filename: resource.sourceArtifact.filename,
+        isPublic: resource.accessMode === AccessMode.PUBLIC,
       };
     }
     if (

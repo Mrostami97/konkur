@@ -175,8 +175,8 @@ assert.equal(
 
 // Hub lastmod derivation in articleSitemapEntries uses genuine max timestamps from child entries.
 const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
-  "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
-  "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
+  "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [{ slug: "automata", title: "نظریه" }] },
+  "../content/phase11": { phase11DateIso: () => "2026-09-10", phase11SubjectContent: { automata: { reviewedAt: "۱۴۰۵/۰۶/۱۹" } } },
   "../content/phase12": { phase12EditorialPages: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": {
@@ -187,12 +187,18 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
           { slug: "a2", contentType: "ARTICLE", publishedAt: "2026-11-20T00:00:00.000Z", reviewedAt: null, authorProfile: { slug: "mohammad-rostami" } },
         ];
       }
+      if (path === "/courses") {
+        return [{ slug: "dsa-course", previewCount: 2, updatedAt: "2026-11-25T00:00:00.000Z" }];
+      }
+      if (path === "/subjects") {
+        return [{ slug: "automata", updatedAt: "2026-11-18T00:00:00.000Z" }];
+      }
       return [];
     },
   },
   "./seo": seo,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
-  "./syllabus": { SYLLABUS: {} },
+  "./syllabus": { SYLLABUS: { automata: [{ code: "a1", title: "فصل ۱" }] } },
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
 });
 const articleHub = await hubSitemaps.articleSitemapEntries();
@@ -200,5 +206,15 @@ const hubEntry = articleHub.entries.find((entry) => entry.loc === "https://kunku
 const authorEntry = articleHub.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/authors/mohammad-rostami");
 assert.equal(hubEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/articles hub must derive its lastmod from the newest article");
 assert.equal(authorEntry?.lastmod, "2026-11-20T00:00:00.000Z", "/authors/<slug> must derive its lastmod from the author's newest content");
+
+const resourceMap = await hubSitemaps.resourceSitemapEntries();
+const freeVideosEntry = resourceMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/free-videos");
+assert.equal(freeVideosEntry?.lastmod, "2026-11-25T00:00:00.000Z", "/free-videos must appear in resources.xml when published courses expose free preview sessions");
+
+const subjectMap = await hubSitemaps.subjectSitemapEntries();
+const bankIndexEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/questions/subjects");
+const bankAutomataEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/questions/subjects/automata");
+assert.equal(bankIndexEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/subjects must carry data-driven lastmod");
+assert.equal(bankAutomataEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/subjects/<slug> must carry its subject lastmod");
 
 console.log("Sitemap index availability, image sitemap XML, hub lastmod, canonicalHref, share-image metadata, and login crawl-policy tests passed.");

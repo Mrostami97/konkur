@@ -94,6 +94,19 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   const schemas = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(path)}#webpage`,
+      name,
+      description: resource.summary,
+      url: absoluteUrl(path),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/resources#webpage") },
+      mainEntity: { "@id": `${absoluteUrl(path)}#resource` },
+      ...(resource.publishedAt ? { datePublished: resource.publishedAt } : {}),
+      ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "LearningResource",
       "@id": `${absoluteUrl(path)}#resource`,
       name,

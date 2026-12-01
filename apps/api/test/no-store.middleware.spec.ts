@@ -48,6 +48,11 @@ describe("noStoreByDefault middleware", () => {
       const headers = runMiddleware(route, `${route}?download=1`);
       expect(headers["cache-control"]).toBe("private, no-store");
       expect(headers["x-robots-tag"]).toBeUndefined();
+      // Under NestJS `.forRoutes("*")`, Express collapses `request.path` to `"/"`
+      // while preserving the real request target in `request.originalUrl`.
+      const wildcardHeaders = runMiddleware("/", `${route}?download=1`);
+      expect(wildcardHeaders["cache-control"]).toBe("private, no-store");
+      expect(wildcardHeaders["x-robots-tag"]).toBeUndefined();
     }
   });
 });

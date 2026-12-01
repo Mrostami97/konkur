@@ -60,6 +60,16 @@ export default function RankCalculatorPage() {
         data={[
           {
             "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر با درصد و معدل",
+            url,
+            inLanguage: "fa-IR",
+            isPartOf: { "@id": absoluteUrl("/#website") },
+            mainEntity: { "@id": `${url}#app` },
+          },
+          {
+            "@context": "https://schema.org",
             "@type": "WebApplication",
             "@id": `${url}#app`,
             name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر",

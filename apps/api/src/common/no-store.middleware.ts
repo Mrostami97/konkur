@@ -27,7 +27,12 @@ export function isIndexableApiAssetPath(path: string): boolean {
  */
 export function noStoreByDefault(request: Request, response: Response, next: NextFunction) {
   response.setHeader("Cache-Control", "private, no-store");
-  const path = request.path || (request.originalUrl ?? "").split("?")[0];
+  // NestJS mounts `.forRoutes("*")` as an Express wildcard prefix where `request.path`
+  // is collapsed to `"/"` and the full matched route lives in `request.originalUrl`
+  // (or `request.baseUrl + request.path`). Read `originalUrl` first so public media
+  // and hosted booklet PDFs are never accidentally stamped `X-Robots-Tag: noindex`.
+  const rawUrl = request.originalUrl || `${request.baseUrl ?? ""}${request.path ?? ""}`;
+  const path = rawUrl.split("?")[0] || "/";
   if (!isIndexableApiAssetPath(path)) {
     response.setHeader("X-Robots-Tag", "noindex, nofollow");
   }

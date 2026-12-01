@@ -51,6 +51,7 @@ export async function GET() {
   ]);
   let resultsCount = 0;
   let reportCardsCount = 0;
+  let freeVideosCount = 0;
   try {
     const [summary, availability] = await Promise.all([
       apiGetPublic<{ total: number }>("/achievements/summary").catch(() => null),
@@ -58,10 +59,11 @@ export async function GET() {
     ]);
     resultsCount = summary?.total ?? 0;
     reportCardsCount = availability?.reportCards ?? 0;
+    freeVideosCount = availability?.freeVideos ?? 0;
   } catch {
     resultsCount = 0;
   }
-  const hasFreeVideos = resourceResult.items.some((item) => item.kind === "VIDEO" && Boolean(item.externalUrl));
+  const hasFreeVideos = freeVideosCount > 0 || resourceResult.items.some((item) => item.kind === "VIDEO" && Boolean(item.externalUrl));
   const publishedSlugs = new Set(articleResult.items.map((item) => item.slug));
   // A published guide or article can share a slug with a merged one; its URL redirects too.
   const canonicalGuides = withoutMergedGuides(articleResult.items.filter((item) => item.contentType === "GUIDE"));

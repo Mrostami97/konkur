@@ -38,6 +38,20 @@ describe("API behaviour behind the CDN (e2e)", () => {
     expect(session.headers["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
+  it("omits X-Robots-Tag in global wildcard middleware for public media and hosted PDF routes", async () => {
+    const checksum = "a".repeat(64);
+    const media = await request(app.getHttpServer()).get(`/media/${checksum}`).expect(404);
+    expect(media.headers["x-robots-tag"]).toBeUndefined();
+
+    const pdf = await request(app.getHttpServer())
+      .get("/resources/nonexistent-booklet-check/content?download=1")
+      .expect(404);
+    expect(pdf.headers["x-robots-tag"]).toBeUndefined();
+
+    const invalidMedia = await request(app.getHttpServer()).get("/media/not-a-sha256").expect(404);
+    expect(invalidMedia.headers["x-robots-tag"]).toBe("noindex, nofollow");
+  });
+
   it("rate-limits the visitor, not the proxy in front of the API", async () => {
     class Probe extends ClientThrottlerGuard {
       tracker(headers: Record<string, string>, trustedCidrs = "") {

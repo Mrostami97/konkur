@@ -15,80 +15,125 @@ const QUESTION_END = /[؟?]\s*$/;
 /** «پرسش‌های پرتکرار»، «پرسش‌های رایج»، «سؤال‌هایی که احتمالاً داری» -- not «سؤال ۶۸». */
 const FAQ_TITLE = /^(پرسش|سؤال|سوال)‌?(ها|های|هایی)(\s|$)/;
 
-/** Converts inline LaTeX / Markdown markers into plain readable text for JSON-LD answers. */
-function plainFaqText(value: string): string {
+function cleanLatexFragment(raw: string): string {
+  return raw
+    .replace(/\\sqrt\s*\{([^}]+)\}/g, "√($1)")
+    .replace(/\\sqrt\s+([A-Za-z0-9\u06F0-\u06F9]+)/g, "√$1")
+    .replace(/\\sqrt([0-9\u06F0-\u06F9])/g, "√$1")
+    .replace(/\\(?:d|t)?frac\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "($1)/($2)")
+    .replace(/\\(?:d|t)?frac\s+([A-Za-z0-9\u06F0-\u06F9])\s*([A-Za-z0-9\u06F0-\u06F9])/g, "($1/$2)")
+    .replace(/\\(?:d|t)?frac([A-Za-z0-9\u06F0-\u06F9])([A-Za-z0-9\u06F0-\u06F9])/g, "($1/$2)")
+    .replace(/\\binom\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "C($1, $2)")
+    .replace(/\\(?:text|mathrm|mathbf|mathcal|mathbb|operatorname|textbf|textit|mathsf)\s*\{([^}]+)\}/g, "$1")
+    .replace(/\\(?:overline|bar|hat|tilde|vec)\s*\{([^}]+)\}/g, "$1")
+    .replace(/\\(?:left|right|big|Big|bigg|Bigg)(?![A-Za-z])/g, "")
+    .replace(/\\(?:quad|qquad)(?![A-Za-z])/g, " ")
+    .replace(/\\(?:log|ln|lg|mod|bmod|pmod|min|max|sin|cos|tan|det|dim|gcd|lcm|lim|exp|Pr)(?![A-Za-z])/g, (m) => m.slice(1))
+    .replace(/\\(?:Theta|Omega|Sigma|Delta|Gamma|Lambda|Pi|Phi|Psi|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|pi|sigma|tau|omega|varphi|phi|cdot|times|div|pm|mp|le|leq|ge|geq|ne|neq|approx|equiv|sim|cong|infty|to|rightarrow|leftarrow|leftrightarrow|Rightarrow|Leftarrow|Leftrightarrow|mapsto|lfloor|rfloor|lceil|rceil|ldots|cdots|dots|sum|prod|int|in|notin|subset|subseteq|supset|supseteq|cup|cap|emptyset|varnothing|forall|exists|prime|lor|land|lnot|neg|oplus|otimes|mid|parallel|perp|star|ast|circ|bullet)(?![A-Za-z])/g, (m) => ({
+      "\\Theta": "Θ",
+      "\\Omega": "Ω",
+      "\\Sigma": "Σ",
+      "\\Delta": "Δ",
+      "\\Gamma": "Γ",
+      "\\Lambda": "Λ",
+      "\\Pi": "Π",
+      "\\Phi": "Φ",
+      "\\Psi": "Ψ",
+      "\\alpha": "α",
+      "\\beta": "β",
+      "\\gamma": "γ",
+      "\\delta": "δ",
+      "\\varepsilon": "ε",
+      "\\epsilon": "ε",
+      "\\theta": "θ",
+      "\\lambda": "λ",
+      "\\mu": "μ",
+      "\\pi": "π",
+      "\\sigma": "σ",
+      "\\tau": "τ",
+      "\\omega": "ω",
+      "\\varphi": "φ",
+      "\\phi": "φ",
+      "\\cdot": "·",
+      "\\times": "×",
+      "\\div": "÷",
+      "\\pm": "±",
+      "\\mp": "∓",
+      "\\le": "≤",
+      "\\leq": "≤",
+      "\\ge": "≥",
+      "\\geq": "≥",
+      "\\ne": "≠",
+      "\\neq": "≠",
+      "\\approx": "≈",
+      "\\equiv": "≡",
+      "\\sim": "~",
+      "\\cong": "≅",
+      "\\infty": "∞",
+      "\\to": "→",
+      "\\rightarrow": "→",
+      "\\leftarrow": "←",
+      "\\leftrightarrow": "↔",
+      "\\Rightarrow": "⇒",
+      "\\Leftarrow": "⇐",
+      "\\Leftrightarrow": "⇔",
+      "\\mapsto": "↦",
+      "\\lfloor": "⌊",
+      "\\rfloor": "⌋",
+      "\\lceil": "⌈",
+      "\\rceil": "⌉",
+      "\\ldots": "…",
+      "\\cdots": "…",
+      "\\dots": "…",
+      "\\sum": "∑",
+      "\\prod": "∏",
+      "\\int": "∫",
+      "\\in": "∈",
+      "\\notin": "∉",
+      "\\subset": "⊂",
+      "\\subseteq": "⊆",
+      "\\supset": "⊃",
+      "\\supseteq": "⊇",
+      "\\cup": "∪",
+      "\\cap": "∩",
+      "\\emptyset": "∅",
+      "\\varnothing": "∅",
+      "\\forall": "∀",
+      "\\exists": "∃",
+      "\\prime": "′",
+      "\\lor": "∨",
+      "\\land": "∧",
+      "\\lnot": "¬",
+      "\\neg": "¬",
+      "\\oplus": "⊕",
+      "\\otimes": "⊗",
+      "\\mid": "|",
+      "\\parallel": "∥",
+      "\\perp": "⊥",
+      "\\star": "⋆",
+      "\\ast": "*",
+      "\\circ": "∘",
+      "\\bullet": "•",
+    })[m] ?? m)
+    .replace(/\\([{}%_&#])/g, "$1")
+    .replace(/\\[,;! ]/g, " ")
+    .replace(/\\\\/g, " ")
+    .replace(/\\[A-Za-z]+/g, "")
+    .replace(/[{}]/g, "");
+}
+
+/** Converts inline/display LaTeX and Markdown markers into clean readable plain text for JSON-LD. */
+export function plainMathText(value: string): string {
   return value
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
-    .replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, display, inline) =>
-      String(display ?? inline ?? "")
-        .replace(/\\sqrt\s*\{([^}]+)\}/g, "√($1)")
-        .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√$1")
-        .replace(/\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "($1)/($2)")
-        .replace(/\\binom\s*\{([^}]+)\}\s*\{([^}]+)\}/g, "C($1, $2)")
-        .replace(/\\(?:text|mathrm|mathbf|mathcal|mathbb|operatorname)\s*\{([^}]+)\}/g, "$1")
-        .replace(/\\(?:overline|bar)\s*\{([^}]+)\}/g, "$1")
-        .replace(/\\(?:log|ln|lg|mod|bmod|min|max)(?![A-Za-z])/g, (m) => m.slice(1))
-        .replace(/\\(?:Theta|Omega|Sigma|Delta|alpha|beta|gamma|delta|varepsilon|epsilon|theta|lambda|mu|pi|sigma|omega|varphi|phi|cdot|times|div|le|leq|ge|geq|ne|neq|approx|equiv|infty|to|rightarrow|Rightarrow|lfloor|rfloor|lceil|rceil|ldots|cdots|dots|sum|in|notin|subset|subseteq|cup|cap|prime|lor|land|lnot|neg|mid)(?![A-Za-z])/g, (m) => ({
-          "\\Theta": "Θ",
-          "\\Omega": "Ω",
-          "\\Sigma": "Σ",
-          "\\Delta": "Δ",
-          "\\alpha": "α",
-          "\\beta": "β",
-          "\\gamma": "γ",
-          "\\delta": "δ",
-          "\\varepsilon": "ε",
-          "\\epsilon": "ε",
-          "\\theta": "θ",
-          "\\lambda": "λ",
-          "\\mu": "μ",
-          "\\pi": "π",
-          "\\sigma": "σ",
-          "\\omega": "ω",
-          "\\varphi": "φ",
-          "\\phi": "φ",
-          "\\cdot": "·",
-          "\\times": "×",
-          "\\div": "÷",
-          "\\le": "≤",
-          "\\leq": "≤",
-          "\\ge": "≥",
-          "\\geq": "≥",
-          "\\ne": "≠",
-          "\\neq": "≠",
-          "\\approx": "≈",
-          "\\equiv": "≡",
-          "\\infty": "∞",
-          "\\to": "→",
-          "\\rightarrow": "→",
-          "\\Rightarrow": "⇒",
-          "\\lfloor": "⌊",
-          "\\rfloor": "⌋",
-          "\\lceil": "⌈",
-          "\\rceil": "⌉",
-          "\\ldots": "…",
-          "\\cdots": "…",
-          "\\dots": "…",
-          "\\sum": "∑",
-          "\\in": "∈",
-          "\\notin": "∉",
-          "\\subset": "⊂",
-          "\\subseteq": "⊆",
-          "\\cup": "∪",
-          "\\cap": "∩",
-          "\\prime": "′",
-          "\\lor": "∨",
-          "\\land": "∧",
-          "\\lnot": "¬",
-          "\\neg": "¬",
-          "\\mid": "|",
-        })[m] ?? m)
-        .replace(/\\([{}])/g, "$1")
-        .replace(/\\[,;! ]/g, " ")
-        .replace(/[{}]/g, ""),
-    )
+    .replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, display, inline) => cleanLatexFragment(String(display ?? inline ?? "")))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** Converts inline LaTeX / Markdown markers into plain readable text for JSON-LD answers. */
+function plainFaqText(value: string): string {
+  return plainMathText(value);
 }
 
 export function extractFaqPairs(blocks: readonly Block[]): FaqPair[] {

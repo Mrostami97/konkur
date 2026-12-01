@@ -5,8 +5,10 @@ import { StructuredData } from "../StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { examSetTitle } from "../../lib/admissions";
 import { toPersianDigits } from "../../lib/format";
+import { plainMathText } from "../../lib/faq-schema";
 import { optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { absoluteUrl } from "../../lib/seo";
+import { SYLLABUS } from "../../lib/syllabus";
 import { SampleChoice } from "./SampleChoice";
 import "./sample-questions.css";
 
@@ -37,14 +39,20 @@ export async function loadSamples(subjectCode: string): Promise<SampleQuestion[]
   }
 }
 
-/** Blocks as plain text, for structured data. */
+/** Blocks as clean readable plain text (without raw LaTeX delimiters), for structured data. */
 function plain(blocks: Block[]) {
-  return blocks
-    .map((block) => (typeof block.text === "string" ? block.text : typeof block.latex === "string" ? block.latex : ""))
-    .filter(Boolean)
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return plainMathText(
+    blocks
+      .map((block) =>
+        typeof block.text === "string"
+          ? block.text
+          : typeof block.latex === "string"
+            ? `$${block.latex}$`
+            : "",
+      )
+      .filter(Boolean)
+      .join(" "),
+  );
 }
 
 function accepted(question: SampleQuestion) {
@@ -63,14 +71,25 @@ function source(question: SampleQuestion) {
  */
 export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subjectSlug: string; subjectTitle: string; samples: SampleQuestion[] }) {
   if (samples.length === 0) return null;
+  const subjectUrl = absoluteUrl(`/subjects/${subjectSlug}`);
+  const bankHref = SYLLABUS[subjectSlug]
+    ? `/questions/subjects/${subjectSlug}`
+    : `/questions?subject=${encodeURIComponent(subjectSlug)}`;
   const quiz = {
     "@context": "https://schema.org",
     "@type": "Quiz",
+    "@id": `${subjectUrl}#quiz`,
     name: `تست‌های کنکور ارشد ${subjectTitle} با پاسخ تشریحی`,
-    about: { "@type": "Thing", name: subjectTitle },
+    isPartOf: { "@id": `${subjectUrl}#webpage` },
+    about: {
+      "@type": "DefinedTerm",
+      "@id": `${subjectUrl}#term`,
+      name: subjectTitle,
+      url: subjectUrl,
+    },
     educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalSubject", targetName: subjectTitle },
     inLanguage: "fa-IR",
-    url: absoluteUrl(`/subjects/${subjectSlug}#tests`),
+    url: `${subjectUrl}#tests`,
     hasPart: samples.map((question) => {
       const right = question.options.find((option) => option.number === question.correctOption);
       return {
@@ -168,7 +187,7 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
         })}
       </ol>
       <div className="sq-more">
-        <Link href={`/questions?subject=${encodeURIComponent(subjectSlug)}`} className="sq-more-primary">همهٔ تست‌های {subjectTitle} در بانک سؤال ←</Link>
+        <Link href={bankHref} className="sq-more-primary">همهٔ تست‌های {subjectTitle} در بانک سؤال ←</Link>
         <Link href="/exams">شبیه‌ساز کنکورهای سال‌های قبل</Link>
       </div>
     </section>

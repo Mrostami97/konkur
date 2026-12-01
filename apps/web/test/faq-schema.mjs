@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const source = await readFile(new URL("../src/lib/faq-schema.ts", import.meta.url), "utf8");
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { extractFaqPairs, faqPageSchema, groupFaqSections } = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
+const { extractFaqPairs, faqPageSchema, groupFaqSections, plainMathText } = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
 
 const h2 = (text) => ({ type: "heading", level: 2, text });
 const h3 = (text) => ({ type: "heading", level: 3, text });
@@ -65,6 +65,11 @@ assert.deepEqual(pillarFaq, [
   { question: "قضیهٔ اصلی کی کار نمی‌کند؟", answer: "وقتی زیرمسئله‌ها اندازهٔ برابر ندارند (مثل T(n/3)+T(2n/3)) و ضریب ثابت نیست." },
   { question: "آیا در ۱۴۰۶ هست؟", answer: "بله، با ضریب ۴." },
 ], "body H3 questions outside an explicit FAQ section must stay out of FAQPage and LaTeX/Markdown must be cleaned");
+
+// Sample-question Quiz JSON-LD uses plainMathText for shorthand fractions, matrices and inequalities.
+const cleanedQuiz = plainMathText("آرایهٔ $A$ با $\\frac23n$ صفر، شرط $z\\le n/2$ و $\\frac n2+\\frac n3$ در ماتریس $۴\\times۴$.");
+assert.equal(cleanedQuiz, "آرایهٔ A با (2/3)n صفر، شرط z≤ n/2 و (n/2)+(n/3) در ماتریس ۴×۴.");
+assert.ok(!cleanedQuiz.includes("$") && !/\\[A-Za-z]+/.test(cleanedQuiz), "plainMathText must strip all raw $ and LaTeX commands");
 
 // The article view shows the questions under a FAQ heading as one question-and-answer block.
 const section = (level, title) => ({ id: title, level, title });
