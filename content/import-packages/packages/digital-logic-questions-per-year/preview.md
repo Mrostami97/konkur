@@ -118,7 +118,6 @@ _تعداد تست مدار منطقی در همهٔ دفترچه‌های ار�
 ## قدم بعدی
 
 - [صفحهٔ درس مدار منطقی](/subjects/digital-logic)
-- [تست‌های مدار منطقی در بانک سؤال](/questions?subject=digital-logic)
 - [بانک فصل‌به‌فصل مدار منطقی](/questions/subjects/digital-logic)
 - [تست‌های فصل «جبر بول و نمایش» در بانک](/questions/subjects/digital-logic#dl-boolean)
 - [تست‌های فصل «مدارهای ترکیبی» در بانک](/questions/subjects/digital-logic#dl-comb)

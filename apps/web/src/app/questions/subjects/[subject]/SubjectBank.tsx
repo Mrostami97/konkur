@@ -137,7 +137,7 @@ export function SubjectBank({
         <div className="qb-wrap qb-top-grid">
           <div className="qb-top-copy">
             <p className="qb-kicker">
-              <Link href="/questions">بانک سؤال</Link> › <Link href="/questions/subjects">فصل‌به‌فصل</Link>
+              <Link href="/">خانه</Link> › <Link href="/questions/subjects">بانک سؤال فصل‌به‌فصل</Link>
             </p>
             <div className="qb-top-title">
               <span className="qb-top-icon" aria-hidden="true"><SubjectGlyph slug={code} /></span>

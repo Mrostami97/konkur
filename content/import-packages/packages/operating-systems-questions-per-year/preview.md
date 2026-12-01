@@ -130,7 +130,6 @@ _تعداد تست سیستم‌های عامل در همهٔ دفترچه‌ه�
 ## قدم بعدی
 
 - [صفحهٔ درس سیستم‌های عامل](/subjects/operating-systems)
-- [تست‌های سیستم‌های عامل در بانک سؤال](/questions?subject=operating-systems)
 - [بانک فصل‌به‌فصل سیستم‌های عامل](/questions/subjects/operating-systems)
 - [تست‌های فصل «فرایند و نخ» در بانک](/questions/subjects/operating-systems#os-process)
 - [تست‌های فصل «هم‌روندی و بن‌بست» در بانک](/questions/subjects/operating-systems#os-sync)

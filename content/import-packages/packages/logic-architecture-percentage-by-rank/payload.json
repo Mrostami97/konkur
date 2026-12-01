@@ -636,7 +636,10 @@
       "fields": [
         "کامپیوتر و IT"
       ],
-      "subject_codes": [],
+      "subject_codes": [
+        "digital-logic",
+        "computer-architecture"
+      ],
       "topic_codes": []
     },
     "seo": {

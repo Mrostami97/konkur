@@ -548,10 +548,6 @@
             "href": "/subjects/automata"
           },
           {
-            "label": "تست‌های نظریه زبان‌ها و ماشین‌ها در بانک سؤال",
-            "href": "/questions?subject=automata"
-          },
-          {
             "label": "بانک فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها",
             "href": "/questions/subjects/automata"
           },

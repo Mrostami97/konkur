@@ -343,8 +343,8 @@
             "href": "/subjects/databases"
           },
           {
-            "label": "تست‌های پایگاه داده در بانک سؤال",
-            "href": "/questions?subject=databases"
+            "label": "بانک فصل‌به‌فصل پایگاه داده",
+            "href": "/questions/subjects/databases"
           },
           {
             "label": "درصد این درس در رتبه‌های مختلف",

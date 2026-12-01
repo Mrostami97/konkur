@@ -5,6 +5,7 @@ export default metricArticle({
   "slug": "rank-by-language-percentage",
   "name": "زبان",
   "seoName": "زبان",
+  "subjectCodes": ["english"],
   "bandLabels": [
     "صفر یا منفی",
     "بیشتر از صفر تا ۱۰٪",

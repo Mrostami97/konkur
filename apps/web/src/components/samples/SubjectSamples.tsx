@@ -13,7 +13,7 @@ import { SampleChoice } from "./SampleChoice";
 import "./sample-questions.css";
 
 type Block = { type: string; [key: string]: unknown };
-type Asset = { media_key: string; checksum: string };
+type Asset = { media_key: string; checksum: string; width?: number; height?: number };
 
 /** A public sample question as GET /questions/samples returns it: answer and solution included. */
 export interface SampleQuestion {

@@ -30,7 +30,7 @@ export const LINKS = {
   lang: { label: "درصد زبان هر رتبه", href: "/articles/language-percentage-by-rank" },
   consult: { label: "مشاوره", href: "/consultations" },
 };
-export function envelope({ contentType, slug, title, summary, answer, blocks, tags, seoTitle, seoDescription, claim, sourceLocator, extraSources = [], validity }) {
+export function envelope({ contentType, slug, title, summary, answer, blocks, tags, subjectCodes = [], seoTitle, seoDescription, claim, sourceLocator, extraSources = [], validity }) {
   return {
     schema_version: "article.v2",
     external_id: `kunkurcomputer-data-${slug}`,
@@ -40,7 +40,7 @@ export function envelope({ contentType, slug, title, summary, answer, blocks, ta
     summary,
     quick_answer: answer,
     content_blocks: blocks,
-    taxonomy: { major: ["کامپیوتر و IT"], tags: [...tags, "کارنامه و رتبه"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: [], topic_codes: [] },
+    taxonomy: { major: ["کامپیوتر و IT"], tags: [...tags, "کارنامه و رتبه"], degrees: ["master"], fields: ["کامپیوتر و IT"], subject_codes: subjectCodes, topic_codes: [] },
     seo: { title: seoTitle, description: seoDescription },
     validity: validity || { exam_year: 1406, time_sensitive: false },
     sources: [

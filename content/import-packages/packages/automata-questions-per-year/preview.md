@@ -131,7 +131,6 @@ _تعداد تست نظریه زبان‌ها و ماشین‌ها در همهٔ
 ## قدم بعدی
 
 - [صفحهٔ درس نظریه زبان‌ها و ماشین‌ها](/subjects/automata)
-- [تست‌های نظریه زبان‌ها و ماشین‌ها در بانک سؤال](/questions?subject=automata)
 - [بانک فصل‌به‌فصل نظریه زبان‌ها و ماشین‌ها](/questions/subjects/automata)
 - [تست‌های فصل «مقدمات: زبان، گرامر و اثبات» در بانک](/questions/subjects/automata#aut-basics)
 - [تست‌های فصل «ماشین‌های حالت متناهی» در بانک](/questions/subjects/automata#aut-fa)

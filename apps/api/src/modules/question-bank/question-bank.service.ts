@@ -1,8 +1,10 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { Degree, Prisma, QuestionQuality } from "@prisma/client";
 import { qualityTierOf } from "../ingestion/question-payload";
 import { PrismaService } from "../../prisma/prisma.service";
 import { IngestionService } from "../ingestion/ingestion.service";
+import { ObjectStorageService } from "../ingestion/object-storage.service";
+import { parseImageDimensions, type ImageDimensions } from "../ingestion/image-dimensions";
 import { AccessService } from "../access/access.service";
 import { bankTrialPolicy } from "../access/bank-trial";
 import { AuditService } from "../audit/audit.service";
@@ -120,15 +122,133 @@ function answeredView({ source, ...row }: AnsweredRow): AnsweredQuestion {
   return { ...row, labels: record.labels ?? null, keySource };
 }
 
+/** Maximum header bytes read from object storage to sniff image dimensions. */
+const HEADER_SNIFF_BYTES = 65536;
+const MAX_DIMENSION_CACHE_ENTRIES = 5000;
+
+interface QuestionAssetEntry {
+  media_key?: string;
+  checksum?: string;
+  mime_type?: string;
+  width?: number;
+  height?: number;
+  [key: string]: unknown;
+}
+
+function readStreamBytes(stream: NodeJS.ReadableStream, maxBytes: number): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let total = 0;
+    let settled = false;
+    const finish = (err?: unknown) => {
+      if (settled) return;
+      settled = true;
+      if (err) reject(err);
+      else resolve(Buffer.concat(chunks, total));
+    };
+    stream.on("data", (chunk: Buffer | string) => {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      const remaining = maxBytes - total;
+      if (remaining <= 0) return;
+      const slice = buf.length > remaining ? buf.subarray(0, remaining) : buf;
+      chunks.push(slice);
+      total += slice.length;
+      if (total >= maxBytes) {
+        if ("destroy" in stream && typeof stream.destroy === "function") stream.destroy();
+        finish();
+      }
+    });
+    stream.on("end", () => finish());
+    stream.on("close", () => finish());
+    stream.on("error", (err) => finish(err));
+  });
+}
+
 @Injectable()
 export class QuestionBankService {
+  /** Content-addressed SHA-256 checksum -> intrinsic pixel dimensions (immutable per hash). */
+  private readonly imageDimensionCache = new Map<string, ImageDimensions | null>();
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly ingestion: IngestionService,
     private readonly access: AccessService,
     private readonly audit: AuditService,
     private readonly practice: PracticeService,
+    @Optional() private readonly storage?: ObjectStorageService,
   ) {}
+
+  /**
+   * Attaches intrinsic image width/height to question assets that were imported
+   * without dimensions so SSR <img> tags reserve layout space (zero CLS) without
+   * altering stored exam questions.
+   */
+  private async enrichAssetDimensions<T extends { assets: Prisma.JsonValue }>(questions: T[]): Promise<T[]> {
+    if (!this.storage || questions.length === 0) return questions;
+    const missing = new Set<string>();
+    for (const q of questions) {
+      if (!Array.isArray(q.assets)) continue;
+      for (const raw of q.assets) {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+        const asset = raw as QuestionAssetEntry;
+        if (typeof asset.checksum !== "string" || !asset.checksum.startsWith("sha256:")) continue;
+        if (typeof asset.width === "number" && typeof asset.height === "number") continue;
+        if (typeof asset.mime_type === "string" && !asset.mime_type.startsWith("image/")) continue;
+        if (!this.imageDimensionCache.has(asset.checksum)) missing.add(asset.checksum);
+      }
+    }
+
+    if (missing.size > 0) {
+      const artifacts = await this.prisma.sourceArtifact
+        .findMany({
+          where: { checksum: { in: [...missing] } },
+          select: { checksum: true, storageKey: true, size: true, mimeType: true },
+        })
+        .catch(() => []);
+      await Promise.all(
+        artifacts.map(async (artifact) => {
+          if (!artifact.mimeType.startsWith("image/") || artifact.size <= 0) {
+            this.rememberDimensions(artifact.checksum, null);
+            return;
+          }
+          try {
+            const bytesToRead = Math.min(
+              artifact.size,
+              artifact.mimeType === "image/jpeg" ? HEADER_SNIFF_BYTES : 4096,
+            );
+            const stream = await this.storage!.getRangeStream(artifact.storageKey, 0, bytesToRead);
+            const header = await readStreamBytes(stream, bytesToRead);
+            this.rememberDimensions(artifact.checksum, parseImageDimensions(header));
+          } catch {
+            // Transient storage error: leave uncached so a later read can fill it.
+          }
+        }),
+      );
+    }
+
+    return questions.map((q) => {
+      if (!Array.isArray(q.assets) || q.assets.length === 0) return q;
+      let changed = false;
+      const nextAssets = q.assets.map((raw) => {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+        const asset = raw as QuestionAssetEntry;
+        if (typeof asset.width === "number" && typeof asset.height === "number") return raw;
+        const dim = typeof asset.checksum === "string" ? this.imageDimensionCache.get(asset.checksum) : null;
+        if (!dim) return raw;
+        changed = true;
+        return { ...asset, width: dim.width, height: dim.height };
+      });
+      return changed ? { ...q, assets: nextAssets as Prisma.JsonValue } : q;
+    });
+  }
+
+  private rememberDimensions(checksum: string, dims: ImageDimensions | null) {
+    if (this.imageDimensionCache.size >= MAX_DIMENSION_CACHE_ENTRIES) {
+      const oldest = this.imageDimensionCache.keys().next().value;
+      if (oldest) this.imageDimensionCache.delete(oldest);
+    }
+    this.imageDimensionCache.set(checksum, dims);
+  }
 
   /**
    * Public/student-facing list path. A sample question (admin-flagged) is
@@ -198,7 +318,9 @@ export class QuestionBankService {
       .map((question) => question.id);
 
     const answered = unlockedIds.length
-      ? (await this.prisma.question.findMany({ where: { id: { in: unlockedIds } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView)
+      ? await this.enrichAssetDimensions(
+          (await this.prisma.question.findMany({ where: { id: { in: unlockedIds } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView),
+        )
       : [];
     const answeredById = new Map(answered.map((question) => [question.id, question]));
 
@@ -375,7 +497,11 @@ export class QuestionBankService {
       ORDER BY md5(q."id" || ${userId} || ${day})
       LIMIT ${GOAL}`;
     const ids = [...review, ...fresh.map((row) => row.id)].slice(0, GOAL);
-    const rows = ids.length ? (await this.prisma.question.findMany({ where: { id: { in: ids } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView) : [];
+    const rows = ids.length
+      ? await this.enrichAssetDimensions(
+          (await this.prisma.question.findMany({ where: { id: { in: ids } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView),
+        )
+      : [];
     const items = ids.map((id) => rows.find((row) => row.id === id)).filter((row): row is AnsweredQuestion => Boolean(row));
 
     return { day, goal: GOAL, answeredToday: today.size, streak, review: review.length, items };
@@ -388,7 +514,7 @@ export class QuestionBankService {
       orderBy: [{ examYear: "desc" }, { examCode: "asc" }, { questionNumber: "asc" }],
       take: Math.min(Math.max(limit, 1), 12),
     });
-    return rows.map(answeredView);
+    return this.enrichAssetDimensions(rows.map(answeredView));
   }
 
   async getById(id: string, requester?: SessionUser): Promise<LockedQuestion | AnsweredQuestion> {
@@ -408,7 +534,8 @@ export class QuestionBankService {
 
     const question = await this.prisma.question.findUnique({ where: { id }, select: ANSWERED_QUESTION_SELECT });
     if (!question) throw new NotFoundException("question not found");
-    return answeredView(question);
+    const [enriched] = await this.enrichAssetDimensions([answeredView(question)]);
+    return enriched;
   }
 
   /**

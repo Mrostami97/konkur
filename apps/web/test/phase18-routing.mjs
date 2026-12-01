@@ -149,12 +149,18 @@ const api = createServer((request, response) => {
   }
   if (path === "/articles") {
     const checksum = "a".repeat(64);
+    const subjectChartChecksum = "b".repeat(64);
     response.end(JSON.stringify([
       { ...article("mock-reviewed-before-publish", "ARTICLE"), reviewedAt: "2026-09-15T00:00:00.000Z" },
       {
         ...article("mock-chart-article", "ARTICLE"),
         contentBlocks: [{ type: "image", media_key: "chart-mock", alt: "نمودار آزمایشی", caption: "توضیح نمودار" }],
         assets: [{ media_key: "chart-mock", checksum: `sha256:${checksum}`, width: 1200, height: 675 }],
+      },
+      {
+        ...article("automata-questions-per-year", "ARTICLE"),
+        contentBlocks: [{ type: "image", media_key: "chart-automata", alt: "بودجه‌بندی نظریه", caption: "بودجه‌بندی" }],
+        assets: [{ media_key: "chart-automata", checksum: `sha256:${subjectChartChecksum}`, width: 1200, height: 675 }],
       },
       { ...article("mock-guide", "GUIDE"), reviewedAt: "2026-09-15T00:00:00.000Z" },
     ]));
@@ -409,6 +415,50 @@ try {
   assert.ok(
     homeHtml.includes('href="/questions/subjects"') && !homeHtml.includes('class="hd-item" href="/questions"'),
     "global header navigation must link to the indexable /questions/subjects bank rather than noindex /questions",
+  );
+  assert.ok(
+    homeHtml.includes("/icons/solar-sprite.v1.svg#glyph-"),
+    "icons must reference the shared SVG sprite instead of duplicating raw paths in HTML",
+  );
+  const spriteResponse = await fetch(`${baseUrl}/icons/solar-sprite.v1.svg`);
+  assert.equal(spriteResponse.status, 200);
+  assert.match(spriteResponse.headers.get("content-type") ?? "", /image\/svg\+xml/);
+  if (serverMode === "start") {
+    assert.match(spriteResponse.headers.get("cache-control") ?? "", /immutable/);
+  }
+  assert.ok((await spriteResponse.text()).includes('<symbol id="glyph-tree"'));
+
+  assert.ok(
+    !bankIndexHtml.includes('<p class="qb-kicker"><a href="/questions">'),
+    "/questions/subjects breadcrumb must link to / rather than noindex /questions",
+  );
+
+  const expectedSubjectChart = `${canonicalOrigin}/api/media/${"b".repeat(64)}`;
+  const automataSubjectHtml = await (await fetch(`${baseUrl}/subjects/automata`)).text();
+  const automataSubjectSchemas = [...automataSubjectHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
+  assert.ok(
+    automataSubjectSchemas.some((item) => item["@type"] === "FAQPage" && item.mainEntity?.length >= 3),
+    "/subjects/automata must emit FAQPage structured data matching its visible FAQ section",
+  );
+  assert.ok(
+    automataSubjectHtml.includes(`property="og:image" content="${expectedSubjectChart}"`),
+    "/subjects/automata must expose its bespoke 1200x675 budget chart as og:image",
+  );
+  const automataBankHtml = await (await fetch(`${baseUrl}/questions/subjects/automata`)).text();
+  assert.ok(
+    automataBankHtml.includes(`property="og:image" content="${expectedSubjectChart}"`),
+    "/questions/subjects/automata must expose its bespoke 1200x675 budget chart as og:image",
+  );
+  assert.ok(
+    !automataBankHtml.includes('<p class="qb-kicker"><a href="/questions">'),
+    "/questions/subjects/[subject] breadcrumb must link to / rather than noindex /questions",
+  );
+  const subjectsSitemapXml = await (await fetch(`${baseUrl}/sitemaps/subjects.xml`)).text();
+  assert.ok(
+    subjectsSitemapXml.includes(`xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"`) &&
+      subjectsSitemapXml.includes(`<image:loc>${expectedSubjectChart}</image:loc>`),
+    "subjects.xml must include Google image:image entries for subjects with bespoke budget charts",
   );
 
   const mockArtHtml = await (await fetch(`${baseUrl}/articles/mock-article`)).text();

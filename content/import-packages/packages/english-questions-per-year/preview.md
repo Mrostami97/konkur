@@ -81,7 +81,7 @@ _تعداد تست زبان در همهٔ دفترچه‌های ارشد مهن�
 ## قدم بعدی
 
 - [صفحهٔ درس زبان](/subjects/english)
-- [تست‌های زبان در بانک سؤال](/questions?subject=english)
+- [بانک فصل‌به‌فصل زبان](/questions/subjects/english)
 - [درصد این درس در رتبه‌های مختلف](/articles/language-percentage-by-rank)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)

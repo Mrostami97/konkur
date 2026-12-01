@@ -122,6 +122,12 @@ assert.equal(customMeta.openGraph.images[0].width, 1200);
 assert.equal(customMeta.openGraph.images[0].height, 675);
 assert.equal(customMeta.twitter.images[0], "https://kunkurcomputer.ir/api/media/abc123");
 
+const subjectShareImage = loadTs("../src/lib/subject-share-image.ts", {
+  react: { cache: (fn) => fn },
+  "./api": { PUBLIC_PAGE_REVALIDATE: 60, apiGetPublic: async () => [] },
+  "./seo": seo,
+});
+
 // Image sitemap XML extension (only emitted when entries contain editorial images)
 const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
@@ -130,6 +136,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": { apiGetPublic: async () => [] },
   "./seo": seo,
+  "./subject-share-image": subjectShareImage,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
   "./syllabus": { SYLLABUS: {} },
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
@@ -185,6 +192,13 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
         return [
           { slug: "a1", contentType: "ARTICLE", publishedAt: "2026-10-01T00:00:00.000Z", reviewedAt: "2026-11-10T00:00:00.000Z", authorProfile: { slug: "mohammad-rostami" } },
           { slug: "a2", contentType: "ARTICLE", publishedAt: "2026-11-20T00:00:00.000Z", reviewedAt: null, authorProfile: { slug: "mohammad-rostami" } },
+          {
+            slug: "automata-questions-per-year",
+            contentType: "ARTICLE",
+            publishedAt: "2026-11-15T00:00:00.000Z",
+            reviewedAt: null,
+            assets: [{ media_key: "chart", checksum: "sha256:bbbb", width: 1200, height: 675 }],
+          },
         ];
       }
       if (path === "/courses") {
@@ -197,6 +211,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
     },
   },
   "./seo": seo,
+  "./subject-share-image": subjectShareImage,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
   "./syllabus": { SYLLABUS: { automata: [{ code: "a1", title: "فصل ۱" }] } },
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
@@ -212,9 +227,12 @@ const freeVideosEntry = resourceMap.entries.find((entry) => entry.loc === "https
 assert.equal(freeVideosEntry?.lastmod, "2026-11-25T00:00:00.000Z", "/free-videos must appear in resources.xml when published courses expose free preview sessions");
 
 const subjectMap = await hubSitemaps.subjectSitemapEntries();
+const automataSubjectEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/subjects/automata");
 const bankIndexEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/questions/subjects");
 const bankAutomataEntry = subjectMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/questions/subjects/automata");
 assert.equal(bankIndexEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/subjects must carry data-driven lastmod");
 assert.equal(bankAutomataEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/subjects/<slug> must carry its subject lastmod");
+assert.equal(automataSubjectEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/bbbb", "/subjects/<slug> must attach its bespoke budget chart in subjects.xml");
+assert.equal(bankAutomataEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/bbbb", "/questions/subjects/<slug> must attach its bespoke budget chart in subjects.xml");
 
 console.log("Sitemap index availability, image sitemap XML, hub lastmod, canonicalHref, share-image metadata, and login crawl-policy tests passed.");

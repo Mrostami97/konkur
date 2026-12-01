@@ -89,7 +89,7 @@ _تعداد تست شبکه‌های کامپیوتری در همهٔ دفترچ
 ## قدم بعدی
 
 - [صفحهٔ درس شبکه‌های کامپیوتری](/subjects/computer-networks)
-- [تست‌های شبکه‌های کامپیوتری در بانک سؤال](/questions?subject=computer-networks)
+- [بانک فصل‌به‌فصل شبکه‌های کامپیوتری](/questions/subjects/computer-networks)
 - [درصد این درس در رتبه‌های مختلف](/articles/os-network-db-percentage-by-rank)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)

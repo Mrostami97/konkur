@@ -534,10 +534,6 @@
             "href": "/subjects/operating-systems"
           },
           {
-            "label": "تست‌های سیستم‌های عامل در بانک سؤال",
-            "href": "/questions?subject=operating-systems"
-          },
-          {
             "label": "بانک فصل‌به‌فصل سیستم‌های عامل",
             "href": "/questions/subjects/operating-systems"
           },

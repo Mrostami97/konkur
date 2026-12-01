@@ -126,7 +126,7 @@ _همهٔ سؤال‌های کنکور ارشد مهندسی کامپیوتر و
 
 ## قدم بعدی
 
-- [بانک سؤال کنکور با کلید](/questions)
+- [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [تعداد تست هر درس در هر سال](/articles/master-computer-engineering-question-budget)
 - [بودجه‌بندی کنکور ارشد IT](/articles/master-it-question-budget)

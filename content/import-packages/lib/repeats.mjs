@@ -157,7 +157,7 @@ export function repeatsArticle() {
   blocks.push({
     type: "link_group",
     items: [
-      { label: "بانک سؤال کنکور با کلید", href: "/questions" },
+      { label: "بانک سؤال فصل‌به‌فصل کنکور با کلید", href: "/questions/subjects" },
       { label: "شبیه‌ساز کنکورهای سال‌های قبل", href: "/exams" },
       { label: "تعداد تست هر درس در هر سال", href: "/articles/master-computer-engineering-question-budget" },
       { label: "بودجه‌بندی کنکور ارشد IT", href: "/articles/master-it-question-budget" },

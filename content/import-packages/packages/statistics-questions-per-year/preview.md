@@ -78,7 +78,7 @@ _تعداد تست آمار و احتمال مهندسی در همهٔ دفتر�
 ## قدم بعدی
 
 - [صفحهٔ درس آمار و احتمال مهندسی](/subjects/statistics)
-- [تست‌های آمار و احتمال مهندسی در بانک سؤال](/questions?subject=statistics)
+- [بانک فصل‌به‌فصل آمار و احتمال مهندسی](/questions/subjects/statistics)
 - [درصد این درس در رتبه‌های مختلف](/articles/math-percentage-by-rank)
 - [شبیه‌ساز کنکورهای سال‌های قبل](/exams)
 - [بانک سؤال فصل‌به‌فصل کنکور با کلید](/questions/subjects)

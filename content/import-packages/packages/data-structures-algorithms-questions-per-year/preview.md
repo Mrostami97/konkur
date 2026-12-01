@@ -166,7 +166,6 @@ _تعداد تست داده‌ساختارها و الگوریتم‌ها در �
 ## قدم بعدی
 
 - [صفحهٔ درس داده‌ساختارها و الگوریتم‌ها](/subjects/data-structures-algorithms)
-- [تست‌های داده‌ساختارها و الگوریتم‌ها در بانک سؤال](/questions?subject=data-structures-algorithms)
 - [بانک فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها](/questions/subjects/data-structures-algorithms)
 - [تست‌های فصل «مقدمات» در بانک](/questions/subjects/data-structures-algorithms#dsa-basics)
 - [تست‌های فصل «تحلیل الگوریتم» در بانک](/questions/subjects/data-structures-algorithms#dsa-analysis)
