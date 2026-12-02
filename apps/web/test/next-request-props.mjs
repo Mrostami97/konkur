@@ -171,6 +171,12 @@ try {
   assert.match(icon3d.headers.get("cache-control") ?? "", /max-age=2592000/);
   checks++;
 
+  const productsPage = await read("/products");
+  assert.equal(productsPage.response.status, 200);
+  assert.match(productsPage.body, /"@type":"CollectionPage"/);
+  assert.equal(await pageHasKatexCss(productsPage.body), false, "products page must not ship render-blocking KaTeX CSS");
+  metadata(productsPage.body, "/products");
+
   for (const route of ["/articles?subject=cpu", "/guides?subject=cpu", "/subjects?subject=cpu", "/resources?kind=PDF", "/programs?degree=phd", "/results?year=1405", "/report-cards?page=2", "/search?q=cpu"]) {
     const page = await read(route);
     assert.equal(page.response.status, 200, route);

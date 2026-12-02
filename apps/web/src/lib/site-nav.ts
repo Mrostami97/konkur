@@ -38,6 +38,7 @@ export const LEARN_MENU: NavMenu = {
     {
       title: "یادگیری",
       links: [
+        { href: "/products", label: "همهٔ محصولات", hint: "جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست", glyph: "spark" },
         { href: "/courses", label: "دوره‌های کامل", hint: "کلاس درس‌به‌درس تا تست کنکور", glyph: "play" },
         { href: "/lesson-notes", label: "درس‌نامه‌ها", hint: "مبحث‌به‌مبحث، همراه با تست و پاسخ", glyph: "book" },
         { href: "/free-videos", label: "ویدیوی رایگان هر درس", hint: "کلاس ضبط‌شدهٔ دانشگاه‌های برتر", glyph: "spark" },
