@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Param, ParseIntPipe, Patch, Post, Query, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Header, Param, ParseIntPipe, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { Role } from "@prisma/client";
 import { SessionAuthGuard, RequestWithUser } from "../identity/guards/session-auth.guard";
 import { RolesGuard } from "../identity/guards/roles.guard";
@@ -12,9 +12,8 @@ export class ArticlesPublicController {
   constructor(private readonly content: ContentService) {}
 
   @Get()
-  list(@Query("view") view?: string) {
-    if (view === "summary") return this.content.listPublishedSummary();
-    return this.content.listPublished();
+  list() {
+    return this.content.listPublishedSummary();
   }
 
   @Get(":slug")

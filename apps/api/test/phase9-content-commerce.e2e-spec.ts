@@ -987,6 +987,8 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
     await request(app.getHttpServer()).post("/admin/articles/" + created.body.id + "/approve").set("Cookie", adminCookie).expect(201);
     const firstPublic = await request(app.getHttpServer()).get("/articles/" + slug).expect(200);
     expect(firstPublic.body.title).toBe("Original title");
+    expect(firstPublic.body.contentBlocks).toContainEqual({ type: "text", text: "Original content" });
+    expect(firstPublic.body.quickAnswer).toBe("Original quick answer");
     const firstPublishedAt = firstPublic.body.publishedAt as string;
     expect(firstPublishedAt).toBeTruthy();
     expect(new Date(firstPublishedAt).getUTCFullYear()).toBeGreaterThan(2020);
@@ -1068,7 +1070,12 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
       expect(response.body.publishedAt).toBe(firstPublishedAt);
     });
     const listed = await request(app.getHttpServer()).get("/articles").expect(200);
-    expect(listed.body.find((item: { slug: string }) => item.slug === slug)?.publishedAt).toBe(firstPublishedAt);
+    const listedArticle = listed.body.find((item: { slug: string }) => item.slug === slug);
+    expect(listedArticle).toMatchObject({ publishedAt: firstPublishedAt, contentBlocks: [], quickAnswer: null, sources: [] });
+    for (const view of ["summary", "full"]) {
+      const listByView = await request(app.getHttpServer()).get("/articles").query({ view }).expect(200);
+      expect(listByView.body.find((item: { slug: string }) => item.slug === slug)).toEqual(listedArticle);
+    }
     const olderIndex = listed.body.findIndex((item: { slug: string }) => item.slug === slug);
     const newerIndex = listed.body.findIndex((item: { slug: string }) => item.slug === newerSlug);
     expect(newerIndex).toBeGreaterThanOrEqual(0);

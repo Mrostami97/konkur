@@ -280,12 +280,6 @@ export class ContentService {
     return this.prisma.article.findMany({ where: { reviewStatus: ReviewStatus.PUBLISHED }, select: { slug: true, contentType: true }, orderBy: { slug: "asc" } });
   }
 
-  async listPublished() {
-    const articles = await this.prisma.article.findMany({ where: { reviewStatus: ReviewStatus.PUBLISHED }, orderBy: { publishedAt: "desc" }, include: publicArticleInclude });
-    const history = await publishedArticleHistoryDates(this.prisma, articles.map((article) => article.id));
-    return newestPublicationFirst(articles.map((article) => this.toPublicArticle(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)))));
-  }
-
   /**
    * Lightweight public catalog projection for listing hubs, homepage, RSS and
    * image sitemaps: skips the sources JOIN, computes readingMinutes server-side,
