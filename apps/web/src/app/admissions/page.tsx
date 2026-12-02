@@ -1,8 +1,60 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "../../components/ui";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
 import { StructuredData } from "../../components/StructuredData";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
+
+const decisionGuides = [
+  {
+    href: "/guides/computer-it-cs-comparison",
+    eyebrow: "انتخاب مسیر",
+    title: "مقایسهٔ مهندسی کامپیوتر، IT و علوم کامپیوتر",
+    description: "تفاوت مواد رسمی ۱۴۰۶، ضرایب و جنس مسئله‌ها در مجموعه‌های ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹.",
+  },
+  {
+    href: "/guides/computer-engineering-master-specializations",
+    eyebrow: "شناخت گرایش",
+    title: "مقایسهٔ گرایش‌های ارشد مهندسی کامپیوتر",
+    description: "چارچوب بررسی هوش، نرم‌افزار، معماری، شبکه و رایانش امن از روی چارت درس و استاد.",
+  },
+  {
+    href: "/guides/information-technology-specializations-careers",
+    eyebrow: "شناخت گرایش",
+    title: "گرایش‌ها و مسیرهای فناوری اطلاعات (۱۲۷۶)",
+    description: "تفکیک لایهٔ فنی (شبکه، داده، امنیت) از لایهٔ سازمانی بر پایهٔ سرفصل رسمی.",
+  },
+  {
+    href: "/guides/computer-science-specializations-research",
+    eyebrow: "شناخت گرایش",
+    title: "گرایش‌ها و مسیر پژوهشی علوم کامپیوتر (۱۲۰۹)",
+    description: "شاخه‌های نظری، الگوریتمی و محاسباتی و مقایسهٔ دو کد ضریب ۱۴۰۶.",
+  },
+  {
+    href: "/guides/how-to-read-master-scorecard",
+    eyebrow: "کارنامه",
+    title: "راهنمای خواندن کارنامهٔ کنکور ارشد کامپیوتر",
+    description: "تفکیک درصد خام، نمرهٔ کل، اثر معدل، رتبهٔ سهمیه و مجاز بودن بدون سوءتعبیر.",
+  },
+  {
+    href: "/guides/percent-rank-scenarios",
+    eyebrow: "تحلیل رتبه",
+    title: "سناریوهای درصد و رتبه بدون دقت کاذب",
+    description: "چرا تحلیل بازه‌ای (محافظه‌کارانه، میانه، خوش‌بینانه) بر پیش‌بینی تک‌عددی برتری دارد.",
+  },
+  {
+    href: "/guides/compare-computer-universities",
+    eyebrow: "مقایسه دانشگاه",
+    title: "مقایسهٔ دانشگاه‌های کامپیوتر با معیار مستند",
+    description: "ماتریس شخصی برای مقایسهٔ چارت، استادان فعال، دروس ارائه‌شده، شهر و هزینه.",
+  },
+  {
+    href: "/guides/master-field-selection-guide",
+    eyebrow: "انتخاب رشته",
+    title: "اصول انتخاب‌رشتهٔ ارشد کامپیوتر و خطاهای رایج",
+    description: "تبدیل کارنامه و ترجیح شخصی به ترتیب انتخاب با تفکیک علاقه از ریسک قبولی.",
+  },
+] as const;
 
 export const metadata: Metadata = pageMetadata({
   title: "راهنمای انتخاب رشتهٔ کنکور کامپیوتر",
@@ -22,13 +74,19 @@ const structured = [
     isPartOf: { "@id": absoluteUrl("/#website") },
     mainEntity: {
       "@type": "ItemList",
-      name: "مراحل انتخاب رشتهٔ کنکور کامپیوتر",
-      numberOfItems: 4,
+      name: "مراحل و راهنماهای انتخاب رشتهٔ کنکور کامپیوتر",
+      numberOfItems: 4 + decisionGuides.length,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "دیدن کارنامه‌های قبولی", url: absoluteUrl("/report-cards") },
         { "@type": "ListItem", position: 2, name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر", url: absoluteUrl("/rank-calculator/master-computer-engineering") },
         { "@type": "ListItem", position: 3, name: "جست‌وجوی کدها و ظرفیت دانشگاه‌ها", url: absoluteUrl("/programs") },
         { "@type": "ListItem", position: 4, name: "چینش فهرست انتخاب‌ها", url: absoluteUrl("/choices") },
+        ...decisionGuides.map((guide, index) => ({
+          "@type": "ListItem",
+          position: 5 + index,
+          name: guide.title,
+          url: absoluteUrl(guide.href),
+        })),
       ],
     },
   },
@@ -52,6 +110,25 @@ export default function AdmissionsHubPage() {
         <p>آمار نمونه‌های کوچک نمایش داده نمی‌شود و هیچ درصد یا بازه‌ای تضمین قبولی نیست.</p>
       </div>
       <AdmissionsJourney />
+      <section aria-labelledby="decision-guides-title" style={{ marginTop: "2.5rem" }}>
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">راهنماهای تصمیم‌گیری</span>
+            <h2 id="decision-guides-title">از مقایسهٔ رشته و گرایش تا خواندن کارنامه و چیدمان کدها</h2>
+            <p>پیش از نهایی کردن فرم انتخاب رشته، این هشت راهنمای مستند را بر اساس مرحلهٔ خودت مرور کن.</p>
+          </div>
+        </div>
+        <div className="content-grid-wide">
+          {decisionGuides.map((guide) => (
+            <Link className="surface-card admissions-card" href={guide.href} key={guide.href}>
+              <span className="eyebrow">{guide.eyebrow}</span>
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+              <span className="text-link">خواندن راهنما ←</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
