@@ -109,6 +109,18 @@ const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
       summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۷.",
     },
     {
+      href: "/guides/computer-it-cs-comparison",
+      title: "مقایسهٔ مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر",
+      label: "انتخاب مسیر",
+      summary: "مقایسهٔ مواد رسمی ۱۴۰۶، ضرایب و نوع مسئله در مجموعه‌های ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹.",
+    },
+    {
+      href: "/guides/computer-engineering-master-specializations",
+      title: "مقایسهٔ گرایش‌های ارشد مهندسی کامپیوتر",
+      label: "شناخت گرایش",
+      summary: "چارچوب بررسی نرم‌افزار، هوش، معماری، شبکه و امنیت بر اساس درس، استاد و آزمایشگاه.",
+    },
+    {
       href: "/subjects/software-engineering",
       title: "مهندسی نرم‌افزار؛ دانش تکمیلی مسیر کامپیوتر",
       label: "صفحهٔ درس",
@@ -137,6 +149,18 @@ const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
       summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۷۶.",
     },
     {
+      href: "/guides/computer-it-cs-comparison",
+      title: "مقایسهٔ مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر",
+      label: "انتخاب مسیر",
+      summary: "تفاوت مواد رسمی ۱۴۰۶ و ضرایب سه مجموعهٔ ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹.",
+    },
+    {
+      href: "/guides/information-technology-specializations-careers",
+      title: "گرایش‌ها و مسیرهای حرفه‌ای فناوری اطلاعات",
+      label: "شناخت گرایش",
+      summary: "تفکیک لایهٔ فنی (شبکه، داده، امنیت) و لایهٔ سازمانی IT بر اساس سرفصل و پروژه.",
+    },
+    {
       href: "/subjects/it-management",
       title: "اصول و خدمات فناوری اطلاعات؛ دانش تکمیلی مسیر IT",
       label: "صفحهٔ درس",
@@ -162,7 +186,19 @@ const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
       href: "/guides/historical-budget-computer-science",
       title: "بودجه‌بندی تاریخی کنکور ارشد علوم کامپیوتر",
       label: "بودجه‌بندی رسمی",
-      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۸.",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۹.",
+    },
+    {
+      href: "/guides/computer-it-cs-comparison",
+      title: "مقایسهٔ مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر",
+      label: "انتخاب مسیر",
+      summary: "مقایسهٔ مجموعهٔ ۱۲۰۹ با ۱۲۷۷ و ۱۲۷۶ از نظر ریاضیات، الگوریتم و ضرایب ۱۴۰۶.",
+    },
+    {
+      href: "/guides/computer-science-specializations-research",
+      title: "گرایش‌ها و مسیر پژوهشی علوم کامپیوتر",
+      label: "شناخت گرایش",
+      summary: "چارچوب شناخت شاخه‌های نظری، الگوریتمی و محاسباتی و سنجش آمادگی ریاضی.",
     },
   ],
   "master-computer-science-subjects-1406": [
@@ -170,7 +206,7 @@ const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
       href: "/guides/historical-budget-computer-science",
       title: "بودجه‌بندی تاریخی کنکور ارشد علوم کامپیوتر",
       label: "بودجه‌بندی رسمی",
-      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۸.",
+      summary: "مرجع سهم سؤالات هر درس در دفترچه‌های ادوار گذشتهٔ مجموعهٔ ۱۲۰۹.",
     },
   ],
 };
