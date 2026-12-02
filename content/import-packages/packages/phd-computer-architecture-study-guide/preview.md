@@ -67,6 +67,6 @@ _زنجیرهٔ مطالعهٔ مدار منطقی، معماری کامپیوت
 - [صفحهٔ درس مدارهای منطقی](/subjects/digital-logic)
 - [صفحهٔ درس معماری کامپیوتر](/subjects/computer-architecture)
 - [صفحهٔ درس سیستم‌های عامل](/subjects/operating-systems)
-- [درس‌نامهٔ زمان‌بندی پردازنده (CPU Scheduling)](/articles/cpu-scheduling-algorithms)
-- [درس‌نامهٔ هم‌روندی، سمافورها و بن‌بست](/articles/process-synchronization-semaphores)
+- [درس‌نامهٔ زمان‌بندی پردازنده (CPU Scheduling)](/articles/cpu-scheduling)
+- [درس‌نامهٔ هم‌روندی، سمافورها و بن‌بست](/articles/process-synchronization)
 - [برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶](/guides/phd-written-exam-study-plan)

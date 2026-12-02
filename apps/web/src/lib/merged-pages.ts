@@ -6,7 +6,11 @@ import syllabusTree from "../content/syllabus-tree.json";
 // URLs out of links, sitemaps and discovery lists so nothing points at a
 // redirect.
 
-const targets = new Map(merged.redirects.map((entry) => [entry.from, entry.to]));
+const targets = new Map<string, string>([
+  ...merged.redirects.map((entry) => [entry.from, entry.to] as [string, string]),
+  ["/articles/cpu-scheduling-algorithms", "/articles/cpu-scheduling"],
+  ["/articles/process-synchronization-semaphores", "/articles/process-synchronization"],
+]);
 const bankSubjects = new Set(Object.keys(syllabusTree));
 
 /**
