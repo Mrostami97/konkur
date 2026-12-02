@@ -16,6 +16,7 @@ import { buildPhase4Charts } from "./charts-phase4.mjs";
 import { buildPhase5Charts } from "./charts-phase5.mjs";
 import { buildPhase6Charts } from "./charts-phase6.mjs";
 import { buildPhase8Charts } from "./charts-phase8.mjs";
+import { buildPhase17Charts } from "./charts-phase17.mjs";
 
 const execFileAsync = promisify(execFile);
 const HERE = fileURLToPath(new URL(".", import.meta.url));
@@ -1370,6 +1371,7 @@ const ALL_CHARTS = [
   ...buildPhase5Charts({ pkgDir: PKG_DIR, baseHtml, hbarCard, fa, esc }),
   ...buildPhase6Charts({ pkgDir: PKG_DIR, baseHtml, fa, esc }),
   ...buildPhase8Charts({ baseHtml, fa, esc }),
+  ...buildPhase17Charts({ baseHtml, fa, esc }),
 ];
 
 const FORCE_RENDER = process.argv.includes("--force");

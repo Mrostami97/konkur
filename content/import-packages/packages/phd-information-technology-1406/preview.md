@@ -116,7 +116,16 @@ _فهرست مواد دکتری فناوری اطلاعات ۱۴۰۶، مجمو�
 
 جدول مواد امتحانی، نام کتاب، تعداد سؤال، ضریب، ظرفیت یا تمام شرایط ثبت‌نام را مشخص نمی‌کند. برای جزئیات بیرون از این جدول و اصلاحیه‌های احتمالی، دفترچه و اطلاعیه‌های رسمی سنجش را ملاک قرار بده.
 
-## راهنمای دو مجموعهٔ دیگر
+## راهنماهای تخصصی و تکمیلی مجموعهٔ ۲۳۵۸ و دکتری ۱۴۰۶
 
+- [راهنمای تخصصی مطالعهٔ فناوری اطلاعات دکتری ۱۴۰۶ (۲۳۵۸)](/guides/phd-information-technology-study-guide)
+- [راهنمای شبکه و رایانش امن دکتری ۱۴۰۶](/guides/phd-networks-secure-computing-study-guide)
+- [راهنمای نرم‌افزار و الگوریتم دکتری ۱۴۰۶](/guides/phd-software-algorithms-study-guide)
+- [راهنمای مطالعهٔ هوش مصنوعی دکتری ۱۴۰۶](/guides/phd-artificial-intelligence-study-guide)
+- [برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶](/guides/phd-written-exam-study-plan)
+- [راهنمای زبان انگلیسی دکتری ۱۴۰۶](/guides/phd-english-study-guide)
+- [آمار تست‌های داده‌ساختار و الگوریتم در دکتری ۲۳۵۸](/articles/phd-data-structures-algorithms-questions)
+- [راهنمای رزومهٔ پژوهشی دکتری؛ مرحلهٔ دانشگاه](/guides/phd-research-cv-guide)
+- [آمادگی مصاحبهٔ دکتری کامپیوتر؛ پایان‌نامه و پژوهش](/guides/phd-interview-preparation)
 - [مجموعهٔ ۲۲۴۷؛ علوم کامپیوتر و بیوانفورماتیک](/guides/phd-computer-science-1406)
 - [مجموعهٔ ۲۳۵۴؛ مهندسی و علم کامپیوتر](/guides/phd-computer-engineering-1406)

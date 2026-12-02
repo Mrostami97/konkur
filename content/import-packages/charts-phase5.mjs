@@ -314,7 +314,7 @@ export function buildPhase5Charts({ pkgDir, baseHtml, hbarCard, fa, esc }) {
       vals: r.slice(1).map((c) => parseNum(c)),
     }));
     const tUni = tables.find((t) => (t.headers || t.columns)[0] === "دانشگاه");
-    const tCorr = tables.find((t) => (t.headers || t.columns)[0] === "جعبه");
+    const tCorr = tables.find((t) => ["جعبه", "بخش درسی"].includes((t.headers || t.columns)[0]));
 
     let rightTitle, rightSub, rightItems, rightUnit, rightMax;
     if (tUni) {

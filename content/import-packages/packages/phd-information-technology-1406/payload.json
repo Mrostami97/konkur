@@ -308,13 +308,49 @@
         "type": "text"
       },
       {
-        "text": "راهنمای دو مجموعهٔ دیگر",
+        "text": "راهنماهای تخصصی و تکمیلی مجموعهٔ ۲۳۵۸ و دکتری ۱۴۰۶",
         "type": "heading",
         "level": 2
       },
       {
         "type": "link_group",
         "items": [
+          {
+            "href": "/guides/phd-information-technology-study-guide",
+            "label": "راهنمای تخصصی مطالعهٔ فناوری اطلاعات دکتری ۱۴۰۶ (۲۳۵۸)"
+          },
+          {
+            "href": "/guides/phd-networks-secure-computing-study-guide",
+            "label": "راهنمای شبکه و رایانش امن دکتری ۱۴۰۶"
+          },
+          {
+            "href": "/guides/phd-software-algorithms-study-guide",
+            "label": "راهنمای نرم‌افزار و الگوریتم دکتری ۱۴۰۶"
+          },
+          {
+            "href": "/guides/phd-artificial-intelligence-study-guide",
+            "label": "راهنمای مطالعهٔ هوش مصنوعی دکتری ۱۴۰۶"
+          },
+          {
+            "href": "/guides/phd-written-exam-study-plan",
+            "label": "برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶"
+          },
+          {
+            "href": "/guides/phd-english-study-guide",
+            "label": "راهنمای زبان انگلیسی دکتری ۱۴۰۶"
+          },
+          {
+            "href": "/articles/phd-data-structures-algorithms-questions",
+            "label": "آمار تست‌های داده‌ساختار و الگوریتم در دکتری ۲۳۵۸"
+          },
+          {
+            "href": "/guides/phd-research-cv-guide",
+            "label": "راهنمای رزومهٔ پژوهشی دکتری؛ مرحلهٔ دانشگاه"
+          },
+          {
+            "href": "/guides/phd-interview-preparation",
+            "label": "آمادگی مصاحبهٔ دکتری کامپیوتر؛ پایان‌نامه و پژوهش"
+          },
           {
             "href": "/guides/phd-computer-science-1406",
             "label": "مجموعهٔ ۲۲۴۷؛ علوم کامپیوتر و بیوانفورماتیک"
@@ -361,8 +397,8 @@
     "validity": {
       "exam_year": 1406,
       "time_sensitive": true,
-      "source_checked_at": "2026-10-02T09:01:32.574Z",
-      "review_due_at": "2026-11-30T00:00:00.000Z"
+      "source_checked_at": "2026-12-02T00:00:00.000Z",
+      "review_due_at": "2027-02-01T00:00:00.000Z"
     },
     "sources": [
       {
@@ -373,6 +409,9 @@
         "order": 0
       }
     ],
+    "editorial": {
+      "author_slug": "mohammad-rostami"
+    },
     "provenance": {
       "producer_type": "external_ai",
       "producer_name": "پیش‌نویس دستیار تحریریهٔ کنکور کامپیوتر",
