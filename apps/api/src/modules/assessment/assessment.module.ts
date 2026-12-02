@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { AccessModule } from "../access/access.module";
 import { AuditModule } from "../audit/audit.module";
 import { IdentityModule } from "../identity/identity.module";
 import {
@@ -9,7 +10,7 @@ import {
 import { AssessmentService } from "./assessment.service";
 
 @Module({
-  imports: [AuditModule, IdentityModule],
+  imports: [AccessModule, AuditModule, IdentityModule],
   controllers: [ExamsPublicController, AssessmentStudentController, AssessmentAdminController],
   providers: [AssessmentService],
 })

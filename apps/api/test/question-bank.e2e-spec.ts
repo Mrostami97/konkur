@@ -514,47 +514,93 @@ describe("Taxonomy + Question Bank (e2e)", () => {
     expect(authedRes.status).toBe(200);
   });
 
-  it("opens the whole bank to a new account for its free trial, and locks it again when the trial is over", async () => {
+  it("opens half the bank without solutions for a 7-day free trial, unlocks all with solutions when paid, and locks again when trial ends", async () => {
     const before = { days: process.env.BANK_TRIAL_DAYS, launch: process.env.BANK_TRIAL_LAUNCH_AT };
-    process.env.BANK_TRIAL_DAYS = "14";
+    process.env.BANK_TRIAL_DAYS = "7";
     process.env.BANK_TRIAL_LAUNCH_AT = "2020-01-01T00:00:00.000Z";
+    const { isTrialQuestion } = await import("../src/modules/access/bank-trial");
     try {
-      const externalId = `trial-${Date.now()}`;
-      const subjectCode = `trial-subject-${externalId}`;
-      const job = await request(app.getHttpServer()).post("/admin/questions").set("Cookie", adminCookie).send(questionDto(externalId, subjectCode, 1405)).expect(201);
-      const items = await request(app.getHttpServer()).get(`/admin/import/${job.body.id}/items`).set("Cookie", adminCookie).expect(200);
-      await request(app.getHttpServer()).post("/admin/import/items/review").set("Cookie", adminCookie).send({ itemIds: [items.body[0].id], decision: "APPROVE" }).expect(201);
-      await request(app.getHttpServer()).post(`/admin/import/${job.body.id}/publish`).set("Cookie", adminCookie).expect(201);
-      const question = await prisma.question.findUniqueOrThrow({ where: { externalId } });
+      const seed = Date.now();
+      const subjectCode = `trial-subject-${seed}`;
+      let openQ: { id: string } | null = null;
+      let closedQ: { id: string } | null = null;
+      for (let i = 0; i < 40 && (!openQ || !closedQ); i += 1) {
+        const externalId = `trial-${seed}-${i}`;
+        const job = await request(app.getHttpServer()).post("/admin/questions").set("Cookie", adminCookie).send(questionDto(externalId, subjectCode, 1405)).expect(201);
+        const items = await request(app.getHttpServer()).get(`/admin/import/${job.body.id}/items`).set("Cookie", adminCookie).expect(200);
+        await request(app.getHttpServer()).post("/admin/import/items/review").set("Cookie", adminCookie).send({ itemIds: [items.body[0].id], decision: "APPROVE" }).expect(201);
+        await request(app.getHttpServer()).post(`/admin/import/${job.body.id}/publish`).set("Cookie", adminCookie).expect(201);
+        const question = await prisma.question.findUniqueOrThrow({ where: { externalId } });
+        if (isTrialQuestion(question.id) && !openQ) openQ = question;
+        if (!isTrialQuestion(question.id) && !closedQ) closedQ = question;
+      }
+      expect(openQ).not.toBeNull();
+      expect(closedQ).not.toBeNull();
 
       // A visitor learns how many days signing up opens, and still reads nothing locked.
       const anonTrial = await request(app.getHttpServer()).get("/questions/trial").expect(200);
-      expect(anonTrial.body).toEqual({ enabled: true, signedIn: false, days: 14 });
-      const anon = await request(app.getHttpServer()).get(`/questions/${question.id}`).expect(200);
+      expect(anonTrial.body).toEqual({ enabled: true, signedIn: false, days: 7 });
+      const anon = await request(app.getHttpServer()).get(`/questions/${openQ!.id}`).expect(200);
       expect(anon.body.correctOption).toBeUndefined();
 
-      // A new account reads the whole bank, answer and solution included.
+      // A new account gets the open half (stem + key, NO solution), while the other half stays locked.
       const phone = randomPhone();
       await request(app.getHttpServer()).post("/auth/otp/request").send({ phone }).expect(200);
       const code = otpProvider.sent[otpProvider.sent.length - 1].code;
       const signedIn = await request(app.getHttpServer()).post("/auth/otp/verify").send({ phone, code }).expect(200);
       const cookie = signedIn.headers["set-cookie"][0] as string;
       const trial = await request(app.getHttpServer()).get("/questions/trial").set("Cookie", cookie).expect(200);
-      expect(trial.body).toMatchObject({ enabled: true, signedIn: true, days: 14, active: true, daysLeft: 14 });
-      const open = await request(app.getHttpServer()).get(`/questions/${question.id}`).set("Cookie", cookie).expect(200);
-      expect(open.body.correctOption).toBe(2);
-      expect(open.body.solutionBlocks).toEqual([{ type: "text", text: "directly authored solution" }]);
-      const list = await request(app.getHttpServer()).get(`/questions?subjectCode=${subjectCode}`).set("Cookie", cookie).expect(200);
-      expect(list.body.items[0].stemBlocks).toBeDefined();
+      expect(trial.body).toMatchObject({ enabled: true, signedIn: true, days: 7, active: true, daysLeft: 7 });
 
-      // Fifteen days later the same account is locked out again.
+      const open = await request(app.getHttpServer()).get(`/questions/${openQ!.id}`).set("Cookie", cookie).expect(200);
+      expect(open.body.stemBlocks).toBeDefined();
+      expect(open.body.correctOption).toBe(2);
+      expect(open.body.solutionBlocks).toBeUndefined();
+      expect(open.body.solutionHint).toBeUndefined();
+      expect(open.body.solutionShortcut).toBeUndefined();
+      expect(open.body.solutionLocked).toBe(true);
+
+      const closed = await request(app.getHttpServer()).get(`/questions/${closedQ!.id}`).set("Cookie", cookie).expect(200);
+      expect(closed.body.stemBlocks).toBeUndefined();
+      expect(closed.body.correctOption).toBeUndefined();
+      expect(closed.body.solutionBlocks).toBeUndefined();
+
+      const list = await request(app.getHttpServer()).get(`/questions?subjectCode=${subjectCode}`).set("Cookie", cookie).expect(200);
+      const listOpen = list.body.items.find((item: { id: string }) => item.id === openQ!.id);
+      const listClosed = list.body.items.find((item: { id: string }) => item.id === closedQ!.id);
+      expect(listOpen.stemBlocks).toBeDefined();
+      expect(listOpen.solutionBlocks).toBeUndefined();
+      expect(listOpen.solutionLocked).toBe(true);
+      expect(listClosed.stemBlocks).toBeUndefined();
+
+      // Eight days later the same account is locked out of the trial half too.
       const user = await prisma.user.findFirstOrThrow({ where: { phone: { endsWith: phone.slice(-7) } } });
-      await prisma.user.update({ where: { id: user.id }, data: { createdAt: new Date(Date.now() - 15 * 86_400_000) } });
+      await prisma.user.update({ where: { id: user.id }, data: { createdAt: new Date(Date.now() - 8 * 86_400_000) } });
       const over = await request(app.getHttpServer()).get("/questions/trial").set("Cookie", cookie).expect(200);
       expect(over.body).toMatchObject({ active: false, daysLeft: 0 });
-      const locked = await request(app.getHttpServer()).get(`/questions/${question.id}`).set("Cookie", cookie).expect(200);
+      const locked = await request(app.getHttpServer()).get(`/questions/${openQ!.id}`).set("Cookie", cookie).expect(200);
+      expect(locked.body.stemBlocks).toBeUndefined();
       expect(locked.body.correctOption).toBeUndefined();
       expect(locked.body.solutionBlocks).toBeUndefined();
+
+      // A paid entitlement unlocks both halves AND shows solutions.
+      const product = await prisma.product.create({
+        data: {
+          slug: `trial-bank-${seed}`,
+          title: "Trial subject bank",
+          description: "Paid subject bank",
+          kind: "QUESTION_BANK",
+          questionBankGrants: { create: [{ subjectCode }] },
+        },
+      });
+      await prisma.entitlement.create({
+        data: { userId: user.id, productId: product.id, grantedVia: "ORDER" },
+      });
+      const paidOpen = await request(app.getHttpServer()).get(`/questions/${openQ!.id}`).set("Cookie", cookie).expect(200);
+      expect(paidOpen.body.solutionBlocks).toEqual([{ type: "text", text: "directly authored solution" }]);
+      const paidClosed = await request(app.getHttpServer()).get(`/questions/${closedQ!.id}`).set("Cookie", cookie).expect(200);
+      expect(paidClosed.body.stemBlocks).toBeDefined();
+      expect(paidClosed.body.solutionBlocks).toEqual([{ type: "text", text: "directly authored solution" }]);
     } finally {
       process.env.BANK_TRIAL_DAYS = before.days;
       process.env.BANK_TRIAL_LAUNCH_AT = before.launch;

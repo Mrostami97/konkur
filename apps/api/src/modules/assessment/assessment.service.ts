@@ -1,6 +1,7 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { AttemptStatus, ExamMode, Prisma, QuestionKeyState, QuestionQuality } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
+import { AccessService } from "../access/access.service";
 import { AuditService } from "../audit/audit.service";
 import { ProfileService } from "../identity/profile/profile.service";
 import { CreateExamDto } from "./dto/create-exam.dto";
@@ -119,6 +120,7 @@ export class AssessmentService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly profiles: ProfileService,
+    @Optional() private readonly access?: AccessService,
   ) {}
 
   // --- Exam builder (admin) -------------------------------------------------
@@ -903,6 +905,13 @@ export class AssessmentService {
     });
     const profile = await this.prisma.profile.findUnique({ where: { userId }, select: { gpa: true } });
 
+    const paidSubjects = this.access
+      ? await this.access.accessibleQuestionBankSubjects(
+          userId,
+          attempt.examForm.items.map((item) => item.question.subjectCode),
+        )
+      : new Set<string>();
+
     return {
       examTitle: attempt.exam.title,
       exam: { id: attempt.exam.id, simulatesExamCode: attempt.exam.simulatesExamCode, simulatesYear: attempt.exam.simulatesYear },
@@ -928,8 +937,22 @@ export class AssessmentService {
       })),
       items: attempt.examForm.items.map((item) => {
         const answer = answerByQuestion.get(item.questionId);
+        const canSeeSolution = item.question.isSample || paidSubjects.has(item.question.subjectCode);
+        const hasSolution =
+          (Array.isArray(item.question.solutionBlocks) && item.question.solutionBlocks.length > 0) ||
+          Boolean(item.question.solutionHint) ||
+          Boolean(item.question.solutionShortcut);
+        const question = canSeeSolution
+          ? { ...item.question, solutionLocked: false }
+          : {
+              ...item.question,
+              solutionBlocks: [],
+              solutionHint: null,
+              solutionShortcut: null,
+              solutionLocked: hasSolution,
+            };
         return {
-          question: item.question,
+          question,
           sectionId: item.sectionId,
           selectedOption: answer?.selectedOption ?? null,
           timeSpentMs: answer?.timeSpentMs ?? 0,

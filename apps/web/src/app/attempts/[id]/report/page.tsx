@@ -30,6 +30,7 @@ interface ReportItem {
     correctOption: number;
     acceptedOptions: number[];
     solutionBlocks: Block[];
+    solutionLocked?: boolean;
     assets: { media_key: string; checksum: string }[];
   };
   sectionId: string | null;
@@ -326,14 +327,23 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                         })}
                       </div>
 
-                      {item.question.solutionBlocks.length > 0 && (
+                      {item.question.solutionBlocks.length > 0 ? (
                         <details className="rp-solution" open={outcome !== "correct"}>
                           <summary>راه‌حل</summary>
                           <div className="rp-solution-body">
                             <ContentBlocks blocks={item.question.solutionBlocks} assets={item.question.assets} figureMode="question" />
                           </div>
                         </details>
-                      )}
+                      ) : item.question.solutionLocked ? (
+                        <div className="rp-solution rp-solution-locked">
+                          <div className="rp-solution-body">
+                            <p>راه‌حل تشریحی این تست در نسخهٔ پولی بانک سؤال نمایش داده می‌شود.</p>
+                            <Link className="rp-solution-buy" href={`/questions/subjects/${encodeURIComponent(item.question.subjectCode)}`}>
+                              تهیهٔ نسخهٔ کامل بانک سؤال ←
+                            </Link>
+                          </div>
+                        </div>
+                      ) : null}
                       </FigureZoomBox>
                     </article>
                   ))}

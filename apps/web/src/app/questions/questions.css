@@ -338,6 +338,8 @@
 .qc-panel { padding: 0.85rem 1rem; border-radius: var(--radius-md); color: var(--ink); background: var(--paper); font-size: var(--text-base); line-height: 2; animation: qc-open var(--motion-base) var(--ease); }
 .qc-panel p { margin: 0 0 0.4rem; }
 .qc-panel p:last-child { margin-bottom: 0; }
+.qc-sol-locked { display: grid; gap: 0.65rem; justify-items: start; border: 1px dashed var(--line-strong); background: var(--surface); }
+.qc-sol-locked p { margin: 0; color: var(--ink-700); font-size: var(--text-sm); }
 .qc-about { color: var(--muted); font-size: var(--text-sm); }
 .qc-note { display: grid; gap: 0.5rem; justify-items: start; }
 .qc-note textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); color: var(--ink); background: var(--surface); font: inherit; font-size: var(--text-sm); line-height: 1.8; resize: vertical; }

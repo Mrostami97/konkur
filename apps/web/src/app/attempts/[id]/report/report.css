@@ -131,6 +131,10 @@
 .rp-solution > summary::after { content: " ▾"; font-size: var(--text-xs); }
 .rp-solution[open] > summary::after { content: " ▴"; }
 .rp-solution-body { padding: 0.25rem 0.9rem 0.5rem; color: var(--ink); line-height: 2; }
+.rp-solution-locked { border-inline-start-color: var(--line-strong); }
+.rp-solution-locked p { margin: 0 0 0.35rem; color: var(--muted); font-size: var(--text-sm); }
+.rp-solution-buy { color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-bold); text-decoration: none; }
+.rp-solution-buy:hover { text-decoration: underline; }
 .rp-none { margin: 0; padding: 2rem; color: var(--muted); text-align: center; }
 
 @media (max-width: 760px) {

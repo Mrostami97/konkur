@@ -6,6 +6,7 @@ import { OptionalSessionAuthGuard } from "../identity/guards/optional-session-au
 import { RequestWithUser } from "../identity/guards/session-auth.guard";
 import { ObjectStorageService } from "./object-storage.service";
 import { AccessService } from "../access/access.service";
+import { isTrialQuestion } from "../access/bank-trial";
 import { isSafeMediaMime } from "./media-types";
 
 @Controller("media")
@@ -122,7 +123,7 @@ export class MediaController {
         where: { reviewStatus: ReviewStatus.PUBLISHED, assets }, select: { id: true },
       }),
       this.prisma.question.findMany({
-        where: { retiredAt: null, assets }, select: { isSample: true, subjectCode: true },
+        where: { retiredAt: null, assets }, select: { id: true, isSample: true, subjectCode: true },
       }),
       this.prisma.lesson.findMany({
         where: { assets, courseModule: { course: { isPublished: true } } },
@@ -147,6 +148,12 @@ export class MediaController {
     }
     const subjects = await this.access.accessibleQuestionBankSubjects(userId, questions.map((question) => question.subjectCode));
     if (subjects.size > 0) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
+    if (
+      questions.some((question) => Boolean(question.id) && isTrialQuestion(question.id)) &&
+      (await this.access.inBankTrial?.(userId))
+    ) {
+      return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
+    }
     const courseIds = [...new Set(lessons.map((lesson) => lesson.courseModule.course.id))];
     for (const courseId of courseIds) {
       if (await this.access.hasActiveCourseAccess(userId, courseId)) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };

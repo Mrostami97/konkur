@@ -6,7 +6,7 @@ import { IngestionService } from "../ingestion/ingestion.service";
 import { ObjectStorageService } from "../ingestion/object-storage.service";
 import { parseImageDimensions, type ImageDimensions } from "../ingestion/image-dimensions";
 import { AccessService } from "../access/access.service";
-import { bankTrialPolicy } from "../access/bank-trial";
+import { bankTrialPolicy, isTrialQuestion } from "../access/bank-trial";
 import { AuditService } from "../audit/audit.service";
 import { PracticeService, type Collection } from "./practice.service";
 import { CreateQuestionDto } from "./dto/create-question.dto";
@@ -108,18 +108,69 @@ const ANSWERED_QUESTION_SELECT = {
 
 export type LockedQuestion = Prisma.QuestionGetPayload<{ select: typeof LOCKED_QUESTION_SELECT }>;
 type AnsweredRow = Prisma.QuestionGetPayload<{ select: typeof ANSWERED_QUESTION_SELECT }>;
-export type AnsweredQuestion = Omit<AnsweredRow, "source"> & {
+export type AnsweredQuestion = Omit<AnsweredRow, "source" | "solutionBlocks" | "solutionHint" | "solutionShortcut"> & {
+  solutionBlocks?: Prisma.JsonValue;
+  solutionHint?: string | null;
+  solutionShortcut?: string | null;
+  /** True when the question has a solution that is withheld in free-trial mode. */
+  solutionLocked?: boolean;
   /** The tagger's own chapter and one-line description of the question. */
   labels: { chapter?: string; topic?: string } | null;
   /** Whose answer the key is: the exam board's, or ours where no official key exists. */
   keySource: "official" | "authored" | null;
 };
 
+function collectMediaKeys(...values: unknown[]): Set<string> {
+  const keys = new Set<string>();
+  const walk = (value: unknown) => {
+    if (!value) return;
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item);
+      return;
+    }
+    if (typeof value === "object") {
+      const obj = value as Record<string, unknown>;
+      if (typeof obj.media_key === "string") keys.add(obj.media_key);
+      if (Array.isArray(obj.blocks)) walk(obj.blocks);
+    }
+  };
+  for (const value of values) walk(value);
+  return keys;
+}
+
 /** An answered row as a student sees it: the source record reduced to the two things shown. */
 function answeredView({ source, ...row }: AnsweredRow): AnsweredQuestion {
   const record = (source ?? {}) as { labels?: { chapter?: string; topic?: string }; key_source?: string };
   const keySource = record.key_source === "official" || record.key_source === "authored" ? record.key_source : null;
   return { ...row, labels: record.labels ?? null, keySource };
+}
+
+/**
+ * Trial-only view of an unlocked non-sample question: stem, options, non-solution
+ * assets, and answer key are shown, while worked solutions (`solutionBlocks`,
+ * `solutionHint`, `solutionShortcut`) stay gated behind a paid bank purchase.
+ */
+function trialView({ source, solutionBlocks, solutionHint, solutionShortcut, ...row }: AnsweredRow): AnsweredQuestion {
+  const record = (source ?? {}) as { labels?: { chapter?: string; topic?: string }; key_source?: string };
+  const keySource = record.key_source === "official" || record.key_source === "authored" ? record.key_source : null;
+  const solutionLocked =
+    (Array.isArray(solutionBlocks) && solutionBlocks.length > 0) ||
+    Boolean(solutionHint) ||
+    Boolean(solutionShortcut);
+  const visibleKeys = collectMediaKeys(row.stemBlocks, row.options, row.passage?.blocks);
+  const assets = Array.isArray(row.assets)
+    ? row.assets.filter((entry) => {
+        const key = entry && typeof entry === "object" && !Array.isArray(entry) ? (entry as { media_key?: unknown }).media_key : null;
+        return typeof key === "string" && visibleKeys.has(key);
+      })
+    : row.assets;
+  return {
+    ...row,
+    assets: assets as Prisma.JsonValue,
+    solutionLocked,
+    labels: record.labels ?? null,
+    keySource,
+  };
 }
 
 /** Maximum header bytes read from object storage to sniff image dimensions. */
@@ -309,17 +360,26 @@ export class QuestionBankService {
     ]);
 
     const subjectCodes = page_.map((question) => question.subjectCode);
-    const accessibleSubjects = requester
-      ? await this.access.accessibleQuestionBankSubjects(requester.id, subjectCodes)
-      : new Set<string>();
+    const [paidSubjects, inTrial] = requester
+      ? await Promise.all([
+          this.access.accessibleQuestionBankSubjects(requester.id, subjectCodes),
+          this.access.inBankTrial(requester.id),
+        ])
+      : [new Set<string>(), false];
 
-    const unlockedIds = page_
-      .filter((question) => question.isSample || accessibleSubjects.has(question.subjectCode))
-      .map((question) => question.id);
+    const fullIds = new Set<string>();
+    const trialIds = new Set<string>();
+    for (const question of page_) {
+      if (question.isSample || paidSubjects.has(question.subjectCode)) fullIds.add(question.id);
+      else if (inTrial && isTrialQuestion(question.id)) trialIds.add(question.id);
+    }
 
+    const unlockedIds = [...fullIds, ...trialIds];
     const answered = unlockedIds.length
       ? await this.enrichAssetDimensions(
-          (await this.prisma.question.findMany({ where: { id: { in: unlockedIds } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView),
+          (await this.prisma.question.findMany({ where: { id: { in: unlockedIds } }, select: ANSWERED_QUESTION_SELECT })).map(
+            (row) => (fullIds.has(row.id) ? answeredView(row) : trialView(row)),
+          ),
         )
       : [];
     const answeredById = new Map(answered.map((question) => [question.id, question]));
@@ -446,8 +506,14 @@ export class QuestionBankService {
     const subjects = (await this.prisma.question.findMany({ where: STUDENT_VISIBLE, distinct: ["subjectCode"], select: { subjectCode: true } })).map(
       (row) => row.subjectCode,
     );
-    const open = [...(await this.access.accessibleQuestionBankSubjects(userId, subjects))];
-    const readable: Prisma.QuestionWhereInput = { ...STUDENT_VISIBLE, OR: [{ isSample: true }, { subjectCode: { in: open } }] };
+    const [paidSet, inTrial] = await Promise.all([
+      this.access.accessibleQuestionBankSubjects(userId, subjects),
+      this.access.inBankTrial(userId),
+    ]);
+    const open = [...paidSet];
+    const readable: Prisma.QuestionWhereInput = inTrial
+      ? { ...STUDENT_VISIBLE }
+      : { ...STUDENT_VISIBLE, OR: [{ isSample: true }, { subjectCode: { in: open } }] };
 
     const answers = await this.prisma.practiceAnswer.findMany({
       where: { userId },
@@ -480,7 +546,8 @@ export class QuestionBankService {
       .sort((a, b) => a[1].at.getTime() - b[1].at.getTime())
       .map(([id]) => id);
     const review = due.length
-      ? (await this.prisma.question.findMany({ where: { ...readable, id: { in: due } }, select: { id: true } }))
+      ? (await this.prisma.question.findMany({ where: { ...readable, id: { in: due } }, select: { id: true, isSample: true, subjectCode: true } }))
+          .filter((row) => row.isSample || paidSet.has(row.subjectCode) || (inTrial && isTrialQuestion(row.id)))
           .map((row) => row.id)
           .sort((a, b) => due.indexOf(a) - due.indexOf(b))
           .slice(0, 4)
@@ -491,7 +558,7 @@ export class QuestionBankService {
     const fresh = await this.prisma.$queryRaw<{ id: string }[]>`
       SELECT q."id" FROM "questions" q
       WHERE q."retiredAt" IS NULL AND q."qualityTier" = 'GOLD'
-        AND (q."isSample" OR q."subjectCode" = ANY(${open}::text[]))
+        AND (q."isSample" OR q."subjectCode" = ANY(${open}::text[]) OR (${inTrial} AND substr(md5(q."id"), 1, 1) < '8'))
         AND (${subjectsToDraw}::text[] IS NULL OR q."subjectCode" = ANY(${subjectsToDraw}::text[]))
         AND NOT EXISTS (SELECT 1 FROM "practice_answers" a WHERE a."questionId" = q."id" AND a."userId" = ${userId})
       ORDER BY md5(q."id" || ${userId} || ${day})
@@ -499,7 +566,9 @@ export class QuestionBankService {
     const ids = [...review, ...fresh.map((row) => row.id)].slice(0, GOAL);
     const rows = ids.length
       ? await this.enrichAssetDimensions(
-          (await this.prisma.question.findMany({ where: { id: { in: ids } }, select: ANSWERED_QUESTION_SELECT })).map(answeredView),
+          (await this.prisma.question.findMany({ where: { id: { in: ids } }, select: ANSWERED_QUESTION_SELECT })).map((row) =>
+            row.isSample || paidSet.has(row.subjectCode) ? answeredView(row) : trialView(row),
+          ),
         )
       : [];
     const items = ids.map((id) => rows.find((row) => row.id === id)).filter((row): row is AnsweredQuestion => Boolean(row));
@@ -526,15 +595,17 @@ export class QuestionBankService {
     });
     if (!locked) throw new NotFoundException("question not found");
 
-    const unlocked =
-      locked.isSample ||
-      (requester ? await this.access.hasActiveQuestionBankAccess(requester.id, locked.subjectCode) : false);
+    const accessTier: "paid" | "trial" | "none" = locked.isSample
+      ? "paid"
+      : requester
+        ? await this.access.questionBankAccessFor(requester.id, locked.subjectCode, locked.id)
+        : "none";
 
-    if (!unlocked) return locked;
+    if (accessTier === "none") return locked;
 
     const question = await this.prisma.question.findUnique({ where: { id }, select: ANSWERED_QUESTION_SELECT });
     if (!question) throw new NotFoundException("question not found");
-    const [enriched] = await this.enrichAssetDimensions([answeredView(question)]);
+    const [enriched] = await this.enrichAssetDimensions([accessTier === "paid" ? answeredView(question) : trialView(question)]);
     return enriched;
   }
 
