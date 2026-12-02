@@ -16,6 +16,7 @@ const structured = [
     "@type": "WebPage",
     "@id": `${absoluteUrl("/editorial-policy")}#webpage`,
     name: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد",
+    description: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد، عددها و حل تست‌ها از چه منبعی می‌آیند و اگر خطایی دیدی چگونه گزارش دهی.",
     url: absoluteUrl("/editorial-policy"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

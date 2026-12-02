@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { editorialDateIso, findSubject, type EditorialPage } from "../content/editorial";
-import { absoluteUrl, articleModifiedTime, OWNER_PROFILE_SLUG, personReference } from "../lib/seo";
+import { absoluteUrl, articleModifiedTime, OWNER_PROFILE_SLUG, personReference, SHARE_IMAGE, type PageShareImage } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { StructuredData } from "./StructuredData";
 import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "./PublicContent";
@@ -31,13 +31,28 @@ export function EditorialPageView({
   basePath,
   related = [],
   showOfficialDisclaimer = basePath === "/guides",
+  shareImage,
 }: {
   page: EditorialPage;
   basePath: "/articles" | "/guides";
   related?: RelatedPublicItem[];
   showOfficialDisclaimer?: boolean;
+  shareImage?: PageShareImage;
 }) {
   const path = `${basePath}/${page.slug}`;
+  const resolvedImage = shareImage
+    ? {
+        "@type": "ImageObject",
+        url: shareImage.url.startsWith("http") ? shareImage.url : absoluteUrl(shareImage.url),
+        ...(shareImage.width ? { width: shareImage.width } : {}),
+        ...(shareImage.height ? { height: shareImage.height } : {}),
+      }
+    : {
+        "@type": "ImageObject",
+        url: absoluteUrl(SHARE_IMAGE.url),
+        width: SHARE_IMAGE.width,
+        height: SHARE_IMAGE.height,
+      };
   const relatedSubjects = (page.relatedSubjects ?? []).flatMap((slug) => {
     const subject = findSubject(slug);
     return subject ? [subject] : [];
@@ -79,6 +94,7 @@ export function EditorialPageView({
             url: absoluteUrl(path),
             headline: page.title,
             description: page.description,
+            image: [resolvedImage],
             inLanguage: "fa-IR",
             articleSection: basePath === "/guides" ? "راهنماها" : "مقاله‌ها",
             isPartOf: { "@id": `${absoluteUrl(basePath)}#webpage` },
@@ -110,6 +126,8 @@ export function EditorialPageView({
             "@id": `${absoluteUrl(path)}#webpage`,
             url: absoluteUrl(path),
             name: page.title,
+            description: page.description,
+            primaryImageOfPage: resolvedImage,
             mainEntity: { "@id": `${absoluteUrl(path)}#article` },
             isPartOf: { "@id": absoluteUrl("/#website") },
             breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },

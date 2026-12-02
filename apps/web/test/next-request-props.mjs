@@ -145,11 +145,14 @@ try {
   const coveredCourse = await read("/courses/dependency-course-cover");
   assert.equal(coveredCourse.response.status, 200);
   assert.match(coveredCourse.body, /property="og:image" content="https:\/\/kunkurcomputer\.ir\/api\/media\/fixturecover123"/);
+  assert.match(coveredCourse.body, /property="og:image:width" content="1280"/);
+  assert.match(coveredCourse.body, /property="og:image:height" content="720"/);
   assert.match(coveredCourse.body, /"image":"https:\/\/kunkurcomputer\.ir\/api\/media\/fixturecover123"/);
+  assert.match(coveredCourse.body, /"primaryImageOfPage":\{"@type":"ImageObject","url":"https:\/\/kunkurcomputer\.ir\/api\/media\/fixturecover123"/);
   assert.doesNotMatch(coveredCourse.body, /https:\/\/kunkurcomputer\.ir\/media\/fixturecover123/);
   checks++;
 
-  // Homepage must not load KaTeX CSS, whereas math-capable article pages must load it.
+  // Homepage must not load KaTeX CSS, must not link bare /questions, and 3D icons must carry 30-day Cache-Control.
   async function pageHasKatexCss(html) {
     const cssPaths = [...html.matchAll(/href="(\/_next\/static\/css\/[^"]+\.css)"/g)].map((m) => m[1]);
     for (const cssPath of new Set(cssPaths)) {
@@ -162,6 +165,10 @@ try {
   assert.equal(home.response.status, 200);
   assert.equal(await pageHasKatexCss(home.body), false, "homepage must not ship render-blocking KaTeX CSS");
   assert.equal(await pageHasKatexCss(article.body), true, "article pages using ContentBlocks must ship KaTeX CSS");
+  assert.doesNotMatch(home.body, /href="\/questions"/, "homepage must link to canonical /questions/subjects instead of bare /questions");
+  const icon3d = await fetch(`${base}/icons/3d/compass.png`, { method: "HEAD", signal: AbortSignal.timeout(15000) });
+  assert.equal(icon3d.status, 200);
+  assert.match(icon3d.headers.get("cache-control") ?? "", /max-age=2592000/);
   checks++;
 
   for (const route of ["/articles?subject=cpu", "/guides?subject=cpu", "/subjects?subject=cpu", "/resources?kind=PDF", "/programs?degree=phd", "/results?year=1405", "/report-cards?page=2", "/search?q=cpu"]) {

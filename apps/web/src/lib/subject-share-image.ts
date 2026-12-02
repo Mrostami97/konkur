@@ -32,6 +32,36 @@ const RESOURCE_COURSE_SLUGS: Record<string, string> = {
 };
 
 /**
+ * Representative 1200x675 subject budget chart for official track, syllabus and
+ * historical-budget static guides so they carry bespoke OG, Article.image and
+ * Google Image Sitemap visuals rather than the generic site card.
+ */
+const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
+  "master-computer-engineering-1406": "data-structures-algorithms",
+  "master-computer-engineering-subjects-1406": "data-structures-algorithms",
+  "historical-budget-computer-engineering": "data-structures-algorithms",
+  "master-information-technology-1406": "computer-networks",
+  "master-information-technology-subjects-1406": "computer-networks",
+  "historical-budget-information-technology": "computer-networks",
+  "master-computer-science-1406": "algorithms",
+  "master-computer-science-subjects-1406": "algorithms",
+  "historical-budget-computer-science": "algorithms",
+};
+
+export function guideShareImage(
+  slug: string,
+  subjectImages: ReadonlyMap<string, PageShareImage>,
+  altOverride?: string,
+): PageShareImage | undefined {
+  const subjectSlug = GUIDE_SHARE_SUBJECT_SLUGS[slug];
+  if (!subjectSlug) return undefined;
+  const hit = subjectImages.get(subjectSlug);
+  if (!hit) return undefined;
+  const alt = altOverride?.trim();
+  return { ...hit, ...(alt ? { alt } : {}) };
+}
+
+/**
  * Infers a canonical subject slug for a handout even when its `subjectCodes`
  * array is empty in the database (e.g. course-linked handouts).
  */

@@ -5,7 +5,7 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
-import { buildCourseCoverMap, buildSubjectShareImageMap, resourceShareImage } from "./subject-share-image";
+import { buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
@@ -161,14 +161,22 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicArticle>("/articles?view=summary");
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
+  const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
+  const subjectImages = buildSubjectShareImageMap(published, titleBySlug);
   const archiveLastmod = "2026-11-23";
   const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE").map((guide) => ({
-      loc: absoluteUrl(`/guides/${guide.slug}`),
-      lastmod: articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),
-    })),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages])
+      .filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE")
+      .map((guide) => {
+        const share = guideShareImage(guide.slug, subjectImages, guide.title);
+        return {
+          loc: absoluteUrl(`/guides/${guide.slug}`),
+          lastmod: articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),
+          ...(share ? { images: [{ loc: share.url, ...(share.alt ? { title: share.alt } : {}) }] } : {}),
+        };
+      }),
     ...published
       .filter((article) => article.contentType === "GUIDE" && !isMergedGuide(article.slug))
       .map((article) => {
@@ -406,6 +414,26 @@ async function loadAvailability(): Promise<Availability | null> {
   } catch {
     return null;
   }
+}
+
+/** Genuine data-driven lastmod map for dynamic hub pages listed in pages.xml. */
+export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
+  const [loadedArticles, loadedCourses] = await Promise.all([
+    safeList<PublicArticle>("/articles?view=summary"),
+    safeList<PublicCourse>("/courses"),
+  ]);
+  const map = new Map<string, string>();
+  const latestCourse = maxIso((loadedCourses ?? []).map((course) => course.updatedAt));
+  const latestArticle = maxIso(
+    (loadedArticles ?? []).map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
+  );
+  const latestHome = maxIso([latestArticle, latestCourse]);
+  if (latestHome) map.set("/", latestHome);
+  if (latestCourse) {
+    map.set("/courses", latestCourse);
+    map.set("/instructors", latestCourse);
+  }
+  return map;
 }
 
 /** The given paths, minus listing pages that currently have nothing on them. */

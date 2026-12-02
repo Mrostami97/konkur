@@ -32,6 +32,10 @@ const nextConfig = {
         source: "/icons/solar-sprite.v1.svg",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        source: "/icons/3d/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
+      },
     ];
   },
   async redirects() {

@@ -103,6 +103,7 @@ export default async function FreeVideosPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/free-videos")}#webpage`,
       name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
+      description: "جلسه‌های رایگان دوره‌های کنکور کامپیوتر و کلاس‌های ضبط‌شدهٔ دانشگاهی برای ارشد کامپیوتر و IT؛ بدون ثبت‌نام ببین و از پایهٔ درست شروع کن.",
       url: absoluteUrl("/free-videos"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

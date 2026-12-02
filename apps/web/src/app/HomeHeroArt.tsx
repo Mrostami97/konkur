@@ -17,7 +17,7 @@ import { Glyph, type GlyphName } from "../components/SubjectIcon";
 /** A candidate's path round the site, clockwise from the top. */
 const NODES: { x: number; y: number; color: string; key: string; glyph: GlyphName; label: string; href: string }[] = [
   { x: 301, y: 44, color: "#ef0809", key: "courses", glyph: "play", label: "دوره‌ها", href: "/courses" },
-  { x: 527, y: 199, color: "#086ef6", key: "bank", glyph: "list", label: "بانک سؤال", href: "/questions" },
+  { x: 527, y: 199, color: "#086ef6", key: "bank", glyph: "list", label: "بانک سؤال", href: "/questions/subjects" },
   { x: 461, y: 466, color: "#09b90d", key: "rank", glyph: "target", label: "تخمین رتبه", href: "/rank-calculator/master-computer-engineering" },
   { x: 139, y: 466, color: "#ee0808", key: "programs", glyph: "compass", label: "انتخاب رشته", href: "/programs" },
   { x: 73, y: 199, color: "#086ef6", key: "exams", glyph: "pace", label: "آزمون", href: "/exams" },

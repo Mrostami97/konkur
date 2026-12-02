@@ -45,6 +45,7 @@ export default function BudgetPage() {
             "@type": "WebPage",
             "@id": `${absoluteUrl("/budget")}#webpage`,
             name: "بودجه‌بندی هوشمند کنکور ارشد کامپیوتر برای ۱۴۰۶",
+            description: "تعداد تست هر درس در هر سال برای ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر، و اینکه برای هر رتبه در هر بخش چند تست خالص لازم بوده، از کارنامه‌های واقعی.",
             url: absoluteUrl("/budget"),
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },

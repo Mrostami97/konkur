@@ -26,6 +26,11 @@ function loadMathRenderer(renderer) {
     ? { __esModule: true, default: renderer } : require(id));
   return module.exports;
 }
+const answerKeySource = await readFile(new URL("../src/components/AnswerKeySheet.tsx", import.meta.url), "utf8");
+const answerKeyModule = { exports: {} };
+new Function("module", "exports", "require", ts.transpileModule(answerKeySource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
+}).outputText)(answerKeyModule, answerKeyModule.exports, (id) => require(id));
 const renderer = { renderToString: (latex) => `[${latex}]` };
 const stubs = {
   "next/link": { __esModule: true, default: (props) => React.createElement("a", { href: props.href }, props.children) },
@@ -34,6 +39,7 @@ const stubs = {
   "../lib/api": { API_URL: "" },
   "../lib/math-text": mathModule.exports,
   "./video/VideoPlayer": { VideoPlayer: (props) => React.createElement("video", { src: props.src }) },
+  "./AnswerKeySheet": answerKeyModule.exports,
   "../lib/merged-pages": { canonicalHref: (href) => href },
 };
 const mod = { exports: {} };

@@ -331,6 +331,7 @@ export function PublicArticleView({
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     name: article.title,
+    description: article.seoDescription ?? article.summary,
     mainEntity: { "@id": `${absoluteUrl(path)}#article` },
     isPartOf: { "@id": absoluteUrl("/#website") },
     breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },

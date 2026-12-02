@@ -16,6 +16,7 @@ const structured = [
     "@type": "CollectionPage",
     "@id": `${absoluteUrl("/admissions")}#webpage`,
     name: "راهنمای انتخاب رشتهٔ کنکور کامپیوتر",
+    description: "مسیر شفاف انتخاب رشتهٔ ارشد و دکتری کامپیوتر: تخمین رتبه، بررسی کد رشته‌محل‌ها و ظرفیت دانشگاه‌ها، و مقایسهٔ رتبه‌های قبولی سال‌های گذشته.",
     url: absoluteUrl("/admissions"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

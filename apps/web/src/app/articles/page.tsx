@@ -74,6 +74,7 @@ export default async function ArticlesPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/articles")}#webpage`,
       name: "مقاله‌ها و راهنماهای کنکور کامپیوتر",
+      description: "مقاله‌های مستند دربارهٔ برنامه‌ریزی، انتخاب منابع، تحلیل کارنامه‌ها، ظرفیت دانشگاه‌ها و تغییرات کنکور ارشد و دکتری کامپیوتر.",
       url: absoluteUrl("/articles"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

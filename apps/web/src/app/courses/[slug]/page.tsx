@@ -82,6 +82,8 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const coverImage = result.course.coverUrl
     ? {
         url: absoluteMediaUrl(result.course.coverUrl),
+        width: 1280,
+        height: 720,
         alt: result.course.title,
       }
     : undefined;
@@ -167,6 +169,12 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       url: absoluteUrl(path),
       name: course.title,
       description: course.description,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: courseImage,
+        width: course.coverUrl ? 1280 : SHARE_IMAGE.width,
+        height: course.coverUrl ? 720 : SHARE_IMAGE.height,
+      },
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
       mainEntity: { "@id": `${absoluteUrl(path)}#course` },
