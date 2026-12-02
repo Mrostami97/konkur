@@ -45,6 +45,7 @@ export default async function GuidesPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/guides")}#webpage`,
       name: "راهنمای برنامه‌ریزی و کنکور ۱۴۰۶ کامپیوتر",
+      description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
       url: absoluteUrl("/guides"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

@@ -182,7 +182,12 @@ assert.equal(
 
 // Hub lastmod derivation in articleSitemapEntries uses genuine max timestamps from child entries.
 const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
-  "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [{ slug: "automata", title: "نظریه" }] },
+  "../content/editorial": {
+    articles: [],
+    editorialDateIso: () => "2026-11-10",
+    guides: [{ slug: "master-computer-engineering-1406", title: "ارشد مهندسی کامپیوتر ۱۴۰۶", publishedAt: "1405-08-19", reviewedAt: "1405-08-19" }],
+    subjects: [{ slug: "automata", title: "نظریه" }, { slug: "data-structures-algorithms", title: "داده‌ساختارها و الگوریتم‌ها" }],
+  },
   "../content/phase11": { phase11DateIso: () => "2026-09-10", phase11SubjectContent: { automata: { reviewedAt: "۱۴۰۵/۰۶/۱۹" } } },
   "../content/phase12": { phase12EditorialPages: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
@@ -198,6 +203,13 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
             publishedAt: "2026-11-15T00:00:00.000Z",
             reviewedAt: null,
             assets: [{ media_key: "chart", checksum: "sha256:bbbb", width: 1200, height: 675 }],
+          },
+          {
+            slug: "data-structures-algorithms-questions-per-year",
+            contentType: "ARTICLE",
+            publishedAt: "2026-11-16T00:00:00.000Z",
+            reviewedAt: null,
+            assets: [{ media_key: "chart", checksum: "sha256:cccc", width: 1200, height: 675 }],
           },
         ];
       }
@@ -252,5 +264,13 @@ assert.equal(bankIndexEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/su
 assert.equal(bankAutomataEntry?.lastmod, "2026-11-18T00:00:00.000Z", "/questions/subjects/<slug> must carry its subject lastmod");
 assert.equal(automataSubjectEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/bbbb", "/subjects/<slug> must attach its bespoke budget chart in subjects.xml");
 assert.equal(bankAutomataEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/bbbb", "/questions/subjects/<slug> must attach its bespoke budget chart in subjects.xml");
+
+const guideMap = await hubSitemaps.guideSitemapEntries();
+const ceGuideEntry = guideMap.entries.find((entry) => entry.loc === "https://kunkurcomputer.ir/guides/master-computer-engineering-1406");
+assert.equal(ceGuideEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/cccc", "static track guides must attach their representative budget chart in guides.xml");
+
+const pagesLastmods = await hubSitemaps.pagesSitemapLastmods();
+assert.equal(pagesLastmods.get("/"), "2026-11-25T00:00:00.000Z", "pages.xml homepage lastmod must track newest article/course update");
+assert.equal(pagesLastmods.get("/courses"), "2026-11-25T00:00:00.000Z", "pages.xml /courses lastmod must track newest course update");
 
 console.log("Sitemap index availability, image sitemap XML, hub lastmod, canonicalHref, share-image metadata, and login crawl-policy tests passed.");

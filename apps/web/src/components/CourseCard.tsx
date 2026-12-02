@@ -13,7 +13,7 @@ import { PriceTag } from "./PriceTag";
  * how much is inside, who publishes it, and the price. The whole card is one
  * link (the title's).
  */
-export function CourseCard({ item, headingLevel = 3 }: { item: CourseCatalogItem; headingLevel?: 2 | 3 }) {
+export function CourseCard({ item, headingLevel = 3, priority = false }: { item: CourseCatalogItem; headingLevel?: 2 | 3; priority?: boolean }) {
   const { course } = item;
   const subject = courseSubject(course);
   const subjectTitle = courseSubjectTitle(course);
@@ -30,7 +30,7 @@ export function CourseCard({ item, headingLevel = 3 }: { item: CourseCatalogItem
     <article className="ccd" data-tone={courseTone(course)} data-format={format === "حل تست" ? "tests" : "lessons"}>
       <div className="ccd-cover" aria-hidden="true">
         <span className="ccd-grid" />
-        <CourseCover coverUrl={course.coverUrl} subject={subject} label={subjectTitle ?? courseShortTitle(course.title)} />
+        <CourseCover coverUrl={course.coverUrl} subject={subject} label={subjectTitle ?? courseShortTitle(course.title)} priority={priority} />
         <span className="ccd-format">
           <Glyph name={format === "حل تست" ? "target" : "book"} className="ccd-format-icon" />
           {format}

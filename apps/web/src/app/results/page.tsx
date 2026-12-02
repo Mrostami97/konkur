@@ -104,6 +104,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/results")}#webpage`,
       name: "نتایج و رتبه‌های شاگردان کلاس‌های کنکور کامپیوتر",
+      description: "رتبه‌ها و قبولی‌های شاگردان کلاس‌های کنکور ارشد و دکتری کامپیوتر، به تفکیک سال و درس؛ هر نتیجه با رضایت خود شاگرد منتشر شده است.",
       url: absoluteUrl("/results"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

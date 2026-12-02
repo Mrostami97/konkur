@@ -63,6 +63,7 @@ export default function RankCalculatorPage() {
             "@type": "WebPage",
             "@id": `${url}#webpage`,
             name: "تخمین رتبهٔ ارشد مهندسی کامپیوتر با درصد و معدل",
+            description: "محاسبهٔ بازهٔ رتبهٔ کارشناسی ارشد مهندسی کامپیوتر (مجموعهٔ ۱۲۷۷) بر اساس درصد درس‌ها، معدل مؤثر و کارنامه‌های واقعی سال‌های گذشته.",
             url,
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },

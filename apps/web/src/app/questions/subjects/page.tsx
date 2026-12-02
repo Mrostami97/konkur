@@ -58,6 +58,7 @@ export default async function SubjectsIndexPage() {
             "@type": "CollectionPage",
             "@id": `${absoluteUrl("/questions/subjects")}#webpage`,
             name: "بانک تست کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل",
+            description: "فهرست کامل دروس بانک سؤال کنکور ارشد و دکتری کامپیوتر مطابق سرفصل ۱۴۰۶؛ مشاهدهٔ تعداد تست‌های هر درس و تمرین فصل‌به‌فصل با پاسخ تشریحی.",
             url: absoluteUrl("/questions/subjects"),
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },

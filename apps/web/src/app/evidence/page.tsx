@@ -60,6 +60,7 @@ const jsonLd = [
     "@type": "CollectionPage",
     "@id": `${absoluteUrl("/evidence")}#webpage`,
     name: "نتایج شاگردان و تطبیق کلاس با کنکور",
+    description: "سؤال تألیفی محمد رستمی در کنکور ۱۴۰۱، تطبیق ۹ از ۱۲ تست داده‌ساختار و الگوریتم ۱۴۰۵ با کلاس و کارنامهٔ شاگردان؛ هرکدام همراه با تصویر سند اصلی.",
     url: absoluteUrl("/evidence"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

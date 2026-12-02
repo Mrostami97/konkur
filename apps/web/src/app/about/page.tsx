@@ -27,6 +27,8 @@ const personJsonLd = [
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${absoluteUrl("/about")}#webpage`,
+    name: "محمد رستمی، مدرس کنکور ارشد کامپیوتر از دانشگاه شریف",
+    description: "کارشناس ارشد نرم‌افزار با گرایش الگوریتم و محاسبات از دانشگاه صنعتی شریف و چند ترم دستیار آموزشی. مسیر آموزشی، روش تدریس و مستندات تطبیق کلاس با سؤالات کنکور.",
     url: absoluteUrl("/about"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

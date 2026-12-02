@@ -134,6 +134,7 @@ export default async function ConsultationsPage() {
       "@type": "WebPage",
       "@id": `${absoluteUrl("/consultations")}#webpage`,
       name: "مشاورهٔ کنکور کامپیوتر: طرح سالانه و جلسهٔ تکی",
+      description: "طرح سالانهٔ مشاورهٔ کنکور کامپیوتر: جلسهٔ هفتگی، برنامهٔ هفتگی اختصاصی و بررسی گزارش هفتگی تا روز کنکور؛ یا یک جلسهٔ مشاورهٔ تکی.",
       url: absoluteUrl("/consultations"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -188,7 +189,7 @@ export default async function ConsultationsPage() {
             </div>
           </div>
           <Link href="/about" className="cs-consultant">
-            <Image src="/brand/mohammad-rostami-avatar.webp" alt="" width={72} height={72} unoptimized />
+            <Image src="/brand/mohammad-rostami-avatar.webp" alt="" width={72} height={72} priority unoptimized />
             <span>
               <small>مشاور</small>
               <strong>{consultant?.displayName ?? "محمد رستمی"}</strong>

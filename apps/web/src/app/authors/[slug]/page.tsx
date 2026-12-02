@@ -172,6 +172,10 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${absoluteUrl(path)}#webpage`,
+    name: `${contributor.displayName}؛ نویسندهٔ کنکور کامپیوتر`,
+    description:
+      contributor.shortBio ??
+      `${contributor.displayName}${contributor.roleTitle ? `، ${contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`,
     url: absoluteUrl(path),
     inLanguage: "fa-IR",
     ...(contributor.updatedAt ? { dateModified: contributor.updatedAt } : {}),

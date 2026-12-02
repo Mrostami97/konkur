@@ -81,6 +81,7 @@ export default async function LessonNotesPage() {
     "@type": "CollectionPage",
     "@id": `${absoluteUrl(LESSON_NOTES_PATH)}#webpage`,
     name: LESSON_NOTES_LABEL,
+    description: "درس‌نامه‌های رایگان و موضوعی کنکور ارشد و دکتری کامپیوتر با فرمول‌ها، مثال‌های حل‌شده و تست‌های کنکور به تفکیک هر درس.",
     url: absoluteUrl(LESSON_NOTES_PATH),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

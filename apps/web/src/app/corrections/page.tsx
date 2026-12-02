@@ -16,6 +16,7 @@ const structured = [
     "@type": "WebPage",
     "@id": `${absoluteUrl("/corrections")}#webpage`,
     name: "سیاست اصلاح، نسخه‌بندی و گزارش خطا",
+    description: "چگونه خطای علمی، کلید سؤال یا تغییر دفترچهٔ سنجش را در کنکور کامپیوتر گزارش کنی و چگونه اصلاحات با تاریخ بررسی ثبت و منتشر می‌شوند.",
     url: absoluteUrl("/corrections"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

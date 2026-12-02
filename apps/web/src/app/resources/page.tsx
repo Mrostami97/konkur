@@ -110,6 +110,7 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/resources")}#webpage`,
       name: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
+      description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ رایگان یا با نمونهٔ رایگان.",
       url: absoluteUrl("/resources"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

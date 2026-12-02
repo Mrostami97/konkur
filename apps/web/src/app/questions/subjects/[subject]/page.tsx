@@ -112,6 +112,7 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
             "@type": "CollectionPage",
             "@id": `${absoluteUrl(url)}#webpage`,
             name: `تست‌های فصل‌به‌فصل ${subject.title} با پاسخ تشریحی`,
+            description: `بانک سؤال ${subject.title} کنکور ارشد و دکتری کامپیوتر به تفکیک فصل‌های سرفصل ۱۴۰۶ همراه با تعداد تست هر فصل و نمونه‌های رایگان با پاسخ تشریحی.`,
             url: absoluteUrl(url),
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },

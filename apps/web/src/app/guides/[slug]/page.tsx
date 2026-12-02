@@ -21,6 +21,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
 import { pageMetadata } from "../../../lib/seo";
+import { guideShareImage, loadSubjectShareImages } from "../../../lib/subject-share-image";
 import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
 
@@ -63,6 +64,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   }
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
   if (staticGuide && [...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
+    const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
     return pageMetadata({
       title: staticGuide.title,
       description: staticGuide.description,
@@ -70,6 +72,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       type: "article",
       publishedTime: editorialDateIso(staticGuide.publishedAt),
       modifiedTime: staticGuide.reviewer === "در انتظار بازبینی انسانی" ? undefined : (staticGuide.reviewedAtIso ?? editorialDateIso(staticGuide.reviewedAt)),
+      image: shareImage,
     });
   }
   return {};
@@ -229,12 +232,14 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
+  const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
   const view = (
     <EditorialPageView
       page={staticGuide}
       basePath="/guides"
       related={staticGuideRelated(staticGuide.slug, phase12)}
       showOfficialDisclaimer={!phase12 || phase12.kind === "OFFICIAL"}
+      shareImage={shareImage}
     />
   );
   return phase12 ? <div data-phase12="verified-guide">{view}</div> : view;

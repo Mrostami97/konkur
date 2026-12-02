@@ -104,6 +104,7 @@ export default async function CoursesPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/courses")}#webpage`,
       name: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
+      description: "دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس و جزوه‌های همراه.",
       url: absoluteUrl("/courses"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -154,7 +155,7 @@ export default async function CoursesPage() {
           <ol className="cl-flow" aria-label="مسیر یادگیری هر درس">
             {FLOW.map((step) => (
               <li key={step.title}>
-                <span className="cl-flow-icon"><Icon3D name={step.icon} size={30} /></span>
+                <span className="cl-flow-icon"><Icon3D name={step.icon} size={30} priority /></span>
                 <span>
                   <strong>{step.title}</strong>
                   <small>{step.text}</small>
@@ -184,7 +185,7 @@ export default async function CoursesPage() {
           />
         ) : (
           <div className="cl-shelves">
-            {shelves.map((shelf) => (
+            {shelves.map((shelf, shelfIndex) => (
               <section className="cl-shelf" key={shelf.key} aria-label={shelf.title ?? undefined}>
                 {shelf.title && shelves.length > 1 && (
                   <h2 className="cl-shelf-title">
@@ -193,8 +194,13 @@ export default async function CoursesPage() {
                   </h2>
                 )}
                 <div className="cl-grid">
-                  {shelf.items.map((item) => (
-                    <CourseCard item={item} key={item.course.slug} headingLevel={shelf.title && shelves.length > 1 ? 3 : 2} />
+                  {shelf.items.map((item, itemIndex) => (
+                    <CourseCard
+                      item={item}
+                      key={item.course.slug}
+                      headingLevel={shelf.title && shelves.length > 1 ? 3 : 2}
+                      priority={shelfIndex === 0 && itemIndex < 2}
+                    />
                   ))}
                 </div>
               </section>

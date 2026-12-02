@@ -46,6 +46,7 @@ export default async function InstructorsPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/instructors")}#webpage`,
       name: "مدرسان کنکور کامپیوتر",
+      description: "آشنایی با مدرسان دوره‌های کنکور ارشد و دکتری کامپیوتر: سوابق تحصیلی و تدریس، دوره‌های منتشرشده و امکان رزرو مشاوره.",
       url: absoluteUrl("/instructors"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -123,6 +124,38 @@ export default async function InstructorsPage() {
             })}
           </div>
         )}
+      </section>
+
+      <section className="pg-shell pg-sec" aria-labelledby="instructors-standards-title">
+        <div className="pg-head">
+          <h2 id="instructors-standards-title">شیوهٔ تدریس و معیار انتخاب مدرسان</h2>
+          <Link href="/courses">همهٔ دوره‌ها ←</Link>
+        </div>
+        <div className="pg-grid pg-grid-wide">
+          <article className="pg-card">
+            <h3>آموزش از پایه تا حل تست کنکور</h3>
+            <p>
+              در دوره‌های کنکور کامپیوتر ابتدا ایده و شهود هر مبحث مطابق سرفصل ۱۴۰۶ ساخته می‌شود و سپس همان مفاهیم روی
+              سؤال‌های واقعی کنکورهای ارشد و دکتری محک می‌خورند تا تغییر صورت سؤال، داوطلب را غافلگیر نکند.
+            </p>
+          </article>
+          <article className="pg-card">
+            <h3>نمونهٔ رایگان پیش از تصمیم‌گیری</h3>
+            <p>
+              پیش از ثبت‌نام می‌توانی جلسه‌های نمونهٔ رایگان هر دوره را بدون نیاز به خرید در{" "}
+              <Link className="text-link" href="/free-videos">صفحهٔ ویدیوهای رایگان</Link> ببینی و شیوهٔ بیان و
+              جزوه‌نویسی مدرس را بسنجی.
+            </p>
+          </article>
+          <article className="pg-card">
+            <h3>مستندات واقعی، بدون ادعای بی‌پشتوانه</h3>
+            <p>
+              سوابق تحصیلی، پایان‌نامه و مستندات تطبیق کلاس با سؤالات کنکور به‌همراه کارنامهٔ شاگردان در{" "}
+              <Link className="text-link" href="/evidence">صفحهٔ مستندات تدریس</Link> و{" "}
+              <Link className="text-link" href="/editorial-policy">سیاست تحریریه</Link> قابل بررسی است.
+            </p>
+          </article>
+        </div>
       </section>
     </main>
   );

@@ -1,4 +1,4 @@
-import { resultsSitemapEntries, sitemapResponse, withoutEmptyListings } from "../../../lib/public-sitemaps";
+import { pagesSitemapLastmods, resultsSitemapEntries, sitemapResponse, withoutEmptyListings } from "../../../lib/public-sitemaps";
 import { absoluteUrl } from "../../../lib/seo";
 
 const publicPages = [
@@ -17,6 +17,16 @@ const publicPages = [
 ] as const;
 
 export async function GET() {
-  const [pages, results] = await Promise.all([withoutEmptyListings(publicPages), resultsSitemapEntries()]);
-  return sitemapResponse([...pages.map((path) => ({ loc: absoluteUrl(path) })), ...results]);
+  const [pages, results, lastmods] = await Promise.all([
+    withoutEmptyListings(publicPages),
+    resultsSitemapEntries(),
+    pagesSitemapLastmods(),
+  ]);
+  return sitemapResponse([
+    ...pages.map((path) => {
+      const lastmod = lastmods.get(path);
+      return { loc: absoluteUrl(path), ...(lastmod ? { lastmod } : {}) };
+    }),
+    ...results,
+  ]);
 }

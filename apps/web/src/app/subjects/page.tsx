@@ -48,6 +48,7 @@ export default async function SubjectsPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/subjects")}#webpage`,
       name: "درس‌های کنکور کامپیوتر و IT ۱۴۰۶",
+      description: "نقشهٔ کامل درس‌های کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر؛ سرفصل ۱۴۰۶، ضرایب، پیش‌نیازها، منابع و نمونه تست‌ها.",
       url: absoluteUrl("/subjects"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },

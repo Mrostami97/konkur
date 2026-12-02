@@ -130,6 +130,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             "@type": "WebPage",
             "@id": `${absoluteUrl("/programs")}#webpage`,
             name: "انتخاب رشتهٔ کنکور کامپیوتر؛ کدها و ظرفیت‌های رشته‌محل",
+            description: "جست‌وجوی کد رشته‌محل‌ها، ظرفیت دانشگاه‌ها و گرایش‌های کارشناسی ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر بر اساس دفترچهٔ رسمی.",
             url: absoluteUrl("/programs"),
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },

@@ -52,6 +52,7 @@ export default async function ExamsPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/exams")}#webpage`,
       name: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
+      description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های واقعی کنکور: آزمون زمان‌دار با ساختار دفترچه، کارنامه با درصد کنکوری، تراز و رتبه بین شرکت‌کنندگان.",
       url: absoluteUrl("/exams"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
