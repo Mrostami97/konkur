@@ -8,6 +8,7 @@ import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
 import { buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
+import { indexableSubjectTopics, type SubjectChapterStats } from "./topic-hub";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
 
 type SitemapImage = {
@@ -45,6 +46,7 @@ type PublicArticle = {
   title?: string | null;
   contentType?: string | null;
   taxonomyTags?: string[];
+  subjectCodes?: string[];
   contentBlocks?: PublicArticleBlock[] | null;
   assets?: PublicArticleAsset[] | null;
   publishedAt?: string | null;
@@ -312,11 +314,56 @@ export async function subjectSitemapEntries(): Promise<SitemapCollection> {
 
 export async function topicSitemapEntries(): Promise<SitemapCollection> {
   const loaded = await safeList<PublicTaxonomy>("/topics");
-  const published = loaded ?? [];
-  return { complete: loaded !== null, entries: uniqueEntries(published.map((topic) => ({
-    loc: absoluteUrl(`/topics/${topic.slug}`),
-    lastmod: asIso(topic.updatedAt),
-  }))) };
+  if (loaded === null) return { complete: false, entries: [] };
+
+  const subjectCodes = Object.keys(SYLLABUS);
+  const syllabusEntries: SitemapEntry[] = [];
+  if (subjectCodes.length > 0) {
+    const [statsList, loadedArticles] = await Promise.all([
+      Promise.all(
+        subjectCodes.map(async (subjectCode) => {
+          try {
+            const stats = await apiGetPublic<SubjectChapterStats>(
+              `/questions/chapter-stats?subjectCode=${encodeURIComponent(subjectCode)}`,
+            );
+            return [subjectCode, stats] as const;
+          } catch {
+            return [subjectCode, null] as const;
+          }
+        }),
+      ),
+      safeList<PublicArticle>("/articles?view=summary"),
+    ]);
+    const latestArticleBySubject = new Map<string, string>();
+    for (const article of loadedArticles ?? []) {
+      const iso = articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt);
+      if (!iso) continue;
+      for (const code of article.subjectCodes ?? []) {
+        const prev = latestArticleBySubject.get(code);
+        if (!prev || iso > prev) latestArticleBySubject.set(code, iso);
+      }
+    }
+    for (const [subjectCode, stats] of statsList) {
+      const lastmod = latestArticleBySubject.get(subjectCode);
+      for (const topic of indexableSubjectTopics(subjectCode, stats)) {
+        syllabusEntries.push({
+          loc: absoluteUrl(`/topics/${topic.slug}`),
+          ...(lastmod ? { lastmod } : {}),
+        });
+      }
+    }
+  }
+
+  return {
+    complete: true,
+    entries: uniqueEntries([
+      ...loaded.map((topic) => ({
+        loc: absoluteUrl(`/topics/${topic.slug}`),
+        lastmod: asIso(topic.updatedAt),
+      })),
+      ...syllabusEntries,
+    ]),
+  };
 }
 
 export async function courseSitemapEntries(): Promise<SitemapCollection> {

@@ -30,6 +30,7 @@ import { absoluteUrl, pageMetadata, type PageShareImage } from "../../../lib/seo
 import { buildSubjectFaq, type SubjectFaqItem } from "../../../lib/subject-faq";
 import { loadSubjectShareImages, subjectShareImageFor } from "../../../lib/subject-share-image";
 import { SYLLABUS } from "../../../lib/syllabus";
+import { indexableSubjectTopics, type SubjectChapterStats } from "../../../lib/topic-hub";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -195,13 +196,20 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
   );
 }
 
-function SubjectAside({ learning }: { learning: SubjectLearning }) {
+function SubjectAside({ learning, hasTopics = false }: { learning: SubjectLearning; hasTopics?: boolean }) {
   const hasBank = Boolean(SYLLABUS[learning.slug]);
+  const tocItems = hasTopics
+    ? [
+        ...TOC.slice(0, 3),
+        { href: "#topics-title", label: "مباحث پرتکرار" },
+        ...TOC.slice(3),
+      ]
+    : TOC;
   return (
     <aside className="rd-aside" aria-label="راهنمای صفحه">
       <div className="rd-toc">
         <strong>در این صفحه</strong>
-        <nav aria-label="فهرست مطالب">{TOC.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+        <nav aria-label="فهرست مطالب">{tocItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
       </div>
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
@@ -283,6 +291,72 @@ const loadSubject = cache(async (slug: string) => {
   }
 });
 
+const loadSubjectChapterStats = cache(async (slug: string): Promise<SubjectChapterStats | null> => {
+  if (!SYLLABUS[slug]) return null;
+  try {
+    return await apiGetPublic<SubjectChapterStats>(
+      `/questions/chapter-stats?subjectCode=${encodeURIComponent(slug)}`,
+      { revalidate: PUBLIC_PAGE_REVALIDATE },
+    );
+  } catch {
+    return null;
+  }
+});
+
+type IndexedSyllabusTopic = ReturnType<typeof indexableSubjectTopics>[number];
+
+function SubjectTopicsSection({
+  subjectTitle,
+  dbTopics,
+  syllabusTopics,
+}: {
+  subjectTitle: string;
+  dbTopics?: (TaxonomyReference & { order: number })[];
+  syllabusTopics: IndexedSyllabusTopic[];
+}) {
+  if (dbTopics && dbTopics.length > 0) {
+    return (
+      <section className="syllabus-panel" aria-labelledby="topics-title">
+        <div className="section-heading"><div><h2 id="topics-title">مباحث {subjectTitle}</h2><p>هر مبحث صفحهٔ خودش را دارد، با توضیح و ترتیب خواندن.</p></div></div>
+        <div className="article-grid">
+          {dbTopics.map((topic, index) => (
+            <Link className="article-card" href={`/topics/${topic.slug}`} key={topic.code}>
+              <span className="article-meta">مبحث {toPersianDigits(index + 1)}</span>
+              <h3>{topic.title}</h3>
+              {topic.description && <p>{topic.description}</p>}
+              <span className="text-link">مشاهدهٔ مسیر مبحث ←</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  if (syllabusTopics.length === 0) return null;
+  return (
+    <section className="syllabus-panel" aria-labelledby="topics-title">
+      <div className="section-heading">
+        <div>
+          <h2 id="topics-title">مباحث پرتکرار {subjectTitle}</h2>
+          <p>صفحهٔ اختصاصی هر مبحث با تعداد تست کنکور، روند سال‌به‌سال، درس‌نامهٔ مرتبط و لینک تمرین مستقیم.</p>
+        </div>
+      </div>
+      <div className="article-grid">
+        {syllabusTopics.map((topic) => (
+          <Link className="article-card" href={`/topics/${topic.slug}`} key={topic.code}>
+            <span className="article-meta">{topic.chapterTitle} · {toPersianDigits(topic.count)} تست</span>
+            <h3>{topic.title}</h3>
+            <p>
+              {toPersianDigits(topic.solved)} پاسخ تشریحی
+              {topic.recent > 0 ? ` · ${toPersianDigits(topic.recent)} تست در ۵ کنکور اخیر` : ""}
+            </p>
+            <span className="text-link">آمار و تمرین مبحث ←</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function getPhase11Content(slug: string): Phase11SubjectContent | null {
   return Object.hasOwn(phase11SubjectContent, slug)
     ? phase11SubjectContent[slug as Phase11SubjectSlug]
@@ -353,10 +427,12 @@ function CanonicalSubjectPage({
   subject,
   learning,
   shareImage,
+  syllabusTopics,
 }: {
   subject: PublicSubjectDetail;
   learning: SubjectLearning;
   shareImage?: PageShareImage;
+  syllabusTopics: IndexedSyllabusTopic[];
 }) {
   const path = `/subjects/${subject.slug}`;
   const legacy = findSubject(subject.slug);
@@ -435,24 +511,10 @@ function CanonicalSubjectPage({
 
   // Topics, the learn block, related content and FAQs sit above the sources, so
   // the page ends on its citations whichever renderer draws the rest.
+  const hasTopics = subject.topics.length > 0 || syllabusTopics.length > 0;
   const extras = (
     <>
-      {/* Nothing filed yet: no panel. An empty "topics" box only told the reader the page is unfinished. */}
-      {subject.topics.length > 0 && (
-      <section className="syllabus-panel" aria-labelledby="topics-title">
-        <div className="section-heading"><div><h2 id="topics-title">مباحث {subject.title}</h2><p>هر مبحث صفحهٔ خودش را دارد، با توضیح و ترتیب خواندن.</p></div></div>
-          <div className="article-grid">
-            {subject.topics.map((topic, index) => (
-              <Link className="article-card" href={`/topics/${topic.slug}`} key={topic.code}>
-                <span className="article-meta">مبحث {toPersianDigits(index + 1)}</span>
-                <h3>{topic.title}</h3>
-                {topic.description && <p>{topic.description}</p>}
-                <span className="text-link">مشاهدهٔ مسیر مبحث ←</span>
-              </Link>
-            ))}
-          </div>
-      </section>
-      )}
+      <SubjectTopicsSection subjectTitle={subject.title} dbTopics={subject.topics} syllabusTopics={syllabusTopics} />
       <LearnBlock title={subject.title} learning={learning} />
       <RelatedContentGrid
         title="آموزش و محتوای مرتبط"
@@ -495,7 +557,7 @@ function CanonicalSubjectPage({
             extras
           )}
         </div>
-        <SubjectAside learning={learning} />
+        <SubjectAside learning={learning} hasTopics={hasTopics} />
       </div>
     </main>
   );
@@ -506,11 +568,13 @@ function LegacySubjectPage({
   apiUnavailable,
   learning,
   shareImage,
+  syllabusTopics,
 }: {
   slug: string;
   apiUnavailable: boolean;
   learning: SubjectLearning;
   shareImage?: PageShareImage;
+  syllabusTopics: IndexedSyllabusTopic[];
 }) {
   const subject = findSubject(slug);
   if (!subject) notFound();
@@ -613,6 +677,7 @@ function LegacySubjectPage({
             content={phase11}
             beforeSources={(
               <>
+                <SubjectTopicsSection subjectTitle={subject.title} syllabusTopics={syllabusTopics} />
                 <LearnBlock title={subject.title} learning={learning} />
                 <SubjectFaqSection items={faq} />
               </>
@@ -625,7 +690,7 @@ function LegacySubjectPage({
             </section>
           )}
         </div>
-        <SubjectAside learning={learning} />
+        <SubjectAside learning={learning} hasTopics={syllabusTopics.length > 0} />
       </div>
     </main>
   );
@@ -634,17 +699,20 @@ function LegacySubjectPage({
 export default async function SubjectPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   if (findSubject(params.slug)) {
-    const [result, learning, shareImages] = await Promise.all([
+    const [result, learning, shareImages, chapterStats] = await Promise.all([
       loadSubject(params.slug),
       loadLearning(params.slug),
       loadSubjectShareImages(),
+      loadSubjectChapterStats(params.slug),
     ]);
+    const syllabusTopics = indexableSubjectTopics(params.slug, chapterStats);
     if (result.subject) {
       return (
         <CanonicalSubjectPage
           subject={result.subject}
           learning={learning}
           shareImage={subjectShareImageFor(shareImages, result.subject.slug, result.subject.title)}
+          syllabusTopics={syllabusTopics}
         />
       );
     }
@@ -655,16 +723,23 @@ export default async function SubjectPage({ params: pendingParams }: { params: P
         apiUnavailable={result.unavailable}
         learning={learning}
         shareImage={legacy ? subjectShareImageFor(shareImages, legacy.slug, legacy.title) : undefined}
+        syllabusTopics={syllabusTopics}
       />
     );
   }
-  const [result, shareImages] = await Promise.all([loadSubject(params.slug), loadSubjectShareImages()]);
+  const [result, shareImages, chapterStats] = await Promise.all([
+    loadSubject(params.slug),
+    loadSubjectShareImages(),
+    loadSubjectChapterStats(params.slug),
+  ]);
+  const syllabusTopics = indexableSubjectTopics(params.slug, chapterStats);
   if (result.subject) {
     return (
       <CanonicalSubjectPage
         subject={result.subject}
         learning={await loadLearning(params.slug)}
         shareImage={subjectShareImageFor(shareImages, result.subject.slug, result.subject.title)}
+        syllabusTopics={syllabusTopics}
       />
     );
   }

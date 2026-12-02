@@ -192,11 +192,11 @@
           },
           {
             "label": "درس‌نامهٔ زمان‌بندی پردازنده (CPU Scheduling)",
-            "href": "/articles/cpu-scheduling-algorithms"
+            "href": "/articles/cpu-scheduling"
           },
           {
             "label": "درس‌نامهٔ هم‌روندی، سمافورها و بن‌بست",
-            "href": "/articles/process-synchronization-semaphores"
+            "href": "/articles/process-synchronization"
           },
           {
             "label": "برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶",

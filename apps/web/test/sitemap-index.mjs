@@ -129,6 +129,9 @@ const subjectShareImage = loadTs("../src/lib/subject-share-image.ts", {
 });
 
 // Image sitemap XML extension (only emitted when entries contain editorial images)
+const stubTopicHub = {
+  indexableSubjectTopics: () => [],
+};
 const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
   "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
@@ -139,6 +142,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "./subject-share-image": subjectShareImage,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
   "./syllabus": { SYLLABUS: {} },
+  "./topic-hub": stubTopicHub,
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
 });
 const plainXml = publicSitemaps.sitemapXml([{ loc: "https://kunkurcomputer.ir/articles/plain", lastmod: "2026-11-24T00:00:00.000Z" }]);
@@ -225,13 +229,42 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
       if (path === "/subjects") {
         return [{ slug: "automata", updatedAt: "2026-11-18T00:00:00.000Z" }];
       }
+      if (path === "/questions/chapter-stats?subjectCode=automata") {
+        return {
+          years: [1403, 1404, 1405],
+          latestYear: 1405,
+          topics: {
+            "aut-fa-dfa": { n: 42, solved: 35, byYear: { "1403": 3, "1404": 4, "1405": 5 } },
+            "aut-fa-tiny": { n: 4, solved: 2, byYear: { "1405": 4 } },
+          },
+        };
+      }
       return [];
     },
   },
   "./seo": seo,
   "./subject-share-image": subjectShareImage,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
-  "./syllabus": { SYLLABUS: { automata: [{ code: "a1", title: "فصل ۱" }] } },
+  "./syllabus": {
+    SYLLABUS: {
+      automata: [
+        {
+          code: "a1",
+          title: "فصل ۱",
+          topics: [
+            { code: "aut-fa-dfa", title: "ماشین‌های متناهی قطعی" },
+            { code: "aut-fa-tiny", title: "مبحث کم‌سؤال" },
+          ],
+        },
+      ],
+    },
+  },
+  "./topic-hub": {
+    indexableSubjectTopics: (subjectCode, stats) =>
+      subjectCode === "automata" && stats?.topics?.["aut-fa-dfa"]?.n >= 10
+        ? [{ code: "aut-fa-dfa", slug: "aut-fa-dfa", title: "ماشین‌های متناهی قطعی", chapterTitle: "فصل ۱", count: 42, solved: 35, recent: 12 }]
+        : [],
+  },
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
 });
 const articleHub = await hubSitemaps.articleSitemapEntries();
@@ -273,4 +306,15 @@ const pagesLastmods = await hubSitemaps.pagesSitemapLastmods();
 assert.equal(pagesLastmods.get("/"), "2026-11-25T00:00:00.000Z", "pages.xml homepage lastmod must track newest article/course update");
 assert.equal(pagesLastmods.get("/courses"), "2026-11-25T00:00:00.000Z", "pages.xml /courses lastmod must track newest course update");
 
-console.log("Sitemap index availability, image sitemap XML, hub lastmod, canonicalHref, share-image metadata, and login crawl-policy tests passed.");
+const topicMap = await hubSitemaps.topicSitemapEntries();
+assert.equal(topicMap.complete, true, "topicSitemapEntries must report complete=true when /topics responds");
+assert.ok(
+  topicMap.entries.some((entry) => entry.loc === "https://kunkurcomputer.ir/topics/aut-fa-dfa"),
+  "topics.xml must include high-volume (>=10 Qs) syllabus topics",
+);
+assert.ok(
+  !topicMap.entries.some((entry) => entry.loc === "https://kunkurcomputer.ir/topics/aut-fa-tiny"),
+  "topics.xml must omit low-volume (<10 Qs) syllabus topics",
+);
+
+console.log("Sitemap index availability, image sitemap XML, hub lastmod, topic sitemap, canonicalHref, share-image metadata, and login crawl-policy tests passed.");

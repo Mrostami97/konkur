@@ -130,8 +130,8 @@ export default {
         { label: "صفحهٔ درس مدارهای منطقی", href: "/subjects/digital-logic" },
         { label: "صفحهٔ درس معماری کامپیوتر", href: "/subjects/computer-architecture" },
         { label: "صفحهٔ درس سیستم‌های عامل", href: "/subjects/operating-systems" },
-        { label: "درس‌نامهٔ زمان‌بندی پردازنده (CPU Scheduling)", href: "/articles/cpu-scheduling-algorithms" },
-        { label: "درس‌نامهٔ هم‌روندی، سمافورها و بن‌بست", href: "/articles/process-synchronization-semaphores" },
+        { label: "درس‌نامهٔ زمان‌بندی پردازنده (CPU Scheduling)", href: "/articles/cpu-scheduling" },
+        { label: "درس‌نامهٔ هم‌روندی، سمافورها و بن‌بست", href: "/articles/process-synchronization" },
         { label: "برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶", href: "/guides/phd-written-exam-study-plan" }
       ]
     }

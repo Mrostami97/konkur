@@ -23,6 +23,8 @@ type Progress = Record<string, { seen: number; right: number }>;
 /** How many questions a chapter practice or exam draws. */
 const PRACTICE_COUNT = 10;
 const EXAM_COUNT = 20;
+/** Minimum questions before a syllabus topic has an indexed /topics/<code> hub page. */
+const MIN_TOPIC_HUB_QUESTIONS = 10;
 /** "Recent" means the latest exam years in the bank. */
 const RECENT_YEARS = 5;
 
@@ -114,7 +116,12 @@ export function SubjectBank({
   const frequentCodes = new Set(frequent.map((r) => r.chapter.code));
   const hotTopics = ordered
     .filter((c) => !c.offSyllabus)
-    .flatMap((c) => c.topics.map((t) => ({ ...t, chapter: c.title, recent: topic(t.code) ? freqOf(topic(t.code)!) : 0 })))
+    .flatMap((c) =>
+      c.topics.map((t) => {
+        const hit = topic(t.code);
+        return { ...t, chapter: c.title, total: hit?.n ?? 0, recent: hit ? freqOf(hit) : 0 };
+      }),
+    )
     .filter((t) => t.recent > 0)
     .sort((a, b) => b.recent - a.recent)
     .slice(0, 6);
@@ -273,13 +280,21 @@ export function SubjectBank({
                   {chapter.topics.map((t) => {
                     const s = topic(t.code);
                     const recentTopic = s ? recentOf(s) : 0;
+                    const hasHub = !chapter.offSyllabus && (s?.n ?? 0) >= MIN_TOPIC_HUB_QUESTIONS;
+                    const practiceUrl = `/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`;
                     return (
                       <li key={t.code}>
-                        <Link href={`/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`}>{t.title}</Link>
+                        <Link href={hasHub ? `/topics/${encodeURIComponent(t.code)}` : practiceUrl}>{t.title}</Link>
                         <small className="tnum">
                           {fa(s?.n ?? 0)} تست
                           {recentTopic ? ` · ${fa(recentTopic)} اخیر` : ""}
                           {progress?.[t.code]?.seen ? ` · ${fa(progress[t.code].seen)} دیده` : ""}
+                          {hasHub && (
+                            <>
+                              {" · "}
+                              <Link href={practiceUrl}>تمرین</Link>
+                            </>
+                          )}
                         </small>
                       </li>
                     );
@@ -333,12 +348,18 @@ export function SubjectBank({
             </div>
             {hotTopics.length > 0 && (
               <ul className="sb-hot-topics">
-                {hotTopics.map((t) => (
-                  <li key={t.code}>
-                    <Link href={`/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`}>{t.title}</Link>
-                    <small className="tnum">{fa(t.recent)} تست{hasRecent ? " اخیر" : ""} · {t.chapter}</small>
-                  </li>
-                ))}
+                {hotTopics.map((t) => {
+                  const href =
+                    t.total >= MIN_TOPIC_HUB_QUESTIONS
+                      ? `/topics/${encodeURIComponent(t.code)}`
+                      : `/questions?subject=${encodeURIComponent(code)}&topic=${encodeURIComponent(t.code)}`;
+                  return (
+                    <li key={t.code}>
+                      <Link href={href}>{t.title}</Link>
+                      <small className="tnum">{fa(t.recent)} تست{hasRecent ? " اخیر" : ""} · {t.chapter}</small>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>
