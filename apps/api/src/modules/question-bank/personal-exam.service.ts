@@ -56,11 +56,24 @@ export class PersonalExamService {
     if (selection.yearFrom || selection.yearTo) where.examYear = { gte: selection.yearFrom, lte: selection.yearTo };
     if (selection.collection) where.AND = [await this.practice.collectionFilter(userId, selection.collection)];
     const hasPaid = await this.access.hasActiveQuestionBankAccess(userId, selection.subjectCode);
-    const inTrial = !hasPaid && (await this.access.inBankTrial(userId));
+    const trial = hasPaid ? null : await this.access.bankTrial(userId);
+    const inTrial = Boolean(trial?.active);
     if (!hasPaid && !inTrial) where.isSample = true;
 
     const candidates = await this.prisma.question.findMany({ where, select: { id: true, isSample: true } });
-    const eligible = hasPaid || !inTrial ? candidates : candidates.filter((question) => question.isSample || isTrialQuestion(question.id));
+    const trialCapped =
+      !hasPaid && inTrial && trial
+        ? await this.access.trialCappedQuestionIds([selection.subjectCode], trial)
+        : null;
+    const eligible =
+      hasPaid || !inTrial || !trial
+        ? candidates
+        : candidates.filter(
+            (question) =>
+              question.isSample ||
+              (isTrialQuestion(question.id, trial.questionPercent) &&
+                (trialCapped === null || trialCapped.has(question.id))),
+          );
     const ids = shuffle(eligible.map((question) => question.id)).slice(0, selection.count);
     return { ids, available: eligible.length, hasBank: hasPaid || inTrial };
   }

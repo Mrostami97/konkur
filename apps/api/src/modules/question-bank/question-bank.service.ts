@@ -6,10 +6,11 @@ import { IngestionService } from "../ingestion/ingestion.service";
 import { ObjectStorageService } from "../ingestion/object-storage.service";
 import { parseImageDimensions, type ImageDimensions } from "../ingestion/image-dimensions";
 import { AccessService } from "../access/access.service";
-import { bankTrialPolicy, isTrialQuestion } from "../access/bank-trial";
+import { isTrialQuestion } from "../access/bank-trial";
 import { AuditService } from "../audit/audit.service";
 import { PracticeService, type Collection } from "./practice.service";
 import { CreateQuestionDto } from "./dto/create-question.dto";
+import { UpdateBankTrialSettingsDto } from "./dto/bank-trial-settings.dto";
 import type { SessionUser } from "../identity/identity.service";
 
 export interface QuestionFilters {
@@ -360,18 +361,36 @@ export class QuestionBankService {
     ]);
 
     const subjectCodes = page_.map((question) => question.subjectCode);
-    const [paidSubjects, inTrial] = requester
+    const [paidSubjects, trial] = requester
       ? await Promise.all([
           this.access.accessibleQuestionBankSubjects(requester.id, subjectCodes),
-          this.access.inBankTrial(requester.id),
+          this.access.bankTrial(requester.id),
         ])
-      : [new Set<string>(), false];
+      : [new Set<string>(), null];
+
+    const inTrial = Boolean(trial?.active);
+    const trialSubjects = inTrial
+      ? [...new Set(page_.filter((q) => !q.isSample && !paidSubjects.has(q.subjectCode)).map((q) => q.subjectCode))]
+      : [];
+    const trialCapped =
+      inTrial && trial && trialSubjects.length > 0
+        ? await this.access.trialCappedQuestionIds(trialSubjects, trial)
+        : null;
 
     const fullIds = new Set<string>();
     const trialIds = new Set<string>();
     for (const question of page_) {
-      if (question.isSample || paidSubjects.has(question.subjectCode)) fullIds.add(question.id);
-      else if (inTrial && isTrialQuestion(question.id)) trialIds.add(question.id);
+      if (question.isSample || paidSubjects.has(question.subjectCode)) {
+        fullIds.add(question.id);
+      } else if (
+        inTrial &&
+        trial &&
+        isTrialQuestion(question.id, trial.questionPercent) &&
+        (trialCapped === null || trialCapped.has(question.id))
+      ) {
+        if (trial.showSolutions) fullIds.add(question.id);
+        else trialIds.add(question.id);
+      }
     }
 
     const unlockedIds = [...fullIds, ...trialIds];
@@ -393,12 +412,21 @@ export class QuestionBankService {
 
   /**
    * The free trial of the bank as the site shows it: for a visitor, how many days
-   * signing up opens; for an account, its own window and the days left.
+   * and share signing up opens; for an account, its own window and the days left.
    */
   async bankTrial(requester: { id: string } | undefined) {
-    const policy = bankTrialPolicy();
+    const policy = await this.access.getBankTrialPolicy();
     if (policy.days <= 0) return { enabled: false as const };
-    if (!requester) return { enabled: true as const, signedIn: false as const, days: policy.days };
+    if (!requester) {
+      return {
+        enabled: true as const,
+        signedIn: false as const,
+        days: policy.days,
+        questionPercent: policy.questionPercent,
+        maxQuestionsPerSubject: policy.maxQuestionsPerSubject,
+        showSolutions: policy.showSolutions,
+      };
+    }
     const window = await this.access.bankTrial(requester.id);
     if (!window) return { enabled: false as const };
     return {
@@ -409,7 +437,110 @@ export class QuestionBankService {
       daysLeft: window.daysLeft,
       startsAt: window.startsAt.toISOString(),
       endsAt: window.endsAt.toISOString(),
+      questionPercent: window.questionPercent,
+      maxQuestionsPerSubject: window.maxQuestionsPerSubject,
+      showSolutions: window.showSolutions,
     };
+  }
+
+  /** Admin view of the bank free-trial policy together with per-subject counts. */
+  async getTrialSettingsAdmin() {
+    const [saved, policy] = await Promise.all([
+      this.prisma.bankTrialSettings.findUnique({ where: { id: "default" } }),
+      this.access.getBankTrialPolicy(),
+    ]);
+    const subjectRows = await this.prisma.$queryRaw<
+      { code: string; total: number; samples: number; nonSample: number; trialByPercent: number }[]
+    >`
+      SELECT "subjectCode" AS code,
+             count(*)::int AS total,
+             count(*) FILTER (WHERE "isSample")::int AS samples,
+             count(*) FILTER (WHERE NOT "isSample")::int AS "nonSample",
+             count(*) FILTER (
+               WHERE NOT "isSample"
+                 AND ((get_byte(decode(md5("id"), 'hex'), 0) * 256 + get_byte(decode(md5("id"), 'hex'), 1)) % 100) < ${policy.questionPercent}
+             )::int AS "trialByPercent"
+      FROM "questions"
+      WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT'
+      GROUP BY "subjectCode"
+      ORDER BY "subjectCode" ASC`;
+
+    return {
+      days: policy.days,
+      questionPercent: policy.questionPercent,
+      maxQuestionsPerSubject: policy.maxQuestionsPerSubject,
+      showSolutions: policy.showSolutions,
+      launchAt: policy.launchAt.toISOString(),
+      isCustom: Boolean(saved),
+      updatedAt: saved?.updatedAt.toISOString() ?? null,
+      subjects: subjectRows.map((row) => {
+        const trialOpen =
+          policy.days <= 0
+            ? 0
+            : policy.maxQuestionsPerSubject === null
+              ? row.trialByPercent
+              : Math.min(row.trialByPercent, policy.maxQuestionsPerSubject);
+        return {
+          subjectCode: row.code,
+          total: row.total,
+          samples: row.samples,
+          nonSample: row.nonSample,
+          trialOpen,
+          freeTotal: row.samples + trialOpen,
+        };
+      }),
+    };
+  }
+
+  /** Persists the admin-configured bank free-trial settings and logs an audit entry. */
+  async updateTrialSettings(actorId: string, dto: UpdateBankTrialSettingsDto) {
+    const current = await this.access.getBankTrialPolicy();
+    const days = dto.days !== undefined ? dto.days : current.days;
+    const questionPercent = dto.questionPercent !== undefined ? dto.questionPercent : current.questionPercent;
+    const maxQuestionsPerSubject =
+      dto.maxQuestionsPerSubject !== undefined ? dto.maxQuestionsPerSubject : current.maxQuestionsPerSubject;
+    const showSolutions = dto.showSolutions !== undefined ? dto.showSolutions : current.showSolutions;
+    const launchAt = dto.launchAt !== undefined ? new Date(dto.launchAt) : current.launchAt;
+    if (Number.isNaN(launchAt.getTime())) {
+      throw new BadRequestException("تاریخ شروع دورهٔ رایگان نامعتبر است.");
+    }
+
+    await this.prisma.bankTrialSettings.upsert({
+      where: { id: "default" },
+      create: {
+        id: "default",
+        days,
+        questionPercent,
+        maxQuestionsPerSubject,
+        showSolutions,
+        launchAt,
+        updatedByUserId: actorId,
+      },
+      update: {
+        days,
+        questionPercent,
+        maxQuestionsPerSubject,
+        showSolutions,
+        launchAt,
+        updatedByUserId: actorId,
+      },
+    });
+
+    await this.audit.log({
+      actorUserId: actorId,
+      action: "question_bank.trial_settings_updated",
+      targetType: "BankTrialSettings",
+      targetId: "default",
+      metadata: {
+        days,
+        questionPercent,
+        maxQuestionsPerSubject,
+        showSolutions,
+        launchAt: launchAt.toISOString(),
+      },
+    });
+
+    return this.getTrialSettingsAdmin();
   }
 
   /**
@@ -506,11 +637,19 @@ export class QuestionBankService {
     const subjects = (await this.prisma.question.findMany({ where: STUDENT_VISIBLE, distinct: ["subjectCode"], select: { subjectCode: true } })).map(
       (row) => row.subjectCode,
     );
-    const [paidSet, inTrial] = await Promise.all([
+    const [paidSet, trial] = await Promise.all([
       this.access.accessibleQuestionBankSubjects(userId, subjects),
-      this.access.inBankTrial(userId),
+      this.access.bankTrial(userId),
     ]);
+    const inTrial = Boolean(trial?.active);
     const open = [...paidSet];
+    const trialOnlySubjects = inTrial ? subjects.filter((code) => !paidSet.has(code)) : [];
+    const trialCapped =
+      inTrial && trial && trialOnlySubjects.length > 0
+        ? await this.access.trialCappedQuestionIds(trialOnlySubjects, trial)
+        : null;
+    const trialCappedArr = trialCapped ? [...trialCapped] : null;
+    const trialPct = inTrial && trial ? trial.questionPercent : 0;
     const readable: Prisma.QuestionWhereInput = inTrial
       ? { ...STUDENT_VISIBLE }
       : { ...STUDENT_VISIBLE, OR: [{ isSample: true }, { subjectCode: { in: open } }] };
@@ -547,7 +686,15 @@ export class QuestionBankService {
       .map(([id]) => id);
     const review = due.length
       ? (await this.prisma.question.findMany({ where: { ...readable, id: { in: due } }, select: { id: true, isSample: true, subjectCode: true } }))
-          .filter((row) => row.isSample || paidSet.has(row.subjectCode) || (inTrial && isTrialQuestion(row.id)))
+          .filter(
+            (row) =>
+              row.isSample ||
+              paidSet.has(row.subjectCode) ||
+              (inTrial &&
+                trial &&
+                isTrialQuestion(row.id, trial.questionPercent) &&
+                (trialCapped === null || trialCapped.has(row.id))),
+          )
           .map((row) => row.id)
           .sort((a, b) => due.indexOf(a) - due.indexOf(b))
           .slice(0, 4)
@@ -558,7 +705,15 @@ export class QuestionBankService {
     const fresh = await this.prisma.$queryRaw<{ id: string }[]>`
       SELECT q."id" FROM "questions" q
       WHERE q."retiredAt" IS NULL AND q."qualityTier" = 'GOLD'
-        AND (q."isSample" OR q."subjectCode" = ANY(${open}::text[]) OR (${inTrial} AND substr(md5(q."id"), 1, 1) < '8'))
+        AND (
+          q."isSample"
+          OR q."subjectCode" = ANY(${open}::text[])
+          OR (
+            ${inTrial}
+            AND ((get_byte(decode(md5(q."id"), 'hex'), 0) * 256 + get_byte(decode(md5(q."id"), 'hex'), 1)) % 100) < ${trialPct}
+            AND (${trialCappedArr}::text[] IS NULL OR q."id" = ANY(${trialCappedArr}::text[]))
+          )
+        )
         AND (${subjectsToDraw}::text[] IS NULL OR q."subjectCode" = ANY(${subjectsToDraw}::text[]))
         AND NOT EXISTS (SELECT 1 FROM "practice_answers" a WHERE a."questionId" = q."id" AND a."userId" = ${userId})
       ORDER BY md5(q."id" || ${userId} || ${day})
@@ -567,7 +722,7 @@ export class QuestionBankService {
     const rows = ids.length
       ? await this.enrichAssetDimensions(
           (await this.prisma.question.findMany({ where: { id: { in: ids } }, select: ANSWERED_QUESTION_SELECT })).map((row) =>
-            row.isSample || paidSet.has(row.subjectCode) ? answeredView(row) : trialView(row),
+            row.isSample || paidSet.has(row.subjectCode) || Boolean(trial?.showSolutions) ? answeredView(row) : trialView(row),
           ),
         )
       : [];
@@ -595,17 +750,28 @@ export class QuestionBankService {
     });
     if (!locked) throw new NotFoundException("question not found");
 
-    const accessTier: "paid" | "trial" | "none" = locked.isSample
-      ? "paid"
-      : requester
-        ? await this.access.questionBankAccessFor(requester.id, locked.subjectCode, locked.id)
-        : "none";
+    let accessTier: "paid" | "trial" | "none" = "none";
+    let showSolutions = true;
+    if (locked.isSample) {
+      accessTier = "paid";
+    } else if (requester) {
+      if (await this.access.hasActiveQuestionBankAccess(requester.id, locked.subjectCode)) {
+        accessTier = "paid";
+      } else {
+        const trial = await this.access.bankTrial(requester.id);
+        if (trial?.active && (await this.access.isQuestionInTrial(locked.subjectCode, locked.id, trial))) {
+          accessTier = "trial";
+          showSolutions = trial.showSolutions;
+        }
+      }
+    }
 
     if (accessTier === "none") return locked;
 
     const question = await this.prisma.question.findUnique({ where: { id }, select: ANSWERED_QUESTION_SELECT });
     if (!question) throw new NotFoundException("question not found");
-    const [enriched] = await this.enrichAssetDimensions([accessTier === "paid" ? answeredView(question) : trialView(question)]);
+    const view = accessTier === "paid" || showSolutions ? answeredView(question) : trialView(question);
+    const [enriched] = await this.enrichAssetDimensions([view]);
     return enriched;
   }
 

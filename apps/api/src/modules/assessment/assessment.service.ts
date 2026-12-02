@@ -905,12 +905,16 @@ export class AssessmentService {
     });
     const profile = await this.prisma.profile.findUnique({ where: { userId }, select: { gpa: true } });
 
-    const paidSubjects = this.access
-      ? await this.access.accessibleQuestionBankSubjects(
-          userId,
-          attempt.examForm.items.map((item) => item.question.subjectCode),
-        )
-      : new Set<string>();
+    const [paidSubjects, trial] = this.access
+      ? await Promise.all([
+          this.access.accessibleQuestionBankSubjects(
+            userId,
+            attempt.examForm.items.map((item) => item.question.subjectCode),
+          ),
+          this.access.bankTrial?.(userId) ?? Promise.resolve(null),
+        ])
+      : [new Set<string>(), null];
+    const trialAllowsSolutions = Boolean(trial?.active && trial.showSolutions);
 
     return {
       examTitle: attempt.exam.title,
@@ -937,7 +941,7 @@ export class AssessmentService {
       })),
       items: attempt.examForm.items.map((item) => {
         const answer = answerByQuestion.get(item.questionId);
-        const canSeeSolution = item.question.isSample || paidSubjects.has(item.question.subjectCode);
+        const canSeeSolution = item.question.isSample || paidSubjects.has(item.question.subjectCode) || trialAllowsSolutions;
         const hasSolution =
           (Array.isArray(item.question.solutionBlocks) && item.question.solutionBlocks.length > 0) ||
           Boolean(item.question.solutionHint) ||

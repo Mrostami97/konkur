@@ -539,7 +539,14 @@ describe("Taxonomy + Question Bank (e2e)", () => {
 
       // A visitor learns how many days signing up opens, and still reads nothing locked.
       const anonTrial = await request(app.getHttpServer()).get("/questions/trial").expect(200);
-      expect(anonTrial.body).toEqual({ enabled: true, signedIn: false, days: 7 });
+      expect(anonTrial.body).toEqual({
+        enabled: true,
+        signedIn: false,
+        days: 7,
+        questionPercent: 50,
+        maxQuestionsPerSubject: null,
+        showSolutions: false,
+      });
       const anon = await request(app.getHttpServer()).get(`/questions/${openQ!.id}`).expect(200);
       expect(anon.body.correctOption).toBeUndefined();
 
@@ -604,6 +611,132 @@ describe("Taxonomy + Question Bank (e2e)", () => {
     } finally {
       process.env.BANK_TRIAL_DAYS = before.days;
       process.env.BANK_TRIAL_LAUNCH_AT = before.launch;
+    }
+  });
+
+  it("lets admins configure trial duration, free question share/cap, and solution visibility from the admin panel", async () => {
+    const seed = Date.now();
+    const subjectCode = `admin-trial-subject-${seed}`;
+    try {
+      const createdIds: string[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        const externalId = `admin-trial-${seed}-${i}`;
+        const job = await request(app.getHttpServer())
+          .post("/admin/questions")
+          .set("Cookie", adminCookie)
+          .send(questionDto(externalId, subjectCode, 1405))
+          .expect(201);
+        const items = await request(app.getHttpServer())
+          .get(`/admin/import/${job.body.id}/items`)
+          .set("Cookie", adminCookie)
+          .expect(200);
+        await request(app.getHttpServer())
+          .post("/admin/import/items/review")
+          .set("Cookie", adminCookie)
+          .send({ itemIds: [items.body[0].id], decision: "APPROVE" })
+          .expect(201);
+        await request(app.getHttpServer())
+          .post(`/admin/import/${job.body.id}/publish`)
+          .set("Cookie", adminCookie)
+          .expect(201);
+        const q = await prisma.question.findUniqueOrThrow({ where: { externalId } });
+        createdIds.push(q.id);
+      }
+
+      const phone = randomPhone();
+      await request(app.getHttpServer()).post("/auth/otp/request").send({ phone }).expect(200);
+      const code = otpProvider.sent[otpProvider.sent.length - 1].code;
+      const signedIn = await request(app.getHttpServer()).post("/auth/otp/verify").send({ phone, code }).expect(200);
+      const studentCookie = signedIn.headers["set-cookie"][0] as string;
+
+      // Students cannot read or update admin trial settings.
+      await request(app.getHttpServer()).get("/admin/questions/trial-settings").set("Cookie", studentCookie).expect(403);
+      await request(app.getHttpServer())
+        .patch("/admin/questions/trial-settings")
+        .set("Cookie", studentCookie)
+        .send({ days: 30 })
+        .expect(403);
+
+      // Admin enables a 14-day trial with 100% eligible, capped at 1 question per subject, and solutions visible.
+      const patched1 = await request(app.getHttpServer())
+        .patch("/admin/questions/trial-settings")
+        .set("Cookie", adminCookie)
+        .send({
+          days: 14,
+          questionPercent: 100,
+          maxQuestionsPerSubject: 1,
+          showSolutions: true,
+          launchAt: "2020-01-01T00:00:00.000Z",
+        })
+        .expect(200);
+      expect(patched1.body).toMatchObject({
+        days: 14,
+        questionPercent: 100,
+        maxQuestionsPerSubject: 1,
+        showSolutions: true,
+        isCustom: true,
+      });
+      const subjRow = patched1.body.subjects.find((row: { subjectCode: string }) => row.subjectCode === subjectCode);
+      expect(subjRow).toMatchObject({ total: 3, nonSample: 3, trialOpen: 1, freeTotal: 1 });
+
+      const trial1 = await request(app.getHttpServer()).get("/questions/trial").set("Cookie", studentCookie).expect(200);
+      expect(trial1.body).toMatchObject({
+        enabled: true,
+        signedIn: true,
+        days: 14,
+        active: true,
+        questionPercent: 100,
+        maxQuestionsPerSubject: 1,
+        showSolutions: true,
+      });
+
+      const list1 = await request(app.getHttpServer())
+        .get(`/questions?subjectCode=${subjectCode}`)
+        .set("Cookie", studentCookie)
+        .expect(200);
+      const unlocked1 = list1.body.items.filter((item: { stemBlocks?: unknown }) => item.stemBlocks !== undefined);
+      expect(unlocked1).toHaveLength(1);
+      expect(unlocked1[0].solutionBlocks).toEqual([{ type: "text", text: "directly authored solution" }]);
+
+      // Clearing the numeric cap (null) and hiding solutions unlocks all 3 questions without solutions.
+      const patched2 = await request(app.getHttpServer())
+        .patch("/admin/questions/trial-settings")
+        .set("Cookie", adminCookie)
+        .send({ maxQuestionsPerSubject: null, showSolutions: false })
+        .expect(200);
+      expect(patched2.body).toMatchObject({
+        days: 14,
+        questionPercent: 100,
+        maxQuestionsPerSubject: null,
+        showSolutions: false,
+      });
+
+      const list2 = await request(app.getHttpServer())
+        .get(`/questions?subjectCode=${subjectCode}`)
+        .set("Cookie", studentCookie)
+        .expect(200);
+      const unlocked2 = list2.body.items.filter((item: { stemBlocks?: unknown }) => item.stemBlocks !== undefined);
+      expect(unlocked2).toHaveLength(3);
+      for (const q of unlocked2) {
+        expect(q.solutionBlocks).toBeUndefined();
+        expect(q.solutionLocked).toBe(true);
+      }
+
+      // Setting days=0 disables the trial immediately.
+      await request(app.getHttpServer())
+        .patch("/admin/questions/trial-settings")
+        .set("Cookie", adminCookie)
+        .send({ days: 0 })
+        .expect(200);
+      const trialOff = await request(app.getHttpServer()).get("/questions/trial").expect(200);
+      expect(trialOff.body).toEqual({ enabled: false });
+      const listOff = await request(app.getHttpServer())
+        .get(`/questions?subjectCode=${subjectCode}`)
+        .set("Cookie", studentCookie)
+        .expect(200);
+      expect(listOff.body.items.filter((item: { stemBlocks?: unknown }) => item.stemBlocks !== undefined)).toHaveLength(0);
+    } finally {
+      await prisma.bankTrialSettings.deleteMany();
     }
   });
 

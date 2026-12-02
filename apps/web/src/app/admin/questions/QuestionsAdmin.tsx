@@ -798,6 +798,11 @@ export function QuestionsAdmin({ subjects }: { subjects: SubjectOption[] }) {
       <AdminPageHeader
         title="بانک سؤال"
         description="فهرست کامل سؤال‌ها همراه با وضعیت دسترسی و بازنشستگی. سؤال‌های «نمونهٔ عمومی» برای همه قابل مشاهده‌اند؛ بقیه به دسترسی بانک همان درس نیاز دارند."
+        action={
+          <Link className="ds-btn ds-btn-secondary ds-btn-sm" href="/admin/questions/trial">
+            تنظیمات دورهٔ رایگان
+          </Link>
+        }
       />
       <div className="ds-stack-lg">
         <QuestionList

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { Prisma, Role } from "@prisma/client";
+import { Prisma, QuestionQuality, Role } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
-import { bankTrialPolicy, bankTrialWindow, isTrialQuestion, type BankTrialWindow } from "./bank-trial";
+import { bankTrialPolicy, bankTrialWindow, isTrialQuestion, type BankTrialPolicy, type BankTrialWindow } from "./bank-trial";
 
 export type AccessTx = PrismaService | Prisma.TransactionClient;
 
@@ -119,11 +119,34 @@ export class AccessService {
   }
 
   /**
-   * The account's free trial of the whole bank (./bank-trial.ts), or null when
-   * the trial is turned off or the account does not exist.
+   * The active question-bank trial policy: reads the admin-configured singleton
+   * row (`bank_trial_settings` id = "default") when present, otherwise falls
+   * back to environment/code defaults (`bankTrialPolicy`).
+   */
+  async getBankTrialPolicy(tx?: AccessTx): Promise<BankTrialPolicy> {
+    const db = tx ?? this.prisma;
+    const saved = await db.bankTrialSettings?.findUnique({ where: { id: "default" } });
+    if (saved) {
+      return {
+        days: Math.max(0, Math.floor(saved.days)),
+        launchAt: saved.launchAt,
+        questionPercent: Math.max(0, Math.min(100, Math.floor(saved.questionPercent))),
+        maxQuestionsPerSubject:
+          saved.maxQuestionsPerSubject != null && saved.maxQuestionsPerSubject > 0
+            ? Math.floor(saved.maxQuestionsPerSubject)
+            : null,
+        showSolutions: Boolean(saved.showSolutions),
+      };
+    }
+    return bankTrialPolicy();
+  }
+
+  /**
+   * The account's free trial window (./bank-trial.ts), or null when the trial
+   * is turned off or the account does not exist.
    */
   async bankTrial(userId: string, tx?: AccessTx, now: Date = new Date()): Promise<BankTrialWindow | null> {
-    const policy = bankTrialPolicy();
+    const policy = await this.getBankTrialPolicy(tx);
     if (policy.days <= 0) return null;
     const db = tx ?? this.prisma;
     const user = await db.user.findUnique({ where: { id: userId }, select: { createdAt: true } });
@@ -135,10 +158,60 @@ export class AccessService {
   }
 
   /**
+   * When a per-subject numeric cap (`maxQuestionsPerSubject`) is configured,
+   * returns the deterministic set of non-sample question IDs allowed by the
+   * trial across `subjectCodes`. Returns null when no numeric cap is active
+   * (callers only need `isTrialQuestion(id, policy.questionPercent)`).
+   */
+  async trialCappedQuestionIds(
+    subjectCodes: string[],
+    policy: Pick<BankTrialPolicy, "questionPercent" | "maxQuestionsPerSubject">,
+    tx?: AccessTx,
+  ): Promise<Set<string> | null> {
+    if (policy.maxQuestionsPerSubject === null) return null;
+    const cap = policy.maxQuestionsPerSubject;
+    const distinct = [...new Set(subjectCodes)];
+    if (distinct.length === 0 || policy.questionPercent <= 0 || cap <= 0) return new Set();
+    const db = tx ?? this.prisma;
+    const rows = await db.question.findMany({
+      where: {
+        retiredAt: null,
+        qualityTier: { not: QuestionQuality.DRAFT },
+        isSample: false,
+        subjectCode: { in: distinct },
+      },
+      select: { id: true, subjectCode: true },
+      orderBy: [{ examYear: "desc" }, { examCode: "asc" }, { questionNumber: "asc" }, { id: "asc" }],
+    });
+    const counts = new Map<string, number>();
+    const allowed = new Set<string>();
+    for (const row of rows) {
+      if (!isTrialQuestion(row.id, policy.questionPercent)) continue;
+      const seen = counts.get(row.subjectCode) ?? 0;
+      if (seen >= cap) continue;
+      counts.set(row.subjectCode, seen + 1);
+      allowed.add(row.id);
+    }
+    return allowed;
+  }
+
+  async isQuestionInTrial(
+    subjectCode: string,
+    questionId: string,
+    policy: Pick<BankTrialPolicy, "questionPercent" | "maxQuestionsPerSubject">,
+    tx?: AccessTx,
+  ): Promise<boolean> {
+    if (!isTrialQuestion(questionId, policy.questionPercent)) return false;
+    const capped = await this.trialCappedQuestionIds([subjectCode], policy, tx);
+    return capped ? capped.has(questionId) : true;
+  }
+
+  /**
    * Paid question-bank access is SUBJECT-scoped (owner decision): a paid grant
    * (or admin role) unlocks 100% of a subject's questions AND their worked
    * solutions. Free-trial access is intentionally NOT included here because
-   * the trial unlocks only 50% of questions and never unlocks worked solutions.
+   * the trial unlocks only the configured share/cap of questions and respects
+   * `showSolutions`.
    */
   async hasActiveQuestionBankAccess(userId: string, subjectCode: string, tx?: AccessTx): Promise<boolean> {
     if (await this.isAdmin(userId, tx)) return true;
@@ -148,7 +221,7 @@ export class AccessService {
   /**
    * Access tier for a single non-sample question:
    * - "paid": admin or active paid subject grant (all questions + solutions)
-   * - "trial": active 7-day trial and question is in the deterministic 50% subset (stem + key, no solution)
+   * - "trial": active free trial and question is inside the configured share/cap
    * - "none": locked
    */
   async questionBankAccessFor(
@@ -158,7 +231,8 @@ export class AccessService {
     tx?: AccessTx,
   ): Promise<"paid" | "trial" | "none"> {
     if (await this.hasActiveQuestionBankAccess(userId, subjectCode, tx)) return "paid";
-    if (isTrialQuestion(questionId) && (await this.inBankTrial(userId, tx))) return "trial";
+    const trial = await this.bankTrial(userId, tx);
+    if (trial?.active && (await this.isQuestionInTrial(subjectCode, questionId, trial, tx))) return "trial";
     return "none";
   }
 

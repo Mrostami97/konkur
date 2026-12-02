@@ -13,6 +13,7 @@ import { PracticeAnswerDto, PracticeReasonDto, QuestionMarkDto } from "./dto/pra
 import { COLLECTIONS, PracticeService, type Collection } from "./practice.service";
 import { PersonalExamDto, PracticeSelectionDto } from "./dto/personal-exam.dto";
 import { PersonalExamService } from "./personal-exam.service";
+import { UpdateBankTrialSettingsDto } from "./dto/bank-trial-settings.dto";
 
 @Controller("questions")
 @UseGuards(OptionalSessionAuthGuard)
@@ -165,6 +166,20 @@ export class QuestionsAdminController {
   @Roles(Role.REVIEWER, Role.ADMIN)
   reviewSummary() {
     return this.questionBank.reviewSummary();
+  }
+
+  /** Admin view of the bank free-trial settings and per-subject impact counts. */
+  @Get("trial-settings")
+  @Roles(Role.ADMIN)
+  trialSettings() {
+    return this.questionBank.getTrialSettingsAdmin();
+  }
+
+  /** Updates the bank free-trial duration, free question share/cap, and solution visibility. */
+  @Patch("trial-settings")
+  @Roles(Role.ADMIN)
+  updateTrialSettings(@Req() req: RequestWithUser, @Body() dto: UpdateBankTrialSettingsDto) {
+    return this.questionBank.updateTrialSettings(req.user!.id, dto);
   }
 
   @Post("exam-key/confirm")
