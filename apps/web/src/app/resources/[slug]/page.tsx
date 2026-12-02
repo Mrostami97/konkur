@@ -24,6 +24,7 @@ import { API_URL, PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api"
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../../lib/booklet-archive-routes";
 import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { canonicalHref } from "../../../lib/merged-pages";
+import { toPersianDigits } from "../../../lib/format";
 import { parseResourceDescription, splitResourceTitle } from "../../../lib/resource-description";
 import { absoluteUrl, articleModifiedTime, pageMetadata, personReference, SITE_URL } from "../../../lib/seo";
 import {
@@ -32,6 +33,8 @@ import {
   loadSubjectShareImages,
   resourceShareImage,
 } from "../../../lib/subject-share-image";
+import { SYLLABUS } from "../../../lib/syllabus";
+import { indexableSubjectTopics, type SubjectChapterStats } from "../../../lib/topic-hub";
 import "../resources.css";
 
 export const revalidate = 60;
@@ -85,13 +88,6 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   const isBooklet = isBookletArchiveResource(resource);
   const path = `/resources/${resource.slug}`;
   const { name, tagline } = splitResourceTitle(resource.title);
-  const [subjectImages, courseCovers] = isBooklet
-    ? [new Map(), new Map()]
-    : await Promise.all([loadSubjectShareImages(), loadCourseCoverMap()]);
-  const shareImage = isBooklet ? undefined : resourceShareImage(resource, subjectImages, courseCovers, name);
-  const about = parseResourceDescription(resource.description);
-  const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "منابع", href: "/resources" }, { name }];
-  const relatedGuides = resource.catalogProfile?.relatedGuideSlugs ?? [];
   const inferredSubjectCode = !isBooklet ? inferResourceSubjectSlug(resource) : null;
   const effectiveSubjectCodes = resource.subjectCodes.length > 0
     ? resource.subjectCodes
@@ -103,6 +99,22 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
     return subject ? [subject] : [];
   });
   const lead = relatedSubjects[0];
+  const [subjectImages, courseCovers, leadChapterStats] = isBooklet
+    ? [new Map(), new Map(), null]
+    : await Promise.all([
+        loadSubjectShareImages(),
+        loadCourseCoverMap(),
+        lead && SYLLABUS[lead.slug]
+          ? apiGetPublic<SubjectChapterStats>(`/questions/chapter-stats?subjectCode=${encodeURIComponent(lead.slug)}`, cached).catch(() => null)
+          : Promise.resolve(null),
+      ]);
+  const shareImage = isBooklet ? undefined : resourceShareImage(resource, subjectImages, courseCovers, name);
+  const subjectTopics = lead
+    ? indexableSubjectTopics(lead.slug, leadChapterStats).sort((a, b) => b.count - a.count).slice(0, 6)
+    : [];
+  const about = parseResourceDescription(resource.description);
+  const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "منابع", href: "/resources" }, { name }];
+  const relatedGuides = resource.catalogProfile?.relatedGuideSlugs ?? [];
   // One name, no "reviewer" line (owner, 2026-10-24).
   const writer = resource.authorProfile ?? resource.reviewerProfile;
   // A handout's "source" is often the handout itself; a link back to this very
@@ -281,6 +293,33 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
             </section>
           )}
 
+          {subjectTopics.length > 0 && lead && (
+            <section className="rd-block" aria-labelledby="resource-topics-title">
+              <div className="rd-block-head">
+                <span className="eyebrow">تمرین مبحث‌به‌مبحث</span>
+                <h2 id="resource-topics-title">مباحث پرتکرار {lead.shortTitle} در بانک سؤال</h2>
+                <p>
+                  پس از مطالعهٔ هر فصل از این منبع، تست‌های کنکور ادوار گذشتهٔ همان مبحث را همراه با روند سال‌به‌سال و پاسخ تشریحی مرور کن:
+                </p>
+              </div>
+              <div className="article-grid">
+                {subjectTopics.map((topic) => (
+                  <Link className="article-card" href={`/topics/${topic.slug}`} key={topic.code}>
+                    <span className="article-meta">
+                      {topic.chapterTitle} · {toPersianDigits(topic.count)} تست کنکور
+                    </span>
+                    <h3>{topic.title}</h3>
+                    <p>
+                      {toPersianDigits(topic.solved)} تست با پاسخ تشریحی
+                      {topic.recent > 0 ? ` · ${toPersianDigits(topic.recent)} تست در ۵ سال اخیر` : ""}
+                    </p>
+                    <span className="text-link">آمار و تمرین مبحث ←</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {(relatedSubjects.length > 0 || relatedGuides.length > 0) && (
             <section className="rd-block" aria-labelledby="resource-next-step-title">
               <div className="rd-block-head">
@@ -292,6 +331,7 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
                 {relatedSubjects.map((subject) => <Link href={`/subjects/${subject.slug}`} key={subject.slug}><SubjectGlyph slug={subject.slug} />صفحهٔ درس {subject.shortTitle}</Link>)}
                 {relatedSubjects.map((subject) => <Link href={`/questions/subjects/${subject.slug}`} key={`bank-${subject.slug}`}><Glyph name="target" />تست‌های {subject.shortTitle}</Link>)}
                 {relatedGuides.map((slug) => <Link href={canonicalHref(`/guides/${slug}`)} key={slug}><Glyph name="compass" />راهنمای انتخاب منبع</Link>)}
+                <Link href="/products"><Glyph name="spark" />همهٔ محصولات آموزشی</Link>
               </div>
             </section>
           )}

@@ -87,7 +87,7 @@ const loadStorefront = cache(async () => {
 export async function generateMetadata(): Promise<Metadata> {
   const state = await loadStorefront();
   return pageMetadata({
-    title: "محصولات کنکور کامپیوتر؛ دوره‌های ویدیویی، جزوهٔ سیستم عامل و بانک تست",
+    title: "محصولات کنکور کامپیوتر؛ دوره‌ها، جزوه‌ها و بانک تست",
     description:
       "فهرست کامل محصولات آموزشی کنکور ارشد و دکتری کامپیوتر: جزوهٔ سیستم عامل ۱۴۰۶، دوره‌های ویدیویی درس‌نامه و حل تست، و بانک تست کامل با پاسخ تشریحی.",
     path: "/products",

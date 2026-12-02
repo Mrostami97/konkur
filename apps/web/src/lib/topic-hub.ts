@@ -315,3 +315,83 @@ export function articlesForTopic<T extends TopicSummaryArticle>(
 
   return { direct, budget, subjectRelated };
 }
+
+/** Returns the unique 1406 syllabus subject codes relevant to an article's subjects and direct topic mappings. */
+export function syllabusSubjectsForArticle(article: {
+  slug: string;
+  subjectCodes?: readonly string[];
+  topicCodes?: readonly string[];
+}): string[] {
+  const codes = new Set<string>();
+  for (const subjectCode of article.subjectCodes ?? []) {
+    if (SYLLABUS[subjectCode]) codes.add(subjectCode);
+  }
+  const directTopics = [...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])];
+  for (const topicCode of directTopics) {
+    const loc = findSyllabusTopic(topicCode);
+    if (loc && SYLLABUS[loc.subjectCode]) codes.add(loc.subjectCode);
+  }
+  return [...codes];
+}
+
+export interface TopicHubLinkItem {
+  href: string;
+  title: string;
+  summary: string;
+  label: string;
+}
+
+/**
+ * Resolves indexable (`/topics/<code>`, >= 10 real Konkur questions) topic hub
+ * cards for an article or guide: direct topic matches first (`topicCodes` and
+ * `ARTICLE_TOPICS`), then top frequent topics of its 1406 subjects.
+ * Never links to low-volume (< 10 Qs) `noindex` topic pages.
+ */
+export function relatedTopicItemsForArticle(
+  article: { slug: string; subjectCodes?: readonly string[]; topicCodes?: readonly string[] },
+  statsBySubject: ReadonlyMap<string, SubjectChapterStats | null>,
+  limit = 4,
+): TopicHubLinkItem[] {
+  const out: TopicHubLinkItem[] = [];
+  const seen = new Set<string>();
+
+  const pushTopic = (code: string) => {
+    if (out.length >= limit || seen.has(code)) return;
+    const loc = findSyllabusTopic(code);
+    if (!loc) return;
+    const stats = statsBySubject.get(loc.subjectCode) ?? null;
+    const hit = stats?.topics?.[code];
+    const count = hit?.n ?? 0;
+    if (!isIndexableSyllabusTopic(loc.chapter, count)) return;
+    seen.add(code);
+    const solved = hit?.solved ?? 0;
+    out.push({
+      href: `/topics/${loc.topic.code}`,
+      title: loc.topic.title,
+      summary: `${fa(count)} تست کنکور (${fa(solved)} پاسخ تشریحی) در فصل «${loc.chapter.title}» درس ${loc.subject.title}.`,
+      label: `مبحث کنکور · ${fa(count)} تست`,
+    });
+  };
+
+  for (const code of [...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])]) {
+    pushTopic(code);
+  }
+
+  if (out.length === 0) {
+    const subjectCap = Math.min(limit, 3);
+    const candidates = (article.subjectCodes ?? [])
+      .filter((subjectCode) => Boolean(SYLLABUS[subjectCode]))
+      .flatMap((subjectCode) =>
+        indexableSubjectTopics(subjectCode, statsBySubject.get(subjectCode) ?? null)
+          .sort((a, b) => b.count - a.count)
+          .slice(0, (article.subjectCodes?.length ?? 0) > 1 ? 2 : subjectCap),
+      )
+      .sort((a, b) => b.count - a.count);
+    for (const item of candidates) {
+      if (out.length >= subjectCap) break;
+      pushTopic(item.code);
+    }
+  }
+
+  return out;
+}

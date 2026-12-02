@@ -193,6 +193,43 @@ export default async function FreeVideosPage() {
             </div>
           </section>
         )}
+        {(samples.length > 0 || groups.length > 0) && (
+          <section className="lp-group" aria-labelledby="free-videos-guide-title">
+            <header className="lp-group-head">
+              <span className="lp-group-icon h-t-blue"><Glyph name="compass" /></span>
+              <div>
+                <h2 id="free-videos-guide-title">چطور از جلسه‌های رایگان بیشترین بازده را بگیری؟</h2>
+                <p>ویدیوی رایگان وقتی بیشترین اثر را دارد که بلافاصله با سرفصل رسمی ۱۴۰۶ و تست کنکور واقعی تثبیت شود.</p>
+              </div>
+            </header>
+            <div className="article-grid">
+              <article className="article-card">
+                <span className="article-meta">گام اول · ارزیابی سبک تدریس</span>
+                <h3>پیش‌نمایش را با جزوه و دفترچهٔ خودت ببین</h3>
+                <p>
+                  پیش از انتخاب هر دوره، دو جلسهٔ رایگان همان درس را با سرعت عادی ببین، نکته‌ها را خلاصه کن و بسنج آیا روند حل مثال‌ها و عمق توضیح‌ها با پایهٔ فعلی تو سازگار است.
+                </p>
+                <Link className="text-link" href="/courses">مقایسهٔ سرفصل دوره‌ها ←</Link>
+              </article>
+              <article className="article-card">
+                <span className="article-meta">گام دوم · تثبیت با تست واقعی</span>
+                <h3>بلافاصله سراغ تست‌های همان فصل برو</h3>
+                <p>
+                  بعد از تماشای هر جلسه، ۱۰ تا ۱۵ تست کنکور ارشد و دکتری از همان مبحث در بانک سؤال حل کن تا فاصلهٔ میان «فهمیدن ویدیو» و «حل تست زمان‌دار» سریع‌تر بسته شود.
+                </p>
+                <Link className="text-link" href="/questions/subjects">بانک تست فصل‌به‌فصل ←</Link>
+              </article>
+              <article className="article-card">
+                <span className="article-meta">گام سوم · انتخاب بستهٔ مطالعه</span>
+                <h3>مسیر درس‌نامه، جزوه و بانک سؤال را یکجا ببین</h3>
+                <p>
+                  اگر برای چند درس هم‌زمان برنامه‌ریزی می‌کنی، در صفحهٔ محصولات می‌توانی دوره‌های ویدیویی، جزوه‌های کنکوری و بانک تست را بر اساس نیاز هر درس کنار هم مقایسه کنی.
+                </p>
+                <Link className="text-link" href="/products">مشاهدهٔ همهٔ محصولات ←</Link>
+              </article>
+            </div>
+          </section>
+        )}
         {videos === null ? (
           <div className="lp-empty">
             <h2>فهرست ویدیوها فعلاً در دسترس نیست</h2>

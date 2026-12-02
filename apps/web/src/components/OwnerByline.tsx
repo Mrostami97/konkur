@@ -9,7 +9,7 @@ export const OWNER_NAME = "محمد رستمی";
 export function OwnerPhoto() {
   return (
     <Link href="/about" className="rd-author-photo" aria-label={`دربارهٔ ${OWNER_NAME}`}>
-      <Image src="/brand/mohammad-rostami-avatar.webp" alt={OWNER_NAME} width={56} height={56} unoptimized />
+      <Image src="/brand/mohammad-rostami-avatar.webp" alt={OWNER_NAME} width={56} height={56} loading="eager" unoptimized />
     </Link>
   );
 }

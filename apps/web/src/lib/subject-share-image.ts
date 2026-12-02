@@ -32,6 +32,38 @@ const RESOURCE_COURSE_SLUGS: Record<string, string> = {
 };
 
 /**
+ * Static bespoke 1200x675 real-data charts for 1406 syllabus subjects that do
+ * not yet have a standalone `<subject>-questions-per-year` article in the CMS.
+ */
+const STATIC_SUBJECT_SHARE_IMAGES: Record<string, { path: string; alt: string }> = {
+  "programming-fundamentals": {
+    path: "/brand/subjects/programming-fundamentals.png",
+    alt: "توزیع مبحثی تست‌های کنکور مبانی برنامه‌سازی در بانک سؤال کنکور کامپیوتر",
+  },
+  "linear-algebra": {
+    path: "/brand/subjects/linear-algebra.png",
+    alt: "توزیع مبحثی تست‌های کنکور جبر خطی در بانک سؤال کنکور کامپیوتر",
+  },
+};
+
+/** Subject slugs that share a canonical combined subject's 1200x675 budget chart. */
+const SUBJECT_SHARE_ALIAS_SLUGS: Record<string, string> = {
+  algorithms: "data-structures-algorithms",
+  "data-structures": "data-structures-algorithms",
+};
+
+/**
+ * Published guide articles whose bespoke 1200x675 charts serve as representative
+ * visuals for standalone subjects or static 1406 planning/change guides.
+ */
+const ARTICLE_SHARE_KEY_BY_SLUG: Record<string, string> = {
+  "phd-software-algorithms-study-guide": "software-engineering",
+  "phd-information-technology-study-guide": "it-management",
+  "computer-it-cs-comparison": "_guide_master_1406_changes",
+  "study-plan-from-zero": "_guide_study_plan",
+};
+
+/**
  * Representative 1200x675 subject budget chart for official track, syllabus and
  * historical-budget static guides so they carry bespoke OG, Article.image and
  * Google Image Sitemap visuals rather than the generic site card.
@@ -46,6 +78,15 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-science-1406": "discrete-math",
   "master-computer-science-subjects-1406": "discrete-math",
   "historical-budget-computer-science": "discrete-math",
+  "master-exam-changes-1406": "_guide_master_1406_changes",
+  "twelve-month-study-plan": "_guide_study_plan",
+  "six-month-study-plan": "_guide_study_plan",
+  "three-month-study-plan": "_guide_study_plan",
+  "weekly-study-plan": "_guide_study_plan",
+  "working-candidate-study-plan": "_guide_study_plan",
+  "final-month-review": "_guide_study_plan",
+  "active-review": "_guide_study_plan",
+  "error-log": "_guide_study_plan",
 };
 
 export function guideShareImage(
@@ -152,9 +193,10 @@ export function buildSubjectShareImageMap(
 ): Map<string, PageShareImage> {
   const result = new Map<string, PageShareImage>();
   for (const article of articles) {
-    if (!article.slug.endsWith(BUDGET_SLUG_SUFFIX)) continue;
-    const subjectSlug = article.slug.slice(0, -BUDGET_SLUG_SUFFIX.length);
-    if (!subjectSlug) continue;
+    const key = article.slug.endsWith(BUDGET_SLUG_SUFFIX)
+      ? article.slug.slice(0, -BUDGET_SLUG_SUFFIX.length)
+      : ARTICLE_SHARE_KEY_BY_SLUG[article.slug];
+    if (!key) continue;
     const wide = (article.assets ?? []).find(
       (asset) =>
         typeof asset.checksum === "string" &&
@@ -163,8 +205,8 @@ export function buildSubjectShareImageMap(
         (asset.height ?? 0) >= 500,
     );
     if (!wide) continue;
-    const subjectTitle = subjectTitleBySlug?.get(subjectSlug);
-    result.set(subjectSlug, {
+    const subjectTitle = subjectTitleBySlug?.get(key);
+    result.set(key, {
       url: absoluteUrl(`/api/media/${wide.checksum.replace("sha256:", "")}`),
       width: wide.width,
       height: wide.height,
@@ -195,7 +237,21 @@ export function subjectShareImageFor(
   slug: string,
   subjectTitle: string,
 ): PageShareImage | undefined {
-  const hit = map.get(slug);
-  if (!hit) return undefined;
-  return { ...hit, alt: `بودجه‌بندی سؤالات ${subjectTitle} در کنکور ارشد کامپیوتر` };
+  const direct = map.get(slug);
+  if (direct) return { ...direct, alt: `بودجه‌بندی سؤالات ${subjectTitle} در کنکور ارشد کامپیوتر` };
+  const alias = SUBJECT_SHARE_ALIAS_SLUGS[slug];
+  if (alias) {
+    const aliasHit = map.get(alias);
+    if (aliasHit) return { ...aliasHit, alt: `بودجه‌بندی سؤالات ${subjectTitle} در کنکور ارشد کامپیوتر` };
+  }
+  const staticHit = STATIC_SUBJECT_SHARE_IMAGES[slug];
+  if (staticHit) {
+    return {
+      url: absoluteUrl(staticHit.path),
+      width: 1200,
+      height: 675,
+      alt: staticHit.alt,
+    };
+  }
+  return undefined;
 }

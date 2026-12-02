@@ -6,8 +6,11 @@ import { phase12EditorialPages } from "../../content/phase12";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
+import { toPersianDigits } from "../../lib/format";
 import { LESSON_NOTES_PATH } from "../../lib/lesson-notes";
 import { absoluteUrl } from "../../lib/seo";
+import { SYLLABUS } from "../../lib/syllabus";
+import { indexableSubjectTopics, type SubjectChapterStats } from "../../lib/topic-hub";
 
 type PublicArticle = { slug: string; title: string; summary: string; contentType?: string | null };
 type PublicCatalogItem = {
@@ -41,14 +44,39 @@ function uniqueBySlug<T extends { slug: string }>(items: T[]) {
 }
 
 export async function GET() {
-  const [articleResult, subjectResult, topicResult, resourceResult, universityResult, programResult] = await Promise.all([
+  const syllabusCodes = Object.keys(SYLLABUS);
+  const [articleResult, subjectResult, topicResult, resourceResult, universityResult, programResult, chapterStatsList] = await Promise.all([
     safeList<PublicArticle>("/articles?view=summary"),
     safeList<PublicCatalogItem>("/subjects"),
     safeList<PublicCatalogItem>("/topics"),
     safeList<PublicCatalogItem>("/resources"),
     safeList<PublicUniversity>("/universities"),
     safeList<PublicProgram>("/programs"),
+    Promise.all(
+      syllabusCodes.map(async (subjectCode) => {
+        try {
+          const stats = await apiGetPublic<SubjectChapterStats>(
+            `/questions/chapter-stats?subjectCode=${encodeURIComponent(subjectCode)}`,
+          );
+          return [subjectCode, stats] as const;
+        } catch {
+          return [subjectCode, null] as const;
+        }
+      }),
+    ),
   ]);
+  const subjectTitleBySlug = new Map(subjects.map((item) => [item.slug, item.title]));
+  const syllabusTopicLines = chapterStatsList.flatMap(([subjectCode, stats]) => {
+    const subjectTitle = subjectTitleBySlug.get(subjectCode) ?? subjectCode;
+    return indexableSubjectTopics(subjectCode, stats).map(
+      (topic) =>
+        `- [${topic.title} (${toPersianDigits(topic.count)} تست)](${absoluteUrl(`/topics/${topic.slug}`)}): فصل «${topic.chapterTitle}» در درس ${subjectTitle}`,
+    );
+  });
+  const seenDbTopics = new Set(syllabusTopicLines.map((line) => line.match(/\/topics\/([^)]+)\)/)?.[1]).filter(Boolean));
+  const dbTopicLines = uniqueBySlug(topicResult.items)
+    .filter((item) => !seenDbTopics.has(item.slug))
+    .map((item) => `- [${item.title}](${absoluteUrl(`/topics/${item.slug}`)}): ${item.description ?? "مبحث و مسیرهای مرتبط"}`);
   let resultsCount = 0;
   let reportCardsCount = 0;
   let freeVideosCount = 0;
@@ -85,6 +113,7 @@ export async function GET() {
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
+    `- [محصولات آموزشی کنکور کامپیوتر](${absoluteUrl("/products")}): دوره‌های ویدیویی درس‌نامه و حل تست، جزوه‌ها و بانک تست کامل`,
     `- [بودجه‌بندی هوشمند کنکور ارشد کامپیوتر](${absoluteUrl("/budget")}): تعداد تست هر درس در هر سال و تست خالص لازم برای هر رتبه`,
     `- [تخمین رتبهٔ ارشد مهندسی کامپیوتر](${absoluteUrl("/rank-calculator/master-computer-engineering")}): رتبهٔ هر کد ضریب از روی درصدها و معدل، بر پایهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۵`,
     `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): تست‌های کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
@@ -94,7 +123,8 @@ export async function GET() {
     ...canonicalSubjects.map((item) => `- [${item.title}](${absoluteUrl(`/subjects/${item.slug}`)}): ${item.description ?? "صفحهٔ درس و محتوای مرتبط"}`),
     "",
     "## مباحث منتشرشده",
-    ...uniqueBySlug(topicResult.items).map((item) => `- [${item.title}](${absoluteUrl(`/topics/${item.slug}`)}): ${item.description ?? "مبحث و مسیرهای مرتبط"}`),
+    ...dbTopicLines,
+    ...syllabusTopicLines,
     "",
     "## مقاله‌های منتخب",
     ...articles.filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/articles/${item.slug}`)}): ${item.description}`),
