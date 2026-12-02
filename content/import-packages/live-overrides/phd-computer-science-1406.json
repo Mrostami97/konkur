@@ -344,13 +344,37 @@
    "type": "text"
   },
   {
-   "text": "راهنمای دو مجموعهٔ دیگر",
+   "text": "راهنماهای تخصصی و تکمیلی مجموعهٔ ۲۲۴۷ و دکتری ۱۴۰۶",
    "type": "heading",
    "level": 2
   },
   {
    "type": "link_group",
    "items": [
+    {
+     "href": "/guides/phd-computer-science-research-path",
+     "label": "مسیر تخصصی علوم کامپیوتر و بیوانفورماتیک (۲۲۴۷)"
+    },
+    {
+     "href": "/guides/phd-written-exam-study-plan",
+     "label": "برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶"
+    },
+    {
+     "href": "/guides/phd-english-study-guide",
+     "label": "راهنمای زبان انگلیسی دکتری ۱۴۰۶"
+    },
+    {
+     "href": "/articles/phd-data-structures-algorithms-questions",
+     "label": "آمار تست‌های داده‌ساختار و الگوریتم پیشرفته در دکتری ۲۲۴۷"
+    },
+    {
+     "href": "/guides/phd-research-cv-guide",
+     "label": "راهنمای رزومهٔ پژوهشی دکتری؛ مرحلهٔ دانشگاه"
+    },
+    {
+     "href": "/guides/phd-interview-preparation",
+     "label": "آمادگی مصاحبهٔ دکتری کامپیوتر؛ پایان‌نامه و پژوهش"
+    },
     {
      "href": "/guides/phd-computer-engineering-1406",
      "label": "مجموعهٔ ۲۳۵۴؛ مهندسی و علم کامپیوتر"

@@ -142,7 +142,16 @@ _مواد امتحانی مجموعهٔ ۲۳۵۴، فهرست کامل رشته�
 
 جدول مواد امتحانی، کتاب مشخص، تعداد سؤال، ضریب، ظرفیت یا همهٔ شرایط ثبت‌نام را معرفی نمی‌کند. برای اطلاعاتی بیرون از این جدول و اصلاحیه‌های بعدی، دفترچه و اطلاعیه‌های رسمی سنجش را ملاک قرار بده.
 
-## راهنمای دو مجموعهٔ دیگر
+## راهنماهای تخصصی و تکمیلی مجموعهٔ ۲۳۵۴ و دکتری ۱۴۰۶
 
+- [برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶ (۲۳۵۴، ۲۳۵۸ و ۲۲۴۷)](/guides/phd-written-exam-study-plan)
+- [راهنمای نرم‌افزار و الگوریتم دکتری ۱۴۰۶](/guides/phd-software-algorithms-study-guide)
+- [راهنمای معماری سیستم‌های کامپیوتری و مدار منطقی (۲۳۵۴)](/guides/phd-computer-architecture-study-guide)
+- [راهنمای مطالعهٔ هوش مصنوعی دکتری ۱۴۰۶](/guides/phd-artificial-intelligence-study-guide)
+- [مرز شبکه، امنیت و دفاع سایبری در ۲۳۵۴ و ۲۳۵۸](/guides/phd-networks-secure-computing-study-guide)
+- [راهنمای زبان انگلیسی دکتری ۱۴۰۶](/guides/phd-english-study-guide)
+- [آمار تست‌های داده‌ساختار و الگوریتم در دکتری (۱۳۹۱–۱۴۰۵)](/articles/phd-data-structures-algorithms-questions)
+- [راهنمای رزومهٔ پژوهشی دکتری؛ مرحلهٔ دانشگاه](/guides/phd-research-cv-guide)
+- [آمادگی مصاحبهٔ دکتری کامپیوتر؛ پایان‌نامه و پژوهش](/guides/phd-interview-preparation)
 - [مجموعهٔ ۲۲۴۷؛ علوم کامپیوتر و بیوانفورماتیک](/guides/phd-computer-science-1406)
 - [مجموعهٔ ۲۳۵۸؛ مهندسی فناوری اطلاعات](/guides/phd-information-technology-1406)

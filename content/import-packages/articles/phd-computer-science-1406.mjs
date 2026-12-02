@@ -335,13 +335,37 @@ export default {
       "type": "text"
     },
     {
-      "text": "راهنمای دو مجموعهٔ دیگر",
+      "text": "راهنماهای تخصصی و تکمیلی مجموعهٔ ۲۲۴۷ و دکتری ۱۴۰۶",
       "type": "heading",
       "level": 2
     },
     {
       "type": "link_group",
       "items": [
+        {
+          "href": "/guides/phd-computer-science-research-path",
+          "label": "مسیر تخصصی علوم کامپیوتر و بیوانفورماتیک (۲۲۴۷)"
+        },
+        {
+          "href": "/guides/phd-written-exam-study-plan",
+          "label": "برنامه‌ریزی آزمون کتبی دکتری ۱۴۰۶"
+        },
+        {
+          "href": "/guides/phd-english-study-guide",
+          "label": "راهنمای زبان انگلیسی دکتری ۱۴۰۶"
+        },
+        {
+          "href": "/articles/phd-data-structures-algorithms-questions",
+          "label": "آمار تست‌های داده‌ساختار و الگوریتم پیشرفته در دکتری ۲۲۴۷"
+        },
+        {
+          "href": "/guides/phd-research-cv-guide",
+          "label": "راهنمای رزومهٔ پژوهشی دکتری؛ مرحلهٔ دانشگاه"
+        },
+        {
+          "href": "/guides/phd-interview-preparation",
+          "label": "آمادگی مصاحبهٔ دکتری کامپیوتر؛ پایان‌نامه و پژوهش"
+        },
         {
           "href": "/guides/phd-computer-engineering-1406",
           "label": "مجموعهٔ ۲۳۵۴؛ مهندسی و علم کامپیوتر"
@@ -385,8 +409,8 @@ export default {
   "validity": {
     "exam_year": 1406,
     "time_sensitive": true,
-    "source_checked_at": "2026-10-02T09:01:32.574Z",
-    "review_due_at": "2026-11-30T00:00:00.000Z"
+    "source_checked_at": "2026-12-02T00:00:00.000Z",
+    "review_due_at": "2027-02-01T00:00:00.000Z"
   },
   "sources": [
     {
@@ -397,6 +421,9 @@ export default {
       "order": 0
     }
   ],
+  "editorial": {
+    "author_slug": "mohammad-rostami"
+  },
   "provenance": {
     "producer_type": "external_ai",
     "producer_name": "پیش‌نویس دستیار تحریریهٔ کنکور کامپیوتر",

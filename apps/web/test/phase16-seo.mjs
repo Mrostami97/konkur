@@ -55,7 +55,7 @@ const shareMod = await loadTs("../src/lib/subject-share-image.ts", [
 const subjectImages = shareMod.buildSubjectShareImageMap([
   { slug: "data-structures-algorithms-questions-per-year", assets: [{ media_key: "c1", checksum: "sha256:ce111", width: 1200, height: 675 }] },
   { slug: "computer-networks-questions-per-year", assets: [{ media_key: "c2", checksum: "sha256:it222", width: 1200, height: 675 }] },
-  { slug: "algorithms-questions-per-year", assets: [{ media_key: "c3", checksum: "sha256:cs333", width: 1200, height: 675 }] },
+  { slug: "discrete-math-questions-per-year", assets: [{ media_key: "c3", checksum: "sha256:cs333", width: 1200, height: 675 }] },
 ]);
 
 assert.equal(

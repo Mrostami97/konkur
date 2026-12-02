@@ -43,9 +43,9 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-information-technology-1406": "computer-networks",
   "master-information-technology-subjects-1406": "computer-networks",
   "historical-budget-information-technology": "computer-networks",
-  "master-computer-science-1406": "algorithms",
-  "master-computer-science-subjects-1406": "algorithms",
-  "historical-budget-computer-science": "algorithms",
+  "master-computer-science-1406": "discrete-math",
+  "master-computer-science-subjects-1406": "discrete-math",
+  "historical-budget-computer-science": "discrete-math",
 };
 
 export function guideShareImage(
