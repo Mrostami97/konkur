@@ -49,7 +49,7 @@ export class PracticeService {
       select: { id: true, subjectCode: true, isSample: true, correctOption: true, acceptedOptions: true, keyState: true },
     });
     if (!question) throw new NotFoundException("question not found");
-    if (!question.isSample && !(await this.access.hasActiveQuestionBankAccess(userId, question.subjectCode))) {
+    if (!question.isSample && (await this.access.questionBankAccessFor(userId, question.subjectCode, question.id)) === "none") {
       throw new ForbiddenException("this question opens with its subject's bank");
     }
     return question;

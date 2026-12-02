@@ -1,13 +1,16 @@
+import { createHash } from "node:crypto";
+
 /**
- * The free trial of the question bank (owner, 2026-11-12): every account has the
- * whole bank -- every subject, practice, chapter exams and personal exams -- for
- * the first BANK_TRIAL_DAYS days after it signs up. Accounts that existed before
- * the trial began get their days from the launch instead, so nobody's trial was
- * over before it started. After that the bank is open again only through a
- * product that grants it.
+ * The free trial of the question bank: every account gets half of the bank's
+ * non-sample questions (stem, options and answer key, without worked solutions)
+ * for the first BANK_TRIAL_DAYS days after it signs up. Accounts that existed
+ * before the trial began get their days from the launch instead, so nobody's
+ * trial was over before it started. Full access (all questions and worked
+ * solutions) requires a paid product that grants the subject's bank.
  *
  * Nothing is stored: the window is computed from the account's creation time,
- * so it cannot drift from what the student was promised and needs no backfill.
+ * and the 50% trial subset is computed deterministically from each question ID,
+ * so it cannot drift and needs no backfill.
  */
 export interface BankTrialPolicy {
   /** Length of the trial in days; 0 turns the trial off. */
@@ -27,8 +30,18 @@ export interface BankTrialWindow {
 
 /** 21 Aban 1405, 00:00 in Tehran: the day the trial went live. */
 export const BANK_TRIAL_LAUNCH_AT = "2026-11-11T20:30:00.000Z";
-export const BANK_TRIAL_DAYS = 14;
+export const BANK_TRIAL_DAYS = 7;
 const DAY = 86_400_000;
+
+/**
+ * Deterministic 50% selection for the free trial: true when the first hex nibble
+ * of MD5(questionId) is in '0'..'7' (exact 8/16 = 50%), matching PostgreSQL
+ * `substr(md5(id), 1, 1) < '8'`.
+ */
+export function isTrialQuestion(questionId: string): boolean {
+  const first = createHash("md5").update(questionId).digest("hex").charCodeAt(0);
+  return first >= 0x30 && first <= 0x37;
+}
 
 /** The policy in force, from BANK_TRIAL_DAYS and BANK_TRIAL_LAUNCH_AT when they are set. */
 export function bankTrialPolicy(env: NodeJS.ProcessEnv = process.env): BankTrialPolicy {

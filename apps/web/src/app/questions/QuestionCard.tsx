@@ -53,6 +53,8 @@ export interface BankQuestion {
   solutionBlocks?: Block[];
   solutionHint?: string | null;
   solutionShortcut?: string | null;
+  /** True when this question has a worked solution that requires a paid bank purchase. */
+  solutionLocked?: boolean;
   labels?: { chapter?: string; topic?: string } | null;
   keySource?: "official" | "authored" | null;
 }
@@ -192,7 +194,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
     const local: Outcome = deleted ? "VOID" : keyOptions.includes(picked) ? "CORRECT" : "WRONG";
     // A wrong answer opens the quick way at once; a right one leaves the solution a tap away.
     // With no right option the solution is the only place the answer is, so it opens too.
-    if (local === "WRONG" || noOption) setTab(question.solutionShortcut ? "shortcut" : hasSolution ? "solution" : null);
+    if (local === "WRONG" || noOption) setTab(question.solutionShortcut ? "shortcut" : hasSolution || question.solutionLocked ? "solution" : null);
     onOutcome?.(question.id, local);
     if (!history) return;
     try {
@@ -431,7 +433,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
         </div>
       )}
 
-      {checked && (question.solutionShortcut || hasSolution || history || reading?.length) && (
+      {checked && (question.solutionShortcut || hasSolution || question.solutionLocked || history || reading?.length) && (
         <div className="qc-more">
           <div className="qc-tabs" role="tablist" aria-label="بعد از پاسخ">
             {question.solutionShortcut && (
@@ -440,19 +442,24 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
                 راه سریع
               </button>
             )}
-            {hasSolution && (
+            {hasSolution ? (
               <button type="button" role="tab" aria-selected={tab === "solution"} onClick={() => setTab(tab === "solution" ? null : "solution")}>
                 <Glyph name="doc" />
                 حل کامل
               </button>
-            )}
+            ) : question.solutionLocked ? (
+              <button type="button" role="tab" aria-selected={tab === "solution"} onClick={() => setTab(tab === "solution" ? null : "solution")}>
+                <Glyph name="lock" />
+                راه‌حل (نسخهٔ پولی)
+              </button>
+            ) : null}
             {history && (
               <button type="button" role="tab" aria-selected={tab === "note"} onClick={() => setTab(tab === "note" ? null : "note")}>
                 <Glyph name="note" />
                 {history.note ? "یادداشت من" : "یادداشت"}
               </button>
             )}
-            {!question.solutionShortcut && !hasSolution && <span className="qc-nosol">حل تشریحی این تست هنوز نوشته نشده است.</span>}
+            {!question.solutionShortcut && !hasSolution && !question.solutionLocked && <span className="qc-nosol">حل تشریحی این تست هنوز نوشته نشده است.</span>}
           </div>
 
           {tab === "shortcut" && question.solutionShortcut && (
@@ -464,6 +471,14 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
             <div className="qc-panel" role="tabpanel" onClick={onBodyClick}>
               {question.labels?.topic && <p className="qc-about">مبحث این تست: {question.labels.topic}</p>}
               <ContentBlocks blocks={question.solutionBlocks!} assets={question.assets} figureAlt={`شکل پاسخ تشریحی تست ${examLine(question)}`} figureMode="question" eagerFigures />
+            </div>
+          )}
+          {tab === "solution" && !hasSolution && question.solutionLocked && (
+            <div className="qc-panel qc-sol-locked" role="tabpanel">
+              <p>راه‌حل تشریحی و نکتهٔ سریع این تست در نسخهٔ پولی بانک سؤال نمایش داده می‌شود.</p>
+              <Link className="ds-btn ds-btn-primary ds-btn-sm" href={`/questions/subjects/${encodeURIComponent(question.subjectCode)}`}>
+                تهیهٔ نسخهٔ کامل بانک {subjectTitle}
+              </Link>
             </div>
           )}
           {tab === "note" && history && (

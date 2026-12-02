@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
-import { bankTrialPolicy, bankTrialWindow, type BankTrialWindow } from "./bank-trial";
+import { bankTrialPolicy, bankTrialWindow, isTrialQuestion, type BankTrialWindow } from "./bank-trial";
 
 export type AccessTx = PrismaService | Prisma.TransactionClient;
 
@@ -130,27 +130,42 @@ export class AccessService {
     return user ? bankTrialWindow(user.createdAt, policy, now) : null;
   }
 
-  private async inBankTrial(userId: string, tx?: AccessTx): Promise<boolean> {
+  async inBankTrial(userId: string, tx?: AccessTx): Promise<boolean> {
     return Boolean((await this.bankTrial(userId, tx))?.active);
   }
 
   /**
-   * Question-bank access is SUBJECT-scoped (owner decision): a grant unlocks
-   * the bank for one subject, not the whole bank and not per-topic. Reached
-   * either through a standalone QUESTION_BANK product or through a Course
-   * product that also carries a ProductQuestionBankGrant for its subject.
+   * Paid question-bank access is SUBJECT-scoped (owner decision): a paid grant
+   * (or admin role) unlocks 100% of a subject's questions AND their worked
+   * solutions. Free-trial access is intentionally NOT included here because
+   * the trial unlocks only 50% of questions and never unlocks worked solutions.
    */
   async hasActiveQuestionBankAccess(userId: string, subjectCode: string, tx?: AccessTx): Promise<boolean> {
     if (await this.isAdmin(userId, tx)) return true;
-    // The free trial opens every subject of the bank.
-    if (await this.inBankTrial(userId, tx)) return true;
     return this.hasActiveGrant(userId, { questionBankGrants: { some: { subjectCode } } }, tx);
   }
 
   /**
+   * Access tier for a single non-sample question:
+   * - "paid": admin or active paid subject grant (all questions + solutions)
+   * - "trial": active 7-day trial and question is in the deterministic 50% subset (stem + key, no solution)
+   * - "none": locked
+   */
+  async questionBankAccessFor(
+    userId: string,
+    subjectCode: string,
+    questionId: string,
+    tx?: AccessTx,
+  ): Promise<"paid" | "trial" | "none"> {
+    if (await this.hasActiveQuestionBankAccess(userId, subjectCode, tx)) return "paid";
+    if (isTrialQuestion(questionId) && (await this.inBankTrial(userId, tx))) return "trial";
+    return "none";
+  }
+
+  /**
    * Batched form for list endpoints: given the distinct subjectCodes on a
-   * page of questions, returns the subset the user has active bank access
-   * to, in one query instead of one-per-row.
+   * page of questions, returns the subset the user has PAID bank access
+   * to (admin or active entitlement), in one query instead of one-per-row.
    */
   async accessibleQuestionBankSubjects(
     userId: string,
@@ -160,7 +175,6 @@ export class AccessService {
     const distinct = [...new Set(subjectCodes)];
     if (distinct.length === 0) return new Set();
     if (await this.isAdmin(userId, tx)) return new Set(distinct);
-    if (await this.inBankTrial(userId, tx)) return new Set(distinct);
     const db = tx ?? this.prisma;
     const now = new Date();
     const entitlements = await db.entitlement.findMany({

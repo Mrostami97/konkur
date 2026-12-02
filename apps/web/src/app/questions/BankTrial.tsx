@@ -51,7 +51,7 @@ export function BankTrialNote({ trial, next = "/questions/subjects", compact = f
     return (
       <div className="bt-note" data-compact={compact || undefined}>
         <span className="bt-badge tnum">{fa(trial.days)} روز رایگان</span>
-        <p><strong>کل بانک تست، {fa(trial.days)} روز رایگان.</strong> با شمارهٔ موبایلت وارد شو؛ همهٔ درس‌ها، تمرین و آزمون از هر فصل برایت باز می‌شود.</p>
+        <p><strong>نیمی از بانک تست، {fa(trial.days)} روز رایگان.</strong> با شمارهٔ موبایلت وارد شو؛ نیمی از سؤال‌های هر درس همراه با کلید و آزمون تا {fa(trial.days)} روز برایت باز می‌شود. پاسخ تشریحی در نسخهٔ پولی نمایش داده می‌شود.</p>
         <Link className="ds-btn ds-btn-primary ds-btn-sm" href={`/login?next=${encodeURIComponent(next)}`}>شروع {fa(trial.days)} روز رایگان</Link>
       </div>
     );
@@ -60,7 +60,7 @@ export function BankTrialNote({ trial, next = "/questions/subjects", compact = f
   return (
     <div className="bt-note" data-on data-compact={compact || undefined}>
       <span className="bt-badge tnum"><Glyph name="bolt" />{fa(trial.daysLeft)} روز مانده</span>
-      <p><strong>کل بانک برایت باز است.</strong> دورهٔ رایگانت تا {endDate(trial.endsAt)} است؛ همهٔ درس‌ها، تمرین و آزمون از هر فصل.</p>
+      <p><strong>دورهٔ رایگان فعال است.</strong> تا {endDate(trial.endsAt)} به نیمی از سؤال‌های هر درس همراه با کلید دسترسی داری؛ برای باز شدن همهٔ سؤال‌ها و پاسخ تشریحی، نسخهٔ پولی بانک تست را تهیه کن.</p>
     </div>
   );
 }
@@ -68,7 +68,7 @@ export function BankTrialNote({ trial, next = "/questions/subjects", compact = f
 /** One line for a locked question: what signing in or the trial would open. */
 export function trialLockedLine(trial: BankTrial | null): { text: string; action?: { href: string; label: string } } | null {
   if (!trial || !trial.enabled) return null;
-  if (!trial.signedIn) return { text: `با ورود به حساب، ${fa(trial.days)} روز کل بانک برایت رایگان باز می‌شود.`, action: { href: "/login?next=/questions/subjects", label: `شروع ${fa(trial.days)} روز رایگان` } };
-  if (!trial.active) return { text: `دورهٔ ${fa(trial.days)} روزهٔ رایگان بانک برای این حساب تمام شده است.` };
-  return null;
+  if (!trial.signedIn) return { text: `با ورود به حساب، نیمی از سؤال‌های هر درس به مدت ${fa(trial.days)} روز رایگان (همراه با کلید) برایت باز می‌شود.`, action: { href: "/login?next=/questions/subjects", label: `شروع ${fa(trial.days)} روز رایگان` } };
+  if (trial.active) return { text: `در دورهٔ رایگان ${fa(trial.days)} روزه به نیمی از سؤال‌های هر درس دسترسی داری؛ برای همهٔ سؤال‌ها و پاسخ تشریحی، نسخهٔ پولی بانک را تهیه کن.` };
+  return { text: `دورهٔ ${fa(trial.days)} روزهٔ رایگان بانک برای این حساب تمام شده است.` };
 }

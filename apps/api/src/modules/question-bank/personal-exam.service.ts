@@ -3,6 +3,7 @@ import { ExamMode, Prisma, QuestionQuality } from "@prisma/client";
 import { randomUUID } from "node:crypto";
 import { PrismaService } from "../../prisma/prisma.service";
 import { AccessService } from "../access/access.service";
+import { isTrialQuestion } from "../access/bank-trial";
 import { VOID_KEY_STATES } from "../ingestion/question-payload";
 import { PracticeService, type Collection } from "./practice.service";
 
@@ -54,12 +55,14 @@ export class PersonalExamService {
     if (selection.examMajor) where.examMajor = selection.examMajor;
     if (selection.yearFrom || selection.yearTo) where.examYear = { gte: selection.yearFrom, lte: selection.yearTo };
     if (selection.collection) where.AND = [await this.practice.collectionFilter(userId, selection.collection)];
-    const hasBank = await this.access.hasActiveQuestionBankAccess(userId, selection.subjectCode);
-    if (!hasBank) where.isSample = true;
+    const hasPaid = await this.access.hasActiveQuestionBankAccess(userId, selection.subjectCode);
+    const inTrial = !hasPaid && (await this.access.inBankTrial(userId));
+    if (!hasPaid && !inTrial) where.isSample = true;
 
-    const candidates = await this.prisma.question.findMany({ where, select: { id: true } });
-    const ids = shuffle(candidates.map((question) => question.id)).slice(0, selection.count);
-    return { ids, available: candidates.length, hasBank };
+    const candidates = await this.prisma.question.findMany({ where, select: { id: true, isSample: true } });
+    const eligible = hasPaid || !inTrial ? candidates : candidates.filter((question) => question.isSample || isTrialQuestion(question.id));
+    const ids = shuffle(eligible.map((question) => question.id)).slice(0, selection.count);
+    return { ids, available: eligible.length, hasBank: hasPaid || inTrial };
   }
 
   /** A timed exam of the student's own; only they can start it (assessment.service.ts `startAttempt`). */
