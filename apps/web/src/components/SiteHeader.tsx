@@ -108,7 +108,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
 
   const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const menuActive = (item: NavMenu) =>
-    within(item.href) || item.columns.some((column) => column.links.some((link) => within(link.href)));
+    within(item.href) || item.columns.some((column) => column.links.some((link) => link.href !== "/products" && within(link.href)));
 
   const master = daysUntil(EXAM_DATES.master1406.iso);
   const phd = daysUntil(EXAM_DATES.phd1406.iso);
@@ -205,6 +205,15 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
         </Link>
 
         <nav ref={navRef} className={`hd-nav ${drawer ? "hd-nav-open" : ""}`} aria-label="منوی اصلی">
+          <Link
+            href="/products"
+            className="hd-link"
+            aria-current={within("/products") ? "page" : undefined}
+            onMouseEnter={hoverClose}
+          >
+            محصولات
+          </Link>
+
           <div className="hd-menu" onMouseEnter={() => hoverOpen(LEARN.id)}>
             {megaTrigger(LEARN)}
             {megaPanel(LEARN, resultsPromo)}

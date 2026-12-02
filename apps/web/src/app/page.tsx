@@ -67,6 +67,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
 
 /** Tools and entry points every visitor should know about. */
 const TOOLS: HeroEntry[] = [
+  { title: "فهرست همهٔ محصولات (جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست)", href: "/products", kind: "محصولات" },
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
   { title: "ویدیوی رایگان هر درس", href: "/free-videos", kind: "ویدیو" },
@@ -216,8 +217,8 @@ export default async function HomePage() {
             </h1>
             <p className="hx-lede">راهنمای رسمی ۱۴۰۶، ویدیوی رایگان هر درس، دوره‌های کامل، بانک تست و تخمین رتبه؛ همه در یک جا.</p>
             <div className="hx-actions">
-              <Link href={catalog.length > 0 ? "/courses" : "/subjects"} className="hx-btn hx-btn-primary">
-                {catalog.length > 0 ? "دیدن دوره‌ها" : "نقشهٔ درس‌ها"}
+              <Link href="/products" className="hx-btn hx-btn-primary">
+                دیدن محصولات
               </Link>
               <Link href="/articles/study-plan-from-zero" className="hx-btn hx-btn-ghost">از صفر شروع کن</Link>
             </div>

@@ -431,6 +431,7 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   if (latestHome) map.set("/", latestHome);
   if (latestCourse) {
     map.set("/courses", latestCourse);
+    map.set("/products", latestCourse);
     map.set("/instructors", latestCourse);
   }
   return map;
