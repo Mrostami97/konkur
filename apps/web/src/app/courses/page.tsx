@@ -231,8 +231,9 @@ export default async function CoursesPage() {
           <h2 id="cl-help-title">نمی‌دانی از کدام دوره شروع کنی؟</h2>
           <p>
             اگر پایه‌ات ضعیف است از درس‌نامه شروع کن؛ اما اگر مفاهیم را بلدی و به سرعت و مهارت تست‌زنی نیاز داری، سراغ دورهٔ حل تست برو. برنامهٔ کامل را در راهنمای شروع از صفر نوشته‌ایم و پیش از انتخاب می‌توانی{" "}
-            <Link className="text-link" href="/instructors">صفحهٔ مدرسان</Link> و{" "}
-            <Link className="text-link" href="/results">نتایج شاگردان</Link> را هم ببینی.
+            <Link className="text-link" href="/instructors">صفحهٔ مدرسان</Link>،{" "}
+            <Link className="text-link" href="/results">نتایج شاگردان</Link> و{" "}
+            <Link className="text-link" href="/products">همهٔ محصولات آموزشی</Link> را هم ببینی.
           </p>
         </div>
         <div className="cl-help-actions">

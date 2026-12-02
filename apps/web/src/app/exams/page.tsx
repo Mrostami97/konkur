@@ -149,6 +149,41 @@ export default async function ExamsPage() {
           </div>
         </section>
       )}
+
+      <section className="pg-shell pg-sec" aria-labelledby="exams-method-title">
+        <div className="section-heading">
+          <div>
+            <h2 id="exams-method-title">چطور از هر آزمون آزمایشی بیشترین رشد درصد را بگیری؟</h2>
+            <p>ارزش واقعی شبیه‌ساز کنکور در تحلیل همان روز پس از آزمون و تبدیل خطاها به تمرین مبحثی است.</p>
+          </div>
+        </div>
+        <div className="article-grid">
+          <article className="article-card">
+            <span className="article-meta">۱ · شرایط واقعی دفترچه</span>
+            <h3>زمان‌بندی دقیق و رعایت نمرهٔ منفی</h3>
+            <p>
+              آزمون را یک‌تکه و بدون توقف با زمان استاندارد دفترچه حل کن؛ سؤال‌های وقت‌گیر را علامت بزن تا در دور دوم برگردی و عادت حدس زدن بدون پشتوانه را پیش از کنکور ۱۴۰۶ کنترل کنی.
+            </p>
+            <Link className="text-link" href="/guides/exam-time-management">راهنمای مدیریت زمان سر جلسه ←</Link>
+          </article>
+          <article className="article-card">
+            <span className="article-meta">۲ · تفکیک سه دسته خطا</span>
+            <h3>تبدیل کارنامه به تمرین مبحثی</h3>
+            <p>
+              غلط‌ها و نزده‌ها را به سه سبد «نخوانده»، «بی‌دقتی محاسباتی» و «کمبود زمان» تقسیم کن و همان هفته تست‌های پرتکرار مباحث ضعیف‌تر را از بانک سؤال فصل‌به‌فصل مرور کن.
+            </p>
+            <Link className="text-link" href="/budget">بودجه‌بندی هوشمند دروس ←</Link>
+          </article>
+          <article className="article-card">
+            <span className="article-meta">۳ · سنجش جایگاه واقعی</span>
+            <h3>تبدیل درصدها به بازهٔ رتبه</h3>
+            <p>
+              پس از دریافت درصد هر درس در کارنامهٔ آزمون، درصدهایت را کنار معدل در تخمین رتبهٔ کنکور کامپیوتر بررسی کن تا ببینی کدام درس با کمترین زمان بیشترین اثر را روی ترازت دارد.
+            </p>
+            <Link className="text-link" href="/rank-calculator/master-computer-engineering">تخمین رتبه از روی درصدها ←</Link>
+          </article>
+        </div>
+      </section>
     </main>
   );
 }

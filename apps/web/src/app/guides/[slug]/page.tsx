@@ -24,6 +24,11 @@ import { pageMetadata } from "../../../lib/seo";
 import { guideShareImage, loadSubjectShareImages } from "../../../lib/subject-share-image";
 import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
+import {
+  relatedTopicItemsForArticle,
+  syllabusSubjectsForArticle,
+  type SubjectChapterStats,
+} from "../../../lib/topic-hub";
 
 interface TaxonomyEntry {
   code: string;
@@ -79,13 +84,25 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
 }
 
 async function relatedContent(article: PublicArticleRecord): Promise<RelatedPublicItem[]> {
-  const [subjects, topics, catalog] = await Promise.all([
+  const syllabusSubjects = syllabusSubjectsForArticle(article);
+  const [subjects, topics, catalog, statsEntries] = await Promise.all([
     apiGetPublic<TaxonomyEntry[]>("/subjects", cached).catch(() => []),
     apiGetPublic<TaxonomyEntry[]>("/topics", cached).catch(() => []),
     apiGetPublic<RelatedArticleCandidate[]>("/articles?view=summary", cached).catch(() => []),
+    Promise.all(
+      syllabusSubjects.map(async (subjectCode) => {
+        const stats = await apiGetPublic<SubjectChapterStats>(
+          `/questions/chapter-stats?subjectCode=${encodeURIComponent(subjectCode)}`,
+          cached,
+        ).catch(() => null);
+        return [subjectCode, stats] as const;
+      }),
+    ),
   ]);
+  const topicHubs = relatedTopicItemsForArticle(article, new Map(statsEntries), 3);
   const combined: RelatedPublicItem[] = [
     ...relatedTaxonomyItems(article, subjects ?? [], topics ?? []),
+    ...topicHubs,
     ...relatedArticleItems(article, catalog ?? [], 4),
   ];
   const seen = new Set<string>();

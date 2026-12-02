@@ -5,7 +5,7 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
-import { buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage } from "./subject-share-image";
+import { buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage, subjectShareImageFor } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { indexableSubjectTopics, type SubjectChapterStats } from "./topic-hub";
@@ -261,7 +261,7 @@ export async function subjectSitemapEntries(): Promise<SitemapCollection> {
   const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
   const shareImages = buildSubjectShareImageMap(loadedArticles ?? [], titleBySlug);
   const imageFor = (slug: string): SitemapImage[] | undefined => {
-    const chart = shareImages.get(slug);
+    const chart = subjectShareImageFor(shareImages, slug, titleBySlug.get(slug) ?? slug);
     return chart ? [{ loc: chart.url, ...(chart.alt ? { title: chart.alt } : {}) }] : undefined;
   };
   const subjectItems: SitemapEntry[] = [
@@ -465,21 +465,47 @@ async function loadAvailability(): Promise<Availability | null> {
 
 /** Genuine data-driven lastmod map for dynamic hub pages listed in pages.xml. */
 export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
-  const [loadedArticles, loadedCourses] = await Promise.all([
+  const [loadedArticles, loadedCourses, loadedResources, loadedExams] = await Promise.all([
     safeList<PublicArticle>("/articles?view=summary"),
     safeList<PublicCourse>("/courses"),
+    safeList<PublicResource>("/resources"),
+    safeList<{ updatedAt?: string | null; createdAt?: string | null }>("/exams"),
   ]);
   const map = new Map<string, string>();
+  const articleList = loadedArticles ?? [];
   const latestCourse = maxIso((loadedCourses ?? []).map((course) => course.updatedAt));
-  const latestArticle = maxIso(
-    (loadedArticles ?? []).map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
+  const latestResource = maxIso(
+    (loadedResources ?? [])
+      .filter((resource) => !isBookletArchiveResource(resource))
+      .map((resource) => resource.reviewedAt ?? resource.publishedAt),
   );
-  const latestHome = maxIso([latestArticle, latestCourse]);
-  if (latestHome) map.set("/", latestHome);
+  const latestArticle = maxIso(
+    articleList.map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
+  );
+  const latestBudgetArticle = maxIso(
+    articleList
+      .filter((article) => article.slug.endsWith("-questions-per-year"))
+      .map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
+  );
+  const latestExam = maxIso((loadedExams ?? []).map((exam) => exam.updatedAt ?? exam.createdAt));
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource]);
+  const latestStore = maxIso([latestCourse, latestResource]);
+  if (latestHome) {
+    map.set("/", latestHome);
+    map.set("/evidence", latestHome);
+  }
   if (latestCourse) {
     map.set("/courses", latestCourse);
-    map.set("/products", latestCourse);
     map.set("/instructors", latestCourse);
+  }
+  if (latestStore) {
+    map.set("/products", latestStore);
+  }
+  if (latestBudgetArticle) {
+    map.set("/budget", latestBudgetArticle);
+  }
+  if (latestExam) {
+    map.set("/exams", latestExam);
   }
   return map;
 }
@@ -498,17 +524,40 @@ export async function reportCardSitemapEntries(): Promise<SitemapEntry[]> {
   return paths.map((path) => ({ loc: absoluteUrl(path) }));
 }
 
+const ADMISSIONS_GUIDE_SLUGS = new Set([
+  "computer-it-cs-comparison",
+  "computer-engineering-master-specializations",
+  "information-technology-specializations-careers",
+  "computer-science-specializations-research",
+  "how-to-read-master-scorecard",
+  "percent-rank-scenarios",
+  "compare-computer-universities",
+  "master-field-selection-guide",
+]);
+
 /**
  * The field-selection hub and finder only. Each booklet code and institution
  * also has a page, but hundreds of near-identical pages are the programmatic
  * SEO the owner has not approved yet (CLAUDE.md); those pages are noindex.
  */
 export async function admissionsSitemapEntries(): Promise<SitemapCollection> {
+  const loadedArticles = await safeList<PublicArticle>("/articles?view=summary");
+  const admissionsLastmod = maxIso(
+    (loadedArticles ?? [])
+      .filter((article) => ADMISSIONS_GUIDE_SLUGS.has(article.slug))
+      .map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
+  );
+  const officialTrackLastmod = maxIso(
+    guides
+      .filter((guide) => guide.slug.endsWith("-1406"))
+      .map((guide) => articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt))),
+  );
+  const programsLastmod = maxIso([admissionsLastmod, officialTrackLastmod]);
   return {
     complete: true,
     entries: uniqueEntries([
-      { loc: absoluteUrl("/admissions") },
-      { loc: absoluteUrl("/programs") },
+      { loc: absoluteUrl("/admissions"), ...(admissionsLastmod ? { lastmod: admissionsLastmod } : {}) },
+      { loc: absoluteUrl("/programs"), ...(programsLastmod ? { lastmod: programsLastmod } : {}) },
     ]),
   };
 }
