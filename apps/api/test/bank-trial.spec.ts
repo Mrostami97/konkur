@@ -1,21 +1,40 @@
 import { Role } from "@prisma/client";
 import { AccessService } from "../src/modules/access/access.service";
-import { BANK_TRIAL_DAYS, BANK_TRIAL_LAUNCH_AT, bankTrialPolicy, bankTrialWindow, isTrialQuestion } from "../src/modules/access/bank-trial";
+import {
+  BANK_TRIAL_DAYS,
+  BANK_TRIAL_LAUNCH_AT,
+  BANK_TRIAL_QUESTION_PERCENT,
+  bankTrialPolicy,
+  bankTrialWindow,
+  isTrialQuestion,
+  trialQuestionBucket,
+  type BankTrialPolicy,
+} from "../src/modules/access/bank-trial";
 import { PrismaService } from "../src/prisma/prisma.service";
 
 const DAY = 86_400_000;
 const launch = new Date("2026-11-11T20:30:00.000Z");
-const policy = { days: 7, launchAt: launch };
+const policy: BankTrialPolicy = {
+  days: 7,
+  launchAt: launch,
+  questionPercent: 50,
+  maxQuestionsPerSubject: null,
+  showSolutions: false,
+};
 
 describe("bank trial: the window", () => {
   it("defaults to 7 days and runs 7 days from sign-up for an account made after the launch", () => {
     expect(BANK_TRIAL_DAYS).toBe(7);
+    expect(BANK_TRIAL_QUESTION_PERCENT).toBe(50);
     const created = new Date(launch.getTime() + 3 * DAY);
     const w = bankTrialWindow(created, policy, new Date(created.getTime() + 2 * DAY))!;
     expect(w.startsAt).toEqual(created);
     expect(w.endsAt).toEqual(new Date(created.getTime() + 7 * DAY));
     expect(w.active).toBe(true);
     expect(w.daysLeft).toBe(5);
+    expect(w.questionPercent).toBe(50);
+    expect(w.maxQuestionsPerSubject).toBeNull();
+    expect(w.showSolutions).toBe(false);
   });
 
   it("counts from the launch for an account that existed before it", () => {
@@ -35,22 +54,55 @@ describe("bank trial: the window", () => {
   });
 
   it("is off when the length is 0, and reads its settings from the environment", () => {
-    expect(bankTrialWindow(new Date(), { days: 0, launchAt: launch }, new Date())).toBeNull();
-    expect(bankTrialPolicy({})).toEqual({ days: BANK_TRIAL_DAYS, launchAt: new Date(BANK_TRIAL_LAUNCH_AT) });
+    expect(bankTrialWindow(new Date(), { ...policy, days: 0 }, new Date())).toBeNull();
+    expect(bankTrialPolicy({})).toEqual({
+      days: BANK_TRIAL_DAYS,
+      launchAt: new Date(BANK_TRIAL_LAUNCH_AT),
+      questionPercent: BANK_TRIAL_QUESTION_PERCENT,
+      maxQuestionsPerSubject: null,
+      showSolutions: false,
+    });
     expect(bankTrialPolicy({ BANK_TRIAL_DAYS: "0" }).days).toBe(0);
-    expect(bankTrialPolicy({ BANK_TRIAL_DAYS: "14", BANK_TRIAL_LAUNCH_AT: "2027-01-01T00:00:00Z" })).toEqual({ days: 14, launchAt: new Date("2027-01-01T00:00:00Z") });
-    expect(bankTrialPolicy({ BANK_TRIAL_DAYS: "nonsense", BANK_TRIAL_LAUNCH_AT: "never" })).toEqual({ days: 0, launchAt: new Date(BANK_TRIAL_LAUNCH_AT) });
+    expect(
+      bankTrialPolicy({
+        BANK_TRIAL_DAYS: "14",
+        BANK_TRIAL_LAUNCH_AT: "2027-01-01T00:00:00Z",
+        BANK_TRIAL_QUESTION_PERCENT: "30",
+      }),
+    ).toEqual({
+      days: 14,
+      launchAt: new Date("2027-01-01T00:00:00Z"),
+      questionPercent: 30,
+      maxQuestionsPerSubject: null,
+      showSolutions: false,
+    });
+    expect(bankTrialPolicy({ BANK_TRIAL_DAYS: "nonsense", BANK_TRIAL_LAUNCH_AT: "never" })).toEqual({
+      days: 0,
+      launchAt: new Date(BANK_TRIAL_LAUNCH_AT),
+      questionPercent: BANK_TRIAL_QUESTION_PERCENT,
+      maxQuestionsPerSubject: null,
+      showSolutions: false,
+    });
   });
 
-  it("splits questions deterministically into roughly 50% trial-open and 50% locked", () => {
-    let open = 0;
+  it("splits questions deterministically by configured percentage", () => {
+    let open50 = 0;
+    let open25 = 0;
     for (let i = 0; i < 400; i += 1) {
       const id = `q-${i}`;
-      expect(isTrialQuestion(id)).toBe(isTrialQuestion(id));
-      if (isTrialQuestion(id)) open += 1;
+      const bucket = trialQuestionBucket(id);
+      expect(bucket).toBeGreaterThanOrEqual(0);
+      expect(bucket).toBeLessThan(100);
+      expect(isTrialQuestion(id, 0)).toBe(false);
+      expect(isTrialQuestion(id, 100)).toBe(true);
+      expect(isTrialQuestion(id, 50)).toBe(isTrialQuestion(id));
+      if (isTrialQuestion(id, 50)) open50 += 1;
+      if (isTrialQuestion(id, 25)) open25 += 1;
     }
-    expect(open).toBeGreaterThan(160);
-    expect(open).toBeLessThan(240);
+    expect(open50).toBeGreaterThan(160);
+    expect(open50).toBeLessThan(240);
+    expect(open25).toBeGreaterThan(60);
+    expect(open25).toBeLessThan(140);
   });
 });
 
@@ -65,11 +117,23 @@ describe("bank trial: AccessService", () => {
     process.env.BANK_TRIAL_LAUNCH_AT = before.launch;
   });
 
-  function service(createdAt: Date | null) {
+  function service(
+    createdAt: Date | null,
+    savedSettings: {
+      days: number;
+      questionPercent: number;
+      maxQuestionsPerSubject: number | null;
+      showSolutions: boolean;
+      launchAt: Date;
+    } | null = null,
+    questions: { id: string; subjectCode: string }[] = [],
+  ) {
     const prisma = {
+      bankTrialSettings: { findUnique: jest.fn().mockResolvedValue(savedSettings) },
       userRole: { findFirst: jest.fn().mockResolvedValue(null) },
       user: { findUnique: jest.fn().mockResolvedValue(createdAt ? { createdAt } : null) },
       entitlement: { findFirst: jest.fn().mockResolvedValue(null), findMany: jest.fn().mockResolvedValue([]) },
+      question: { findMany: jest.fn().mockResolvedValue(questions) },
     };
     return { access: new AccessService(prisma as unknown as PrismaService), prisma, role: Role.STUDENT };
   }
@@ -103,6 +167,36 @@ describe("bank trial: AccessService", () => {
     prisma.entitlement.findFirst.mockResolvedValue({ id: "bought" });
     await expect(access.questionBankAccessFor("student", "automata", openId)).resolves.toBe("paid");
     await expect(access.questionBankAccessFor("student", "automata", lockedId)).resolves.toBe("paid");
+  });
+
+  it("prefers saved admin settings over env defaults and enforces maxQuestionsPerSubject", async () => {
+    process.env.BANK_TRIAL_DAYS = "0";
+    const { access } = service(
+      new Date(Date.now() - 2 * DAY),
+      {
+        days: 10,
+        questionPercent: 100,
+        maxQuestionsPerSubject: 1,
+        showSolutions: true,
+        launchAt: new Date("2020-01-01T00:00:00.000Z"),
+      },
+      [
+        { id: "q-first", subjectCode: "automata" },
+        { id: "q-second", subjectCode: "automata" },
+      ],
+    );
+
+    const trial = await access.bankTrial("student");
+    expect(trial).toMatchObject({
+      days: 10,
+      active: true,
+      daysLeft: 8,
+      questionPercent: 100,
+      maxQuestionsPerSubject: 1,
+      showSolutions: true,
+    });
+    await expect(access.questionBankAccessFor("student", "automata", "q-first")).resolves.toBe("trial");
+    await expect(access.questionBankAccessFor("student", "automata", "q-second")).resolves.toBe("none");
   });
 
   it("locks both halves once the 7-day trial is over, unless a paid entitlement grants it", async () => {

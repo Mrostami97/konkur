@@ -26,7 +26,13 @@ function fixture() {
     contributorProfile: { findFirst: jest.fn().mockResolvedValue(null) },
   };
   const storage = { getObjectStream: jest.fn().mockImplementation(async () => Readable.from([Buffer.from("TEST")])), getRangeStream: jest.fn().mockImplementation(async () => Readable.from([Buffer.from("ES")])) };
-  const access = { accessibleQuestionBankSubjects: jest.fn().mockResolvedValue(new Set()), hasActiveCourseAccess: jest.fn().mockResolvedValue(false), inBankTrial: jest.fn().mockResolvedValue(false) };
+  const access = {
+    accessibleQuestionBankSubjects: jest.fn().mockResolvedValue(new Set()),
+    hasActiveCourseAccess: jest.fn().mockResolvedValue(false),
+    inBankTrial: jest.fn().mockResolvedValue(false),
+    bankTrial: jest.fn().mockResolvedValue(null),
+    trialCappedQuestionIds: jest.fn().mockResolvedValue(null),
+  };
   const controller = new MediaController(prisma as unknown as PrismaService, storage as unknown as ObjectStorageService, access as unknown as AccessService);
   const response = new PassThrough() as PassThrough & Response;
   response.setHeader = jest.fn().mockReturnValue(response);

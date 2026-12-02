@@ -148,11 +148,23 @@ export class MediaController {
     }
     const subjects = await this.access.accessibleQuestionBankSubjects(userId, questions.map((question) => question.subjectCode));
     if (subjects.size > 0) return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
-    if (
-      questions.some((question) => Boolean(question.id) && isTrialQuestion(question.id)) &&
-      (await this.access.inBankTrial?.(userId))
-    ) {
-      return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
+    if (questions.length > 0) {
+      const trial = await this.access.bankTrial?.(userId);
+      if (trial?.active) {
+        const trialCapped = await this.access.trialCappedQuestionIds?.(
+          questions.map((question) => question.subjectCode),
+          trial,
+        );
+        const matchesTrial = questions.some(
+          (question) =>
+            Boolean(question.id) &&
+            isTrialQuestion(question.id, trial.questionPercent) &&
+            (!trialCapped || trialCapped.has(question.id)),
+        );
+        if (matchesTrial) {
+          return { allowed: true, isPublicArticleImage: false, isPublicSampleImage: false };
+        }
+      }
     }
     const courseIds = [...new Set(lessons.map((lesson) => lesson.courseModule.course.id))];
     for (const courseId of courseIds) {

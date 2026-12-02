@@ -2128,3 +2128,22 @@ model WeeklyReport {
   @@unique([studentUserId, weekStart])
   @@map("weekly_reports")
 }
+
+/// Singleton admin-configurable policy for the question bank's free trial
+/// (id = "default"). Controls trial duration in days (0 disables trial),
+/// percentage of non-sample questions opened per subject, optional numeric cap
+/// per subject, whether worked solutions are visible during the trial, and
+/// launch timestamp for older accounts.
+model BankTrialSettings {
+  id                     String   @id @default("default")
+  days                   Int      @default(7)
+  questionPercent        Int      @default(50)
+  maxQuestionsPerSubject Int?
+  showSolutions          Boolean  @default(false)
+  launchAt               DateTime @default("2026-11-11T20:30:00.000Z")
+  updatedByUserId        String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@map("bank_trial_settings")
+}
