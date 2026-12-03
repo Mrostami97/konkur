@@ -261,6 +261,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
   }
 
   const officialOption = question.keySource === "official" ? question.correctOption : undefined;
+  const acceptedOptionsText = keyOptions.map((option) => toPersianDigits(option)).join(" و ");
   const verdict = noOption
     ? typeof officialOption === "number"
       ? `جواب درست در هیچ‌کدام از گزینه‌ها نیست. کلید رسمی گزینهٔ ${toPersianDigits(officialOption)} را اعلام کرده بود؛ دلیلش را در پاسخ تشریحی ببین.`
@@ -269,10 +270,10 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
       ? "این تست در کلید نهایی حذف شد؛ برای هیچ پاسخی نمره‌ای داده یا کم نشد."
       : correct
         ? keyOptions.length > 1
-          ? `درست است. کلید نهایی گزینه‌های ${keyOptions.map((n) => toPersianDigits(n)).join(" و ")} را پذیرفت.`
+          ? `درست است. گزینه‌های ${acceptedOptionsText} پذیرفته می‌شوند.`
           : "درست است."
         : keyOptions.length > 1
-          ? `نادرست؛ کلید نهایی گزینه‌های ${keyOptions.map((n) => toPersianDigits(n)).join(" و ")} را پذیرفت.`
+          ? `نادرست است. گزینه‌های ${acceptedOptionsText} پذیرفته می‌شوند.`
           : `نادرست؛ پاسخ درست گزینهٔ ${toPersianDigits(question.correctOption ?? 0)} است.`;
 
   const topicHref = place
