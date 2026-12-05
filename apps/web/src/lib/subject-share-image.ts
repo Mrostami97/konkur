@@ -46,6 +46,72 @@ const STATIC_SUBJECT_SHARE_IMAGES: Record<string, { path: string; alt: string }>
   },
 };
 
+const ARTICLE_FALLBACK_SHARE_IMAGES: Record<string, { path: string; alt: string }> = {
+  "algorithm-practice-inline-test-review": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "چارچوب حل تشریحی مسائل ساختمان داده و طراحی الگوریتم کنکور کامپیوتر",
+  },
+  "algorithm-practice-question-analysis": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تحلیل تست‌های ساختمان داده و طراحی الگوریتم کنکور کامپیوتر",
+  },
+  "algorithm-practice-loop-and-search": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تحلیل حلقه، جست‌وجوی دودویی و درهم‌سازی در الگوریتم",
+  },
+  "algorithm-practice-sorting-and-order-statistics": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی مرتب‌سازی و مرتبه‌های آماری در طراحی الگوریتم",
+  },
+  "algorithm-practice-sorting-networks-and-structures": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی شبکه‌های مرتب‌سازی و ساختمان داده در کنکور کامپیوتر",
+  },
+  "algorithm-practice-amortized-binary-counter": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین تشریحی تحلیل سرشکن شمارندهٔ دودویی در طراحی الگوریتم",
+  },
+  "algorithm-practice-paths-huffman-dynamic-programming": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی کوتاه‌ترین مسیر، هافمن و برنامه‌ریزی پویا",
+  },
+  "algorithm-practice-graph-traversal-and-mst": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی گراف، پیمایش و درخت پوشای کمینه",
+  },
+  "algorithm-practice-recurrences-divide-conquer": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی روابط بازگشتی و تقسیم‌وحل در الگوریتم",
+  },
+  "algorithm-practice-asymptotic-growth": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی رشد توابع و نمادهای مجانبی در الگوریتم",
+  },
+  "algorithm-design-practice-runtime-and-heaps": {
+    path: "/brand/subjects/algorithm-practice.png",
+    alt: "تمرین‌های تشریحی تحلیل زمان اجرا و صف اولویت و هرم",
+  },
+  "ai-courses-learning-roadmap": {
+    path: "/brand/subjects/ai-learning-roadmap.png",
+    alt: "مسیر یادگیری هوش مصنوعی؛ از پایهٔ کنکور تا دوره‌های دانشگاهی",
+  },
+};
+
+/**
+ * Returns a bespoke 1200x675 editorial chart for practice/roadmap articles that
+ * were imported without an inline wide chart asset.
+ */
+export function articleFallbackShareImage(slug: string, altOverride?: string): PageShareImage | undefined {
+  const hit = ARTICLE_FALLBACK_SHARE_IMAGES[slug];
+  if (!hit) return undefined;
+  return {
+    url: absoluteUrl(hit.path),
+    width: 1200,
+    height: 675,
+    alt: altOverride?.trim() || hit.alt,
+  };
+}
+
 /** Subject slugs that share a canonical combined subject's 1200x675 budget chart. */
 const SUBJECT_SHARE_ALIAS_SLUGS: Record<string, string> = {
   algorithms: "data-structures-algorithms",

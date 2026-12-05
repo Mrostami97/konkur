@@ -310,10 +310,30 @@ export function articlesForTopic<T extends TopicSummaryArticle>(
   if (budget) directSlugs.add(budget.slug);
 
   const subjectRelated = allArticles
-    .filter((article) => !directSlugs.has(article.slug) && (article.subjectCodes ?? []).includes(subjectCode))
+    .filter((article) => !directSlugs.has(article.slug) && effectiveArticleSubjectCodes(article).includes(subjectCode))
     .slice(0, 4);
 
   return { direct, budget, subjectRelated };
+}
+
+/**
+ * Resolves an article's canonical subject codes, inferring parent syllabus subjects
+ * from `topicCodes` and `ARTICLE_TOPICS` when `subjectCodes` was left empty at import.
+ */
+export function effectiveArticleSubjectCodes(article: {
+  slug: string;
+  subjectCodes?: readonly string[];
+  topicCodes?: readonly string[];
+}): string[] {
+  if (article.subjectCodes && article.subjectCodes.length > 0) {
+    return [...article.subjectCodes];
+  }
+  const inferred = new Set<string>();
+  for (const topicCode of [...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])]) {
+    const loc = findSyllabusTopic(topicCode);
+    if (loc) inferred.add(loc.subjectCode);
+  }
+  return [...inferred];
 }
 
 /** Returns the unique 1406 syllabus subject codes relevant to an article's subjects and direct topic mappings. */
@@ -323,13 +343,8 @@ export function syllabusSubjectsForArticle(article: {
   topicCodes?: readonly string[];
 }): string[] {
   const codes = new Set<string>();
-  for (const subjectCode of article.subjectCodes ?? []) {
+  for (const subjectCode of effectiveArticleSubjectCodes(article)) {
     if (SYLLABUS[subjectCode]) codes.add(subjectCode);
-  }
-  const directTopics = [...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])];
-  for (const topicCode of directTopics) {
-    const loc = findSyllabusTopic(topicCode);
-    if (loc && SYLLABUS[loc.subjectCode]) codes.add(loc.subjectCode);
   }
   return [...codes];
 }
@@ -379,12 +394,13 @@ export function relatedTopicItemsForArticle(
 
   if (out.length === 0) {
     const subjectCap = Math.min(limit, 3);
-    const candidates = (article.subjectCodes ?? [])
+    const subjectList = effectiveArticleSubjectCodes(article);
+    const candidates = subjectList
       .filter((subjectCode) => Boolean(SYLLABUS[subjectCode]))
       .flatMap((subjectCode) =>
         indexableSubjectTopics(subjectCode, statsBySubject.get(subjectCode) ?? null)
           .sort((a, b) => b.count - a.count)
-          .slice(0, (article.subjectCodes?.length ?? 0) > 1 ? 2 : subjectCap),
+          .slice(0, subjectList.length > 1 ? 2 : subjectCap),
       )
       .sort((a, b) => b.count - a.count);
     for (const item of candidates) {

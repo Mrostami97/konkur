@@ -269,12 +269,20 @@ function blockWordCount(blocks: PublicContentBlock[]) {
   return words;
 }
 
+function hasFigureBlock(blocks: PublicContentBlock[]) {
+  return blocks.some((b) => (b.type === "image" || b.type === "chart") && typeof b.media_key === "string");
+}
+
 export function PublicArticleView({
   article,
   related = [],
+  fallbackShareImage,
+  inferredSubjectCodes,
 }: {
   article: PublicArticleRecord;
   related?: RelatedPublicItem[];
+  fallbackShareImage?: PageShareImage;
+  inferredSubjectCodes?: string[];
 }) {
   const path = publicArticlePath(article);
   const lessonNote = isLessonNote(article);
@@ -283,6 +291,10 @@ export function PublicArticleView({
   const split = splitPublicContentBlocks(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
   const intro = split.intro;
   const sections = groupFaqSections(split.sections);
+  const introHasFigure = hasFigureBlock(intro);
+  const firstFigureSectionId = introHasFigure
+    ? null
+    : sections.find((sec) => hasFigureBlock(sec.blocks) || (sec.faq ?? []).some((item) => hasFigureBlock(item.blocks)))?.id ?? null;
   // The first question block takes the #faq anchor the FAQPage data points at.
   const faqSectionId = sections.find((section) => section.faq?.length)?.id;
   const anchorOf = (section: { id: string }) => (section.id === faqSectionId ? "faq" : section.id);
@@ -293,7 +305,8 @@ export function PublicArticleView({
   const reviewDueAt = formatPublicDate(article.reviewDueAt);
   const genuineModifiedTime = articleModifiedTime(article.publishedAt, article.reviewedAt);
   const wordCount = blockWordCount(Array.isArray(article.contentBlocks) ? article.contentBlocks : []);
-  const matchedSubjects = article.subjectCodes.flatMap((code) => {
+  const effectiveSubjectCodes = article.subjectCodes.length > 0 ? article.subjectCodes : (inferredSubjectCodes ?? []);
+  const matchedSubjects = effectiveSubjectCodes.flatMap((code) => {
     const found = findSubject(code);
     return found ? [found] : [];
   });
@@ -322,9 +335,15 @@ export function PublicArticleView({
     mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
     publisher: { "@id": absoluteUrl("/#organization") },
   };
-  // Google's Article guidelines recommend an image: the article's own first figure, when it has one.
+  // Google's Article guidelines recommend an image: the article's own first figure,
+  // or its mapped bespoke 1200x675 editorial chart when imported without inline figures.
   const ownImages = articleImages(article);
-  if (ownImages.length > 0) articleSchema.image = ownImages;
+  if (ownImages.length > 0) {
+    articleSchema.image = ownImages;
+  } else if (fallbackShareImage) {
+    articleSchema.image = [fallbackShareImage.url];
+  }
+  const primaryShare = articleShareImage(article) ?? fallbackShareImage;
   const webPageSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -336,6 +355,16 @@ export function PublicArticleView({
     isPartOf: { "@id": absoluteUrl("/#website") },
     breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
     inLanguage: "fa-IR",
+    ...(primaryShare
+      ? {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: primaryShare.url,
+            ...(primaryShare.width ? { width: primaryShare.width } : {}),
+            ...(primaryShare.height ? { height: primaryShare.height } : {}),
+          },
+        }
+      : {}),
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
     ...(genuineModifiedTime ? { dateModified: genuineModifiedTime } : {}),
   };
@@ -369,7 +398,7 @@ export function PublicArticleView({
 
   const faqSchema = faqPageSchema(Array.isArray(article.contentBlocks) ? article.contentBlocks : [], absoluteUrl(path));
 
-  const leadSubject = article.subjectCodes.map((code) => findSubject(code)).find(Boolean);
+  const leadSubject = effectiveSubjectCodes.map((code) => findSubject(code)).find(Boolean);
   const tone = leadSubject ? SUBJECT_TONE[leadSubject.slug] ?? "blue" : article.contentType === "GUIDE" ? "teal" : "blue";
 
   return (
@@ -412,11 +441,11 @@ export function PublicArticleView({
 
           {article.contentBlocks.length > 0 ? (
             <div className="editorial-body">
-              {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} eagerFirstFigure />}
+              {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} eagerFirstFigure={introHasFigure} />}
               {sections.map((section) => section.faq && section.faq.length > 0 ? (
                 // id="faq" matches the FAQPage data's @id (#faq); each answer has its own anchor.
                 <section id={anchorOf(section)} key={section.id} className="editorial-faq" style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
-                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} />
+                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} eagerFirstFigure={section.id === firstFigureSectionId} />
                   {section.faq.map((item, index) => (
                     <div key={item.id} id={`${anchorOf(section)}-${index + 1}`}>
                       <ContentBlocks blocks={item.blocks} assets={article.assets ?? []} />
@@ -425,7 +454,7 @@ export function PublicArticleView({
                 </section>
               ) : (
                 <section id={section.id} key={section.id} style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
-                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} />
+                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} eagerFirstFigure={section.id === firstFigureSectionId} />
                 </section>
               ))}
             </div>

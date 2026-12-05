@@ -1,9 +1,11 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { validateArticleV2, type ArticleV2 } from "@konkurcom/contracts";
 import { ArticleContentType, Degree, Prisma, ReviewStatus, VersionedEntityType } from "@prisma/client";
 import { ARTICLE_BLOCK_TYPES, assertValidContentBlocks } from "../../common/content-blocks";
 import { PrismaService } from "../../prisma/prisma.service";
 import { AuditService } from "../audit/audit.service";
+import { parseImageDimensions, type ImageDimensions } from "../ingestion/image-dimensions";
+import { ObjectStorageService } from "../ingestion/object-storage.service";
 import { CreateArticleDto } from "./dto/create-article.dto";
 import { SourceLinkDto } from "./dto/editorial.dto";
 import { UpdateArticleDto } from "./dto/update-article.dto";
@@ -46,9 +48,128 @@ const publicArticleSummaryInclude = {
 } satisfies Prisma.ArticleInclude;
 type PublicArticleSummaryRecord = Prisma.ArticleGetPayload<{ include: typeof publicArticleSummaryInclude }>;
 
+const HEADER_SNIFF_BYTES = 65536;
+const MAX_DIMENSION_CACHE_ENTRIES = 2000;
+
+interface ArticleAssetEntry {
+  media_key?: string;
+  checksum?: string;
+  mime_type?: string;
+  width?: number;
+  height?: number;
+  [key: string]: unknown;
+}
+
+function readStreamBytes(stream: NodeJS.ReadableStream, maxBytes: number): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let total = 0;
+    let settled = false;
+    const finish = (err?: unknown) => {
+      if (settled) return;
+      settled = true;
+      if (err) reject(err);
+      else resolve(Buffer.concat(chunks, total));
+    };
+    stream.on("data", (chunk: Buffer | string) => {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      const remaining = maxBytes - total;
+      if (remaining <= 0) return;
+      const slice = buf.length > remaining ? buf.subarray(0, remaining) : buf;
+      chunks.push(slice);
+      total += slice.length;
+      if (total >= maxBytes) {
+        if ("destroy" in stream && typeof stream.destroy === "function") stream.destroy();
+        finish();
+      }
+    });
+    stream.on("end", () => finish());
+    stream.on("close", () => finish());
+    stream.on("error", (err) => finish(err));
+  });
+}
+
 @Injectable()
 export class ContentService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  private readonly imageDimensionCache = new Map<string, ImageDimensions | null>();
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+    @Optional() private readonly storage?: ObjectStorageService,
+  ) {}
+
+  private rememberDimensions(checksum: string, dims: ImageDimensions | null) {
+    if (this.imageDimensionCache.size >= MAX_DIMENSION_CACHE_ENTRIES) {
+      const oldest = this.imageDimensionCache.keys().next().value;
+      if (oldest) this.imageDimensionCache.delete(oldest);
+    }
+    this.imageDimensionCache.set(checksum, dims);
+  }
+
+  /**
+   * Attaches intrinsic width/height to article assets imported without pixel
+   * metadata so SSR `<img>` tags reserve exact layout space (zero CLS) and wide
+   * charts (>=1000x500) are detected for Open Graph / Image Sitemaps.
+   */
+  private async enrichArticleAssetDimensions<T extends { assets: Prisma.JsonValue }>(articles: T[]): Promise<T[]> {
+    if (!this.storage || articles.length === 0) return articles;
+    const missing = new Set<string>();
+    for (const article of articles) {
+      if (!Array.isArray(article.assets)) continue;
+      for (const raw of article.assets) {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+        const asset = raw as ArticleAssetEntry;
+        if (typeof asset.checksum !== "string" || !asset.checksum.startsWith("sha256:")) continue;
+        if (typeof asset.width === "number" && typeof asset.height === "number") continue;
+        if (typeof asset.mime_type === "string" && !asset.mime_type.startsWith("image/")) continue;
+        if (!this.imageDimensionCache.has(asset.checksum)) missing.add(asset.checksum);
+      }
+    }
+
+    if (missing.size > 0) {
+      const artifacts = await this.prisma.sourceArtifact
+        .findMany({
+          where: { checksum: { in: [...missing] } },
+          select: { checksum: true, storageKey: true, size: true, mimeType: true },
+        })
+        .catch(() => []);
+      await Promise.all(
+        artifacts.map(async (artifact) => {
+          if (!artifact.mimeType.startsWith("image/") || artifact.size <= 0) {
+            this.rememberDimensions(artifact.checksum, null);
+            return;
+          }
+          try {
+            const bytesToRead = Math.min(
+              artifact.size,
+              artifact.mimeType === "image/jpeg" ? HEADER_SNIFF_BYTES : 4096,
+            );
+            const stream = await this.storage!.getRangeStream(artifact.storageKey, 0, bytesToRead);
+            const header = await readStreamBytes(stream, bytesToRead);
+            this.rememberDimensions(artifact.checksum, parseImageDimensions(header));
+          } catch {
+            // Leave uncached on transient storage errors so a later read can fill it.
+          }
+        }),
+      );
+    }
+
+    return articles.map((article) => {
+      if (!Array.isArray(article.assets) || article.assets.length === 0) return article;
+      let changed = false;
+      const nextAssets = article.assets.map((raw) => {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+        const asset = raw as ArticleAssetEntry;
+        if (typeof asset.width === "number" && typeof asset.height === "number") return raw;
+        const dim = typeof asset.checksum === "string" ? this.imageDimensionCache.get(asset.checksum) : null;
+        if (!dim) return raw;
+        changed = true;
+        return { ...asset, width: dim.width, height: dim.height };
+      });
+      return changed ? { ...article, assets: nextAssets as Prisma.JsonValue } : article;
+    });
+  }
 
   async create(authorId: string, dto: CreateArticleDto) {
     assertValidContentBlocks(dto.contentBlocks, ARTICLE_BLOCK_TYPES);
@@ -286,21 +407,27 @@ export class ContentService {
    * and strips prose/table/formula blocks while keeping image/chart figure refs.
    */
   async listPublishedSummary() {
-    const articles = await this.prisma.article.findMany({
+    const rawArticles = await this.prisma.article.findMany({
       where: { reviewStatus: ReviewStatus.PUBLISHED },
       orderBy: { publishedAt: "desc" },
       include: publicArticleSummaryInclude,
     });
-    const history = await publishedArticleHistoryDates(this.prisma, articles.map((article) => article.id));
+    const [articles, history] = await Promise.all([
+      this.enrichArticleAssetDimensions(rawArticles),
+      publishedArticleHistoryDates(this.prisma, rawArticles.map((article) => article.id)),
+    ]);
     return newestPublicationFirst(
       articles.map((article) => this.toPublicArticleSummary(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)))),
     );
   }
 
   async getPublishedBySlug(slug: string) {
-    const article = await this.prisma.article.findUnique({ where: { slug }, include: publicArticleInclude });
-    if (!article || article.reviewStatus !== ReviewStatus.PUBLISHED) throw new NotFoundException("article not found");
-    const history = await publishedArticleHistoryDates(this.prisma, [article.id]);
+    const rawArticle = await this.prisma.article.findUnique({ where: { slug }, include: publicArticleInclude });
+    if (!rawArticle || rawArticle.reviewStatus !== ReviewStatus.PUBLISHED) throw new NotFoundException("article not found");
+    const [[article], history] = await Promise.all([
+      this.enrichArticleAssetDimensions([rawArticle]),
+      publishedArticleHistoryDates(this.prisma, [rawArticle.id]),
+    ]);
     return this.toPublicArticle(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)));
   }
 

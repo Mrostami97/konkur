@@ -5,7 +5,7 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
-import { buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage, subjectShareImageFor } from "./subject-share-image";
+import { articleFallbackShareImage, buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage, subjectShareImageFor } from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
 import { indexableSubjectTopics, type SubjectChapterStats } from "./topic-hub";
@@ -230,7 +230,13 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
     ...published
       .filter((article) => article.contentType !== "GUIDE" && !isMergedArticle(article.slug))
       .map((article) => {
-        const images = articleSitemapImages(article);
+        const ownImages = articleSitemapImages(article);
+        const fallback = ownImages.length === 0 ? articleFallbackShareImage(article.slug, article.title ?? undefined) : undefined;
+        const images = ownImages.length > 0
+          ? ownImages
+          : fallback
+            ? [{ loc: fallback.url, ...(fallback.alt ? { title: fallback.alt } : {}) }]
+            : [];
         return {
           loc: absoluteUrl(`/articles/${article.slug}`),
           lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
