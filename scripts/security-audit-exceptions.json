@@ -133,6 +133,20 @@
       "expiresOn": "2026-12-10",
       "reason": "minimatch 9.0.9 is reached only through the Nest CLI glob and the typescript-eslint 7.18.0 lint toolchain, none of it in the production image. The advisory affects minimatch.escape() on attacker-controlled input; these dev tools match repository-owned configuration patterns and application source does not import minimatch. The fix is minimatch 11.0.8, a major these tools do not accept.",
       "source": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    },
+    {
+      "advisoryId": "GHSA-c6wh-w8c3-cv3g",
+      "moduleName": "glob",
+      "severity": "moderate",
+      "versions": [
+        "10.5.0",
+        "7.2.3"
+      ],
+      "guard": "tooling-only-glob",
+      "reviewedOn": "2026-12-05",
+      "expiresOn": "2026-12-10",
+      "reason": "The reviewed glob versions are confined to the Nest build CLI, ESLint and Jest. These tools use repository-owned paths and configuration. Neither version appears in the production-only audit. The gate verifies exact tooling dependency links, confirms each first dependency is declared only for development, and rejects application imports. Upgrading to 14.0.6 requires compatible versions of the toolchain.",
+      "source": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
     }
   ]
 }
