@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch, ApiError } from "../../../lib/api";
 import { formatRial, toPersianDigits } from "../../../lib/format";
-import { BuyButton } from "../../../components/BuyButton";
+import { AddToCartButton } from "../../../components/AddToCartButton";
 import { DataState } from "../../../components/ds";
 import { Glyph } from "../../../components/SubjectIcon";
 import { fieldLabel } from "../../account/profile-options";
@@ -188,6 +188,7 @@ export function QuestionView({ id, subjectTitles }: { id: string; subjectTitles:
 
 interface BankProduct {
   id: string;
+  title: string;
   kind: string;
   prices?: { amountRial: number }[];
   courseGrants?: unknown[];
@@ -243,13 +244,23 @@ function BankOffer({ subjectCode }: { subjectCode: string }) {
       {offers.subject && (
         <span className="qv-offer">
           <span className="qv-locked-price tnum">{formatRial(offers.subject.prices![0].amountRial)}</span>
-          <BuyButton productId={offers.subject.id} label="بانک سؤال این درس" />
+          <AddToCartButton
+            productId={offers.subject.id}
+            title={offers.subject.title}
+            amountRial={offers.subject.prices![0].amountRial}
+            label="افزودن بانک سؤال این درس"
+          />
         </span>
       )}
       {offers.whole && (
         <span className="qv-offer">
           <span className="qv-locked-price tnum">{formatRial(offers.whole.prices![0].amountRial)}</span>
-          <BuyButton productId={offers.whole.id} label="کل بانک سؤال، همهٔ درس‌ها" />
+          <AddToCartButton
+            productId={offers.whole.id}
+            title={offers.whole.title}
+            amountRial={offers.whole.prices![0].amountRial}
+            label="افزودن کل بانک سؤال"
+          />
         </span>
       )}
       {samples}

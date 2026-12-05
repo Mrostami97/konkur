@@ -6,7 +6,7 @@ import { Roles } from "../identity/guards/roles.decorator";
 import { CommerceService } from "./commerce.service";
 import { CreateProductDto } from "./dto/create-product.dto";
 import { CreatePriceDto } from "./dto/create-price.dto";
-import { CheckoutDto } from "./dto/checkout.dto";
+import { CartCheckoutDto, CartQuoteDto, CheckoutDto } from "./dto/checkout.dto";
 import { GrantEntitlementDto, RevokeEntitlementDto } from "./dto/grant-entitlement.dto";
 import { GrantCourseDto, GrantQuestionBankDto, GrantResourceDto } from "./dto/grant-product-item.dto";
 import { RejectPaymentDto, SubmitReceiptDto } from "./dto/submit-receipt.dto";
@@ -43,6 +43,16 @@ export class CommerceStudentController {
   @Post("checkout/quote")
   quote(@Req() req: RequestWithUser, @Body() dto: QuoteDto) {
     return this.commerce.quoteCheckout(req.user!.id, dto.productId, dto.discountCode);
+  }
+
+  @Post("checkout/cart/quote")
+  quoteCart(@Req() req: RequestWithUser, @Body() dto: CartQuoteDto) {
+    return this.commerce.quoteCart(req.user!.id, dto);
+  }
+
+  @Post("checkout/cart")
+  checkoutCart(@Req() req: RequestWithUser, @Body() dto: CartCheckoutDto) {
+    return this.commerce.checkoutCart(req.user!.id, dto);
   }
 
   @Get("me/orders")

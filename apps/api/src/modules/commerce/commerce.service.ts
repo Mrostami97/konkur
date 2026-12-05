@@ -8,13 +8,15 @@ import { CreateProductDto } from "./dto/create-product.dto";
 import { CreatePriceDto } from "./dto/create-price.dto";
 import { BankAccountDto } from "./dto/bank-account.dto";
 import { SubmitReceiptDto } from "./dto/submit-receipt.dto";
-import { DiscountCodesService, type DiscountQuote } from "./discount-codes.service";
+import { DiscountCodesService } from "./discount-codes.service";
+import { CartCheckoutDto, CartQuoteDto, MAX_ORDER_AMOUNT_RIAL } from "./dto/checkout.dto";
 
 /** Recorded on Payment.provider so the card flow's rows stay distinguishable
  * from anything a future online gateway writes. */
 export const CARD_TRANSFER_PROVIDER = "card-transfer";
 /** An order a discount code made free: nothing to transfer, nothing to review. */
 export const FREE_BY_DISCOUNT_PROVIDER = "discount";
+const FREE_PRICE_PROVIDER = "free";
 
 @Injectable()
 export class CommerceService {
@@ -184,90 +186,177 @@ export class CommerceService {
 
   // --- Checkout ---------------------------------------------------------------
 
-  /**
-   * Opens an order and asks the buyer to transfer the money.
-   *
-   * Nothing is granted here. A card transfer lands in a bank account this
-   * system cannot query, so the only thing that can say the money arrived is
-   * a person looking at the statement -- see `confirmPayment`. Checkout used
-   * to charge a sandbox provider and grant access in the same transaction,
-   * which is how an online gateway behaves and is exactly wrong for this.
-   */
-  async checkout(userId: string, productId: string, discountCode?: string) {
-    const price = await this.sellablePrice(productId);
-    const { referenceCode, order } = await this.prisma.$transaction(async (tx) => {
-      const discount = discountCode ? await this.discounts.quote(tx, { code: discountCode, productId, userId, priceRial: price.amountRial, lock: true }) : null;
-      const total = price.amountRial - (discount?.discountRial ?? 0);
-      if (discount && total === 0) return { referenceCode: null, order: await this.openFreeOrder(tx, userId, productId, price, discount) };
-      return this.openCardOrder(tx, userId, productId, price, discount, total);
+  checkout(userId: string, productId: string, discountCode?: string) {
+    return this.openOrder(userId, { productIds: [productId], discountCode: discountCode || undefined });
+  }
+
+  checkoutCart(userId: string, dto: CartCheckoutDto) {
+    return this.openOrder(userId, { ...dto, discountCode: dto.discountCode || undefined }, dto);
+  }
+
+  async quoteCheckout(userId: string, productId: string, discountCode: string) {
+    const { code, subtotalRial, discountRial, totalRial } = await this.priceOrder(this.prisma, userId, {
+      productIds: [productId],
+      discountCode,
+    });
+    return { code, subtotalRial, discountRial, totalRial };
+  }
+
+  async quoteCart(userId: string, dto: CartQuoteDto) {
+    const { lines, code, subtotalRial, discountRial, totalRial } = await this.priceOrder(this.prisma, userId, {
+      ...dto,
+      discountCode: dto.discountCode || undefined,
+    });
+    return {
+      code,
+      subtotalRial,
+      discountRial,
+      totalRial,
+      items: lines.map(({ productId, title, amountRial, discountRial: lineDiscount, discountEligible }) => ({
+        productId,
+        title,
+        subtotalRial: amountRial,
+        discountRial: lineDiscount,
+        totalRial: amountRial - lineDiscount,
+        discountEligible,
+      })),
+    };
+  }
+
+  private async openOrder(userId: string, input: CartQuoteDto, checkout?: Pick<CartCheckoutDto, "checkoutKey" | "expectedTotalRial">) {
+    const orderId = await this.prisma.$transaction(async (tx) => {
+      if (checkout) {
+        const { checkoutKey, expectedTotalRial } = checkout;
+        // Check for a committed retry before revalidating prices or a one-use code.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`cart-checkout:${userId}:${checkoutKey}`}))`;
+        const existing = await tx.order.findUnique({
+          where: { userId_checkoutKey: { userId, checkoutKey } },
+          select: {
+            id: true,
+            totalAmountRial: true,
+            discountCode: { select: { code: true } },
+            items: { select: { productId: true } },
+          },
+        });
+        if (existing) {
+          const productIds = new Set(existing.items.map((item) => item.productId));
+          if (existing.totalAmountRial !== expectedTotalRial || existing.discountCode?.code !== input.discountCode ||
+            productIds.size !== input.productIds.length || !input.productIds.every((id) => productIds.has(id))) {
+            throw new ConflictException({
+              code: "CART_CHECKOUT_KEY_REUSED",
+              message: "این شناسهٔ ثبت قبلاً برای سفارش دیگری استفاده شده است. سبد خرید را دوباره بررسی کن.",
+            });
+          }
+          return existing.id;
+        }
+      }
+
+      const { lines, discountCodeId, discountRial, totalRial } = await this.priceOrder(tx, userId, input, true);
+      if (checkout && checkout.expectedTotalRial !== totalRial) {
+        throw new ConflictException({
+          code: "CART_TOTAL_CHANGED",
+          message: "مبلغ سبد خرید تغییر کرده است. مبلغ جدید را بررسی کن و دوباره سفارش را ثبت کن.",
+          totalRial,
+        });
+      }
+
+      const orderData: Prisma.OrderUncheckedCreateInput = {
+        userId,
+        totalAmountRial: totalRial,
+        discountRial,
+        discountCodeId,
+        checkoutKey: checkout?.checkoutKey,
+        items: {
+          create: lines.map(({ productId, priceId, amountRial, discountRial }) => ({
+            productId, priceId, amountRial, discountRial, quantity: 1,
+          })),
+        },
+      };
+      const freeProvider = discountCodeId ? FREE_BY_DISCOUNT_PROVIDER : FREE_PRICE_PROVIDER;
+      const { order, referenceCode } = totalRial === 0 && (discountCodeId || checkout)
+        ? await this.openFreeOrder(tx, orderData, input.productIds, freeProvider)
+        : await this.openCardOrder(tx, orderData);
+
+      await this.audit.log({
+        actorUserId: userId,
+        action: order.status === OrderStatus.PAID
+          ? (discountCodeId ? "order.free_by_discount" : "order.free")
+          : "order.opened",
+        targetType: "Order",
+        targetId: order.id,
+        metadata: {
+          productIds: input.productIds,
+          ...(input.productIds.length === 1 ? { productId: input.productIds[0] } : {}),
+          amountRial: totalRial,
+          discountRial,
+          referenceCode,
+        },
+      }, tx);
+      return order.id;
     }, { timeout: 20_000 });
 
-    await this.audit.log({
-      actorUserId: userId,
-      action: order.status === OrderStatus.PAID ? "order.free_by_discount" : "order.opened",
-      targetType: "Order",
-      targetId: order.id,
-      metadata: { productId, amountRial: order.totalAmountRial, discountRial: order.discountRial, referenceCode },
-    });
-
     return this.prisma.order.findUniqueOrThrow({
-      where: { id: order.id },
+      where: { id: orderId },
       include: { items: true, payments: { include: { bankAccount: true } } },
     });
   }
 
-  /** What the buyer would pay with this code, without opening an order. */
-  async quoteCheckout(userId: string, productId: string, discountCode: string) {
-    const price = await this.sellablePrice(productId);
-    const discount = await this.discounts.quote(this.prisma, { code: discountCode, productId, userId, priceRial: price.amountRial });
-    return { code: discount.code, subtotalRial: price.amountRial, discountRial: discount.discountRial, totalRial: price.amountRial - discount.discountRial };
-  }
-
-  /** The active price of a product that can be bought right now. */
-  private async sellablePrice(productId: string) {
-    const product = await this.prisma.product.findUnique({
-      where: { id: productId },
+  private async priceOrder(db: PrismaService | Prisma.TransactionClient, userId: string, input: CartQuoteDto, lock = false) {
+    const products = await db.product.findMany({
+      where: { id: { in: input.productIds } },
       include: {
-        prices: { where: { isActive: true }, take: 1 },
+        prices: { where: { isActive: true }, orderBy: [{ createdAt: "desc" }, { id: "asc" }], take: 1 },
         course: { select: { isPublished: true } },
         courseGrants: { include: { course: { select: { isPublished: true } } } },
         resourceGrants: { include: { resource: { select: { reviewStatus: true } } } },
         consultationOffering: { select: { isActive: true, validUntil: true } },
       },
     });
-    if (
-      !product ||
-      !product.isActive ||
-      product.prices.length === 0 ||
-      (product.courseId && !product.course?.isPublished) ||
-      product.courseGrants.some((grant) => !grant.course.isPublished) ||
-      product.resourceGrants.some((grant) => grant.resource.reviewStatus !== "PUBLISHED") ||
-      // A consultation whose offering is switched off, or whose deadline has
-      // passed, must not be sellable: the student would be buying sessions
-      // they could never book.
-      (product.consultationOffering &&
-        (!product.consultationOffering.isActive ||
-          (product.consultationOffering.validUntil !== null &&
-            product.consultationOffering.validUntil <= new Date())))
-    ) {
-      throw new NotFoundException("این محصول الان برای خرید باز نیست.");
+    const byId = new Map(products.map((product) => [product.id, product]));
+    const now = new Date();
+    const items = input.productIds.map((productId) => {
+      const product = byId.get(productId);
+      const price = product?.prices[0];
+      const consultation = product?.consultationOffering;
+      if (
+        !product || !product.isActive || !price ||
+        (product.courseId && !product.course?.isPublished) ||
+        product.courseGrants.some((grant) => !grant.course.isPublished) ||
+        product.resourceGrants.some((grant) => grant.resource.reviewStatus !== "PUBLISHED") ||
+        (consultation && (!consultation.isActive || (consultation.validUntil !== null && consultation.validUntil <= now)))
+      ) {
+        throw new NotFoundException({
+          code: "CART_PRODUCT_UNAVAILABLE",
+          message: "این محصول الان برای خرید باز نیست.",
+          productId,
+        });
+      }
+      return { productId, title: product.title, priceId: price.id, amountRial: price.amountRial };
+    });
+
+    const subtotalRial = items.reduce((sum, item) => sum + item.amountRial, 0);
+    if (subtotalRial > MAX_ORDER_AMOUNT_RIAL) {
+      throw new BadRequestException("جمع قیمت محصولات از سقف مبلغ یک سفارش بیشتر است.");
     }
-    return product.prices[0];
+    const discount = input.discountCode === undefined ? null
+      : await this.discounts.quote(db, { items, code: input.discountCode, userId, lock });
+    const discountRial = discount?.discountRial ?? 0;
+    return {
+      code: discount?.code ?? null,
+      discountCodeId: discount?.discountCodeId ?? null,
+      subtotalRial,
+      discountRial,
+      totalRial: subtotalRial - discountRial,
+      lines: items.map((item) => ({
+        ...item,
+        discountRial: discount?.itemDiscounts.get(item.productId) ?? 0,
+        discountEligible: discount?.itemDiscounts.has(item.productId) ?? false,
+      })),
+    };
   }
 
-  /** A card-transfer order: the buyer is shown a card, a reference code and the amount. */
-  private async openCardOrder(
-    tx: Prisma.TransactionClient,
-    userId: string,
-    productId: string,
-    price: { id: string; amountRial: number },
-    discount: DiscountQuote | null,
-    total: number,
-  ) {
-
-    // Without a destination card there is nowhere to send the money, so an
-    // order would strand the buyer. Better to refuse than to take an order
-    // nobody can pay.
+  /** Open one pending payment for the entire order. */
+  private async openCardOrder(tx: Prisma.TransactionClient, data: Prisma.OrderUncheckedCreateInput) {
     const bankAccount = await tx.bankAccount.findFirst({
       where: { isActive: true },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -276,24 +365,15 @@ export class CommerceService {
       throw new BadRequestException("ثبت سفارش الان ممکن نیست، چون هنوز کارتی برای دریافت پول تنظیم نشده. به پشتیبانی خبر بده.");
     }
 
-    const referenceCode = await this.allocateReferenceCode();
-    const order = await tx.order.create({
-      data: {
-        userId,
-        status: OrderStatus.PENDING,
-        totalAmountRial: total,
-        discountRial: discount?.discountRial ?? 0,
-        discountCodeId: discount?.discountCodeId ?? null,
-        items: { create: [{ productId, priceId: price.id, quantity: 1, amountRial: price.amountRial }] },
-      },
-    });
+    const referenceCode = await this.allocateReferenceCode(tx);
+    const order = await tx.order.create({ data });
     await tx.payment.create({
       data: {
         orderId: order.id,
         provider: CARD_TRANSFER_PROVIDER,
         providerRef: `card-${referenceCode}`,
         status: PaymentStatus.PENDING,
-        amountRial: total,
+        amountRial: order.totalAmountRial,
         bankAccountId: bankAccount.id,
         referenceCode,
       },
@@ -301,36 +381,28 @@ export class CommerceService {
     return { referenceCode, order };
   }
 
-  /**
-   * A code that takes the whole price off: there is no money to check, so
-   * the order is paid on the spot and access is granted as a confirmed
-   * transfer would grant it.
-   */
-  private async openFreeOrder(tx: Prisma.TransactionClient, userId: string, productId: string, price: { id: string; amountRial: number }, discount: DiscountQuote) {
-    const order = await tx.order.create({
-      data: {
-        userId,
-        status: OrderStatus.PAID,
-        totalAmountRial: 0,
-        discountRial: discount.discountRial,
-        discountCodeId: discount.discountCodeId,
-        items: { create: [{ productId, priceId: price.id, quantity: 1, amountRial: price.amountRial }] },
-      },
-    });
+  /** Grant access immediately when the cart has nothing to pay. */
+  private async openFreeOrder(
+    tx: Prisma.TransactionClient,
+    data: Prisma.OrderUncheckedCreateInput,
+    productIds: string[],
+    provider: typeof FREE_BY_DISCOUNT_PROVIDER | typeof FREE_PRICE_PROVIDER,
+  ) {
+    const order = await tx.order.create({ data: { ...data, status: OrderStatus.PAID } });
     const now = new Date();
     await tx.payment.create({
       data: {
         orderId: order.id,
-        provider: FREE_BY_DISCOUNT_PROVIDER,
-        providerRef: `discount-${order.id}`,
+        provider,
+        providerRef: `${provider}-${order.id}`,
         status: PaymentStatus.SUCCEEDED,
         amountRial: 0,
         paidAt: now,
         reviewedAt: now,
       },
     });
-    await this.grantPurchase(tx, { userId, productId, orderId: order.id });
-    return order;
+    await this.grantOrderPurchases(tx, { userId: order.userId, productIds, orderId: order.id });
+    return { referenceCode: null, order };
   }
 
   /**
@@ -342,12 +414,12 @@ export class CommerceService {
    * is a transfer nobody can match. Unique in the database; the retry is for
    * the rare collision rather than correctness, which the constraint holds.
    */
-  private async allocateReferenceCode(): Promise<string> {
+  private async allocateReferenceCode(tx: Prisma.TransactionClient): Promise<string> {
     const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     for (let attempt = 0; attempt < 8; attempt += 1) {
       const bytes = randomBytes(8);
       const code = Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
-      const existing = await this.prisma.payment.findUnique({
+      const existing = await tx.payment.findUnique({
         where: { referenceCode: code },
         select: { id: true },
       });
@@ -453,7 +525,7 @@ export class CommerceService {
    * both grant an entitlement for the same order.
    */
   async confirmPayment(adminId: string, paymentId: string) {
-    const result = await this.prisma.$transaction(async (tx) => {
+    await this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "payments" WHERE "id" = ${paymentId} FOR UPDATE`;
       const payment = await tx.payment.findUnique({
         where: { id: paymentId },
@@ -468,8 +540,8 @@ export class CommerceService {
       }
       if (payment.order.status === OrderStatus.CANCELED) throw new BadRequestException("this order was cancelled");
 
-      const productId = payment.order.items[0]?.productId;
-      if (!productId) throw new BadRequestException("this order has no items");
+      const productIds = [...new Set(payment.order.items.map((item) => item.productId))];
+      if (productIds.length === 0) throw new BadRequestException("this order has no items");
 
       const now = new Date();
       await tx.payment.update({
@@ -488,22 +560,35 @@ export class CommerceService {
       });
       if (paidOrder.count !== 1) throw new BadRequestException("order changed; refresh before confirming");
 
-      const entitlementId = await this.grantPurchase(tx, { userId: payment.order.userId, productId, orderId: payment.orderId });
-      return { orderId: payment.orderId, userId: payment.order.userId, productId, entitlementId };
-    });
-
-    await this.audit.log({
-      actorUserId: adminId,
-      action: "payment.confirmed",
-      targetType: "Payment",
-      targetId: paymentId,
-      metadata: result,
-    });
+      const userId = payment.order.userId;
+      const grants = await this.grantOrderPurchases(tx, { userId, productIds, orderId: payment.orderId });
+      await this.audit.log({
+        actorUserId: adminId,
+        action: "payment.confirmed",
+        targetType: "Payment",
+        targetId: paymentId,
+        metadata: { orderId: payment.orderId, userId, grants, ...(grants.length === 1 ? grants[0] : {}) },
+      }, tx);
+    }, { timeout: 20_000 });
 
     return this.prisma.payment.findUniqueOrThrow({
       where: { id: paymentId },
       include: { order: { include: { items: true } } },
     });
+  }
+
+  private async grantOrderPurchases(
+    tx: Prisma.TransactionClient,
+    { userId, productIds, orderId }: { userId: string; productIds: string[]; orderId: string },
+  ) {
+    // Parallel paid orders can include overlapping courses for the same buyer.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`commerce-fulfillment:${userId}`}))`;
+    const grants: { productId: string; entitlementId: string }[] = [];
+    for (const productId of productIds) {
+      const entitlementId = await this.grantPurchase(tx, { userId, productId, orderId });
+      grants.push({ productId, entitlementId });
+    }
+    return grants;
   }
 
   /** What a paid order grants: the entitlement, course enrolments and the event others listen for. */

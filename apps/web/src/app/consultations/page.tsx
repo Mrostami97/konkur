@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BuyButton } from "../../components/BuyButton";
+import { AddToCartButton } from "../../components/AddToCartButton";
 import { StructuredData } from "../../components/StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { formatPersianNumber, formatToman } from "../../lib/format";
@@ -220,8 +220,8 @@ export default async function ConsultationsPage() {
             </ul>
             <p className="cs-plan-fine">دوره‌ها، جزوه‌ها و بانک سؤال جزو طرح نیستند و جداگانه تهیه می‌شوند.</p>
             <div className="cs-plan-action">
-              {annual ? (
-                <BuyButton productId={annual.productId} label="ثبت‌نام در طرح سالانه" />
+              {annual && annual.amountRial !== null ? (
+                <AddToCartButton productId={annual.productId} title={annual.headline} amountRial={annual.amountRial} />
               ) : (
                 <p className="cs-note">ثبت‌نام از همین صفحه به‌زودی باز می‌شود؛ تا آن زمان در <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">کانال @kunkurcomputer</a> پیام بده.</p>
               )}
@@ -239,8 +239,8 @@ export default async function ConsultationsPage() {
             </ul>
             <p className="cs-plan-fine">برای کسی که می‌خواهد مسیرش را یک بار با مشاور بسنجد. اگر بعداً طرح سالانه خواستی، از همین‌جا ثبت‌نام می‌کنی.</p>
             <div className="cs-plan-action">
-              {single ? (
-                <BuyButton productId={single.productId} label="رزرو جلسهٔ تکی" />
+              {single && single.amountRial !== null ? (
+                <AddToCartButton productId={single.productId} title={single.headline} amountRial={single.amountRial} />
               ) : (
                 <p className="cs-note">رزرو از همین صفحه به‌زودی باز می‌شود.</p>
               )}

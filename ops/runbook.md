@@ -266,6 +266,23 @@ BACKUP_SECURITY_DOCKER_TEST=1 node --test scripts/test/backup-security.test.mjs
 3. Redeploy the previous known-good git commit (`git checkout <sha>` +
    redeploy, or re-run the GitHub Actions deploy job against that commit).
 
+### Multi-product checkout
+
+The browser keeps the basket locally. Authenticated `POST /checkout/cart/quote`
+prices the basket from current catalog data. `POST /checkout/cart` rechecks that
+quote and creates one order and one payment using a checkout key so a retry can
+recover the same order. For a product-restricted code, eligible products share
+the discount and other products stay at full price. Finance checks one receipt
+for the whole transfer. Confirmation activates every item in the same transaction.
+
+The cart migration adds nullable checkout and line-discount fields. Orders
+created before the feature need no backfill. Run the migration and rollback drill
+against a disposable database. After accepting live cart orders, keep the new
+API and migration in place if the storefront is rolled back. The earlier API
+only fulfills the first item of an order. In an API incident, disable new cart
+checkouts and roll forward with multi-item fulfillment and line-discount accounting
+intact. Preserve orders and payment activity recorded after the deployment backup.
+
 ## TLS certificate
 
 `certs-init` first guarantees that nginx has a matching key/certificate pair.

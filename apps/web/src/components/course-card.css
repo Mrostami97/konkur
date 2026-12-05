@@ -93,6 +93,7 @@
 .ccd-avatars > * { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--surface); border-radius: 50%; object-fit: cover; color: #fff; background: var(--c1); font-size: var(--text-xs); }
 .ccd-avatars > * + * { margin-inline-start: -8px; }
 
+.ccd-buy { position: relative; z-index: 2; }
 .ccd-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
 .ccd-price { color: var(--ink); font-size: var(--text-md); font-weight: var(--weight-heavy); white-space: nowrap; }
 .ccd-price-soon { color: var(--c-ink); font-size: var(--text-sm); }

@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type JSX } from "react";
 import { apiFetch } from "../lib/api";
+import { useCart } from "../lib/cart";
 import { useComingSoon } from "../lib/availability";
 import { EXAM_DATES, daysUntil } from "../lib/exam-dates";
 import { toPersianDigits } from "../lib/format";
 import { MEGA_MENUS, SUBJECT_FAMILIES, TELEGRAM_URL, type NavMenu } from "../lib/site-nav";
+import { CartIcon } from "./CartIcon";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 
 export interface NavSubject {
@@ -37,6 +39,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
   const openedByHover = useRef(false);
   const navRef = useRef<HTMLElement | null>(null);
   const soon = useComingSoon();
+  const { items: cartItems } = useCart();
 
   useEffect(() => {
     // /auth/session answers 200 even when signed out, so a visitor's every
@@ -291,14 +294,25 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
             مقاله‌ها
           </Link>
 
+          <Link className="hd-link hd-drawer-search" href="/search">جست‌وجو</Link>
           <a className="hd-drawer-telegram" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
             کانال تلگرام @kunkurcomputer
           </a>
         </nav>
 
         <div className="hd-side">
-          <Link className="hd-icon-btn" href="/search" aria-label="جست‌وجو">
+          <Link className="hd-icon-btn hd-search" href="/search" aria-label="جست‌وجو">
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          </Link>
+
+          <Link
+            className="hd-icon-btn hd-cart"
+            href="/cart"
+            aria-label={cartItems.length ? `سبد خرید، ${toPersianDigits(cartItems.length)} محصول` : "سبد خرید"}
+            aria-current={within("/cart") ? "page" : undefined}
+          >
+            <CartIcon />
+            {cartItems.length > 0 && <span className="hd-cart-count" aria-hidden="true">{toPersianDigits(cartItems.length)}</span>}
           </Link>
 
           {checked ? (

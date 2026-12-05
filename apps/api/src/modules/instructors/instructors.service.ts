@@ -248,6 +248,7 @@ export class InstructorsService {
         },
         select: {
           amountRial: true,
+          discountRial: true,
           order: { select: { createdAt: true, userId: true, totalAmountRial: true, discountRial: true } },
           product: {
             select: { id: true, courseId: true, courseGrants: { select: { courseId: true } } },
@@ -269,9 +270,12 @@ export class InstructorsService {
       for (const grant of item.product.courseGrants) granted.add(grant.courseId);
       if (granted.size === 0) continue;
 
-      // A discount code lowers what the buyer paid, and the share is of what was paid.
+      // New orders carry each item's share of the discount. Older orders
+      // only recorded a discount on the order, so retain their attribution.
       const listRial = item.order.totalAmountRial + item.order.discountRial;
-      const paidRial = listRial > 0 ? Math.floor((item.amountRial * item.order.totalAmountRial) / listRial) : 0;
+      const paidRial = item.discountRial === null
+        ? (listRial > 0 ? Math.floor((item.amountRial * item.order.totalAmountRial) / listRial) : 0)
+        : item.amountRial - item.discountRial;
       const perCourseRial = Math.floor(paidRial / granted.size);
 
       for (const courseId of granted) {

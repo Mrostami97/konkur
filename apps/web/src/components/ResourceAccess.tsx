@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch, API_URL } from "../lib/api";
 import { formatRial } from "../lib/format";
-import { BuyButton } from "./BuyButton";
+import { AddToCartButton } from "./AddToCartButton";
 import { ContentBlocks } from "./ContentBlocks";
 import type { PublicContentBlock, PublicResourceRecord } from "./PublicContent";
 
@@ -119,7 +119,7 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
               {protectedFile && " · بعد از خرید از داخل پروفایلت قابل دانلود است."}
             </p>
             <div className="resource-actions">
-              <BuyButton productId={offer.id} label="خرید جزوه" />
+              <AddToCartButton productId={offer.id} title={offer.title} amountRial={offer.prices[0].amountRial} />
               {sampleLink}
             </div>
             {withCourses}

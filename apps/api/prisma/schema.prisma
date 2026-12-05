@@ -794,6 +794,8 @@ model Order {
   totalAmountRial Int
   /// Taken off by a discount code; 0 without one.
   discountRial    Int           @default(0)
+  /// The buyer-scoped retry key of a cart checkout; null for earlier and direct orders.
+  checkoutKey     String?
   discountCodeId  String?
   discountCode    DiscountCode? @relation(fields: [discountCodeId], references: [id], onDelete: Restrict)
   items           OrderItem[]
@@ -803,6 +805,7 @@ model Order {
 
   @@index([userId])
   @@index([discountCodeId])
+  @@unique([userId, checkoutKey])
   @@map("orders")
 }
 
@@ -854,6 +857,8 @@ model OrderItem {
   price      Price   @relation(fields: [priceId], references: [id])
   quantity   Int     @default(1)
   amountRial Int
+  /// This line’s share of the order discount; null for orders predating allocation.
+  discountRial Int?
 
   @@index([orderId])
   @@map("order_items")

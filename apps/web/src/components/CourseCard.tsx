@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { courseFormat, courseShortTitle, type CourseCatalogItem } from "../app/courses/catalog";
 import { coursePublishers, courseSubject, courseSubjectTitle, courseTone } from "../app/courses/course-visual";
+import { AddToCartButton } from "./AddToCartButton";
 import { CourseCover } from "./CourseCover";
 import { formatDuration, toPersianDigits } from "../lib/format";
 import { Glyph } from "./SubjectIcon";
@@ -10,11 +11,21 @@ import { PriceTag } from "./PriceTag";
 /**
  * One course in the catalogue and on the homepage: its cover (an uploaded
  * image, or a plain one in the subject's colour), what kind of course it is,
- * how much is inside, who publishes it, and the price. The whole card is one
- * link (the title's).
+ * how much is inside, who publishes it, and the price.
  */
-export function CourseCard({ item, headingLevel = 3, priority = false }: { item: CourseCatalogItem; headingLevel?: 2 | 3; priority?: boolean }) {
-  const { course } = item;
+export function CourseCard({
+  item,
+  headingLevel = 3,
+  priority = false,
+  withCart = false,
+}: {
+  item: CourseCatalogItem;
+  headingLevel?: 2 | 3;
+  priority?: boolean;
+  withCart?: boolean;
+}) {
+  const { course, product } = item;
+  const amountRial = product?.prices?.[0]?.amountRial;
   const subject = courseSubject(course);
   const subjectTitle = courseSubjectTitle(course);
   const format = courseFormat(course);
@@ -78,6 +89,11 @@ export function CourseCard({ item, headingLevel = 3, priority = false }: { item:
             <span className="ccd-arrow">←</span>
           </span>
         </div>
+        {withCart && product && amountRial !== undefined && (
+          <div className="ccd-buy">
+            <AddToCartButton productId={product.id} title={product.title} amountRial={amountRial} />
+          </div>
+        )}
       </div>
     </article>
   );

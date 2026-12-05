@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { formatDuration, isoDuration, toPersianDigits } from "../../../lib/format";
-import { BuyButton } from "../../../components/BuyButton";
+import { AddToCartButton } from "../../../components/AddToCartButton";
 import { PriceTag } from "../../../components/PriceTag";
 import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
 import { CourseProgressPanel } from "../../../components/CourseProgressPanel";
@@ -388,8 +388,12 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                 )}
                 {productResult.unavailable ? (
                   <p className="cr-note">اطلاعات خرید موقتاً در دسترس نیست؛ کمی بعد دوباره سر بزن.</p>
-                ) : purchasableProduct ? (
-                  <BuyButton productId={purchasableProduct.id} />
+                ) : purchasableProduct?.prices?.[0] ? (
+                  <AddToCartButton
+                    productId={purchasableProduct.id}
+                    title={purchasableProduct.title}
+                    amountRial={purchasableProduct.prices[0].amountRial}
+                  />
                 ) : (
                   <p className="cr-note">فروش این دوره هنوز باز نشده است.</p>
                 )}
