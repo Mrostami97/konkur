@@ -26,7 +26,7 @@ interface Order {
   totalAmountRial: number;
   discountRial: number;
   createdAt: string;
-  items: { id: string; amountRial: number; product: { title: string; slug: string; kind: string } }[];
+  items: { id: string; amountRial: number; discountRial?: number | null; product: { title: string } }[];
   payments: {
     id: string;
     status: PaymentStatus;
@@ -136,11 +136,12 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
 
   const payment = order?.payments.find((row) => row.provider === "card-transfer") ?? order?.payments[0];
   const canSubmit = payment?.status === "PENDING" || payment?.status === "REJECTED";
+  const isFree = payment?.status === "SUCCEEDED" && order?.totalAmountRial === 0;
 
   return (
     <AccountShell
-      title="پرداخت سفارش"
-      subtitle="پرداخت به‌صورت کارت‌به‌کارت است: مبلغ را به کارت زیر واریز کن و سپس شمارهٔ پیگیری را همین‌جا ثبت کن."
+      title={canSubmit ? "پرداخت سفارش" : "جزئیات سفارش"}
+      subtitle={canSubmit ? "مبلغ سفارش را یک‌جا کارت‌به‌کارت کن و شمارهٔ پیگیری را همین‌جا ثبت کن." : undefined}
       action={
         <Link className="ds-btn ds-btn-secondary ds-btn-sm" href="/account/orders">
           همهٔ سفارش‌ها
@@ -154,7 +155,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
               <div className="ds-row-between">
                 <div>
                   <h2 className="ds-title" style={{ fontSize: "var(--text-lg)" }}>
-                    {order.items.map((item) => item.product.title).join("، ")}
+                    {order.items.length === 1 ? order.items[0].product.title : "اقلام سفارش"}
                   </h2>
                   <p className="ds-subtitle" style={{ marginTop: "var(--sp-1)" }}>
                     ثبت سفارش: {formatDateTime(order.createdAt)}
@@ -162,8 +163,18 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
                 </div>
                 <Badge tone={PAYMENT_LABEL[payment.status].tone}>{PAYMENT_LABEL[payment.status].text}</Badge>
               </div>
+              {order.items.length > 1 && (
+                <ul className="ds-stack" role="list" style={{ marginTop: "var(--sp-4)", padding: 0, listStyle: "none" }}>
+                  {order.items.map((item) => (
+                    <li key={item.id} className="ds-row-between">
+                      <span>{item.product.title}</span>
+                      <span>{formatRial(item.amountRial - (item.discountRial ?? 0))}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="ds-stat-value" style={{ marginTop: "var(--sp-4)" }}>
-                {order.totalAmountRial === 0 && order.discountRial > 0 ? "رایگان" : formatRial(order.totalAmountRial)}
+                {isFree ? "رایگان" : formatRial(order.totalAmountRial)}
               </p>
               {order.discountRial > 0 && (
                 <p className="ds-hint" style={{ margin: "var(--sp-1) 0 0" }}>
@@ -176,7 +187,7 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
               <Alert tone="success">
                 {payment.provider === "discount"
                   ? "کد تخفیف کل مبلغ را پوشش داد و دسترسی‌ات همین حالا فعال شد."
-                  : "پرداختت تأیید شد و دسترسی‌ات فعال است."}{" "}
+                  : isFree ? "سفارش رایگان ثبت شد و دسترسی‌ات فعال است." : "پرداختت تأیید شد و دسترسی‌ات فعال است."}{" "}
                 می‌توانی از{" "}
                 <Link href="/account" className="text-link">
                   حساب من

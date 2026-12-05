@@ -6,7 +6,7 @@ import { formatRial, formatToman, toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { TELEGRAM_URL } from "../../lib/site-nav";
 import { subjects as EDITORIAL_SUBJECTS } from "../../content/editorial";
-import { BuyButton } from "../../components/BuyButton";
+import { AddToCartButton } from "../../components/AddToCartButton";
 import { CourseCard } from "../../components/CourseCard";
 import { Icon3D } from "../../components/Icon3D";
 import { PriceTag } from "../../components/PriceTag";
@@ -260,7 +260,7 @@ export default async function ProductsPage() {
 
                   <div className="pr-sp-actions">
                     {item.amountRial !== null ? (
-                      <BuyButton productId={item.product.id} label="خرید جزوه" />
+                      <AddToCartButton productId={item.product.id} title={item.product.title} amountRial={item.amountRial} />
                     ) : (
                       <Link className="ds-btn ds-btn-primary" href={item.href}>
                         مشاهدهٔ جزئیات جزوه
@@ -396,10 +396,7 @@ export default async function ProductsPage() {
 
                 <div className="pr-sp-actions">
                   {item.amountRial !== null ? (
-                    <BuyButton
-                      productId={item.product.id}
-                      label={item.isFullBank ? "خرید بانک تست کامل" : "خرید بانک تست"}
-                    />
+                    <AddToCartButton productId={item.product.id} title={item.product.title} amountRial={item.amountRial} />
                   ) : (
                     <Link className="ds-btn ds-btn-primary" href={item.href}>
                       مشاهدهٔ بانک تست
@@ -445,7 +442,7 @@ export default async function ProductsPage() {
 
         <div className="pr-course-grid">
           {catalog.videoCourses.map((item, index) => (
-            <CourseCard item={item} key={item.course.slug} headingLevel={3} priority={index < 2} />
+            <CourseCard item={item} key={item.course.slug} headingLevel={3} priority={index < 2} withCart />
           ))}
         </div>
       </section>
@@ -491,7 +488,7 @@ export default async function ProductsPage() {
                     <span className="pr-price-main">{formatRial(0)}</span>
                   )}
                 </div>
-                {item.amountRial !== null && <BuyButton productId={item.product.id} label="خرید بسته" />}
+                {item.amountRial !== null && <AddToCartButton productId={item.product.id} title={item.product.title} amountRial={item.amountRial} />}
               </aside>
             </article>
           ))}

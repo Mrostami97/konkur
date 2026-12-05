@@ -156,6 +156,64 @@ describe("Instructors + paid consultations (e2e)", () => {
     expect(res.body.totals.students).toBe(1);
   });
 
+  it("keeps discounts on the purchased items they apply to and preserves historical attribution", async () => {
+    const taught = await prisma.product.findUniqueOrThrow({
+      where: { slug: `logic-course-product-${suffix}` },
+      include: { prices: true },
+    });
+    const other = await prisma.product.create({
+      data: {
+        slug: `independent-course-product-${suffix}`,
+        title: "Independent course",
+        description: "Course taught by someone else",
+        kind: "COURSE",
+        course: {
+          create: {
+            slug: `independent-course-${suffix}`,
+            title: "Independent course",
+            description: "Test course",
+            isPublished: true,
+          },
+        },
+        prices: { create: { amountRial: 1_000_000 } },
+      },
+      include: { prices: true },
+    });
+    const buyer = await prisma.user.create({ data: { phone: canonicalPhone(randomPhone()) } });
+    const taughtLine = { productId: taught.id, priceId: taught.prices[0].id, amountRial: 1_000_000 };
+
+    await prisma.order.create({
+      data: {
+        userId: buyer.id,
+        status: "PAID",
+        totalAmountRial: 600_000,
+        discountRial: 400_000,
+        items: { create: taughtLine },
+      },
+    });
+    await prisma.order.create({
+      data: {
+        userId: buyer.id,
+        status: "PAID",
+        totalAmountRial: 1_400_000,
+        discountRial: 600_000,
+        items: {
+          create: [
+            { ...taughtLine, discountRial: 0 },
+            { productId: other.id, priceId: other.prices[0].id, amountRial: 1_000_000, discountRial: 600_000 },
+          ],
+        },
+      },
+    });
+
+    const res = await request(app.getHttpServer())
+      .get("/me/instructor/sales")
+      .set("Cookie", instructorCookie)
+      .expect(200);
+    expect(res.body.totals.grossRial).toBe(2_600_000);
+    expect(res.body.totals.shareRial).toBe(1_040_000);
+  });
+
   it("shows an instructor nothing but their own figures", async () => {
     await request(app.getHttpServer()).get("/me/instructor/sales").expect(401);
 

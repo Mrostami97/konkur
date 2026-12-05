@@ -198,6 +198,7 @@ export default async function CoursesPage() {
                     <CourseCard
                       item={item}
                       key={item.course.slug}
+                      withCart
                       headingLevel={shelf.title && shelves.length > 1 ? 3 : 2}
                       priority={shelfIndex === 0 && itemIndex < 2}
                     />

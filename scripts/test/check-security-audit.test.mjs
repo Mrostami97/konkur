@@ -4,14 +4,18 @@ import test from "node:test";
 import { checkAudit, guardFailures, loadFeatureState, parseAudit } from "../check-security-audit.mjs";
 
 const policy = JSON.parse(await readFile(new URL("../security-audit-exceptions.json", import.meta.url), "utf8"));
-const now = new Date("2026-11-10T12:00:00Z");
+const now = new Date("2026-12-05T12:00:00Z");
 const cleanState = {
   minioVersion: "8.0.7",
   sources: [{ path: "apps/api/src/modules/ingestion/object-storage.service.ts", text: 'import { Client } from "minio"; class Storage { get() { return this.client.getObject("bucket", "key"); } }' }],
+  manifests: {
+    "apps/api": { devDependencies: { "@nestjs/cli": "^10.4.5", jest: "^29.7.0" } },
+    "apps/web": { devDependencies: { eslint: "^8.57.1" } },
+  },
 };
 function audit(records = []) {
   const counts = { info: 0, low: 0, moderate: 0, high: 0, critical: 0 };
-  for (const record of records) counts[record.severity]++;
+  for (const record of records) counts[record.severity] += record.findings.length;
   return { advisories: Object.fromEntries(records.map((record, index) => [index + 1, record])), metadata: { totalDependencies: 100, vulnerabilities: counts } };
 }
 const paths = {
@@ -23,6 +27,17 @@ const paths = {
   glob: "apps/api > @nestjs/cli@10.4.9 > glob@10.5.0",
   minimatch: "apps/web > eslint-config-next@15.5.28 > @typescript-eslint/parser@7.18.0 > @typescript-eslint/typescript-estree@7.18.0 > minimatch@9.0.9",
 };
+const globIgnoreAdvisory = "GHSA-c6wh-w8c3-cv3g";
+const globIgnoreFindings = [
+  { version: "10.5.0", paths: [paths.glob] },
+  {
+    version: "7.2.3",
+    paths: [
+      "apps/api > jest@29.7.0 > @jest/core@29.7.0 > jest-config@29.7.0 > glob@7.2.3",
+      "apps/web > eslint@8.57.1 > file-entry-cache@6.0.1 > flat-cache@3.2.0 > rimraf@3.0.2 > glob@7.2.3",
+    ],
+  },
+];
 function record(exception = policy.exceptions[0], changes = {}) {
   return { github_advisory_id: exception.advisoryId, module_name: exception.moduleName, severity: exception.severity, findings: [{ version: exception.versions[0], paths: [paths[exception.moduleName]] }], ...changes };
 }
@@ -30,11 +45,14 @@ function check(feed, changes = {}, nextPolicy = policy) {
   return checkAudit(feed, nextPolicy, { now, auditStatus: Object.keys(feed.advisories).length ? 1 : 0, featureState: cleanState, ...changes });
 }
 
-test("accepts a clean full audit and the eleven exact reviewed unused-feature exceptions", () => {
+test("accepts a clean full audit and the twelve exact reviewed unused-feature exceptions", () => {
   assert.equal(check(audit()).passed, true);
-  const result = check(audit(policy.exceptions.map((exception) => record(exception))));
+  const records = policy.exceptions.map((exception) => record(exception, exception.advisoryId === globIgnoreAdvisory
+    ? { findings: globIgnoreFindings }
+    : {}));
+  const result = check(audit(records));
   assert.equal(result.passed, true);
-  assert.equal(result.accepted.length, 11);
+  assert.equal(result.accepted.length, 12);
 });
 test("deepmerge is accepted only through build and test tooling and only while application code does not import it", () => {
   const exception = policy.exceptions.find((item) => item.moduleName === "deepmerge");
@@ -90,7 +108,7 @@ test("invalid, duplicated or unsupported policy entries cannot become broad exce
     (next) => { next.exceptions[0].guard = "anything"; },
     (next) => { next.exceptions[0].severity = "high"; },
     (next) => { next.exceptions[0].expiresOn = "2026-02-30"; },
-    (next) => { next.reviewedOn = "2026-11-11"; },
+    (next) => { next.reviewedOn = "2026-12-06"; },
   ]) { const next = structuredClone(policy); mutate(next); assert.throws(() => check(audit([record()]), {}, next)); }
 });
 test("new file sniffing, SSE, decoder and stream operations invalidate their exceptions", () => {
@@ -167,6 +185,35 @@ test("glob and minimatch are accepted only through the build and lint toolchain,
     const imported = { ...cleanState, sources: [...cleanState.sources, { path: "apps/api/src/x.ts", text }] };
     assert.equal(check(audit([record(glob)]), { featureState: imported }).passed, false, text);
   }
+});
+
+test("counts each affected glob version and keeps the new exception scoped to reviewed dev paths", () => {
+  const exception = policy.exceptions.find((item) => item.advisoryId === globIgnoreAdvisory);
+  const feed = audit([record(exception, { findings: globIgnoreFindings })]);
+  assert.equal(check(feed).accepted.length, 1);
+  const mismatch = structuredClone(feed);
+  mismatch.metadata.vulnerabilities.moderate = 1;
+  assert.throws(() => check(mismatch), /totals do not match/);
+  assert.throws(() => check(feed, { now: new Date("2026-12-04T23:59:59Z") }), /future/);
+  assert.equal(check(feed, { now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+
+  for (const path of [
+    "apps/api > some-runtime@1.0.0 > glob@7.2.3",
+    "apps/api > jest@29.7.0 > jest-config@29.7.0 > glob@7.2.3",
+    "apps/web > jest@29.7.0 > @jest/core@29.7.0 > jest-config@29.7.0 > glob@7.2.3",
+    paths.glob,
+  ]) {
+    const drifted = structuredClone(feed);
+    drifted.advisories[1].findings[1].paths.push(path);
+    assert.equal(check(drifted).passed, false, path);
+  }
+  for (const field of ["dependencies", "optionalDependencies", "peerDependencies"]) {
+    const featureState = structuredClone(cleanState);
+    featureState.manifests["apps/api"][field] = { jest: "^29.7.0" };
+    assert.equal(check(feed, { featureState }).passed, false, field);
+  }
+  const featureState = { ...cleanState, manifests: {} };
+  assert.equal(check(feed, { featureState }).passed, false);
 });
 
 const locallyPatchedDecoder = {

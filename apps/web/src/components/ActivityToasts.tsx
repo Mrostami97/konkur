@@ -18,8 +18,8 @@ const VISIBLE_MS = 7_000;
 const MAX_PER_VISIT = 5;
 const STORE = "kz-activity";
 
-/** Pages where a notice would interrupt: signing in, and the pages behind it. */
-const QUIET = /^\/(login|onboarding)(\/|$)/;
+/** Pages where a notice would interrupt signing in or completing a purchase. */
+const QUIET = /^\/(login|onboarding|cart)(\/|$)/;
 
 function readStore(): { seen: string[]; shown: number; off: boolean } {
   try {
