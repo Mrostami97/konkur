@@ -199,7 +199,7 @@ function renderBlock(
       }
       const caption = typeof block.caption === "string" ? block.caption : null;
       const isHeroWide = figureMode === "article" && Boolean(asset?.width && asset.width >= 1000);
-      const eager = eagerFigures || (eagerFirstFigure && isHeroWide);
+      const eager = eagerFigures || eagerFirstFigure;
       return (
         <figure key={index} className={isHeroWide ? "cb-figure cb-figure-wide" : "cb-figure"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -17,7 +17,9 @@ const articles = withoutMergedArticles(allArticles);
 import { pageMetadata } from "../../../lib/seo";
 import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
+import { articleFallbackShareImage } from "../../../lib/subject-share-image";
 import {
+  effectiveArticleSubjectCodes,
   relatedTopicItemsForArticle,
   syllabusSubjectsForArticle,
   type SubjectChapterStats,
@@ -72,7 +74,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       type: "article",
       publishedTime: result.article.publishedAt,
       modifiedTime: result.article.reviewedAt,
-      image: articleShareImage(result.article),
+      image: articleShareImage(result.article) ?? articleFallbackShareImage(result.article.slug, result.article.title),
     });
   }
   const legacy = findEditorialPage(params.slug);
@@ -105,12 +107,16 @@ async function relatedContent(article: PublicArticleRecord, editorialLinks: Rela
       }),
     ),
   ]);
-  const topicHubs = relatedTopicItemsForArticle(article, new Map(statsEntries), 4);
+  const effectiveSubjects = effectiveArticleSubjectCodes(article);
+  const enrichedArticle = effectiveSubjects.length !== article.subjectCodes.length
+    ? { ...article, subjectCodes: effectiveSubjects }
+    : article;
+  const topicHubs = relatedTopicItemsForArticle(enrichedArticle, new Map(statsEntries), 4);
   const combined: RelatedPublicItem[] = [
     ...editorialLinks,
-    ...relatedTaxonomyItems(article, subjects ?? [], topics ?? []),
+    ...relatedTaxonomyItems(enrichedArticle, subjects ?? [], topics ?? []),
     ...topicHubs,
-    ...relatedArticleItems(article, catalog ?? [], 4),
+    ...relatedArticleItems(enrichedArticle, catalog ?? [], 4),
   ];
   const seen = new Set<string>();
   return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
@@ -125,7 +131,14 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
-    return <PublicArticleView article={result.article} related={await relatedContent(result.article, editorialLinks)} />;
+    return (
+      <PublicArticleView
+        article={result.article}
+        related={await relatedContent(result.article, editorialLinks)}
+        fallbackShareImage={articleFallbackShareImage(result.article.slug, result.article.title)}
+        inferredSubjectCodes={effectiveArticleSubjectCodes(result.article)}
+      />
+    );
   }
   const legacy = findEditorialPage(params.slug);
   if (!legacy || !articles.some((item) => item.slug === params.slug)) {

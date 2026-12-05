@@ -6,6 +6,7 @@ import { phase12EditorialPages } from "../../content/phase12";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { absoluteUrl, SITE_DESCRIPTION, type PageShareImage } from "../../lib/seo";
+import { articleFallbackShareImage } from "../../lib/subject-share-image";
 
 function xml(value: string) { return value.replace(/[<>&'\"]/g, (character) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[character] ?? character); }
 
@@ -47,11 +48,12 @@ export async function GET() {
       description: item.summary,
       path: `${item.contentType === "GUIDE" ? "/guides" : "/articles"}/${item.slug}`,
       publishedAt: item.publishedAt ?? new Date(0).toISOString(),
-      image: articleShareImage({
-        title: item.title,
-        contentBlocks: Array.isArray(item.contentBlocks) ? item.contentBlocks : [],
-        assets: Array.isArray(item.assets) ? item.assets : [],
-      }),
+      image:
+        articleShareImage({
+          title: item.title,
+          contentBlocks: Array.isArray(item.contentBlocks) ? item.contentBlocks : [],
+          assets: Array.isArray(item.assets) ? item.assets : [],
+        }) ?? articleFallbackShareImage(item.slug, item.title),
     })),
   ];
   const unique = new Map(entries.map((entry) => [entry.path, entry]));

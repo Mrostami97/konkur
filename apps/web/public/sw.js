@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (/^\/(api|account|admin|instructor)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(api|account|admin|instructor|cart)(\/|$)/.test(url.pathname)) return;
   // Video and audio stream in byte ranges; the browser plays them best on
   // its own, and a whole video has no place in this cache.
   if (request.headers.has("range") || request.destination === "video" || request.destination === "audio") return;
