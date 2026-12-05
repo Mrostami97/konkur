@@ -150,6 +150,18 @@ describe("Card-to-card payment (e2e)", () => {
       .expect(400);
   });
 
+  it("accepts a receipt recorded at minute precision in the order opening minute", async () => {
+    const { orderId } = await openOrder(buyerCookie);
+    const openingMinute = Math.floor(Date.now() / 60_000) * 60_000 - 60_000;
+    await prisma.order.update({ where: { id: orderId }, data: { createdAt: new Date(openingMinute + 12_000) } });
+    const payment = await request(app.getHttpServer())
+      .post(`/me/orders/${orderId}/receipt`)
+      .set("Cookie", buyerCookie)
+      .send({ trackingCode: "TRK-SAME-MINUTE", paidAt: new Date(openingMinute).toISOString() })
+      .expect(201);
+    expect(payment.body.status).toBe("AWAITING_REVIEW");
+  });
+
   it("will not let a buyer confirm their own payment", async () => {
     const { payment } = await openOrder(buyerCookie);
 

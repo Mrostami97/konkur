@@ -463,7 +463,10 @@ export class CommerceService {
     if (paidAt.getTime() > Date.now() + 60_000) {
       throw new BadRequestException("paidAt cannot be in the future");
     }
-    if (paidAt < order.createdAt) {
+    // The receipt form records whole minutes, so it can report the opening minute.
+    const time = paidAt.getTime();
+    const openingMinute = Math.floor(order.createdAt.getTime() / 60_000) * 60_000;
+    if (paidAt < order.createdAt && time !== openingMinute) {
       throw new BadRequestException("paidAt cannot be before the order was opened");
     }
 
