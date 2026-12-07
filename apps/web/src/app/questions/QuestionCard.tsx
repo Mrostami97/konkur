@@ -6,7 +6,7 @@ import { apiFetch } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { ContentBlocks } from "../../components/ContentBlocks";
 import { Glyph } from "../../components/SubjectIcon";
-import { optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
+import { isLatinBlocks, optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { fieldLabel } from "../account/profile-options";
 import { topicPlace } from "../../lib/syllabus";
 import type { ReadingLink } from "../../content/article-topics";
@@ -130,6 +130,10 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
   const hasKey = question.correctOption !== undefined;
   const correct = checked && picked !== null && !deleted && keyOptions.includes(picked);
   const place = topicPlace(question.subjectCode, question.topicCodes?.[0]);
+  const isEnglish = question.subjectCode === "english";
+  const passageLtr = isEnglish && isLatinBlocks(question.passage?.blocks);
+  const stemLtr = isEnglish && isLatinBlocks(question.stemBlocks);
+  const optionsLtr = isEnglish && Boolean(question.options?.length && question.options.every((option) => isLatinBlocks(option.blocks)));
   const longStem = (question.stemBlocks ?? []).reduce((sum, block) => sum + String(block.text ?? "").length, 0) > 420;
   const hasSolution = Boolean(question.solutionBlocks?.length);
   const baseLayout = question.options ? optionLayout(question.options) : "stack";
@@ -324,17 +328,41 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
       {question.passage?.blocks?.length ? (
         <details className="qc-passage" open={passageOpen}>
           <summary>متن مشترک این سؤال</summary>
-          <div onClick={onBodyClick}>
-            <ContentBlocks blocks={tidyQuestionBlocks(question.passage.blocks)} assets={question.assets} figureAlt={`شکل متن مشترک تست ${examLine(question)}`} figureMode="question" eagerFigures />
+          <div onClick={onBodyClick} {...(passageLtr ? { dir: "ltr", lang: "en" } : {})}>
+            <ContentBlocks
+              blocks={tidyQuestionBlocks(question.passage.blocks)}
+              assets={question.assets}
+              figureAlt={`شکل متن مشترک تست ${examLine(question)}`}
+              figureMode="question"
+              eagerFigures
+              latinDigits={isEnglish}
+              autoLtr={isEnglish}
+            />
           </div>
         </details>
       ) : null}
 
       <div className="qc-body" onClick={onBodyClick}>
-        <div className="qc-stem" data-long={longStem || undefined}>
-          <ContentBlocks blocks={tidyQuestionBlocks(question.stemBlocks ?? [])} assets={question.assets} figureAlt={`شکل صورت تست ${examLine(question)}`} figureMode="question" eagerFigures />
+        <div className="qc-stem" data-long={longStem || undefined} {...(stemLtr ? { dir: "ltr", lang: "en" } : {})}>
+          <ContentBlocks
+            blocks={tidyQuestionBlocks(question.stemBlocks ?? [])}
+            assets={question.assets}
+            figureAlt={`شکل صورت تست ${examLine(question)}`}
+            figureMode="question"
+            eagerFigures
+            latinDigits={isEnglish}
+            autoLtr={isEnglish}
+          />
         </div>
-        <div className="qc-options" data-layout={layout} data-shrink={fit.shrink || undefined} ref={optionsRef} role="radiogroup" aria-label="گزینه‌ها">
+        <div
+          className="qc-options"
+          data-layout={layout}
+          data-shrink={fit.shrink || undefined}
+          ref={optionsRef}
+          role="radiogroup"
+          aria-label="گزینه‌ها"
+          {...(optionsLtr ? { dir: "ltr", lang: "en" } : {})}
+        >
           {question.options?.map((option) => {
             const isKey = checked && !deleted && keyOptions.includes(option.number);
             const isWrongPick = checked && !deleted && option.number === picked && !keyOptions.includes(option.number);
@@ -354,7 +382,15 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
                 <span className="sr-only">گزینهٔ {toPersianDigits(option.number)}: </span>
                 <span className="qc-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                 <span className="qc-opt-body">
-                  <ContentBlocks blocks={optionBlocks(option.blocks)} assets={question.assets} figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${examLine(question)}`} figureMode="question" eagerFigures />
+                  <ContentBlocks
+                    blocks={optionBlocks(option.blocks)}
+                    assets={question.assets}
+                    figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${examLine(question)}`}
+                    figureMode="question"
+                    eagerFigures
+                    latinDigits={isEnglish}
+                    autoLtr={isEnglish}
+                  />
                 </span>
               </button>
             );

@@ -549,6 +549,7 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
                   const range = passage ? passageRange.get(passage.externalId) : undefined;
                   const firstOfPassage = !!passage && passage.externalId !== attempt.items[index - 1]?.question.passage?.externalId;
                   const direction = textDirection(item.question.subjectCode);
+                  const isEnglish = item.question.subjectCode === "english";
                   return (
                     <Fragment key={item.questionId}>
                     {newSection && <h2 className="at-section">{sectionTitle.get(item.sectionId!)}</h2>}
@@ -594,12 +595,12 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
                           <summary>
                             متن مشترک سؤال‌های {toPersianDigits(range.first)} تا {toPersianDigits(range.last)}
                           </summary>
-                          <ContentBlocks blocks={tidyQuestionBlocks(passage.blocks)} assets={item.question.assets} figureMode="question" eagerFigures />
+                          <ContentBlocks blocks={tidyQuestionBlocks(passage.blocks)} assets={item.question.assets} figureMode="question" eagerFigures latinDigits={isEnglish} autoLtr={isEnglish} />
                         </details>
                       )}
 
                       <div className="at-stem" {...direction}>
-                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" eagerFigures />
+                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" eagerFigures latinDigits={isEnglish} autoLtr={isEnglish} />
                       </div>
 
                       <div className="at-options" role="radiogroup" aria-labelledby={`q-${index + 1}-n`} {...direction}>
@@ -616,7 +617,7 @@ export default function AttemptPage({ params: pendingParams }: { params: Promise
                               />
                               <span className="at-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                               <span className="at-opt-body">
-                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" eagerFigures />
+                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" eagerFigures latinDigits={isEnglish} autoLtr={isEnglish} />
                               </span>
                             </label>
                           );

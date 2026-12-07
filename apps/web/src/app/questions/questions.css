@@ -286,6 +286,26 @@
 .qc-opt-body .cb-figure img,
 .qc-opt-body .cb-figure-wide img { max-height: 5.5rem; }
 .qc-options[data-layout="row"] .qc-opt-body { text-align: center; }
+/* English (LTR) passages, stems, and options read left-to-right with natural word wrapping. */
+.qc-passage > div[dir="ltr"],
+.qc-stem[dir="ltr"],
+.qc-stem p[dir="ltr"] {
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.85;
+}
+.qc-options[dir="ltr"] .qc-opt { text-align: left; }
+.qc-options[dir="ltr"] .qc-opt-body {
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.75;
+}
+/* Never slice a single English word mid-word in 4-column row mode; let QuestionCard promote row -> grid cleanly. */
+.qc-options[dir="ltr"][data-layout="row"] .qc-opt-body {
+  overflow-wrap: normal;
+  text-align: left;
+}
 .qc-opt[data-picked] { border-color: var(--ink-900); box-shadow: inset 0 0 0 1px var(--ink-900); }
 .qc-opt[data-picked] .qc-opt-n { border-color: var(--ink-900); color: #fff; background: var(--ink-900); }
 .qc-opt[data-correct] { border-color: var(--success); background: var(--success-soft); }

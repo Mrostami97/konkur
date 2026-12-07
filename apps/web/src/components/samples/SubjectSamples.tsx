@@ -141,6 +141,8 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                       figureAlt={`شکل متن مشترک تست ${source(question)}`}
                       figureMode="question"
                       eagerFigures
+                      latinDigits={isEnglish}
+                      autoLtr={isEnglish}
                     />
                   </div>
                 )}
@@ -151,6 +153,8 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                     figureAlt={`شکل صورت تست ${source(question)}`}
                     figureMode="question"
                     eagerFigures
+                    latinDigits={isEnglish}
+                    autoLtr={isEnglish}
                   />
                 </div>
                 <SampleChoice
@@ -166,6 +170,8 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                         figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${source(question)}`}
                         figureMode="question"
                         eagerFigures
+                        latinDigits={isEnglish}
+                        autoLtr={isEnglish}
                       />
                     ),
                   }))}

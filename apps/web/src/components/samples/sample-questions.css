@@ -44,6 +44,10 @@
 .sq-opt .cb-figure img,
 .sq-opt .cb-figure-wide img { max-height: 5.5rem; }
 .sq-options[data-layout="row"] .sq-opt { text-align: center; }
+.sq-passage[dir="ltr"],
+.sq-stem[dir="ltr"] { text-align: left; overflow-wrap: break-word; word-break: normal; }
+.sq-options[dir="ltr"] button { text-align: left; }
+.sq-options[dir="ltr"] .sq-opt { overflow-wrap: break-word; word-break: normal; text-align: left; }
 .sq-options button[data-state="right"] { border-color: var(--success); background: var(--success-soft); color: var(--ink-900); }
 .sq-options button[data-state="right"] .sq-num { background: var(--success); color: #fff; }
 .sq-options button[data-state="wrong"] { border-color: var(--danger); background: var(--danger-soft); }

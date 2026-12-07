@@ -297,12 +297,12 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                       {item.question.passage && (
                         <details className="rp-passage" {...textDirection(item.question.subjectCode)}>
                           <summary>متن مشترک</summary>
-                          <ContentBlocks blocks={tidyQuestionBlocks(item.question.passage.blocks)} assets={item.question.assets} figureMode="question" />
+                          <ContentBlocks blocks={tidyQuestionBlocks(item.question.passage.blocks)} assets={item.question.assets} figureMode="question" latinDigits={item.question.subjectCode === "english"} autoLtr={item.question.subjectCode === "english"} />
                         </details>
                       )}
 
                       <div className="rp-stem" {...textDirection(item.question.subjectCode)}>
-                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" />
+                        <ContentBlocks blocks={tidyQuestionBlocks(item.question.stemBlocks)} assets={item.question.assets} figureMode="question" latinDigits={item.question.subjectCode === "english"} autoLtr={item.question.subjectCode === "english"} />
                       </div>
 
                       <div className="rp-options" {...textDirection(item.question.subjectCode)}>
@@ -318,7 +318,7 @@ export default function ReportPage({ params: pendingParams }: { params: Promise<
                             >
                               <span className="rp-opt-n" aria-hidden="true">{toPersianDigits(option.number)}</span>
                               <span className="rp-opt-body">
-                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" />
+                                <ContentBlocks blocks={optionBlocks(option.blocks)} assets={item.question.assets} figureMode="question" latinDigits={item.question.subjectCode === "english"} autoLtr={item.question.subjectCode === "english"} />
                               </span>
                               {isAnswer && <span className="rp-mark">{chosen ? "پاسخ تو، درست" : "پاسخ درست"}</span>}
                               {chosen && !isAnswer && <span className="rp-mark">پاسخ تو</span>}

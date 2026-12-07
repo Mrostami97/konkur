@@ -143,3 +143,35 @@ console.log("ContentBlocks: text layout, valid math and escaped exception fallba
   assert.ok(!qHtml.includes("cb-figure-wide"), "question figures must not stretch to article hero width");
   assert.match(qHtml, /loading="eager"/);
 }
+
+// English questions preserve Latin digits ($200 million, 1980s) and set dir="ltr" on Latin paragraphs while keeping Persian lines RTL.
+{
+  const enHtml = renderToStaticMarkup(
+    React.createElement(mod.exports.ContentBlocks, {
+      blocks: [
+        { type: "text", text: "The cost of the damage will be around \\$200 million in 1980." },
+        { type: "text", text: "گزینهٔ درست را برای سال 1980 انتخاب کنید." },
+      ],
+      latinDigits: true,
+      autoLtr: true,
+    }),
+  );
+  assert.match(enHtml, /<p dir="ltr" lang="en">The cost of the damage will be around \$200 million in 1980\.<\/p>/);
+  assert.match(enHtml, /<p dir="rtl">گزینهٔ درست را برای سال ۱۹۸۰ انتخاب کنید\.<\/p>/);
+
+  const enInline = renderToStaticMarkup(
+    React.createElement(mod.exports.InlineBlocks, {
+      blocks: [{ type: "text", text: "around \\$90,000" }],
+      latinDigits: true,
+      autoLtr: true,
+    }),
+  );
+  assert.match(enInline, /<span class="cb-ltr-line" dir="ltr">around \$90,000<\/span>/);
+
+  const qtSource = await readFile(new URL("../src/lib/question-text.ts", import.meta.url), "utf8");
+  const qtMod = { exports: {} };
+  new Function("module", "exports", ts.transpileModule(qtSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText)(qtMod, qtMod.exports);
+  assert.equal(qtMod.exports.isLatinBlocks([{ type: "text", text: "The plan is to our advantage." }]), true);
+  assert.equal(qtMod.exports.isLatinBlocks([{ type: "text", text: "کدام گزینه صحیح است؟" }]), false);
+  assert.equal(qtMod.exports.isLatinBlocks([{ type: "text", text: "English sentence." }, { type: "text", text: "معنی کلمه کدام است؟" }]), false);
+}
