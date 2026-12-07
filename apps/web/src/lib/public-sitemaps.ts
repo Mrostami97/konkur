@@ -5,10 +5,17 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 import { apiGetPublic } from "./api";
 import type { Availability } from "./availability";
 import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
-import { articleFallbackShareImage, buildCourseCoverMap, buildSubjectShareImageMap, guideShareImage, resourceShareImage, subjectShareImageFor } from "./subject-share-image";
+import {
+  buildCourseCoverMap,
+  buildSubjectShareImageMap,
+  guideShareImage,
+  resolveArticleFallbackShareImage,
+  resourceShareImage,
+  subjectShareImageFor,
+} from "./subject-share-image";
 import { isLessonNote, LESSON_NOTES_PATH } from "./lesson-notes";
 import { SYLLABUS } from "./syllabus";
-import { indexableSubjectTopics, type SubjectChapterStats } from "./topic-hub";
+import { effectiveArticleSubjectCodes, indexableSubjectTopics, type SubjectChapterStats } from "./topic-hub";
 import { BOOKLET_ARCHIVE_PATH, indexableBookletArchiveSubpages, isBookletArchiveResource } from "./booklet-archive-routes";
 
 type SitemapImage = {
@@ -47,6 +54,7 @@ type PublicArticle = {
   contentType?: string | null;
   taxonomyTags?: string[];
   subjectCodes?: string[];
+  topicCodes?: string[];
   contentBlocks?: PublicArticleBlock[] | null;
   assets?: PublicArticleAsset[] | null;
   publishedAt?: string | null;
@@ -182,7 +190,15 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
     ...published
       .filter((article) => article.contentType === "GUIDE" && !isMergedGuide(article.slug))
       .map((article) => {
-        const images = articleSitemapImages(article);
+        const ownImages = articleSitemapImages(article);
+        const fallback = ownImages.length === 0
+          ? resolveArticleFallbackShareImage(article, subjectImages, effectiveArticleSubjectCodes(article), titleBySlug)
+          : undefined;
+        const images = ownImages.length > 0
+          ? ownImages
+          : fallback
+            ? [{ loc: fallback.url, ...(fallback.alt ? { title: fallback.alt } : {}) }]
+            : [];
         return {
           loc: absoluteUrl(`/guides/${article.slug}`),
           lastmod: articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt),
@@ -206,6 +222,8 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
   ]);
   const published = loaded ?? [];
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
+  const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
+  const subjectImages = buildSubjectShareImageMap(published, titleBySlug);
   const authorLastmod = new Map<string, string | undefined>();
   const recordAuthorDate = (slug: string | undefined, iso: string | undefined) => {
     if (!slug) return;
@@ -231,7 +249,9 @@ export async function articleSitemapEntries(): Promise<SitemapCollection> {
       .filter((article) => article.contentType !== "GUIDE" && !isMergedArticle(article.slug))
       .map((article) => {
         const ownImages = articleSitemapImages(article);
-        const fallback = ownImages.length === 0 ? articleFallbackShareImage(article.slug, article.title ?? undefined) : undefined;
+        const fallback = ownImages.length === 0
+          ? resolveArticleFallbackShareImage(article, subjectImages, effectiveArticleSubjectCodes(article), titleBySlug)
+          : undefined;
         const images = ownImages.length > 0
           ? ownImages
           : fallback
@@ -344,7 +364,7 @@ export async function topicSitemapEntries(): Promise<SitemapCollection> {
     for (const article of loadedArticles ?? []) {
       const iso = articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt);
       if (!iso) continue;
-      for (const code of article.subjectCodes ?? []) {
+      for (const code of effectiveArticleSubjectCodes(article)) {
         const prev = latestArticleBySubject.get(code);
         if (!prev || iso > prev) latestArticleBySubject.set(code, iso);
       }

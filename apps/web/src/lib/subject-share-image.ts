@@ -21,6 +21,14 @@ export interface ShareableResourceInput {
   courses?: readonly { slug: string }[];
 }
 
+export interface ShareableArticleInput {
+  slug: string;
+  title?: string | null;
+  subjectCodes?: readonly string[];
+  topicCodes?: readonly string[];
+  taxonomyTags?: readonly string[];
+}
+
 const BUDGET_SLUG_SUFFIX = "-questions-per-year";
 
 /** Explicit handout-to-course mapping for course handouts whose list payload omits `courses`. */
@@ -97,19 +105,173 @@ const ARTICLE_FALLBACK_SHARE_IMAGES: Record<string, { path: string; alt: string 
   },
 };
 
+const DSA_PRACTICE_SLUG_PATTERN = /^(?:data-structures-practice|algorithm-practice|algorithm-design-practice)-/i;
+const AI_PRACTICE_SLUG_PATTERN = /^ai-(?:courses|learning|practice|roadmap)-/i;
+
+const SUBJECT_METADATA_RULES: readonly {
+  subjectSlug: string;
+  slugPattern: RegExp;
+  textPattern: RegExp;
+}[] = [
+  {
+    subjectSlug: "data-structures-algorithms",
+    slugPattern: /^(?:data-structures-algorithms|data-structures|algorithm-practice|algorithm-design|algorithms)(?:-|$)|(?:^|-)(?:data-structures-algorithms|ds-da)(?:-|$)/i,
+    textPattern: /^(?:الگوریتم|الگوریتم‌ها)$|ساختمان\s*داده|داده\s*‌?ساختار|طراحی\s*الگوریتم/,
+  },
+  {
+    subjectSlug: "automata",
+    slugPattern: /^(?:automata|atoumata|theory-of-automata)(?:-|$)|(?:^|-)(?:automata|atoumata)(?:-|$)/i,
+    textPattern: /نظریه\S*\s*زبان|اتوماتا|ماشین‌های\s*حالت\s*متناهی|ماشین\s*تورینگ/,
+  },
+  {
+    subjectSlug: "digital-logic",
+    slugPattern: /^(?:digital-logic|logic-circuits?)(?:-|$)|(?:^|-)(?:digital-logic|logic-circuits?)(?:-|$)/i,
+    textPattern: /مدار(?:های)?\s*منطقی/,
+  },
+  {
+    subjectSlug: "computer-architecture",
+    slugPattern: /^(?:computer-architecture)(?:-|$)|(?:^|-)computer-architecture(?:-|$)/i,
+    textPattern: /معماری\s*کامپیوتر/,
+  },
+  {
+    subjectSlug: "operating-systems",
+    slugPattern: /^(?:operating-systems?)(?:-|$)|(?:^|-)operating-systems?(?:-|$)/i,
+    textPattern: /سیستم\s*‌?(?:های\s*)?عامل/,
+  },
+  {
+    subjectSlug: "computer-networks",
+    slugPattern: /^(?:computer-networks?)(?:-|$)|(?:^|-)computer-networks?(?:-|$)/i,
+    textPattern: /شبکه(?:‌های)?\s*کامپیوتری/,
+  },
+  {
+    subjectSlug: "databases",
+    slugPattern: /^(?:databases?|database-design)(?:-|$)|(?:^|-)databases?(?:-|$)/i,
+    textPattern: /پایگاه\s*‌?داده/,
+  },
+  {
+    subjectSlug: "artificial-intelligence",
+    slugPattern: /^(?:artificial-intelligence|ai-courses|ai-practice|ai-learning|ai-roadmap)(?:-|$)|(?:^|-)artificial-intelligence(?:-|$)/i,
+    textPattern: /هوش\s*مصنوعی/,
+  },
+  {
+    subjectSlug: "discrete-math",
+    slugPattern: /^(?:discrete-math|discrete-mathematics)(?:-|$)|(?:^|-)discrete-math(?:ematics)?(?:-|$)/i,
+    textPattern: /ریاضی(?:ات)?\s*گسسته/,
+  },
+  {
+    subjectSlug: "linear-algebra",
+    slugPattern: /^(?:linear-algebra)(?:-|$)|(?:^|-)linear-algebra(?:-|$)/i,
+    textPattern: /جبر\s*خطی/,
+  },
+  {
+    subjectSlug: "statistics",
+    slugPattern: /^(?:statistics|engineering-statistics|probability-statistics)(?:-|$)|(?:^|-)engineering-statistics(?:-|$)/i,
+    textPattern: /آمار\s*و\s*احتمال/,
+  },
+  {
+    subjectSlug: "programming-fundamentals",
+    slugPattern: /^(?:programming-fundamentals|c-programming|cpp-programming)(?:-|$)|(?:^|-)programming-fundamentals(?:-|$)/i,
+    textPattern: /مبانی\s*(?:کامپیوتر\s*و\s*)?برنامه\s*‌?(?:سازی|نویسی)/,
+  },
+  {
+    subjectSlug: "english",
+    slugPattern: /^(?:technical-english|general-english|english-language)(?:-|$)/i,
+    textPattern: /زبان\s*(?:عمومی\s*و\s*)?تخصصی|زبان\s*انگلیسی/,
+  },
+  {
+    subjectSlug: "software-engineering",
+    slugPattern: /^(?:software-engineering)(?:-|$)|(?:^|-)software-engineering(?:-|$)/i,
+    textPattern: /مهندسی\s*نرم\s*‌?افزار/,
+  },
+  {
+    subjectSlug: "it-management",
+    slugPattern: /^(?:it-management)(?:-|$)|(?:^|-)it-management(?:-|$)/i,
+    textPattern: /اصول\s*و\s*خدمات\s*فناوری\s*اطلاعات|مدیریت\s*فناوری\s*اطلاعات/,
+  },
+];
+
 /**
- * Returns a bespoke 1200x675 editorial chart for practice/roadmap articles that
- * were imported without an inline wide chart asset.
+ * Returns a static bespoke 1200x675 editorial chart for DSA/AI practice and
+ * roadmap articles imported without an inline wide chart asset.
  */
 export function articleFallbackShareImage(slug: string, altOverride?: string): PageShareImage | undefined {
   const hit = ARTICLE_FALLBACK_SHARE_IMAGES[slug];
-  if (!hit) return undefined;
-  return {
-    url: absoluteUrl(hit.path),
-    width: 1200,
-    height: 675,
-    alt: altOverride?.trim() || hit.alt,
-  };
+  if (hit) {
+    return {
+      url: absoluteUrl(hit.path),
+      width: 1200,
+      height: 675,
+      alt: altOverride?.trim() || hit.alt,
+    };
+  }
+  if (DSA_PRACTICE_SLUG_PATTERN.test(slug)) {
+    return {
+      url: absoluteUrl("/brand/subjects/algorithm-practice.png"),
+      width: 1200,
+      height: 675,
+      alt: altOverride?.trim() || "چارچوب حل تشریحی مسائل ساختمان داده و طراحی الگوریتم کنکور کامپیوتر",
+    };
+  }
+  if (AI_PRACTICE_SLUG_PATTERN.test(slug)) {
+    return {
+      url: absoluteUrl("/brand/subjects/ai-learning-roadmap.png"),
+      width: 1200,
+      height: 675,
+      alt: altOverride?.trim() || "مسیر یادگیری هوش مصنوعی؛ از پایهٔ کنکور تا دوره‌های دانشگاهی",
+    };
+  }
+  return undefined;
+}
+
+/**
+ * Infers a canonical subject slug from an article's slug prefix/tokens and
+ * Persian `taxonomyTags` when `subjectCodes` was left empty at import.
+ */
+export function inferSubjectSlugFromArticleMetadata(article: ShareableArticleInput): string | null {
+  const slug = (article.slug ?? "").trim().toLowerCase();
+  const tags = (article.taxonomyTags ?? []).map((tag) => tag.trim()).filter(Boolean);
+  for (const rule of SUBJECT_METADATA_RULES) {
+    if (rule.slugPattern.test(slug) || tags.some((tag) => rule.textPattern.test(tag))) {
+      return rule.subjectSlug;
+    }
+  }
+  return null;
+}
+
+/**
+ * Resolves a genuine 1200x675 bespoke chart for any topical/practice/lesson
+ * article imported without an inline wide figure:
+ * 1) dedicated static DSA/AI practice/roadmap 1200x675 chart, or
+ * 2) the lead subject's 1200x675 budget chart (when the article carries real
+ *    topical/editorial metadata — untagged empty mock stubs return `undefined`).
+ */
+export function resolveArticleFallbackShareImage(
+  article: ShareableArticleInput,
+  subjectImages: ReadonlyMap<string, PageShareImage>,
+  effectiveSubjectCodes?: readonly string[],
+  subjectTitleBySlug?: ReadonlyMap<string, string>,
+): PageShareImage | undefined {
+  const direct = articleFallbackShareImage(article.slug, article.title ?? undefined);
+  if (direct) return direct;
+  const inferredFromMeta = inferSubjectSlugFromArticleMetadata(article);
+  const hasEditorialSignal =
+    (article.taxonomyTags?.length ?? 0) > 0 ||
+    (article.topicCodes?.length ?? 0) > 0 ||
+    Boolean(inferredFromMeta);
+  if (!hasEditorialSignal) return undefined;
+  const leadSubject =
+    effectiveSubjectCodes?.find((code) => Boolean(code?.trim())) ??
+    article.subjectCodes?.find((code) => Boolean(code?.trim())) ??
+    inferredFromMeta;
+  if (!leadSubject) return undefined;
+  const chart = subjectShareImageFor(
+    subjectImages,
+    leadSubject,
+    subjectTitleBySlug?.get(leadSubject) ?? leadSubject,
+  );
+  if (!chart) return undefined;
+  const alt = article.title?.trim();
+  return alt ? { ...chart, alt } : chart;
 }
 
 /** Subject slugs that share a canonical combined subject's 1200x675 budget chart. */
@@ -170,24 +332,23 @@ export function guideShareImage(
 
 /**
  * Infers a canonical subject slug for a handout even when its `subjectCodes`
- * array is empty in the database (e.g. course-linked handouts).
+ * array is empty in the database (e.g. course-linked or newly imported handouts).
  */
 export function inferResourceSubjectSlug(resource: ShareableResourceInput): string | null {
   const direct = resource.subjectCodes?.find((code) => Boolean(code?.trim()));
   if (direct) return direct;
-  const courseSlugs = [
+  const slugTokens = [
+    resource.slug ?? "",
     ...(resource.courses ?? []).map((course) => course.slug),
     ...(RESOURCE_COURSE_SLUGS[resource.slug] ? [RESOURCE_COURSE_SLUGS[resource.slug]] : []),
-  ];
-  const combined = `${resource.slug} ${courseSlugs.join(" ")}`.toLowerCase();
-  if (combined.includes("data-structures-algorithms") || combined.includes("ds-da")) {
-    return "data-structures-algorithms";
-  }
-  if (combined.includes("automata") || combined.includes("atoumata")) {
-    return "automata";
-  }
-  if (combined.includes("operating-systems")) {
-    return "operating-systems";
+  ]
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  const title = (resource.title ?? "").trim();
+  for (const rule of SUBJECT_METADATA_RULES) {
+    if (slugTokens.some((token) => rule.slugPattern.test(token)) || (title && rule.textPattern.test(title))) {
+      return rule.subjectSlug;
+    }
   }
   return null;
 }

@@ -10,18 +10,23 @@ import {
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
-import { articles as allArticles, editorialDateIso, findEditorialPage } from "../../../content/editorial";
+import { articles as allArticles, editorialDateIso, findEditorialPage, subjects as editorialSubjects } from "../../../content/editorial";
 import { canonicalHref, isMergedArticle, withoutMergedArticles } from "../../../lib/merged-pages";
 
 const articles = withoutMergedArticles(allArticles);
 import { pageMetadata } from "../../../lib/seo";
 import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
-import { articleFallbackShareImage } from "../../../lib/subject-share-image";
+import {
+  articleFallbackShareImage,
+  loadSubjectShareImages,
+  resolveArticleFallbackShareImage,
+} from "../../../lib/subject-share-image";
 import {
   effectiveArticleSubjectCodes,
   relatedTopicItemsForArticle,
   syllabusSubjectsForArticle,
+  withEffectiveArticleTaxonomy,
   type SubjectChapterStats,
 } from "../../../lib/topic-hub";
 
@@ -63,10 +68,27 @@ const loadArticle = cache(async (slug: string) => {
   }
 });
 
+const subjectTitleBySlug = new Map(editorialSubjects.map((item) => [item.slug, item.title]));
+
+async function loadArticleFallbackImage(article: PublicArticleRecord) {
+  if (articleShareImage(article)) return undefined;
+  const direct = articleFallbackShareImage(article.slug, article.title);
+  if (direct) return direct;
+  const effectiveSubjects = effectiveArticleSubjectCodes(article);
+  if (effectiveSubjects.length === 0) return undefined;
+  return resolveArticleFallbackShareImage(
+    article,
+    await loadSubjectShareImages(),
+    effectiveSubjects,
+    subjectTitleBySlug,
+  );
+}
+
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const result = await loadArticle(params.slug);
   if (result.article) {
+    const fallbackImage = await loadArticleFallbackImage(result.article);
     return pageMetadata({
       title: result.article.seoTitle ?? result.article.title,
       description: result.article.seoDescription ?? result.article.summary,
@@ -74,7 +96,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       type: "article",
       publishedTime: result.article.publishedAt,
       modifiedTime: result.article.reviewedAt,
-      image: articleShareImage(result.article) ?? articleFallbackShareImage(result.article.slug, result.article.title),
+      image: articleShareImage(result.article) ?? fallbackImage,
     });
   }
   const legacy = findEditorialPage(params.slug);
@@ -107,16 +129,14 @@ async function relatedContent(article: PublicArticleRecord, editorialLinks: Rela
       }),
     ),
   ]);
-  const effectiveSubjects = effectiveArticleSubjectCodes(article);
-  const enrichedArticle = effectiveSubjects.length !== article.subjectCodes.length
-    ? { ...article, subjectCodes: effectiveSubjects }
-    : article;
+  const enrichedArticle = withEffectiveArticleTaxonomy(article);
+  const enrichedCatalog = (catalog ?? []).map((item) => withEffectiveArticleTaxonomy(item));
   const topicHubs = relatedTopicItemsForArticle(enrichedArticle, new Map(statsEntries), 4);
   const combined: RelatedPublicItem[] = [
     ...editorialLinks,
     ...relatedTaxonomyItems(enrichedArticle, subjects ?? [], topics ?? []),
     ...topicHubs,
-    ...relatedArticleItems(enrichedArticle, catalog ?? [], 4),
+    ...relatedArticleItems(enrichedArticle, enrichedCatalog, 4),
   ];
   const seen = new Set<string>();
   return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
@@ -131,11 +151,15 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
+    const [related, fallbackShareImage] = await Promise.all([
+      relatedContent(result.article, editorialLinks),
+      loadArticleFallbackImage(result.article),
+    ]);
     return (
       <PublicArticleView
         article={result.article}
-        related={await relatedContent(result.article, editorialLinks)}
-        fallbackShareImage={articleFallbackShareImage(result.article.slug, result.article.title)}
+        related={related}
+        fallbackShareImage={fallbackShareImage}
         inferredSubjectCodes={effectiveArticleSubjectCodes(result.article)}
       />
     );
