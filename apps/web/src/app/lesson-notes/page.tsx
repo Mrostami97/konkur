@@ -10,6 +10,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { isLessonNote, LESSON_NOTE_TAGS, LESSON_NOTES_LABEL, LESSON_NOTES_PATH, readingMinutes } from "../../lib/lesson-notes";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
 import "../articles/articles.css";
 import "./lesson-notes.css";
 
@@ -65,15 +66,16 @@ export default async function LessonNotesPage() {
     minutes: article.readingMinutes ?? readingMinutes(article.contentBlocks),
   });
 
+  const leadSubjectOf = (note: PublicArticleRecord) => effectiveArticleSubjectCodes(note)[0] ?? "";
   const shelves: SubjectShelf[] = subjects
     .map((subject) => ({
       slug: subject.slug,
       title: subject.title,
-      notes: notes.filter((note) => note.subjectCodes[0] === subject.slug).map(card),
+      notes: notes.filter((note) => leadSubjectOf(note) === subject.slug).map(card),
     }))
     .filter((shelf) => shelf.notes.length > 0);
   const known = new Set(shelves.map((shelf) => shelf.slug));
-  const other = notes.filter((note) => !known.has(note.subjectCodes[0] ?? "")).map(card);
+  const other = notes.filter((note) => !known.has(leadSubjectOf(note))).map(card);
   if (other.length > 0) shelves.push({ slug: "other", title: "درس‌های دیگر", notes: other });
 
   const listSchema = {

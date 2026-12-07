@@ -1,5 +1,5 @@
 import { subjects, type SubjectPage as EditorialSubject } from "../content/editorial";
-import { ARTICLE_TOPICS, type ListedArticle } from "../content/article-topics";
+import { ARTICLE_TOPICS, inferArticleSubjectCodesFromMetadata, type ListedArticle } from "../content/article-topics";
 import { toPersianDigits } from "./format";
 import { SYLLABUS, type SyllabusChapter, type SyllabusTopic } from "./syllabus";
 
@@ -316,24 +316,56 @@ export function articlesForTopic<T extends TopicSummaryArticle>(
   return { direct, budget, subjectRelated };
 }
 
+/** Deduplicated 1406 syllabus topic codes explicitly assigned or mapped for an article. */
+export function effectiveArticleTopicCodes(article: {
+  slug: string;
+  topicCodes?: readonly string[];
+}): string[] {
+  return [...new Set([...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])])];
+}
+
 /**
  * Resolves an article's canonical subject codes, inferring parent syllabus subjects
- * from `topicCodes` and `ARTICLE_TOPICS` when `subjectCodes` was left empty at import.
+ * from `topicCodes`, `ARTICLE_TOPICS`, slug prefixes, and Persian `taxonomyTags`
+ * when `subjectCodes` was left empty at import.
  */
 export function effectiveArticleSubjectCodes(article: {
   slug: string;
   subjectCodes?: readonly string[];
   topicCodes?: readonly string[];
+  taxonomyTags?: readonly string[];
 }): string[] {
   if (article.subjectCodes && article.subjectCodes.length > 0) {
     return [...article.subjectCodes];
   }
   const inferred = new Set<string>();
-  for (const topicCode of [...(article.topicCodes ?? []), ...(ARTICLE_TOPICS[article.slug] ?? [])]) {
+  for (const topicCode of effectiveArticleTopicCodes(article)) {
     const loc = findSyllabusTopic(topicCode);
     if (loc) inferred.add(loc.subjectCode);
   }
-  return [...inferred];
+  if (inferred.size > 0) return [...inferred];
+  return inferArticleSubjectCodesFromMetadata(article);
+}
+
+/** Returns a shallow-enriched copy of an article with inferred `subjectCodes` and `topicCodes` filled in. */
+export function withEffectiveArticleTaxonomy<
+  T extends {
+    slug: string;
+    subjectCodes?: string[];
+    topicCodes?: string[];
+    taxonomyTags?: string[];
+  },
+>(article: T): T {
+  const subjects = effectiveArticleSubjectCodes(article);
+  const topics = effectiveArticleTopicCodes(article);
+  const sameSubjects = (article.subjectCodes?.length ?? 0) === subjects.length;
+  const sameTopics = (article.topicCodes?.length ?? 0) === topics.length;
+  if (sameSubjects && sameTopics) return article;
+  return {
+    ...article,
+    ...(!sameSubjects ? { subjectCodes: subjects } : {}),
+    ...(!sameTopics ? { topicCodes: topics } : {}),
+  };
 }
 
 /** Returns the unique 1406 syllabus subject codes relevant to an article's subjects and direct topic mappings. */
@@ -341,6 +373,7 @@ export function syllabusSubjectsForArticle(article: {
   slug: string;
   subjectCodes?: readonly string[];
   topicCodes?: readonly string[];
+  taxonomyTags?: readonly string[];
 }): string[] {
   const codes = new Set<string>();
   for (const subjectCode of effectiveArticleSubjectCodes(article)) {
@@ -363,7 +396,12 @@ export interface TopicHubLinkItem {
  * Never links to low-volume (< 10 Qs) `noindex` topic pages.
  */
 export function relatedTopicItemsForArticle(
-  article: { slug: string; subjectCodes?: readonly string[]; topicCodes?: readonly string[] },
+  article: {
+    slug: string;
+    subjectCodes?: readonly string[];
+    topicCodes?: readonly string[];
+    taxonomyTags?: readonly string[];
+  },
   statsBySubject: ReadonlyMap<string, SubjectChapterStats | null>,
   limit = 4,
 ): TopicHubLinkItem[] {

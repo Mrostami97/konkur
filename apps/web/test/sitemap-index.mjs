@@ -131,6 +131,7 @@ const subjectShareImage = loadTs("../src/lib/subject-share-image.ts", {
 // Image sitemap XML extension (only emitted when entries contain editorial images)
 const stubTopicHub = {
   indexableSubjectTopics: () => [],
+  effectiveArticleSubjectCodes: (article) => article.subjectCodes ?? [],
 };
 const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
@@ -264,6 +265,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
       subjectCode === "automata" && stats?.topics?.["aut-fa-dfa"]?.n >= 10
         ? [{ code: "aut-fa-dfa", slug: "aut-fa-dfa", title: "ماشین‌های متناهی قطعی", chapterTitle: "فصل ۱", count: 42, solved: 35, recent: 12 }]
         : [],
+    effectiveArticleSubjectCodes: (article) => article.subjectCodes ?? [],
   },
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
 });

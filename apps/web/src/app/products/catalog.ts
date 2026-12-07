@@ -68,15 +68,19 @@ export interface ProductsCatalog {
 }
 
 const HANDOUT_SUBJECT_PATTERNS: [RegExp, string][] = [
-  [/operating-systems|سیستم\s?‌?(?:های )?عامل/, "operating-systems"],
-  [/data-structures|algorithms|ساختمان داده|داده‌ساختار|الگوریتم/, "data-structures-algorithms"],
-  [/automata|نظریه\S* زبان|ماشین‌ها/, "automata"],
-  [/digital-logic|مدار(?:های)? منطقی/, "digital-logic"],
+  [/operating-systems?|سیستم\s?‌?(?:های )?عامل/, "operating-systems"],
+  [/data-structures|algorithms?|ds-da|ساختمان داده|داده‌ساختار|الگوریتم/, "data-structures-algorithms"],
+  [/automata|atoumata|نظریه\S* زبان|ماشین‌ها|اتوماتا/, "automata"],
+  [/digital-logic|logic-circuits?|مدار(?:های)? منطقی/, "digital-logic"],
   [/computer-architecture|معماری کامپیوتر/, "computer-architecture"],
-  [/databases|پایگاه داده/, "databases"],
-  [/computer-networks|شبکه/, "computer-networks"],
+  [/databases?|پایگاه\s?‌?داده/, "databases"],
+  [/computer-networks?|شبکه/, "computer-networks"],
   [/artificial-intelligence|هوش مصنوعی/, "artificial-intelligence"],
   [/discrete-math|گسسته/, "discrete-math"],
+  [/linear-algebra|جبر خطی/, "linear-algebra"],
+  [/statistics|آمار و احتمال/, "statistics"],
+  [/programming-fundamentals|مبانی\s*(?:کامپیوتر و )?برنامه‌(?:سازی|نویسی)/, "programming-fundamentals"],
+  [/technical-english|general-english|زبان\s*(?:عمومی و )?تخصصی/, "english"],
 ];
 
 function detectHandoutSubject(resourceSlug: string, title: string, extra?: HandoutExtra | null): string | null {

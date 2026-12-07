@@ -1,4 +1,4 @@
-import { articles as allArticles, editorialDateIso, guides } from "../../content/editorial";
+import { articles as allArticles, editorialDateIso, guides, subjects } from "../../content/editorial";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pages";
 
 const articles = withoutMergedArticles(allArticles);
@@ -6,7 +6,8 @@ import { phase12EditorialPages } from "../../content/phase12";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { absoluteUrl, SITE_DESCRIPTION, type PageShareImage } from "../../lib/seo";
-import { articleFallbackShareImage } from "../../lib/subject-share-image";
+import { buildSubjectShareImageMap, resolveArticleFallbackShareImage } from "../../lib/subject-share-image";
+import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
 
 function xml(value: string) { return value.replace(/[<>&'\"]/g, (character) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[character] ?? character); }
 
@@ -17,6 +18,9 @@ type PublicArticle = {
   summary: string;
   contentType?: string | null;
   publishedAt?: string | null;
+  taxonomyTags?: string[];
+  subjectCodes?: string[];
+  topicCodes?: string[];
   contentBlocks?: PublicContentBlock[];
   assets?: PublicAsset[];
 };
@@ -39,6 +43,8 @@ export async function GET() {
   const apiResult = await publishedArticles();
   const apiArticles = apiResult.items;
   const publishedSlugs = new Set(apiArticles.map((item) => item.slug));
+  const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
+  const subjectImages = buildSubjectShareImageMap(apiArticles, titleBySlug);
   const entries: FeedEntry[] = [
     ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/guides/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
     ...articles.filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/articles/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
@@ -53,7 +59,7 @@ export async function GET() {
           title: item.title,
           contentBlocks: Array.isArray(item.contentBlocks) ? item.contentBlocks : [],
           assets: Array.isArray(item.assets) ? item.assets : [],
-        }) ?? articleFallbackShareImage(item.slug, item.title),
+        }) ?? resolveArticleFallbackShareImage(item, subjectImages, effectiveArticleSubjectCodes(item), titleBySlug),
     })),
   ];
   const unique = new Map(entries.map((entry) => [entry.path, entry]));
