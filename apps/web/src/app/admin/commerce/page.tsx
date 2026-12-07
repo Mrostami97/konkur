@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch, ApiError } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
-import { subjectName } from "../../../content/subject-names";
+import { SUBJECT_NAMES, subjectName } from "../../../content/subject-names";
 import { OUTSIDE_1406_SUBJECTS } from "../../../lib/syllabus";
 import {
   AdminPageHeader,
@@ -26,11 +26,43 @@ interface Course { id: string; title: string }
 interface SellableResource { id: string; title: string; accessMode: string; reviewStatus: string }
 interface AdminUser { id: string; phone: string; name?: string | null }
 
+interface AdminEntitlement {
+  id: string;
+  userId: string;
+  productId: string;
+  grantedVia: "ORDER" | "GIFT" | "TRIAL" | "MANUAL";
+  reason: string | null;
+  startAt: string;
+  endAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+  status: "ACTIVE" | "REVOKED" | "EXPIRED" | "SCHEDULED";
+  user: { id: string; phone: string; name: string | null };
+  product: {
+    id: string;
+    slug: string;
+    title: string;
+    kind: string;
+    questionBankSubjects: string[];
+  };
+}
+
+/** Normalizes Persian and Arabic-Indic digits to ASCII digits for phone search. */
+function toAsciiDigits(input: string): string {
+  return input
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
 /** A bank subject by name, including the few the bank holds outside the 1406 syllabus. */
 const bankSubjectName = (code: string) => OUTSIDE_1406_SUBJECTS[code] ?? subjectName(code);
 
 /** How a person reads in a picker: name first when there is one. */
 const userLabel = (user: AdminUser) => (user.name ? `${user.name} · ${toPersianDigits(user.phone)}` : toPersianDigits(user.phone));
+
+const CANONICAL_PICKER_SUBJECTS = SUBJECT_NAMES.filter(
+  (item) => item.code !== "data-structures" && item.code !== "algorithms",
+);
 
 interface Product {
   id: string;
@@ -51,6 +83,7 @@ interface Order {
 }
 
 type ProductKind = "COURSE" | "RESOURCE" | "BUNDLE" | "QUESTION_BANK";
+type GrantMode = "SUBJECT_BANK" | "PRODUCT";
 
 const KINDS: { value: ProductKind; label: string; note: string }[] = [
   { value: "COURSE", label: "دوره", note: "فقط یک دوره را باز می‌کند. بانک سؤال جدا فروخته می‌شود؛ برای فروش دوره و بانک با هم، «بسته» بسازید." },
@@ -58,18 +91,52 @@ const KINDS: { value: ProductKind; label: string; note: string }[] = [
   { value: "RESOURCE", label: "منبع", note: "دسترسی به یک منبع آموزشی، مثلاً یک جزوهٔ PDF. منبع باید «پولی؛ با دسترسی فعال» و منتشرشده باشد." },
   { value: "BUNDLE", label: "بسته", note: "ترکیبی از چند مورد بالا." },
 ];
-const kindLabel = (kind: ProductKind) => KINDS.find((item) => item.value === kind)?.label ?? kind;
+const kindLabel = (kind: string) => KINDS.find((item) => item.value === kind)?.label ?? (kind === "CONSULTATION" ? "مشاوره" : kind);
+
+const GRANT_VIA_LABEL: Record<string, string> = {
+  ORDER: "خرید",
+  GIFT: "هدیه",
+  TRIAL: "آزمایشی",
+  MANUAL: "جبرانی",
+};
+
+const ENTITLEMENT_STATUS: Record<AdminEntitlement["status"], { label: string; tone: "success" | "neutral" | "warning" | "danger" }> = {
+  ACTIVE: { label: "فعال", tone: "success" },
+  SCHEDULED: { label: "زمان‌بندی‌شده", tone: "warning" },
+  EXPIRED: { label: "منقضی", tone: "neutral" },
+  REVOKED: { label: "لغوشده", tone: "danger" },
+};
 
 const ORDER_STATUS: Record<string, { label: string; tone: "neutral" | "success" | "warning" | "danger" }> = {
   PENDING: { label: "در انتظار پرداخت", tone: "warning" },
   PAID: { label: "پرداخت‌شده", tone: "success" },
   FAILED: { label: "ناموفق", tone: "danger" },
   CANCELLED: { label: "لغوشده", tone: "neutral" },
+  CANCELED: { label: "لغوشده", tone: "neutral" },
   REFUNDED: { label: "بازگردانده‌شده", tone: "neutral" },
 };
 
 const PAGE_SIZE = 20;
 const activePrice = (product: Product) => product.prices.find((price) => price.isActive);
+
+const faDate = (iso: string) =>
+  new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    timeZone: "Asia/Tehran",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(iso));
+
+/** Clear option label so a video course is never confused with a question bank. */
+function productGrantLabel(product: Product): string {
+  const banks = product.questionBankGrants ?? [];
+  const bankSummary = banks.length
+    ? ` · بانک: ${banks.length > 3 ? `${toPersianDigits(banks.length)} درس` : banks.map((g) => bankSubjectName(g.subjectCode)).join("، ")}`
+    : product.kind === "COURSE"
+      ? " · فقط دورهٔ ویدیویی (بدون بانک سؤال)"
+      : "";
+  return `${product.title} [${kindLabel(product.kind)}${bankSummary}]`;
+}
 
 /** The API's reasons for refusing a product, in Persian. */
 function productRefusal(err: unknown) {
@@ -88,10 +155,13 @@ export default function CommerceAdminPage() {
   const [resources, setResources] = useState<SellableResource[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [users, setUsers] = useState<AdminUser[]>([]);
+  const [entitlements, setEntitlements] = useState<AdminEntitlement[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [orderPage, setOrderPage] = useState(1);
+  const [entitlementPage, setEntitlementPage] = useState(1);
+  const [entitlementQuery, setEntitlementQuery] = useState("");
 
   const [slug, setSlug] = useState("");
   const [title, setTitle] = useState("");
@@ -112,13 +182,22 @@ export default function CommerceAdminPage() {
   const [pricing, setPricing] = useState(false);
   const [priceError, setPriceError] = useState<string | null>(null);
 
+  const [grantMode, setGrantMode] = useState<GrantMode>("SUBJECT_BANK");
+  const [userSearch, setUserSearch] = useState("");
   const [grantUserId, setGrantUserId] = useState("");
+  const [grantSubjectCode, setGrantSubjectCode] = useState("");
   const [grantProductId, setGrantProductId] = useState("");
   const [grantVia, setGrantVia] = useState<"GIFT" | "TRIAL" | "MANUAL">("GIFT");
   const [grantReason, setGrantReason] = useState("");
   const [granting, setGranting] = useState(false);
   const [grantError, setGrantError] = useState<string | null>(null);
+  const [grantNotice, setGrantNotice] = useState<string | null>(null);
   const [grantConfirm, setGrantConfirm] = useState(false);
+
+  const [revokeTarget, setRevokeTarget] = useState<AdminEntitlement | null>(null);
+  const [revokeReason, setRevokeReason] = useState("");
+  const [revoking, setRevoking] = useState(false);
+  const [revokeError, setRevokeError] = useState<string | null>(null);
 
   const [productAction, setProductAction] = useState<{ product: Product; kind: "activate" | "deactivate" | "delete" } | null>(null);
   const [productBusy, setProductBusy] = useState(false);
@@ -148,19 +227,20 @@ export default function CommerceAdminPage() {
     setLoading(true);
     setError(null);
     try {
-      const [nextCourses, nextResources, nextProducts, userResponse, nextOrders] = await Promise.all([
-        apiFetch<Course[]>("/admin/courses"),
-        apiFetch<SellableResource[]>("/admin/resources"),
+      const [nextCourses, nextResources, nextProducts, userResponse, nextEntitlements, nextOrders] = await Promise.all([
+        apiFetch<Course[]>("/admin/courses").catch(() => []),
+        apiFetch<SellableResource[]>("/admin/resources").catch(() => []),
         apiFetch<Product[]>("/admin/products"),
-        apiFetch<{ users: AdminUser[] }>("/admin/users"),
+        apiFetch<{ users: AdminUser[] }>("/admin/users").catch(() => ({ users: [] })),
+        apiFetch<AdminEntitlement[]>("/admin/entitlements").catch(() => []),
         apiFetch<Order[]>("/admin/orders"),
       ]);
       setCourses(nextCourses);
       setResources(nextResources);
       setProducts(nextProducts);
       setUsers(userResponse.users);
+      setEntitlements(nextEntitlements);
       setOrders(nextOrders);
-      // The picker lists only subjects with questions; a failed read leaves it empty, not the page.
       apiFetch<{ subjects: Record<string, number> }>("/questions/counts")
         .then((counts) =>
           setBankCounts(
@@ -181,6 +261,59 @@ export default function CommerceAdminPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const subjectOptions = useMemo(() => {
+    if (bankCounts.length > 0) return bankCounts;
+    return CANONICAL_PICKER_SUBJECTS.map((item) => ({ code: item.code, count: 0 }));
+  }, [bankCounts]);
+
+  const filteredUsers = useMemo(() => {
+    const ordered = [...users].reverse();
+    const raw = userSearch.trim();
+    if (!raw) return ordered;
+    const ascii = toAsciiDigits(raw).toLowerCase();
+    const digitsOnly = ascii.replace(/[^0-9]/g, "");
+    return ordered.filter((user) => {
+      if (user.id === grantUserId) return true;
+      const phoneAscii = toAsciiDigits(user.phone);
+      const nameMatch = (user.name ?? "").toLowerCase().includes(ascii);
+      const phoneMatch = digitsOnly.length > 0 ? phoneAscii.includes(digitsOnly) : phoneAscii.includes(ascii);
+      return nameMatch || phoneMatch;
+    });
+  }, [users, userSearch, grantUserId]);
+
+  // If the admin typed a unique phone number that matches exactly one user, pre-select them.
+  useEffect(() => {
+    const raw = userSearch.trim();
+    if (!raw) return;
+    const ascii = toAsciiDigits(raw).toLowerCase();
+    const digitsOnly = ascii.replace(/[^0-9]/g, "");
+    const exactMatches = users.filter((user) => {
+      const phoneAscii = toAsciiDigits(user.phone);
+      const nameMatch = (user.name ?? "").toLowerCase().includes(ascii);
+      const phoneMatch = digitsOnly.length > 0 ? phoneAscii.includes(digitsOnly) : phoneAscii.includes(ascii);
+      return nameMatch || phoneMatch;
+    });
+    if (exactMatches.length === 1 && exactMatches[0].id !== grantUserId) {
+      setGrantUserId(exactMatches[0].id);
+    }
+  }, [userSearch, users, grantUserId]);
+
+  const filteredEntitlements = useMemo(() => {
+    const raw = entitlementQuery.trim();
+    if (!raw) return entitlements;
+    const ascii = toAsciiDigits(raw).toLowerCase();
+    const digitsOnly = ascii.replace(/[^0-9]/g, "");
+    return entitlements.filter((item) => {
+      const phoneMatch = digitsOnly.length > 0 && toAsciiDigits(item.user.phone).includes(digitsOnly);
+      const nameMatch = (item.user.name ?? "").toLowerCase().includes(ascii);
+      const productMatch = item.product.title.toLowerCase().includes(ascii);
+      const subjectMatch = item.product.questionBankSubjects.some(
+        (code) => code.includes(ascii) || bankSubjectName(code).toLowerCase().includes(ascii),
+      );
+      return phoneMatch || nameMatch || productMatch || subjectMatch;
+    });
+  }, [entitlements, entitlementQuery]);
 
   async function createProduct(event: FormEvent) {
     event.preventDefault();
@@ -239,11 +372,39 @@ export default function CommerceAdminPage() {
   async function grantEntitlement() {
     setGranting(true);
     setGrantError(null);
+    setGrantNotice(null);
     try {
-      await apiFetch("/admin/entitlements/grant", {
-        method: "POST",
-        body: { userId: grantUserId, productId: grantProductId, grantedVia: grantVia, reason: grantReason },
-      });
+      const targetUser = users.find((user) => user.id === grantUserId);
+      const targetUserText = targetUser ? userLabel(targetUser) : "کاربر انتخاب‌شده";
+      if (grantMode === "SUBJECT_BANK") {
+        const result = await apiFetch<{ product: { title: string }; subjectCode: string }>(
+          "/admin/entitlements/grant-subject-bank",
+          {
+            method: "POST",
+            body: {
+              userId: grantUserId,
+              subjectCode: grantSubjectCode,
+              grantedVia: grantVia,
+              reason: grantReason.trim(),
+            },
+          },
+        );
+        setGrantNotice(
+          `دسترسی «${result.product.title}» (${bankSubjectName(result.subjectCode)}) برای ${targetUserText} فعال شد و اکنون همهٔ تست‌ها و پاسخ‌های تشریحی این درس در حسابش باز است.`,
+        );
+      } else {
+        const targetProduct = products.find((product) => product.id === grantProductId);
+        await apiFetch("/admin/entitlements/grant", {
+          method: "POST",
+          body: {
+            userId: grantUserId,
+            productId: grantProductId,
+            grantedVia: grantVia,
+            reason: grantReason.trim(),
+          },
+        });
+        setGrantNotice(`دسترسی «${targetProduct?.title ?? "محصول"}» برای ${targetUserText} فعال شد.`);
+      }
       setGrantReason("");
       setGrantConfirm(false);
       await load();
@@ -255,18 +416,301 @@ export default function CommerceAdminPage() {
     }
   }
 
+  async function revokeEntitlement() {
+    if (!revokeTarget) return;
+    setRevoking(true);
+    setRevokeError(null);
+    try {
+      await apiFetch(`/admin/entitlements/${revokeTarget.id}/revoke`, {
+        method: "POST",
+        body: revokeReason.trim() ? { reason: revokeReason.trim() } : {},
+      });
+      setRevokeTarget(null);
+      setRevokeReason("");
+      await load();
+    } catch (err) {
+      setRevokeError(err instanceof Error ? err.message : "لغو دسترسی ناموفق بود.");
+    } finally {
+      setRevoking(false);
+    }
+  }
+
   const visibleOrders = orders.slice((orderPage - 1) * PAGE_SIZE, orderPage * PAGE_SIZE);
+  const visibleEntitlements = filteredEntitlements.slice((entitlementPage - 1) * PAGE_SIZE, entitlementPage * PAGE_SIZE);
   const grantedUser = users.find((user) => user.id === grantUserId);
   const grantedProduct = products.find((product) => product.id === grantProductId);
+  const grantedTargetTitle =
+    grantMode === "SUBJECT_BANK"
+      ? grantSubjectCode
+        ? `بانک سؤال ${bankSubjectName(grantSubjectCode)}`
+        : ""
+      : grantedProduct?.title ?? "";
+  const selectedCourseWithoutBank =
+    grantMode === "PRODUCT" &&
+    grantedProduct?.kind === "COURSE" &&
+    (grantedProduct.questionBankGrants?.length ?? 0) === 0;
 
   return (
     <>
       <AdminPageHeader
         title="فروش و دسترسی‌ها"
-        description="محصول تعیین می‌کند خرید چه چیزی را باز می‌کند. دسترسی همیشه از روی محصول خوانده می‌شود، پس تغییر محصول روی خریدهای قبلی هم اثر دارد."
+        description="محصول تعیین می‌کند خرید چه چیزی را باز می‌کند. برای فعال‌سازی بانک سؤال تک‌درس نیازی به ساخت محصول جدا نیست؛ در کارت «اعطای دسترسی» مستقیماً درس را انتخاب کنید."
       />
 
       <div className="ds-stack-lg">
+        <Card>
+          <h2 className="ds-card-title">اعطای دسترسی (بانک تک‌درس یا محصول)</h2>
+          <p className="ds-subtitle" style={{ marginTop: "var(--sp-2)" }}>
+            برای فعال‌سازی بانک سؤال یک درس، هدیه، دورهٔ آزمایشی یا جبران خطا. دسترسی همان لحظه در بانک سؤال و پنل دانشجو فعال می‌شود.
+          </p>
+          <form
+            className="ds-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setGrantError(null);
+              setGrantNotice(null);
+              setGrantConfirm(true);
+            }}
+          >
+            <FieldRow>
+              <Field label="جست‌وجوی سریع کاربر" hint="شماره موبایل (فارسی یا انگلیسی) یا نام کاربر را بنویسید">
+                {(props) => (
+                  <Input
+                    {...props}
+                    value={userSearch}
+                    onChange={(event) => setUserSearch(event.target.value)}
+                    placeholder="مثلاً 0912 یا علی"
+                  />
+                )}
+              </Field>
+              <Field
+                label="کاربر"
+                hint={
+                  userSearch.trim()
+                    ? `${toPersianDigits(filteredUsers.length)} کاربر مطابق جست‌وجو`
+                    : `${toPersianDigits(users.length)} کاربر ثبت‌نام‌شده`
+                }
+                required
+              >
+                {(props) => (
+                  <Select {...props} value={grantUserId} onChange={(event) => setGrantUserId(event.target.value)} required>
+                    <option value="">کاربر را انتخاب کنید</option>
+                    {filteredUsers.map((user) => (
+                      <option key={user.id} value={user.id}>
+                        {userLabel(user)}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
+            </FieldRow>
+
+            <FieldRow>
+              <Field label="نوع دسترسی برای فعال‌سازی" required>
+                {(props) => (
+                  <Select
+                    {...props}
+                    value={grantMode}
+                    onChange={(event) => {
+                      setGrantMode(event.target.value as GrantMode);
+                      setGrantError(null);
+                    }}
+                  >
+                    <option value="SUBJECT_BANK">بانک سؤال تک‌درس (مستقیم — بدون نیاز به ساخت محصول)</option>
+                    <option value="PRODUCT">محصول موجود (دوره، جزوه، بستهٔ کامل یا مشاوره)</option>
+                  </Select>
+                )}
+              </Field>
+
+              {grantMode === "SUBJECT_BANK" ? (
+                <Field
+                  label="بانک کدام درس فعال شود؟"
+                  hint="همهٔ تست‌ها، کلیدها، پاسخ‌های تشریحی و آزمون‌ساز همین درس برای کاربر باز می‌شود"
+                  required
+                >
+                  {(props) => (
+                    <Select
+                      {...props}
+                      value={grantSubjectCode}
+                      onChange={(event) => setGrantSubjectCode(event.target.value)}
+                      required
+                    >
+                      <option value="">درس را انتخاب کنید</option>
+                      {subjectOptions.map((subject) => (
+                        <option key={subject.code} value={subject.code}>
+                          {bankSubjectName(subject.code)}
+                          {subject.count > 0 ? ` · ${toPersianDigits(subject.count)} سؤال` : ""}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                </Field>
+              ) : (
+                <Field label="محصول" required>
+                  {(props) => (
+                    <Select {...props} value={grantProductId} onChange={(event) => setGrantProductId(event.target.value)} required>
+                      <option value="">محصول را انتخاب کنید</option>
+                      {products.map((product) => (
+                        <option key={product.id} value={product.id}>
+                          {productGrantLabel(product)}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                </Field>
+              )}
+            </FieldRow>
+
+            {selectedCourseWithoutBank && (
+              <Alert tone="warning">
+                توجه: «{grantedProduct?.title}» از نوع <strong>دورهٔ ویدیویی</strong> است و بانک سؤال درس را فعال نمی‌کند. اگر می‌خواهید بانک تست تک‌درس فعال شود، در فیلد بالا «بانک سؤال تک‌درس» را انتخاب کنید.
+              </Alert>
+            )}
+
+            <FieldRow>
+              <Field label="نوع اعطا" required>
+                {(props) => (
+                  <Select {...props} value={grantVia} onChange={(event) => setGrantVia(event.target.value as "GIFT" | "TRIAL" | "MANUAL")}>
+                    <option value="GIFT">هدیه</option>
+                    <option value="TRIAL">آزمایشی</option>
+                    <option value="MANUAL">جبرانی / ثبت دستی</option>
+                  </Select>
+                )}
+              </Field>
+              <Field label="دلیل" hint="در سوابق حسابرسی ثبت می‌شود؛ بعداً برای پیگیری لازم است" required>
+                {(props) => <Input {...props} value={grantReason} onChange={(event) => setGrantReason(event.target.value)} required />}
+              </Field>
+            </FieldRow>
+            {grantError && <Alert tone="danger">{grantError}</Alert>}
+            {grantNotice && <Alert tone="success">{grantNotice}</Alert>}
+            <div>
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={
+                  !grantUserId ||
+                  !grantReason.trim() ||
+                  (grantMode === "SUBJECT_BANK" ? !grantSubjectCode : !grantProductId)
+                }
+              >
+                {grantMode === "SUBJECT_BANK" ? "فعال‌سازی بانک تک‌درس" : "اعطای دسترسی محصول"}
+              </Button>
+            </div>
+          </form>
+        </Card>
+
+        <Card padded={false}>
+          <div className="ds-card-head" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-3)", justifyContent: "space-between", alignItems: "center" }}>
+            <div>
+              <h2 className="ds-card-title">دسترسی‌های فعال و اعطاشده</h2>
+              <p>فهرست همهٔ دسترسی‌های ثبت‌شده (خرید و اعطای دستی) به همراه بانک‌های بازشده برای هر کاربر.</p>
+            </div>
+            <div style={{ minWidth: "16rem" }}>
+              <Input
+                value={entitlementQuery}
+                onChange={(event) => {
+                  setEntitlementQuery(event.target.value);
+                  setEntitlementPage(1);
+                }}
+                placeholder="جست‌وجو با موبایل، نام یا درس…"
+                aria-label="جست‌وجو در دسترسی‌ها"
+              />
+            </div>
+          </div>
+          <div className={`ds-card-body ${visibleEntitlements.length && !loading && !error ? "ds-card-body-flush" : ""}`}>
+            <DataState
+              loading={loading}
+              error={error}
+              isEmpty={filteredEntitlements.length === 0}
+              onRetry={load}
+              emptyTitle={entitlementQuery.trim() ? "دسترسی‌ای با این جست‌وجو پیدا نشد" : "هنوز دسترسی‌ای ثبت نشده"}
+              emptyDescription={
+                entitlementQuery.trim()
+                  ? "شماره موبایل یا نام دیگری را امتحان کنید."
+                  : "هر خرید تأییدشده یا دسترسی دستی که فعال کنید، همین‌جا دیده می‌شود."
+              }
+            >
+              <TableWrap
+                pagination={
+                  filteredEntitlements.length > PAGE_SIZE ? (
+                    <Pagination
+                      page={entitlementPage}
+                      pageSize={PAGE_SIZE}
+                      total={filteredEntitlements.length}
+                      onPageChange={setEntitlementPage}
+                    />
+                  ) : undefined
+                }
+              >
+                <thead>
+                  <tr>
+                    <th>کاربر</th>
+                    <th>محصول</th>
+                    <th>بانک سؤال بازشده</th>
+                    <th>از طریق</th>
+                    <th>تاریخ</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleEntitlements.map((item) => {
+                    const st = ENTITLEMENT_STATUS[item.status] ?? { label: item.status, tone: "neutral" as const };
+                    const banks = item.product.questionBankSubjects;
+                    return (
+                      <tr key={item.id}>
+                        <td>
+                          <div>{item.user.name ? <strong>{item.user.name}</strong> : null}</div>
+                          <div dir="ltr" style={{ textAlign: "right", color: "var(--ink-600)", fontSize: "var(--text-sm)" }}>
+                            {toPersianDigits(item.user.phone)}
+                          </div>
+                        </td>
+                        <td>
+                          <div>{item.product.title}</div>
+                          {item.reason && (
+                            <div className="ds-hint" style={{ margin: 0 }}>
+                              دلیل: {item.reason}
+                            </div>
+                          )}
+                        </td>
+                        <td>
+                          {banks.length === 0
+                            ? "—"
+                            : banks.length > 4
+                              ? `کل بانک (${toPersianDigits(banks.length)} درس)`
+                              : banks.map((code) => bankSubjectName(code)).join("، ")}
+                        </td>
+                        <td>{GRANT_VIA_LABEL[item.grantedVia] ?? item.grantedVia}</td>
+                        <td>{faDate(item.startAt)}</td>
+                        <td>
+                          <Badge tone={st.tone}>{st.label}</Badge>
+                        </td>
+                        <td>
+                          {item.status === "ACTIVE" || item.status === "SCHEDULED" ? (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                setRevokeError(null);
+                                setRevokeReason("");
+                                setRevokeTarget(item);
+                              }}
+                            >
+                              لغو دسترسی
+                            </Button>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </TableWrap>
+            </DataState>
+          </div>
+        </Card>
+
         <Card>
           <h2 className="ds-card-title">محصول تازه</h2>
           <form onSubmit={createProduct} className="ds-form">
@@ -339,9 +783,10 @@ export default function CommerceAdminPage() {
                     required
                   >
                     <option value="">درس را انتخاب کنید</option>
-                    {bankCounts.map((subject) => (
+                    {subjectOptions.map((subject) => (
                       <option key={subject.code} value={subject.code}>
-                        {bankSubjectName(subject.code)} · {toPersianDigits(subject.count)} سؤال
+                        {bankSubjectName(subject.code)}
+                        {subject.count > 0 ? ` · ${toPersianDigits(subject.count)} سؤال` : ""}
                       </option>
                     ))}
                   </Select>
@@ -353,14 +798,14 @@ export default function CommerceAdminPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() =>
-                          setBankSubjects(bankSubjects.length === bankCounts.length ? [] : bankCounts.map((subject) => subject.code))
+                          setBankSubjects(bankSubjects.length === subjectOptions.length ? [] : subjectOptions.map((subject) => subject.code))
                         }
                       >
-                        {bankSubjects.length === bankCounts.length && bankCounts.length ? "برداشتن همه" : "همهٔ درس‌ها (کل بانک)"}
+                        {bankSubjects.length === subjectOptions.length && subjectOptions.length ? "برداشتن همه" : "همهٔ درس‌ها (کل بانک)"}
                       </Button>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))", gap: "var(--sp-2)" }}>
-                      {bankCounts.map((subject) => (
+                      {subjectOptions.map((subject) => (
                         <label className="ds-check" key={subject.code}>
                           <input
                             type="checkbox"
@@ -373,7 +818,8 @@ export default function CommerceAdminPage() {
                               )
                             }
                           />
-                          {bankSubjectName(subject.code)} · {toPersianDigits(subject.count)} سؤال
+                          {bankSubjectName(subject.code)}
+                          {subject.count > 0 ? ` · ${toPersianDigits(subject.count)} سؤال` : ""}
                         </label>
                       ))}
                     </div>
@@ -450,7 +896,7 @@ export default function CommerceAdminPage() {
                               {price.compareAtRial ? <s className="ds-hint" style={{ margin: 0, marginInlineEnd: "var(--sp-2)" }}>{price.compareAtRial.toLocaleString("fa-IR")}</s> : null}
                               {price.amountRial.toLocaleString("fa-IR")} ریال
                             </>
-                          ) : <span className="ds-hint" style={{ margin: 0 }}>بدون قیمت فعال</span>}
+                          ) : <span className="ds-hint" style={{ margin: 0 }}>بدون قیمت فعال (فقط اعطای دستی)</span>}
                         </td>
                         <td>{product.isActive ? <Badge tone="success">فعال</Badge> : <Badge>غیرفعال</Badge>}</td>
                         <td>
@@ -474,52 +920,6 @@ export default function CommerceAdminPage() {
               </TableWrap>
             </DataState>
           </div>
-        </Card>
-
-        <Card>
-          <h2 className="ds-card-title">اعطای دسترسی</h2>
-          <p className="ds-subtitle" style={{ marginTop: "var(--sp-2)" }}>
-            برای هدیه، دورهٔ آزمایشی یا جبران خطا. دسترسی بلافاصله فعال می‌شود و در سوابق کاربر ثبت می‌ماند.
-          </p>
-          <form
-            className="ds-form"
-            onSubmit={(event) => { event.preventDefault(); setGrantConfirm(true); }}
-          >
-            <FieldRow>
-              <Field label="کاربر" required>
-                {(props) => (
-                  <Select {...props} value={grantUserId} onChange={(event) => setGrantUserId(event.target.value)} required>
-                    <option value="">کاربر را انتخاب کنید</option>
-                    {users.map((user) => <option key={user.id} value={user.id}>{userLabel(user)}</option>)}
-                  </Select>
-                )}
-              </Field>
-              <Field label="محصول" required>
-                {(props) => (
-                  <Select {...props} value={grantProductId} onChange={(event) => setGrantProductId(event.target.value)} required>
-                    <option value="">محصول را انتخاب کنید</option>
-                    {products.map((product) => <option key={product.id} value={product.id}>{product.title}</option>)}
-                  </Select>
-                )}
-              </Field>
-            </FieldRow>
-            <FieldRow>
-              <Field label="نوع اعطا" required>
-                {(props) => (
-                  <Select {...props} value={grantVia} onChange={(event) => setGrantVia(event.target.value as "GIFT" | "TRIAL" | "MANUAL")}>
-                    <option value="GIFT">هدیه</option>
-                    <option value="TRIAL">آزمایشی</option>
-                    <option value="MANUAL">جبرانی</option>
-                  </Select>
-                )}
-              </Field>
-              <Field label="دلیل" hint="در سوابق ثبت می‌شود؛ بعداً برای پیگیری لازم می‌شود" required>
-                {(props) => <Input {...props} value={grantReason} onChange={(event) => setGrantReason(event.target.value)} required />}
-              </Field>
-            </FieldRow>
-            {grantError && <Alert tone="danger">{grantError}</Alert>}
-            <div><Button type="submit" variant="primary">اعطای دسترسی</Button></div>
-          </form>
         </Card>
 
         <Card padded={false}>
@@ -591,12 +991,41 @@ export default function CommerceAdminPage() {
       <ConfirmDialog
         open={grantConfirm}
         title="اعطای دسترسی بدون پرداخت؟"
-        description={`«${grantedProduct?.title ?? ""}» برای ${grantedUser ? userLabel(grantedUser) : ""} بلافاصله فعال می‌شود.`}
+        description={`«${grantedTargetTitle}» برای ${grantedUser ? userLabel(grantedUser) : ""} بلافاصله فعال می‌شود.`}
         confirmLabel="اعطا کن"
         busy={granting}
         onConfirm={grantEntitlement}
         onCancel={() => setGrantConfirm(false)}
       />
+
+      <ConfirmDialog
+        open={revokeTarget !== null}
+        title="لغو دسترسی این کاربر؟"
+        description={
+          revokeTarget
+            ? `دسترسی «${revokeTarget.product.title}» برای ${revokeTarget.user.name ? `${revokeTarget.user.name} · ` : ""}${toPersianDigits(revokeTarget.user.phone)} بلافاصله بسته می‌شود.`
+            : undefined
+        }
+        confirmLabel="لغو دسترسی"
+        tone="danger"
+        busy={revoking}
+        onConfirm={() => void revokeEntitlement()}
+        onCancel={() => setRevokeTarget(null)}
+      >
+        <div className="ds-stack-sm">
+          <Field label="دلیل لغو (اختیاری)">
+            {(props) => (
+              <Input
+                {...props}
+                value={revokeReason}
+                onChange={(event) => setRevokeReason(event.target.value)}
+                placeholder="مثلاً ثبت اشتباه یا درخواست کاربر"
+              />
+            )}
+          </Field>
+          {revokeError && <Alert tone="danger">{revokeError}</Alert>}
+        </div>
+      </ConfirmDialog>
     </>
   );
 }

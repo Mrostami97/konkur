@@ -1,11 +1,18 @@
-/* The bank's free trial: an invitation, or the days left. */
+/* The bank's free trial and active paid-bank notices. */
 .bt-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-bottom: 1rem; padding: 0.9rem 1.1rem; border: 1px solid #fcd34d; border-radius: var(--radius-lg); background: linear-gradient(90deg, #fffbeb, #fef3c7); }
 .bt-note[data-on] { border-color: var(--accent-line, var(--accent)); background: linear-gradient(90deg, var(--accent-soft), var(--surface)); }
+.bt-note[data-paid] { border-color: #86efac; background: linear-gradient(90deg, #f0fdf4, #dcfce7); }
 .bt-note p { flex: 1 1 18rem; margin: 0; color: var(--ink-800); font-size: var(--text-sm); line-height: 1.9; }
 .bt-note p strong { color: var(--ink); }
 .bt-badge { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.75rem; border-radius: 999px; color: #1f1300; background: #fbbf24; font-size: var(--text-sm); font-weight: var(--weight-heavy, 800); }
 .bt-note[data-on] .bt-badge { color: #fff; background: var(--accent); }
+.bt-note[data-paid] .bt-badge { color: #fff; background: #15803d; }
 .bt-badge svg { width: 1rem; height: 1rem; }
 .bt-note[data-compact] { margin-bottom: 0; }
+.bt-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; width: 100%; }
+.bt-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.75rem; border: 1px solid #86efac; border-radius: 999px; color: #14532d; background: #fff; font-size: var(--text-xs, 0.8125rem); font-weight: var(--weight-bold); text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease; }
+.bt-chip:hover { border-color: #15803d; background: #f0fdf4; color: #14532d; }
+.sb-paid-pill { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.6rem; border-radius: 999px; color: #14532d; background: #dcfce7; border: 1px solid #86efac; font-size: var(--text-xs, 0.75rem); font-weight: var(--weight-bold); }
+.sb-paid-pill svg { width: 0.9rem; height: 0.9rem; color: #15803d; }
 .qc-locked-trial, .qv-locked-trial { margin: 0.35rem 0 0 !important; color: #92400e !important; font-weight: var(--weight-semibold); }
 .qv-locked-trial a { color: var(--accent); font-weight: var(--weight-bold); }

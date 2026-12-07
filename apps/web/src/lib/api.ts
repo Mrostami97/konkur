@@ -135,11 +135,13 @@ export async function apiFetch<T>(
   path: string,
   options: { method?: string; body?: unknown; keepalive?: boolean } = {},
 ): Promise<T> {
+  const method = (options.method ?? "GET").toUpperCase();
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, {
-      method: options.method ?? "GET",
+      method,
       credentials: "include",
+      ...(method === "GET" ? { cache: "no-store" as const } : {}),
       // Lets a last report leave while the page is being closed.
       keepalive: options.keepalive,
       headers: options.body ? { "Content-Type": "application/json" } : undefined,

@@ -9,6 +9,8 @@ type Params = Record<string, string | string[] | undefined>;
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
 
 const SUBJECT_ALIASES: Record<string, string> = {
+  "data-structures": "data-structures-algorithms",
+  algorithms: "data-structures-algorithms",
   "database-systems": "databases",
   "engineering-probability": "statistics",
   "probability-statistics": "statistics",

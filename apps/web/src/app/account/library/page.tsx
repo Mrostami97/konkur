@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { Glyph } from "../../../components/SubjectIcon";
 import { apiFetch, API_URL } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
+import { subjectName } from "../../../content/subject-names";
+import { OUTSIDE_1406_SUBJECTS, SYLLABUS } from "../../../lib/syllabus";
 import { AccountShell } from "../AccountShell";
 import { faDate, READABLE_HOSTING, RESOURCE_KIND_LABEL, type Library } from "../data";
 
@@ -38,6 +40,42 @@ export default function LibraryPage() {
         </div>
       ) : (
         <>
+          {library.questionBankSubjects.length > 0 && (
+            <section className="st-card">
+              <header className="st-card-head">
+                <h2>
+                  <span className="st-card-icon"><Glyph name="list" /></span>
+                  بانک سؤال فعال
+                </h2>
+                <Link href="/questions/subjects" className="st-link">بانک سؤال فصل‌به‌فصل ←</Link>
+              </header>
+              <p className="st-card-lead">
+                دسترسی کامل به سؤال‌های {toPersianDigits(library.questionBankSubjects.length)} درس، همراه با کلید، پاسخ تشریحی و آزمون‌ساز.
+              </p>
+              <div className="st-library">
+                {library.questionBankSubjects.map((code) => {
+                  const title = OUTSIDE_1406_SUBJECTS[code] ?? subjectName(code);
+                  const href = SYLLABUS[code]
+                    ? `/questions/subjects/${encodeURIComponent(code)}`
+                    : `/questions?subject=${encodeURIComponent(code)}`;
+                  return (
+                    <Link key={code} href={href} className="st-doc">
+                      <span className="st-doc-icon">
+                        <Glyph name="checkCircle" />
+                      </span>
+                      <span className="st-doc-body">
+                        <span className="st-badge st-badge-info">بانک سؤال فعال</span>
+                        <strong>بانک سؤال {title}</strong>
+                        <small>مشاهدهٔ فصل‌به‌فصل تست‌ها، پاسخ تشریحی و ساخت آزمون مبحثی</small>
+                      </span>
+                      <span className="st-doc-open">ورود به تست‌ها ←</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
           {library.resources.length === 0 ? (
             <div className="st-card">
               <div className="st-empty st-empty-lg">
@@ -80,26 +118,6 @@ export default function LibraryPage() {
                 );
               })}
             </div>
-          )}
-
-          {library.questionBankSubjects.length > 0 && (
-            <section className="st-card">
-              <header className="st-card-head">
-                <h2>
-                  <span className="st-card-icon"><Glyph name="list" /></span>
-                  بانک سؤال فعال
-                </h2>
-                <Link href="/questions/subjects" className="st-link">بانک سؤال ←</Link>
-              </header>
-              <p className="st-card-lead">
-                دسترسی کامل به سؤال‌های {toPersianDigits(library.questionBankSubjects.length)} درس، همراه با پاسخ و راه‌حل.
-              </p>
-              <div className="st-chips">
-                {library.questionBankSubjects.map((code) => (
-                  <span key={code} className="st-chip st-chip-accent" dir="ltr">{code}</span>
-                ))}
-              </div>
-            </section>
           )}
         </>
       )}

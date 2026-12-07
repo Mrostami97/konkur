@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { Prisma, QuestionQuality, Role } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import { bankTrialPolicy, bankTrialWindow, isTrialQuestion, type BankTrialPolicy, type BankTrialWindow } from "./bank-trial";
+import { bankSubjectCodeVariants, canonicalBankSubjectCode } from "./bank-subjects";
 
 export type AccessTx = PrismaService | Prisma.TransactionClient;
 
@@ -215,7 +216,17 @@ export class AccessService {
    */
   async hasActiveQuestionBankAccess(userId: string, subjectCode: string, tx?: AccessTx): Promise<boolean> {
     if (await this.isAdmin(userId, tx)) return true;
-    return this.hasActiveGrant(userId, { questionBankGrants: { some: { subjectCode } } }, tx);
+    const variants = bankSubjectCodeVariants(subjectCode);
+    if (variants.length === 0) return false;
+    return this.hasActiveGrant(
+      userId,
+      {
+        questionBankGrants: {
+          some: variants.length === 1 ? { subjectCode: variants[0] } : { subjectCode: { in: variants } },
+        },
+      },
+      tx,
+    );
   }
 
   /**
@@ -249,26 +260,73 @@ export class AccessService {
     const distinct = [...new Set(subjectCodes)];
     if (distinct.length === 0) return new Set();
     if (await this.isAdmin(userId, tx)) return new Set(distinct);
+    const expanded = [...new Set(distinct.flatMap((code) => bankSubjectCodeVariants(code)))];
+    if (expanded.length === 0) return new Set();
     const db = tx ?? this.prisma;
     const now = new Date();
     const entitlements = await db.entitlement.findMany({
       where: {
         userId,
         ...this.entitlementWindow(now),
-        product: { questionBankGrants: { some: { subjectCode: { in: distinct } } } },
+        product: { questionBankGrants: { some: { subjectCode: { in: expanded } } } },
       },
       select: {
         product: {
           select: {
-            questionBankGrants: { where: { subjectCode: { in: distinct } }, select: { subjectCode: true } },
+            questionBankGrants: { where: { subjectCode: { in: expanded } }, select: { subjectCode: true } },
           },
         },
       },
     });
-    const accessible = new Set<string>();
+    const grantedCanonicals = new Set<string>();
     for (const entitlement of entitlements) {
-      for (const grant of entitlement.product.questionBankGrants) accessible.add(grant.subjectCode);
+      for (const grant of entitlement.product.questionBankGrants) {
+        grantedCanonicals.add(canonicalBankSubjectCode(grant.subjectCode));
+      }
+    }
+    const accessible = new Set<string>();
+    for (const code of distinct) {
+      if (grantedCanonicals.has(canonicalBankSubjectCode(code))) accessible.add(code);
     }
     return accessible;
+  }
+
+  /**
+   * Every canonical subject code whose paid question bank is currently active
+   * for `userId` (used by `/questions/trial` and student library views).
+   */
+  async allAccessibleQuestionBankSubjects(userId: string, tx?: AccessTx): Promise<string[]> {
+    const db = tx ?? this.prisma;
+    if (await this.isAdmin(userId, tx)) {
+      const rows =
+        (await db.question?.findMany({
+          where: { retiredAt: null, qualityTier: { not: QuestionQuality.DRAFT } },
+          distinct: ["subjectCode"],
+          select: { subjectCode: true },
+        })) ?? [];
+      return [...new Set(rows.map((row) => canonicalBankSubjectCode(row.subjectCode)))].sort();
+    }
+    const now = new Date();
+    const entitlements = await db.entitlement.findMany({
+      where: {
+        userId,
+        ...this.entitlementWindow(now),
+        product: { questionBankGrants: { some: {} } },
+      },
+      select: {
+        product: {
+          select: {
+            questionBankGrants: { select: { subjectCode: true } },
+          },
+        },
+      },
+    });
+    const subjects = new Set<string>();
+    for (const entitlement of entitlements) {
+      for (const grant of entitlement.product.questionBankGrants) {
+        subjects.add(canonicalBankSubjectCode(grant.subjectCode));
+      }
+    }
+    return [...subjects].sort();
   }
 }
