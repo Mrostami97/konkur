@@ -62,6 +62,19 @@ const loadGuide = cache(async (slug: string) => {
 
 const subjectTitleBySlug = new Map(editorialSubjects.map((item) => [item.slug, item.title]));
 
+const STATIC_GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "master-computer-engineering-1406": {
+    title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب، منابع و بودجه‌بندی",
+    description:
+      "راهنمای کامل کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷): جدول رسمی دروس و ضرایب جدید، درس‌های حذف و اضافه‌شده، منابع هر درس، ظرفیت دانشگاه‌ها و برنامهٔ مطالعه.",
+  },
+  "master-exam-changes-1406": {
+    title: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶؛ دروس حذف و اضافه‌شده",
+    description:
+      "جدول رسمی تغییرات کنکور ارشد کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶: اضافه شدن جبر خطی و برنامه‌سازی، درس‌های حذف‌شده مثل شبکه و پایگاه داده، و ضرایب جدید.",
+  },
+};
+
 async function loadGuideFallbackImage(article: PublicArticleRecord) {
   if (articleShareImage(article)) return undefined;
   const direct = articleFallbackShareImage(article.slug, article.title);
@@ -94,9 +107,10 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
   if (staticGuide && [...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
+    const seoOverride = STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
-      title: staticGuide.title,
-      description: staticGuide.description,
+      title: seoOverride?.title ?? staticGuide.title,
+      description: seoOverride?.description ?? staticGuide.description,
       path: `/guides/${staticGuide.slug}`,
       type: "article",
       publishedTime: editorialDateIso(staticGuide.publishedAt),
@@ -145,6 +159,12 @@ const PLANNING_SIBLING_PRIORITY = [
 
 const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
   "master-computer-engineering-1406": [
+    {
+      href: "/articles/exam-1405-analysis",
+      title: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵؛ کلید، سطح دشواری و درصد هر رتبه",
+      label: "تحلیل آزمون ۱۴۰۵",
+      summary: "مقایسهٔ سطح دشواری ۱۴۰۵ با ۱۴۰۴، درصد لازم برای رتبه‌های برتر و نقش ریاضی و زبان در کارنامه‌ها.",
+    },
     {
       href: "/guides/historical-budget-computer-engineering",
       title: "بودجه‌بندی تاریخی کنکور ارشد مهندسی کامپیوتر",

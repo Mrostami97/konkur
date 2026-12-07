@@ -70,6 +70,19 @@ const loadArticle = cache(async (slug: string) => {
 
 const subjectTitleBySlug = new Map(editorialSubjects.map((item) => [item.slug, item.title]));
 
+const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: string }> = {
+  "exam-1405-analysis": {
+    seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵؛ کلید، سطح دشواری و درصدها",
+    seoDescription:
+      "تحلیل کامل کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ در مقایسه با ۱۴۰۴: کلید و تعداد تست هر درس، سطح دشواری، درصد لازم برای رتبه زیر ۱۰۰ و ۵۰۰، و نقش ریاضی و زبان.",
+  },
+};
+
+function withArticleSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
+  const override = ARTICLE_SEO_OVERRIDES[article.slug];
+  return override ? { ...article, ...override } : article;
+}
+
 async function loadArticleFallbackImage(article: PublicArticleRecord) {
   if (articleShareImage(article)) return undefined;
   const direct = articleFallbackShareImage(article.slug, article.title);
@@ -88,15 +101,16 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const params = await pendingParams;
   const result = await loadArticle(params.slug);
   if (result.article) {
-    const fallbackImage = await loadArticleFallbackImage(result.article);
+    const article = withArticleSeoOverride(result.article);
+    const fallbackImage = await loadArticleFallbackImage(article);
     return pageMetadata({
-      title: result.article.seoTitle ?? result.article.title,
-      description: result.article.seoDescription ?? result.article.summary,
-      path: publicArticlePath(result.article),
+      title: article.seoTitle ?? article.title,
+      description: article.seoDescription ?? article.summary,
+      path: publicArticlePath(article),
       type: "article",
-      publishedTime: result.article.publishedAt,
-      modifiedTime: result.article.reviewedAt,
-      image: articleShareImage(result.article) ?? fallbackImage,
+      publishedTime: article.publishedAt,
+      modifiedTime: article.reviewedAt,
+      image: articleShareImage(article) ?? fallbackImage,
     });
   }
   const legacy = findEditorialPage(params.slug);
@@ -151,16 +165,17 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
+    const article = withArticleSeoOverride(result.article);
     const [related, fallbackShareImage] = await Promise.all([
-      relatedContent(result.article, editorialLinks),
-      loadArticleFallbackImage(result.article),
+      relatedContent(article, editorialLinks),
+      loadArticleFallbackImage(article),
     ]);
     return (
       <PublicArticleView
-        article={result.article}
+        article={article}
         related={related}
         fallbackShareImage={fallbackShareImage}
-        inferredSubjectCodes={effectiveArticleSubjectCodes(result.article)}
+        inferredSubjectCodes={effectiveArticleSubjectCodes(article)}
       />
     );
   }

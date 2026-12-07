@@ -7,9 +7,13 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { BudgetExplorer, type BudgetData } from "./BudgetExplorer";
 import "./budget.css";
 
+const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶؛ تعداد تست و درصد رتبه";
+const BUDGET_PAGE_DESCRIPTION =
+  "جدول کامل بودجه‌بندی کنکور ارشد کامپیوتر، IT و علوم کامپیوتر (۱۳۸۹ تا ۱۴۰۵) منطبق با تغییرات ۱۴۰۶ + تعداد تست خالص و درصد لازم برای هر بازهٔ رتبه.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "بودجه‌بندی هوشمند کنکور ارشد کامپیوتر برای ۱۴۰۶",
-  description: "تعداد تست هر درس در هر سال برای ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر، و اینکه برای هر رتبه در هر بخش چند تست خالص لازم بوده، از کارنامه‌های واقعی.",
+  title: BUDGET_PAGE_TITLE,
+  description: BUDGET_PAGE_DESCRIPTION,
   path: "/budget",
 });
 
@@ -44,8 +48,8 @@ export default function BudgetPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "@id": `${absoluteUrl("/budget")}#webpage`,
-            name: "بودجه‌بندی هوشمند کنکور ارشد کامپیوتر برای ۱۴۰۶",
-            description: "تعداد تست هر درس در هر سال برای ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر، و اینکه برای هر رتبه در هر بخش چند تست خالص لازم بوده، از کارنامه‌های واقعی.",
+            name: BUDGET_PAGE_TITLE,
+            description: BUDGET_PAGE_DESCRIPTION,
             url: absoluteUrl("/budget"),
             inLanguage: "fa-IR",
             isPartOf: { "@id": absoluteUrl("/#website") },
@@ -60,6 +64,7 @@ export default function BudgetPage() {
             url: absoluteUrl("/budget"),
             inLanguage: "fa-IR",
             isAccessibleForFree: true,
+            license: absoluteUrl("/source-policy"),
             creator: { "@id": absoluteUrl("/#organization") },
           },
           {
@@ -86,6 +91,8 @@ export default function BudgetPage() {
         <section className="bd-card bd-links" aria-labelledby="bd-next-title">
           <h2 id="bd-next-title">قدم بعدی</h2>
           <ul>
+            <li><Link href="/guides/master-computer-engineering-1406">راهنمای جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس و ضرایب)</Link></li>
+            <li><Link href="/articles/exam-1405-analysis">تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ و درصد هر رتبه</Link></li>
             <li><Link href="/guides/historical-budget-computer-engineering">تاریخچهٔ بودجه‌بندی ارشد مهندسی کامپیوتر</Link></li>
             <li><Link href="/guides/historical-budget-information-technology">تاریخچهٔ بودجه‌بندی ارشد فناوری اطلاعات (IT)</Link></li>
             <li><Link href="/guides/historical-budget-computer-science">تاریخچهٔ بودجه‌بندی ارشد علوم کامپیوتر</Link></li>

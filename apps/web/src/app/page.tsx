@@ -25,10 +25,13 @@ import "./home.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
+const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ بانک تست، منابع رایگان و راهنمای ارشد ۱۴۰۶";
+const HOME_PAGE_DESCRIPTION =
+  "مرجع تخصصی کنکور کامپیوتر (ارشد و دکتری ۱۴۰۶): بانک تست فصل‌به‌فصل با پاسخ تشریحی، درس‌نامه و ویدیوی رایگان، بودجه‌بندی، تخمین رتبه، کارنامه‌ها و دوره‌ها.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ کلاس، بانک تست و منابع",
-  description:
-    "کلاس‌های کنکور ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر با نتایج واقعی شاگردان، ویدیوی رایگان برای هر درس، راهنمای رسمی ۱۴۰۶، تخمین رتبه و انتخاب رشته.",
+  title: HOME_PAGE_TITLE,
+  description: HOME_PAGE_DESCRIPTION,
   path: "/",
 });
 
@@ -45,8 +48,8 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
   {
     title: "مسیرت را بشناس",
     body: "رشته، درس‌ها، ضرایب و تقویم رسمی ۱۴۰۶ را ببین تا بدانی دقیقاً برای چه می‌خوانی.",
-    href: "/guides",
-    link: "راهنمای رسمی ۱۴۰۶",
+    href: "/guides/master-computer-engineering-1406",
+    link: "راهنمای کنکور ارشد کامپیوتر ۱۴۰۶",
     icon: "compass",
   },
   {
@@ -67,6 +70,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
 
 /** Tools and entry points every visitor should know about. */
 const TOOLS: HeroEntry[] = [
+  { title: "راهنمای جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس، ضرایب و منابع)", href: "/guides/master-computer-engineering-1406", kind: "راهنما" },
   { title: "فهرست همهٔ محصولات (جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست)", href: "/products", kind: "محصولات" },
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
@@ -185,8 +189,8 @@ export default async function HomePage() {
     "@type": "WebPage",
     "@id": `${absoluteUrl("/")}#webpage`,
     url: absoluteUrl("/"),
-    name: "کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ کلاس، بانک تست و منابع",
-    description: SITE_DESCRIPTION,
+    name: HOME_PAGE_TITLE,
+    description: HOME_PAGE_DESCRIPTION,
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },
     about: { "@id": absoluteUrl("/#organization") },
