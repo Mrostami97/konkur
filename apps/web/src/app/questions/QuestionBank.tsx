@@ -21,7 +21,12 @@ interface TodayResponse { goal: number; answeredToday: number; streak: number; r
 const PAGE_SIZE = 10;
 /** Konkur years a question can come from, newest first. */
 const YEARS = Array.from({ length: 26 }, (_, index) => 1405 - index);
-/** The master's tracks a question can come from. */
+/** Exam degrees in the question bank. */
+const DEGREES = [
+  { value: "master", label: "ارشد" },
+  { value: "phd", label: "دکتری" },
+];
+/** The tracks a question can come from. */
 const TRACKS = [
   { value: "computer-engineering", label: "مهندسی کامپیوتر" },
   { value: "information-technology", label: "فناوری اطلاعات" },
@@ -41,8 +46,8 @@ const COLLECTIONS = [
 ];
 
 /** `set`: "today" is the day's practice set instead of the filtered bank; `sample`: only the free samples. */
-export interface Filters { subjectCode: string; chapter: string; topic: string; examYear: string; examMajor: string; collection: string; solved: string; sample: string; set: string }
-const EMPTY: Filters = { subjectCode: "", chapter: "", topic: "", examYear: "", examMajor: "", collection: "", solved: "", sample: "", set: "" };
+export interface Filters { subjectCode: string; chapter: string; topic: string; examYear: string; examDegree: string; examMajor: string; collection: string; solved: string; sample: string; set: string }
+const EMPTY: Filters = { subjectCode: "", chapter: "", topic: "", examYear: "", examDegree: "", examMajor: "", collection: "", solved: "", sample: "", set: "" };
 
 const KEYS: [string, string][] = [
   ["۱ تا ۴", "انتخاب گزینه"],
@@ -116,9 +121,12 @@ export function QuestionBank({
   }, []);
 
   useEffect(() => {
-    const params = filters.subjectCode ? `?subjectCode=${encodeURIComponent(filters.subjectCode)}` : "";
-    apiFetch<Counts>(`/questions/counts${params}`).then(setCounts).catch(() => setCounts(null));
-  }, [filters.subjectCode]);
+    const params = new URLSearchParams();
+    if (filters.subjectCode) params.set("subjectCode", filters.subjectCode);
+    if (filters.examDegree) params.set("examDegree", filters.examDegree);
+    const query = params.size ? `?${params}` : "";
+    apiFetch<Counts>(`/questions/counts${query}`).then(setCounts).catch(() => setCounts(null));
+  }, [filters.subjectCode, filters.examDegree]);
 
   const titles = useMemo(() => {
     const map = new Map<string, string>(Object.entries(OUTSIDE_1406_SUBJECTS));
@@ -147,6 +155,7 @@ export function QuestionBank({
       if (filters.topic) params.set("topicCode", filters.topic);
       else if (filters.chapter) params.set("topicCodes", chapterTopicCodes(filters.subjectCode, filters.chapter).join(","));
       if (filters.examYear) params.set("examYear", filters.examYear);
+      if (filters.examDegree) params.set("examDegree", filters.examDegree);
       if (filters.examMajor) params.set("examMajor", filters.examMajor);
       if (filters.collection) params.set("collection", filters.collection);
       if (filters.solved) params.set("solved", "true");
@@ -178,6 +187,7 @@ export function QuestionBank({
     if (filters.chapter) params.set("chapter", filters.chapter);
     if (filters.topic) params.set("topic", filters.topic);
     if (filters.examYear) params.set("year", filters.examYear);
+    if (filters.examDegree) params.set("degree", filters.examDegree);
     if (filters.examMajor) params.set("track", filters.examMajor);
     if (filters.collection) params.set("collection", filters.collection);
     if (filters.solved) params.set("solved", "1");
@@ -216,7 +226,7 @@ export function QuestionBank({
   const tree = filters.subjectCode ? SYLLABUS[filters.subjectCode] ?? [] : [];
   const topicCount = (code: string) => counts?.topics[code] ?? 0;
   const chapter = tree.find((item) => item.code === filters.chapter);
-  const activeFilters = [filters.subjectCode, filters.examYear, filters.examMajor, filters.collection, filters.solved, filters.sample].filter(Boolean).length;
+  const activeFilters = [filters.subjectCode, filters.examYear, filters.examDegree, filters.examMajor, filters.collection, filters.solved, filters.sample].filter(Boolean).length;
   const todayMode = filters.set === "today";
   const bankTotal = counts ? Object.values(counts.subjects).reduce((sum, n) => sum + n, 0) : null;
   const bankSolved = counts?.solved ? Object.values(counts.solved).reduce((sum, n) => sum + n, 0) : null;
@@ -320,12 +330,14 @@ export function QuestionBank({
   const summary = [
     filters.subjectCode && titleOf(filters.subjectCode),
     filters.topic ? topicPlace(filters.subjectCode, filters.topic)?.topic.title : chapter?.title,
+    filters.examDegree && `کنکور ${DEGREES.find((degree) => degree.value === filters.examDegree)?.label ?? filters.examDegree}`,
     filters.examYear && `کنکور ${toPersianDigits(filters.examYear)}`,
     filters.examMajor && TRACKS.find((track) => track.value === filters.examMajor)?.label,
     filters.collection && COLLECTIONS.find((item) => item.value === filters.collection)?.label,
     filters.solved && "با حل تشریحی",
     filters.sample && "تست‌های رایگان",
   ].filter(Boolean);
+  const heroDegreeLabel = filters.examDegree === "phd" ? "دکتری" : filters.examDegree === "master" ? "ارشد" : "ارشد و دکتری";
 
   return (
     <main className="qb" data-focus={focus || undefined} ref={root}>
@@ -336,7 +348,7 @@ export function QuestionBank({
             <p className="qb-stats">
               {bankTotal !== null ? (
                 <>
-                  <strong className="tnum">{formatPersianNumber(bankTotal)}</strong> تست از کنکورهای ارشد و دکتری سال‌های قبل
+                  <strong className="tnum">{formatPersianNumber(bankTotal)}</strong> تست از کنکورهای {heroDegreeLabel} سال‌های قبل
                   {bankSolved ? (
                     <>
                       ؛ <strong className="tnum">{formatPersianNumber(bankSolved)}</strong> تست با حل تشریحی
@@ -368,7 +380,7 @@ export function QuestionBank({
               <select value={filters.subjectCode} onChange={(event) => set({ subjectCode: event.target.value, chapter: "", topic: "" })}>
                 <option value="">همهٔ درس‌ها</option>
                 {catalog
-                  .filter((subject) => !counts || (counts.subjects[subject.code] ?? 0) > 0)
+                  .filter((subject) => !counts || (counts.subjects[subject.code] ?? 0) > 0 || subject.code === filters.subjectCode)
                   .map((subject) => (
                     <option key={subject.code} value={subject.code}>
                       {subject.title}
@@ -420,6 +432,15 @@ export function QuestionBank({
                 </select>
               </label>
             )}
+            <label>
+              <span className="sr-only">مقطع</span>
+              <select data-size="s" value={filters.examDegree} onChange={(event) => set({ examDegree: event.target.value })}>
+                <option value="">همهٔ مقاطع</option>
+                {DEGREES.map((degree) => (
+                  <option key={degree.value} value={degree.value}>{degree.label}</option>
+                ))}
+              </select>
+            </label>
             <label>
               <span className="sr-only">سال کنکور</span>
               <select data-size="s" value={filters.examYear} onChange={(event) => set({ examYear: event.target.value })}>

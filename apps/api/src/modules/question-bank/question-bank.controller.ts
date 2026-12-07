@@ -15,6 +15,11 @@ import { PersonalExamDto, PracticeSelectionDto } from "./dto/personal-exam.dto";
 import { PersonalExamService } from "./personal-exam.service";
 import { UpdateBankTrialSettingsDto } from "./dto/bank-trial-settings.dto";
 
+function normalizeExamDegree(value?: string): "master" | "phd" | undefined {
+  const normalized = value?.trim().toLowerCase();
+  return normalized === "master" || normalized === "phd" ? normalized : undefined;
+}
+
 @Controller("questions")
 @UseGuards(OptionalSessionAuthGuard)
 export class QuestionsPublicController {
@@ -31,7 +36,7 @@ export class QuestionsPublicController {
     @Query("topicCode") topicCode?: string,
     @Query("topicCodes") topicCodes?: string,
     @Query("collection") collection?: string,
-    @Query("examDegree") examDegree?: "master" | "phd",
+    @Query("examDegree") examDegree?: string,
     @Query("examMajor") examMajor?: string,
     @Query("examYear") examYear?: string,
     @Query("q") q?: string,
@@ -47,7 +52,7 @@ export class QuestionsPublicController {
         // A chapter is sent as its topics, comma separated; a sane cap keeps the query small.
         topicCodes: topicCodes ? topicCodes.split(",").map((code) => code.trim()).filter(Boolean).slice(0, 60) : undefined,
         collection: collection && (COLLECTIONS as readonly string[]).includes(collection) ? (collection as Collection) : undefined,
-        examDegree,
+        examDegree: normalizeExamDegree(examDegree),
         examMajor,
         examYear: examYear ? Number(examYear) : undefined,
         q,
@@ -132,8 +137,8 @@ export class QuestionsPublicController {
 
   /** Question counts per subject and, for one subject, per syllabus topic; declared before `:id`. */
   @Get("counts")
-  counts(@Query("subjectCode") subjectCode?: string) {
-    return this.questionBank.counts(subjectCode || undefined);
+  counts(@Query("subjectCode") subjectCode?: string, @Query("examDegree") examDegree?: string) {
+    return this.questionBank.counts(subjectCode || undefined, normalizeExamDegree(examDegree));
   }
 
   /** For one subject, per syllabus topic: questions, worked solutions and questions per exam year; declared before `:id`. */
