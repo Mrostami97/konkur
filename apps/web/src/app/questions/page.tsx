@@ -21,6 +21,11 @@ function resolveSubjectParam(raw: string, validCodes: Set<string>): string {
   return validCodes.has(canonical) ? canonical : "";
 }
 
+function resolveDegreeParam(raw: string): "" | "master" | "phd" {
+  const key = raw.trim().toLowerCase();
+  return key === "master" || key === "phd" ? key : "";
+}
+
 /** What to read for every syllabus chapter: lesson notes first, then topic-test articles. */
 async function chapterReading(): Promise<Record<string, ReadingLink[]>> {
   try {
@@ -55,6 +60,7 @@ export default async function QuestionBankPage({ searchParams: pendingSearchPara
         chapter: subjectCode ? one(searchParams.chapter) : "",
         topic: subjectCode ? one(searchParams.topic) : "",
         examYear: one(searchParams.year),
+        examDegree: resolveDegreeParam(one(searchParams.degree)),
         examMajor: one(searchParams.track),
         collection: one(searchParams.collection),
         solved: one(searchParams.solved) ? "1" : "",

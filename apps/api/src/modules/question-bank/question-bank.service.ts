@@ -325,7 +325,9 @@ export class QuestionBankService {
     if (filters.subjectCode) where.subjectCode = filters.subjectCode;
     if (filters.topicCode) where.topicCodes = { has: filters.topicCode };
     else if (filters.topicCodes?.length) where.topicCodes = { hasSome: filters.topicCodes };
-    if (filters.examDegree) where.examDegree = filters.examDegree.toUpperCase() as Degree;
+    if (filters.examDegree === "master" || filters.examDegree === "phd") {
+      where.examDegree = filters.examDegree.toUpperCase() as Degree;
+    }
     if (filters.examMajor) where.examMajor = filters.examMajor;
     if (filters.examYear) where.examYear = filters.examYear;
     if (filters.solved) where.qualityTier = QuestionQuality.GOLD;
@@ -564,23 +566,27 @@ export class QuestionBankService {
    * subject -- each topic of the syllabus tree: the counts beside the bank's
    * filters. Counts only; nothing of a question's content.
    */
-  async counts(subjectCode?: string) {
+  async counts(subjectCode?: string, examDegree?: "master" | "phd") {
     const weekAgo = new Date(Date.now() - 7 * 86400000);
+    const degree = examDegree === "master" || examDegree === "phd" ? (examDegree.toUpperCase() as Degree) : null;
+    const degreeWhere = degree ? { examDegree: degree } : {};
+    const degreeSql = degree ? Prisma.sql`AND "examDegree" = ${degree}::"Degree"` : Prisma.empty;
+    const qDegreeSql = degree ? Prisma.sql`AND q."examDegree" = ${degree}::"Degree"` : Prisma.empty;
     const [subjects, topics, addedThisWeek, samples] = await Promise.all([
       this.prisma.$queryRaw<{ code: string; n: number; solved: number }[]>`
         SELECT "subjectCode" AS code, count(*)::int AS n,
                count(*) FILTER (WHERE jsonb_typeof("solutionBlocks") = 'array' AND jsonb_array_length("solutionBlocks") > 0)::int AS solved
         FROM "questions"
-        WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT'
+        WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT' ${degreeSql}
         GROUP BY "subjectCode"`,
       subjectCode
         ? this.prisma.$queryRaw<{ code: string; n: number }[]>`
             SELECT t.code AS code, count(*)::int AS n FROM "questions" q, unnest(q."topicCodes") AS t(code)
-            WHERE q."subjectCode" = ${subjectCode} AND q."retiredAt" IS NULL AND q."qualityTier" <> 'DRAFT'
+            WHERE q."subjectCode" = ${subjectCode} AND q."retiredAt" IS NULL AND q."qualityTier" <> 'DRAFT' ${qDegreeSql}
             GROUP BY t.code`
         : Promise.resolve([] as { code: string; n: number }[]),
-      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, createdAt: { gte: weekAgo } } }),
-      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, isSample: true } }),
+      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, ...degreeWhere, createdAt: { gte: weekAgo } } }),
+      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, ...degreeWhere, isSample: true } }),
     ]);
     return {
       /** Questions that joined the bank in the last seven days, and the free samples. */
@@ -807,7 +813,9 @@ export class QuestionBankService {
     if (filters.examCode) where.examCode = filters.examCode;
     if (filters.subjectCode) where.subjectCode = filters.subjectCode;
     if (filters.topicCode) where.topicCodes = { has: filters.topicCode };
-    if (filters.examDegree) where.examDegree = filters.examDegree.toUpperCase() as Degree;
+    if (filters.examDegree === "master" || filters.examDegree === "phd") {
+      where.examDegree = filters.examDegree.toUpperCase() as Degree;
+    }
     if (filters.examMajor) where.examMajor = filters.examMajor;
     if (filters.examYear) where.examYear = filters.examYear;
     if (filters.q) {
