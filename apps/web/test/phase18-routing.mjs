@@ -495,6 +495,11 @@ try {
     budgetSchemas.some((item) => item["@type"] === "WebPage" && item.mainEntity?.["@id"] === `${canonicalOrigin}/budget#dataset`),
     "/budget must emit a connected WebPage linking to its Dataset",
   );
+  assert.equal(
+    budgetSchemas.find((item) => item["@type"] === "Dataset")?.license,
+    `${canonicalOrigin}/source-policy`,
+    "/budget Dataset schema must include a canonical license URL",
+  );
 
   const pendingHtml = await (await fetch(`${baseUrl}/guides/active-review`)).text();
   const pendingSchemas = [...pendingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

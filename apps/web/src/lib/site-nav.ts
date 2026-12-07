@@ -71,7 +71,7 @@ export const GUIDES_MENU: NavMenu = {
     {
       title: "رشتهٔ من",
       links: [
-        { href: "/guides/master-computer-engineering-1406", label: "مهندسی کامپیوتر", hint: "مجموعهٔ ۱۲۷۷" },
+        { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷" },
         { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶" },
         { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹" },
         { href: "/guides/registration-calendar-1406", label: "تقویم ثبت‌نام و آزمون", hint: "تاریخ‌های رسمی سنجش" },
@@ -90,8 +90,8 @@ export const GUIDES_MENU: NavMenu = {
     {
       title: "رسمی و تحلیلی",
       links: [
-        { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ۱۴۰۶" },
-        { href: "/budget", label: "بودجه‌بندی هوشمند" },
+        { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶" },
+        { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر" },
         { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید آزمون" },
       ],
     },
