@@ -206,17 +206,17 @@ function ExamReview({
                 {question.passage && (
                   <details className="rq-passage">
                     <summary>متن مشترک</summary>
-                    <ContentBlocks blocks={question.passage.blocks} assets={question.assets} />
+                    <ContentBlocks blocks={question.passage.blocks} assets={question.assets} latinDigits={question.subjectCode === "english"} autoLtr={question.subjectCode === "english"} />
                   </details>
                 )}
-                <ContentBlocks blocks={question.stemBlocks} assets={question.assets} />
+                <ContentBlocks blocks={question.stemBlocks} assets={question.assets} latinDigits={question.subjectCode === "english"} autoLtr={question.subjectCode === "english"} />
                 <ol className="rq-options">
                   {question.options.map((option) => {
                     const isKey = option.number === question.correctOption || question.acceptedOptions.includes(option.number);
                     return (
                       <li key={option.number} data-key={isKey || undefined}>
                         <span className="rq-option-number">{fa(option.number)}</span>
-                        <ContentBlocks blocks={option.blocks} assets={question.assets} />
+                        <ContentBlocks blocks={option.blocks} assets={question.assets} latinDigits={question.subjectCode === "english"} autoLtr={question.subjectCode === "english"} />
                       </li>
                     );
                   })}

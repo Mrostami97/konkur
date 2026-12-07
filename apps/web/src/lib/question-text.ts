@@ -33,6 +33,19 @@ export function tidyQuestionText(text: string) {
 
 type Block = { type: string; [key: string]: unknown };
 
+const PERSIAN_LETTERS = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
+
+/** True when text blocks contain readable text with no Persian letters (pure Latin/English). */
+export function isLatinBlocks(blocks?: Block[]): boolean {
+  if (!blocks?.length) return false;
+  const texts = blocks
+    .filter((block) => block.type === "text")
+    .map((block) => String(block.text ?? "").trim())
+    .filter(Boolean);
+  if (texts.length === 0) return false;
+  return texts.every((text) => !PERSIAN_LETTERS.test(text));
+}
+
 /** Text blocks of a question stem or passage, tidied for reading. */
 export function tidyQuestionBlocks<T extends Block>(blocks: T[]): T[] {
   return blocks.map((block) => (block.type === "text" && typeof block.text === "string" ? { ...block, text: tidyQuestionText(block.text) } : block));

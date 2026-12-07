@@ -48,12 +48,12 @@ function isLtrMathLine(value: string): boolean {
   return segments.every((segment) => segment.kind === "math" || !PERSIAN_LETTERS.test(segment.value));
 }
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, latinDigits = false }: { text: string; latinDigits?: boolean }) {
   return (
     <>
       {splitMath(text).map((segment, index) =>
         segment.kind === "text" ? (
-          persianTextDigits(segment.value)
+          latinDigits ? segment.value : persianTextDigits(segment.value)
         ) : (
           <span
             key={index}
@@ -79,26 +79,40 @@ const toAsciiDigits = (value: string) => value.replace(/[۰-۹]/g, (d) => String
 /** A ```fenced``` run of code inside a text block (questions quote programs). */
 const CODE_FENCE = /```[^\n]*\n([\s\S]*?)```/g;
 
-function renderText(text: string, key: number) {
+function lineDir(line: string, autoLtr: boolean): "ltr" | "rtl" | undefined {
+  if (isLtrMathLine(line)) return "ltr";
+  if (!autoLtr) return undefined;
+  return PERSIAN_LETTERS.test(line) ? "rtl" : "ltr";
+}
+
+function renderText(text: string, key: number, latinDigits: boolean, autoLtr: boolean) {
   if (text.includes("```")) {
     const parts: JSX.Element[] = [];
     let last = 0;
     for (const match of text.matchAll(CODE_FENCE)) {
       const before = text.slice(last, match.index);
-      if (before.trim()) parts.push(renderProse(before, parts.length));
+      if (before.trim()) parts.push(renderProse(before, parts.length, latinDigits, autoLtr));
       parts.push(<pre key={parts.length} className="cb-code" dir="ltr"><code>{match[1].replace(/\s+$/, "")}</code></pre>);
       last = (match.index ?? 0) + match[0].length;
     }
     const rest = text.slice(last);
-    if (rest.trim()) parts.push(renderProse(rest, parts.length));
+    if (rest.trim()) parts.push(renderProse(rest, parts.length, latinDigits, autoLtr));
     if (parts.length) return <Fragment key={key}>{parts}</Fragment>;
   }
-  return renderProse(text, key);
+  return renderProse(text, key, latinDigits, autoLtr);
 }
 
-function renderProse(text: string, key: number) {
+function renderProse(text: string, key: number, latinDigits: boolean, autoLtr: boolean) {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  if (lines.length <= 1) return <p key={key} dir={isLtrMathLine(text) ? "ltr" : undefined}><RichText text={text} /></p>;
+  const keepLatin = (line: string) => latinDigits && !PERSIAN_LETTERS.test(line);
+  if (lines.length <= 1) {
+    const dir = lineDir(text, autoLtr);
+    return (
+      <p key={key} dir={dir} lang={autoLtr && dir === "ltr" ? "en" : undefined}>
+        <RichText text={text} latinDigits={keepLatin(text)} />
+      </p>
+    );
+  }
   const kindOf = (line: string) => (BULLET.test(line) ? "ul" : NUMBERED.test(line) ? "ol" : "p");
   const groups: { kind: "ul" | "ol" | "p"; lines: string[] }[] = [];
   for (const line of lines) {
@@ -111,23 +125,28 @@ function renderProse(text: string, key: number) {
     <Fragment key={key}>
       {groups.map((group, groupIndex) => {
         if (group.kind === "p" || group.lines.length < 2) {
-          return group.lines.map((line, lineIndex) => (
-            <p key={`${groupIndex}-${lineIndex}`} dir={isLtrMathLine(line) ? "ltr" : undefined}><RichText text={line} /></p>
-          ));
+          return group.lines.map((line, lineIndex) => {
+            const dir = lineDir(line, autoLtr);
+            return (
+              <p key={`${groupIndex}-${lineIndex}`} dir={dir} lang={autoLtr && dir === "ltr" ? "en" : undefined}>
+                <RichText text={line} latinDigits={keepLatin(line)} />
+              </p>
+            );
+          });
         }
         const marker = group.kind === "ul" ? BULLET : NUMBERED;
         const items = group.lines.map((line) => line.replace(marker, ""));
         if (group.kind === "ul") {
           return (
             <ul key={groupIndex} className="cb-list">
-              {items.map((item, i) => <li key={i}><RichText text={item} /></li>)}
+              {items.map((item, i) => <li key={i} dir={lineDir(item, autoLtr)}><RichText text={item} latinDigits={keepLatin(item)} /></li>)}
             </ul>
           );
         }
         const start = Number(toAsciiDigits(group.lines[0].match(NUMBERED)?.[1] ?? "1"));
         return (
           <ol key={groupIndex} className="cb-list" start={start}>
-            {items.map((item, i) => <li key={i}><RichText text={item} /></li>)}
+            {items.map((item, i) => <li key={i} dir={lineDir(item, autoLtr)}><RichText text={item} latinDigits={keepLatin(item)} /></li>)}
           </ol>
         );
       })}
@@ -167,22 +186,27 @@ function renderBlock(
   eagerFirstFigure = false,
   figureMode: "article" | "question" = "article",
   eagerFigures = false,
+  latinDigits = false,
+  autoLtr = false,
 ) {
   switch (block.type) {
     case "heading": {
       const level = typeof block.level === "number" ? block.level : 2;
       const Tag = (`h${Math.min(Math.max(level, 1), 6)}` as unknown) as keyof JSX.IntrinsicElements;
-      return <Tag key={index}><RichText text={String(block.text ?? "")} /></Tag>;
+      const text = String(block.text ?? "");
+      return <Tag key={index} dir={lineDir(text, autoLtr)}><RichText text={text} latinDigits={latinDigits && !PERSIAN_LETTERS.test(text)} /></Tag>;
     }
     case "text":
-      return renderText(String(block.text ?? ""), index);
-    case "quote":
+      return renderText(String(block.text ?? ""), index, latinDigits, autoLtr);
+    case "quote": {
+      const text = String(block.text ?? "");
       return (
-        <blockquote key={index} className="cb-quote">
-          <RichText text={String(block.text ?? "")} />
+        <blockquote key={index} className="cb-quote" dir={lineDir(text, autoLtr)}>
+          <RichText text={text} latinDigits={latinDigits && !PERSIAN_LETTERS.test(text)} />
           {typeof block.cite === "string" && <footer>— {block.cite}</footer>}
         </blockquote>
       );
+    }
     case "image":
     case "chart": {
       const mediaKey = String(block.media_key ?? "");
@@ -331,6 +355,8 @@ export function ContentBlocks({
   eagerFirstFigure = false,
   figureMode = "article",
   eagerFigures = false,
+  latinDigits = false,
+  autoLtr = false,
 }: {
   blocks: Block[];
   assets?: Asset[];
@@ -338,13 +364,17 @@ export function ContentBlocks({
   eagerFirstFigure?: boolean;
   figureMode?: "article" | "question";
   eagerFigures?: boolean;
+  latinDigits?: boolean;
+  autoLtr?: boolean;
 }) {
   const firstFigureIdx = eagerFirstFigure
     ? blocks.findIndex((b) => (b.type === "image" || b.type === "chart") && typeof b.media_key === "string")
     : -1;
   return (
     <div className="cb">
-      {blocks.map((block, index) => renderBlock(block, index, assets, figureAlt, index === firstFigureIdx, figureMode, eagerFigures))}
+      {blocks.map((block, index) =>
+        renderBlock(block, index, assets, figureAlt, index === firstFigureIdx, figureMode, eagerFigures, latinDigits, autoLtr),
+      )}
     </div>
   );
 }
@@ -360,18 +390,33 @@ export function InlineBlocks({
   figureAlt,
   figureMode = "question",
   eagerFigures = false,
+  latinDigits = false,
+  autoLtr = false,
 }: {
   blocks: Block[];
   assets?: Asset[];
   figureAlt?: string;
   figureMode?: "article" | "question";
   eagerFigures?: boolean;
+  latinDigits?: boolean;
+  autoLtr?: boolean;
 }) {
   if (blocks.some((block) => block.type !== "text" && block.type !== "latex")) {
-    return <ContentBlocks blocks={blocks} assets={assets} figureAlt={figureAlt} figureMode={figureMode} eagerFigures={eagerFigures} />;
+    return (
+      <ContentBlocks
+        blocks={blocks}
+        assets={assets}
+        figureAlt={figureAlt}
+        figureMode={figureMode}
+        eagerFigures={eagerFigures}
+        latinDigits={latinDigits}
+        autoLtr={autoLtr}
+      />
+    );
   }
   const combinedText = blocks.filter((b) => b.type === "text").map((b) => String(b.text ?? "")).join(" ");
-  const hasOnlyMathOrLatin = blocks.some((b) => b.type === "latex" || isLtrMathLine(String(b.text ?? ""))) && !PERSIAN_LETTERS.test(combinedText);
+  const hasPersian = PERSIAN_LETTERS.test(combinedText);
+  const hasOnlyMathOrLatin = (blocks.some((b) => b.type === "latex" || isLtrMathLine(String(b.text ?? ""))) || autoLtr) && !hasPersian;
   const content = (
     <>
       {blocks.map((block, index) =>
@@ -379,7 +424,7 @@ export function InlineBlocks({
           // eslint-disable-next-line react/no-danger
           <span key={index} className="cb-imath" dir="ltr" dangerouslySetInnerHTML={{ __html: renderLatex(String(block.latex ?? ""), false) }} />
         ) : (
-          <RichText key={index} text={String(block.text ?? "").replace(/\s*\n\s*/g, " ")} />
+          <RichText key={index} text={String(block.text ?? "").replace(/\s*\n\s*/g, " ")} latinDigits={latinDigits && !hasPersian} />
         ),
       )}
     </>
