@@ -385,6 +385,74 @@ describe("Taxonomy + Question Bank (e2e)", () => {
       .expect(200);
     expect(entitledCrossSubject.body.correctOption).toBeUndefined();
 
+    // --- Direct single-subject activation (`POST /admin/entitlements/grant-subject-bank`)
+    // creates/reuses the QUESTION_BANK product automatically, exposes `paidSubjects`
+    // in `/questions/trial` and `/me/library`, lists in `/admin/entitlements`,
+    // and revoking locks the subject immediately ----------------------------
+    const directSubject = `direct-bank-subject-${suffix}`;
+    const directLocked = await authorPublish(`direct-bank-locked-${suffix}`, directSubject);
+    const directStudent = await login();
+
+    const directGrantRes = await request(app.getHttpServer())
+      .post("/admin/entitlements/grant-subject-bank")
+      .set("Cookie", adminCookie)
+      .send({
+        userId: directStudent.userId,
+        subjectCode: directSubject,
+        grantedVia: "GIFT",
+        reason: "e2e direct single-subject bank activation",
+      })
+      .expect(201);
+    expect(directGrantRes.body.subjectCode).toBe(directSubject);
+    expect(directGrantRes.body.product.kind).toBe("QUESTION_BANK");
+
+    const directUnlocked = await request(app.getHttpServer())
+      .get(`/questions/${directLocked.id}`)
+      .set("Cookie", directStudent.cookie)
+      .expect(200);
+    expect(directUnlocked.body.correctOption).toBe(2);
+    expect(directUnlocked.body.solutionBlocks).toBeDefined();
+
+    const directCross = await request(app.getHttpServer())
+      .get(`/questions/${lockedViaCourse.id}`)
+      .set("Cookie", directStudent.cookie)
+      .expect(200);
+    expect(directCross.body.correctOption).toBeUndefined();
+
+    const directTrial = await request(app.getHttpServer())
+      .get("/questions/trial")
+      .set("Cookie", directStudent.cookie)
+      .expect(200);
+    expect(directTrial.body.paidSubjects).toContain(directSubject);
+    expect(directTrial.body.paidSubjects).not.toContain(courseSubject);
+
+    const directLibrary = await request(app.getHttpServer())
+      .get("/me/library")
+      .set("Cookie", directStudent.cookie)
+      .expect(200);
+    expect(directLibrary.body.questionBankSubjects).toContain(directSubject);
+
+    const adminEntitlements = await request(app.getHttpServer())
+      .get(`/admin/entitlements?q=${encodeURIComponent(directSubject)}`)
+      .set("Cookie", adminCookie)
+      .expect(200);
+    const matchingEntitlement = adminEntitlements.body.find((row: any) => row.id === directGrantRes.body.entitlement.id);
+    expect(matchingEntitlement).toBeDefined();
+    expect(matchingEntitlement.status).toBe("ACTIVE");
+    expect(matchingEntitlement.product.questionBankSubjects).toEqual([directSubject]);
+
+    // Revoking immediately closes paid access to that subject's non-trial/locked questions.
+    await request(app.getHttpServer())
+      .post(`/admin/entitlements/${directGrantRes.body.entitlement.id}/revoke`)
+      .set("Cookie", adminCookie)
+      .send({ reason: "e2e revoke verify" })
+      .expect(201);
+    const afterRevokeTrial = await request(app.getHttpServer())
+      .get("/questions/trial")
+      .set("Cookie", directStudent.cookie)
+      .expect(200);
+    expect(afterRevokeTrial.body.paidSubjects).not.toContain(directSubject);
+
     // --- The bank is sold separately from courses (owner, 2026-10-06): a
     // COURSE product cannot carry it, buying the course alone does not open
     // it, and a course sold with its bank is a BUNDLE --------------------

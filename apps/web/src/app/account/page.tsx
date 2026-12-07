@@ -7,6 +7,8 @@ import { apiFetch, API_URL } from "../../lib/api";
 import { isoDay, type CoachItem, type CoachPlan } from "../../lib/coach";
 import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
 import { formatRial, toPersianDigits } from "../../lib/format";
+import { subjectName } from "../../content/subject-names";
+import { OUTSIDE_1406_SUBJECTS, SYLLABUS } from "../../lib/syllabus";
 import { ProgressRing } from "./charts";
 import { CoachTask } from "./CoachTask";
 import {
@@ -310,6 +312,36 @@ export default function DashboardPage() {
         </div>
 
         <div className="st-dash-side">
+          {/* ------------------------------------------- active bank access */}
+          {library.state === "ready" && library.data.questionBankSubjects.length > 0 && (
+            <Panel title="بانک سؤال فعال" icon="list" action={<Link href="/questions/subjects" className="st-link">همهٔ درس‌ها ←</Link>}>
+              <ul className="st-docs-mini">
+                {library.data.questionBankSubjects.slice(0, 6).map((code) => {
+                  const title = OUTSIDE_1406_SUBJECTS[code] ?? subjectName(code);
+                  const href = SYLLABUS[code]
+                    ? `/questions/subjects/${encodeURIComponent(code)}`
+                    : `/questions?subject=${encodeURIComponent(code)}`;
+                  return (
+                    <li key={code}>
+                      <Link href={href}>
+                        <span className="st-doc-icon st-doc-icon-sm"><Glyph name="checkCircle" /></span>
+                        <span>
+                          <strong>بانک سؤال {title}</strong>
+                          <small>همهٔ تست‌ها، کلید و پاسخ تشریحی ←</small>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              {library.data.questionBankSubjects.length > 6 && (
+                <Link href="/account/library" className="st-link st-more-link">
+                  مشاهدهٔ هر {toPersianDigits(library.data.questionBankSubjects.length)} درس فعال ←
+                </Link>
+              )}
+            </Panel>
+          )}
+
           {/* ----------------------------------------------------- library */}
           <Panel title="جزوه‌های من" icon="book" action={<Link href="/account/library" className="st-link">همه ←</Link>}>
             {library.state === "loading" ? (

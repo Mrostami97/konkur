@@ -193,7 +193,7 @@ export function SubjectBank({
 
       <div className="qb-wrap sb-layout">
         <div className="sb-chapters">
-        <BankTrialNote trial={trial} next={`/questions/subjects/${code}`} />
+        <BankTrialNote trial={trial} subjectCode={code} subjectTitle={title} next={`/questions/subjects/${code}`} />
         {suggestion && (
           <p className="sb-suggest">
             <span>پیشنهاد برای ادامه:</span> <a href={`#${suggestion.row.chapter.code}`}>{suggestion.row.chapter.title}</a>؛ {suggestion.why}

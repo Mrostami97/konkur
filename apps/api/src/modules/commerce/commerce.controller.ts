@@ -7,7 +7,7 @@ import { CommerceService } from "./commerce.service";
 import { CreateProductDto } from "./dto/create-product.dto";
 import { CreatePriceDto } from "./dto/create-price.dto";
 import { CartCheckoutDto, CartQuoteDto, CheckoutDto } from "./dto/checkout.dto";
-import { GrantEntitlementDto, RevokeEntitlementDto } from "./dto/grant-entitlement.dto";
+import { GrantEntitlementDto, GrantSubjectBankEntitlementDto, RevokeEntitlementDto } from "./dto/grant-entitlement.dto";
 import { GrantCourseDto, GrantQuestionBankDto, GrantResourceDto } from "./dto/grant-product-item.dto";
 import { RejectPaymentDto, SubmitReceiptDto } from "./dto/submit-receipt.dto";
 import { BankAccountDto } from "./dto/bank-account.dto";
@@ -151,6 +151,12 @@ export class CommerceAdminController {
     return this.commerce.deleteProduct(req.user!.id, id);
   }
 
+  @Get("entitlements")
+  @Roles(Role.ADMIN, Role.FINANCE)
+  listEntitlements(@Query("q") q?: string, @Query("limit") limit?: string) {
+    return this.commerce.listAdminEntitlements({ q, limit: limit ? Number(limit) : undefined });
+  }
+
   @Post("entitlements/grant")
   @Roles(Role.ADMIN)
   grant(@Req() req: RequestWithUser, @Body() dto: GrantEntitlementDto) {
@@ -158,6 +164,20 @@ export class CommerceAdminController {
       req.user!.id,
       dto.userId,
       dto.productId,
+      dto.grantedVia,
+      dto.reason,
+      dto.startAt ? new Date(dto.startAt) : undefined,
+      dto.endAt ? new Date(dto.endAt) : undefined,
+    );
+  }
+
+  @Post("entitlements/grant-subject-bank")
+  @Roles(Role.ADMIN)
+  grantSubjectBank(@Req() req: RequestWithUser, @Body() dto: GrantSubjectBankEntitlementDto) {
+    return this.commerce.grantSubjectBankEntitlement(
+      req.user!.id,
+      dto.userId,
+      dto.subjectCode,
       dto.grantedVia,
       dto.reason,
       dto.startAt ? new Date(dto.startAt) : undefined,

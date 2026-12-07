@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { apiFetch } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
-import { BankTrialNote, useBankTrial } from "../BankTrial";
+import { BankTrialNote, paidSubjectsOf, useBankTrial } from "../BankTrial";
 
 interface Subject { code: string; title: string; chapters: number }
 export interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
@@ -37,6 +37,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
   const allSolved = counts?.solved ? catalog.reduce((sum, s) => sum + (counts.solved![s.code] ?? 0), 0) : 0;
   const mySeen = summary ? catalog.reduce((sum, s) => sum + (summary[s.code]?.seen ?? 0), 0) : 0;
   const myRight = summary ? catalog.reduce((sum, s) => sum + (summary[s.code]?.right ?? 0), 0) : 0;
+  const paidSet = new Set(paidSubjectsOf(trial));
 
   return (
     <main className="qb">
@@ -84,17 +85,26 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
       </header>
 
       <div className="qb-wrap sb-index">
-        <BankTrialNote trial={trial} />
+        <BankTrialNote trial={trial} totalSubjects={withQuestions.length} />
         <div className="sb-grid">
           {withQuestions.map((subject) => {
             const count = totals?.[subject.code] ?? 0;
             const solved = counts?.solved?.[subject.code] ?? 0;
             const mine = summary?.[subject.code];
+            const isPaid = paidSet.has(subject.code);
             return (
               <Link key={subject.code} href={`/questions/subjects/${subject.code}`} className="sb-tile" data-tone={SUBJECT_TONE[subject.code] ?? "teal"}>
                 <span className="sb-tile-top">
                   <span className="sb-tile-icon" aria-hidden="true"><SubjectGlyph slug={subject.code} /></span>
-                  {count > 0 && <span className="sb-tile-count tnum"><b>{fa(count)}</b> تست</span>}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {isPaid && (
+                      <span className="sb-paid-pill">
+                        <Glyph name="checkCircle" />
+                        بانک فعال
+                      </span>
+                    )}
+                    {count > 0 && <span className="sb-tile-count tnum"><b>{fa(count)}</b> تست</span>}
+                  </span>
                 </span>
                 <strong>{subject.title}</strong>
                 <span className="sb-tile-meta tnum">

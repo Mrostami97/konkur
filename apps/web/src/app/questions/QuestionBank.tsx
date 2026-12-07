@@ -8,7 +8,7 @@ import { OUTSIDE_1406_SUBJECTS, SYLLABUS, chapterTopicCodes, topicPlace } from "
 import { DataState, Pagination } from "../../components/ds";
 import { Glyph } from "../../components/SubjectIcon";
 import type { ReadingLink } from "../../content/article-topics";
-import { useBankTrial } from "./BankTrial";
+import { BankTrialNote, paidSubjectsOf, useBankTrial } from "./BankTrial";
 import { LockedRun, QuestionCard, isOpen, type BankQuestion, type CardHandle } from "./QuestionCard";
 import { loadHistories, type History, type Outcome } from "./practice";
 import { LAST_PLACE_KEY, PracticeDesk, type TodayState } from "./PracticeDesk";
@@ -511,6 +511,39 @@ export function QuestionBank({
               onToday={() => set({ ...EMPTY, set: "today" })}
               onSamples={() => set({ ...EMPTY, sample: "1" })}
             />
+          )}
+          {!todayMode && paidSubjectsOf(trial).length > 0 && (
+            filters.subjectCode && paidSubjectsOf(trial).includes(filters.subjectCode) ? (
+              <BankTrialNote
+                trial={trial}
+                subjectCode={filters.subjectCode}
+                subjectTitle={titleOf(filters.subjectCode)}
+                next={`/questions?subject=${encodeURIComponent(filters.subjectCode)}`}
+              />
+            ) : paidSubjectsOf(trial).length < catalog.length ? (
+              <div className="bt-note" data-paid>
+                <span className="bt-badge">
+                  <Glyph name="checkCircle" />
+                  {toPersianDigits(paidSubjectsOf(trial).length)} درس فعال
+                </span>
+                <p>
+                  <strong>بانک سؤال فعال در حساب تو:</strong>{" "}
+                  برای دیدن همهٔ تست‌ها و پاسخ تشریحی، درس فعال خودت را انتخاب کن.
+                </p>
+                <div className="bt-chips">
+                  {paidSubjectsOf(trial).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      className="bt-chip"
+                      onClick={() => set({ ...EMPTY, subjectCode: code })}
+                    >
+                      {titleOf(code)} ←
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null
           )}
           {!todayMode && summary.length > 0 && <p className="qb-summary">{summary.join(" · ")}</p>}
           <DataState

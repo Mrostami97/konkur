@@ -414,12 +414,16 @@ export class QuestionBankService {
 
   /**
    * The free trial of the bank as the site shows it: for a visitor, how many days
-   * and share signing up opens; for an account, its own window and the days left.
+   * and share signing up opens; for an account, its own window, the days left, and
+   * which subjects already have active paid bank access (`paidSubjects`).
    */
   async bankTrial(requester: { id: string } | undefined) {
-    const policy = await this.access.getBankTrialPolicy();
-    if (policy.days <= 0) return { enabled: false as const };
+    const [policy, paidSubjects] = await Promise.all([
+      this.access.getBankTrialPolicy(),
+      requester ? this.access.allAccessibleQuestionBankSubjects(requester.id) : Promise.resolve(undefined),
+    ]);
     if (!requester) {
+      if (policy.days <= 0) return { enabled: false as const };
       return {
         enabled: true as const,
         signedIn: false as const,
@@ -429,8 +433,13 @@ export class QuestionBankService {
         showSolutions: policy.showSolutions,
       };
     }
+    if (policy.days <= 0) {
+      return { enabled: false as const, signedIn: true as const, paidSubjects: paidSubjects ?? [] };
+    }
     const window = await this.access.bankTrial(requester.id);
-    if (!window) return { enabled: false as const };
+    if (!window) {
+      return { enabled: false as const, signedIn: true as const, paidSubjects: paidSubjects ?? [] };
+    }
     return {
       enabled: true as const,
       signedIn: true as const,
@@ -442,6 +451,7 @@ export class QuestionBankService {
       questionPercent: window.questionPercent,
       maxQuestionsPerSubject: window.maxQuestionsPerSubject,
       showSolutions: window.showSolutions,
+      paidSubjects: paidSubjects ?? [],
     };
   }
 
@@ -707,7 +717,9 @@ export class QuestionBankService {
       : [];
 
     // Fresh questions in an order fixed for the day: hashed with the student and the date.
-    const subjectsToDraw = practised.size ? [...practised] : null;
+    // Include paid subject banks immediately, even before the student answers their first question in that subject.
+    const preferredSubjects = new Set([...practised, ...open]);
+    const subjectsToDraw = preferredSubjects.size ? [...preferredSubjects] : null;
     const fresh = await this.prisma.$queryRaw<{ id: string }[]>`
       SELECT q."id" FROM "questions" q
       WHERE q."retiredAt" IS NULL AND q."qualityTier" = 'GOLD'

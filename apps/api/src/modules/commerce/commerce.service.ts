@@ -10,6 +10,7 @@ import { BankAccountDto } from "./dto/bank-account.dto";
 import { SubmitReceiptDto } from "./dto/submit-receipt.dto";
 import { DiscountCodesService } from "./discount-codes.service";
 import { CartCheckoutDto, CartQuoteDto, MAX_ORDER_AMOUNT_RIAL } from "./dto/checkout.dto";
+import { BANK_SUBJECT_TITLES, bankSubjectCodeVariants, bankSubjectTitle, canonicalBankSubjectCode } from "../access/bank-subjects";
 
 /** Recorded on Payment.provider so the card flow's rows stay distinguishable
  * from anything a future online gateway writes. */
@@ -728,26 +729,31 @@ export class CommerceService {
     if (startAt && endAt && endAt <= startAt) {
       throw new BadRequestException("endAt must be after startAt");
     }
-    const product = await this.prisma.product.findUnique({
-      where: { id: productId },
-      include: { courseGrants: true },
-    });
+    const [product, targetUser] = await Promise.all([
+      this.prisma.product.findUnique({
+        where: { id: productId },
+        include: { courseGrants: true, questionBankGrants: true },
+      }),
+      this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } }),
+    ]);
     if (!product) throw new NotFoundException("product not found");
+    if (!targetUser) throw new NotFoundException("کاربر پیدا نشد.");
 
     const entitlement = await this.prisma.$transaction(async (tx) => {
+      const now = new Date();
+      const effectiveStartAt = startAt ?? now;
       const entitlement = await tx.entitlement.create({
         data: {
           userId,
           productId,
           grantedVia: grantedVia as EntitlementGrantSource,
-          reason,
+          reason: reason.trim() || reason,
           grantedByUserId: adminId,
-          startAt,
+          startAt: effectiveStartAt,
           endAt,
         },
       });
-      const now = new Date();
-      if ((!startAt || startAt <= now) && (!endAt || endAt > now)) {
+      if (effectiveStartAt <= now && (!endAt || endAt > now)) {
         for (const courseId of this.productCourseIds(product)) {
           await this.learning.enrollFromEntitlement(userId, courseId, tx);
         }
@@ -760,10 +766,193 @@ export class CommerceService {
       action: "entitlement.granted_manually",
       targetType: "Entitlement",
       targetId: entitlement.id,
-      metadata: { userId, productId, grantedVia, reason },
+      metadata: {
+        userId,
+        productId,
+        grantedVia,
+        reason,
+        ...(product.questionBankGrants.length
+          ? { questionBankSubjects: product.questionBankGrants.map((g) => g.subjectCode) }
+          : {}),
+      },
     });
 
     return entitlement;
+  }
+
+  /**
+   * Direct single-subject question-bank activation: finds an existing single-subject
+   * QUESTION_BANK product for `rawSubjectCode` (or creates a canonical unpriced
+   * QUESTION_BANK product on the spot so admins never have to pre-create 13+
+   * separate products manually) and grants the entitlement immediately.
+   */
+  async grantSubjectBankEntitlement(
+    adminId: string,
+    userId: string,
+    rawSubjectCode: string,
+    grantedVia: "GIFT" | "TRIAL" | "MANUAL",
+    reason: string,
+    startAt?: Date,
+    endAt?: Date,
+  ) {
+    const subjectCode = canonicalBankSubjectCode(rawSubjectCode);
+    if (!subjectCode || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(subjectCode)) {
+      throw new BadRequestException("کد درس معتبر نیست.");
+    }
+    const variants = bankSubjectCodeVariants(subjectCode);
+    const knownInCatalog = Boolean(BANK_SUBJECT_TITLES[subjectCode]);
+    if (!knownInCatalog) {
+      const [subjectRow, questionRow] = await Promise.all([
+        this.prisma.subject.findFirst({ where: { code: { in: variants } }, select: { id: true } }),
+        this.prisma.question.findFirst({
+          where: { subjectCode: { in: variants }, retiredAt: null },
+          select: { id: true },
+        }),
+      ]);
+      if (!subjectRow && !questionRow) {
+        throw new NotFoundException("درسی با این کد در بانک سؤال پیدا نشد.");
+      }
+    }
+
+    const candidates = await this.prisma.product.findMany({
+      where: {
+        kind: ProductKind.QUESTION_BANK,
+        questionBankGrants: { some: { subjectCode: { in: variants } } },
+      },
+      include: { questionBankGrants: true },
+      orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
+    });
+    let product =
+      candidates.find(
+        (item) =>
+          item.questionBankGrants.length === 1 &&
+          item.questionBankGrants[0].subjectCode === subjectCode,
+      ) ??
+      candidates.find((item) => item.questionBankGrants.length === 1) ??
+      null;
+
+    if (!product) {
+      const title = bankSubjectTitle(subjectCode);
+      const preferredSlug = `question-bank-${subjectCode}`;
+      const slugOccupied = await this.prisma.product.findUnique({
+        where: { slug: preferredSlug },
+        select: { id: true },
+      });
+      const slug = slugOccupied ? `question-bank-${subjectCode}-${Date.now().toString(36)}` : preferredSlug;
+      product = await this.prisma.product.create({
+        data: {
+          slug,
+          title: `بانک سؤال ${title}`,
+          description: `دسترسی کامل به تست‌ها، کلیدها، پاسخ‌های تشریحی و آزمون‌ساز درس ${title}.`,
+          kind: ProductKind.QUESTION_BANK,
+          questionBankGrants: { create: [{ subjectCode }] },
+        },
+        include: { questionBankGrants: true },
+      });
+      await this.audit.log({
+        actorUserId: adminId,
+        action: "product.created",
+        targetType: "Product",
+        targetId: product.id,
+        metadata: { slug: product.slug, autoCreatedForSubjectBank: subjectCode },
+      });
+    }
+
+    const entitlement = await this.grantManualEntitlement(
+      adminId,
+      userId,
+      product.id,
+      grantedVia,
+      reason,
+      startAt,
+      endAt,
+    );
+    return {
+      entitlement,
+      product: { id: product.id, slug: product.slug, title: product.title, kind: product.kind },
+      subjectCode,
+    };
+  }
+
+  /** Admin listing of granted and order-fulfilled entitlements, newest first. */
+  async listAdminEntitlements(params?: { q?: string; limit?: number }) {
+    const q = params?.q?.trim();
+    const digits = q ? q.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)).replace(/[^0-9]/g, "") : "";
+    const phoneTail = digits.length >= 4 ? digits.slice(-10) : "";
+    const take = Math.min(250, Math.max(1, params?.limit ?? 150));
+
+    const where: Prisma.EntitlementWhereInput = q
+      ? {
+          OR: [
+            ...(phoneTail ? [{ user: { phone: { contains: phoneTail } } }] : []),
+            { user: { profile: { firstName: { contains: q, mode: "insensitive" } } } },
+            { user: { profile: { lastName: { contains: q, mode: "insensitive" } } } },
+            { user: { profile: { displayName: { contains: q, mode: "insensitive" } } } },
+            { product: { title: { contains: q, mode: "insensitive" } } },
+            { product: { questionBankGrants: { some: { subjectCode: { contains: q.toLowerCase() } } } } },
+          ],
+        }
+      : {};
+
+    const rows = await this.prisma.entitlement.findMany({
+      where,
+      take,
+      orderBy: { createdAt: "desc" },
+      include: {
+        user: {
+          select: {
+            id: true,
+            phone: true,
+            profile: { select: { firstName: true, lastName: true, displayName: true } },
+          },
+        },
+        product: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            kind: true,
+            questionBankGrants: { select: { subjectCode: true } },
+          },
+        },
+      },
+    });
+    const now = new Date();
+    return rows.map((row) => {
+      const name =
+        [row.user.profile?.firstName, row.user.profile?.lastName].filter(Boolean).join(" ") ||
+        row.user.profile?.displayName ||
+        null;
+      const status = row.revokedAt
+        ? "REVOKED"
+        : row.startAt > now
+          ? "SCHEDULED"
+          : row.endAt && row.endAt <= now
+            ? "EXPIRED"
+            : "ACTIVE";
+      return {
+        id: row.id,
+        userId: row.userId,
+        productId: row.productId,
+        grantedVia: row.grantedVia,
+        reason: row.reason,
+        startAt: row.startAt,
+        endAt: row.endAt,
+        revokedAt: row.revokedAt,
+        createdAt: row.createdAt,
+        status,
+        user: { id: row.user.id, phone: row.user.phone, name },
+        product: {
+          id: row.product.id,
+          slug: row.product.slug,
+          title: row.product.title,
+          kind: row.product.kind,
+          questionBankSubjects: [
+            ...new Set(row.product.questionBankGrants.map((g) => canonicalBankSubjectCode(g.subjectCode))),
+          ],
+        },
+      };
+    });
   }
 
   async revokeEntitlement(adminId: string, entitlementId: string, reason?: string) {
@@ -911,7 +1100,9 @@ export class CommerceService {
         resources.set(grant.resource.id, grant.resource);
         note(grant.resource.id, entitlement.startAt);
       }
-      for (const grant of entitlement.product.questionBankGrants) questionBankSubjects.add(grant.subjectCode);
+      for (const grant of entitlement.product.questionBankGrants) {
+        questionBankSubjects.add(canonicalBankSubjectCode(grant.subjectCode));
+      }
     }
     return {
       courses: [...courses.values()],
