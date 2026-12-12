@@ -124,13 +124,14 @@ function Form1406() {
   const percents = values.map((row) => row.value ?? NaN);
   const average = average1406(percents);
 
-  function update(change: Partial<FormState>) {
-    setBeforeSample(null);
-    setForm({ ...form, ...change });
-  }
-
   function edit(index: number, field: keyof Row, raw: string) {
-    update({ rows: rows.map((row, i) => i === index ? { ...row, [field]: normalize(raw) } : row) });
+    const next = normalize(raw);
+    setForm({ ...form, rows: rows.map((row, i) => {
+      if (i !== index) return row;
+      // A manual percentage supersedes any counts that produced the old one.
+      if (field === "percent") return { percent: next, questions: "", correct: "", wrong: "" };
+      return { ...row, [field]: next };
+    }) });
   }
 
   function switchMode(next: Mode) {
@@ -162,14 +163,16 @@ function Form1406() {
     <div className="rc-workspace">
       <form className="rc-entry" aria-labelledby="rc-input-title" onSubmit={(e) => e.preventDefault()}>
         <div className="rc-form-head">
-          <h2 id="rc-input-title">کارنامهٔ من</h2>
+          <h2 id="rc-input-title">{beforeSample ? "کارنامهٔ نمونه" : "کارنامهٔ من"}</h2>
           <div className="rc-form-actions">
             <button type="button" className="rc-link-btn" onClick={toggleExample}>
               <Glyph name="doc" />{beforeSample ? "بازگشت به کارنامه‌ام" : "پر کردن نمونه"}
             </button>
-            <button type="button" className="rc-link-btn" onClick={() => update(emptyForm())}>
-              <Glyph name="restart" />پاک کردن
-            </button>
+            {!beforeSample && (
+              <button type="button" className="rc-link-btn" onClick={() => setForm(emptyForm())}>
+                <Glyph name="restart" />پاک کردن
+              </button>
+            )}
           </div>
         </div>
         <fieldset className="rc-segment">
@@ -181,6 +184,7 @@ function Form1406() {
             </label>
           ))}
         </fieldset>
+        {beforeSample && <p className="rc-instruction">تغییرات نمونه روی کارنامه‌ات اثری ندارد. <button type="button" className="rc-link-btn" disabled={hasError || !validGpa || !Number.isFinite(average)} onClick={() => setBeforeSample(null)}>ذخیره به‌جای کارنامه‌ام</button></p>}
         {mode === "answers" && <p className="rc-instruction">تعداد سؤال‌های آزمون خودت را بنویس. هر سه غلط، یک درست را خنثی می‌کند. اگر فقط درست یا فقط غلط را بنویسی، دیگری صفر حساب می‌شود.</p>}
         {SECTIONS_1406.map(({ key, title, subjects, weight }, i) => {
           const { value, error } = values[i];
@@ -225,7 +229,7 @@ function Form1406() {
         <div className="rc-person">
           <label>معدل کارشناسی
             <input dir="ltr" inputMode="decimal" autoComplete="off" maxLength={6} placeholder="مثلاً ۱۷٫۵"
-              value={gpa} onChange={(e) => update({ gpa: normalize(e.target.value) })}
+              value={gpa} onChange={(e) => setForm({ ...form, gpa: normalize(e.target.value) })}
               aria-invalid={!!gpa && !validGpa} aria-describedby={gpa && !validGpa ? "rc-gpa-error" : undefined} />
           </label>
           <label>سهمیه
