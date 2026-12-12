@@ -3,7 +3,7 @@ import Link from "next/link";
 import { RichText } from "../../components/ContentBlocks";
 import type { PublicArticleRecord } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
-import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../components/SubjectIcon";
+import { Glyph } from "../../components/SubjectIcon";
 import { EmptyState } from "../../components/ui";
 import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
@@ -12,6 +12,7 @@ import { isLessonNote, LESSON_NOTE_TAGS, LESSON_NOTES_LABEL, LESSON_NOTES_PATH, 
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
 import "../articles/articles.css";
+import { NotesExplorer } from "./NotesExplorer";
 import "./lesson-notes.css";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
@@ -122,20 +123,9 @@ export default async function LessonNotesPage() {
           <p className="al-kicker">درس‌به‌درس، مبحث‌به‌مبحث</p>
           <h1>درس‌نامه‌ها</h1>
           <p className="al-lede">
-            هر درس‌نامه یک مبحث را از تعریف تا تست کنکور پیش می‌برد: مفهوم، مثال حل‌شده، دام‌های رایج و چند تست واقعی با پاسخ تشریحی.
-            درس را انتخاب کن و از اولین مبحث شروع کن.
+            یک مبحث را جست‌وجو کن یا از فهرست درس‌ها شروع کن. کنار هر درس‌نامه، زمان تقریبی مطالعه را می‌بینی.
           </p>
-          {shelves.length > 0 && (
-            <nav className="ln-jump" aria-label="پرش به درس‌نامه‌های هر درس">
-              {shelves.map((shelf) => (
-                <a href={`#${shelf.slug}`} key={shelf.slug} data-tone={SUBJECT_TONE[shelf.slug] ?? "teal"}>
-                  <SubjectGlyph slug={shelf.slug} />
-                  {shelf.title}
-                  <span>{toPersianDigits(shelf.notes.length)}</span>
-                </a>
-              ))}
-            </nav>
-          )}
+          {notes.length > 0 && <p className="al-total">{toPersianDigits(notes.length)} درس‌نامه در {toPersianDigits(shelves.length)} گروه</p>}
         </div>
       </header>
 
@@ -156,46 +146,35 @@ export default async function LessonNotesPage() {
           />
         )}
 
-        {shelves.map((shelf) => (
-          <section className="ln-subject" id={shelf.slug} key={shelf.slug} data-tone={SUBJECT_TONE[shelf.slug] ?? "teal"} aria-labelledby={`${shelf.slug}-title`}>
-            <header className="ln-subject-head">
-              <span className="ln-subject-icon"><SubjectGlyph slug={shelf.slug} /></span>
-              <div>
-                <h2 id={`${shelf.slug}-title`}>{shelf.title}</h2>
-                <p>{toPersianDigits(shelf.notes.length)} درس‌نامه</p>
-              </div>
-              {shelf.slug !== "other" && (
-                <span className="ln-subject-links">
-                  <Link href={`/subjects/${shelf.slug}`}>صفحهٔ درس</Link>
-                  <Link href={`/questions/subjects/${shelf.slug}`}>تست‌های این درس</Link>
+        {shelves.length > 0 && <NotesExplorer shelves={shelves.map((shelf) => ({
+          slug: shelf.slug,
+          title: shelf.title,
+          notes: shelf.notes.map((note, index) => ({
+            slug: note.slug,
+            title: note.title,
+            keywords: [note.summary, ...note.topics].join(" "),
+            minutes: note.minutes,
+            card: (
+              <Link href={`/articles/${note.slug}`} className="al-card ln-card" prefetch={false}>
+                <span className="ln-card-step">{toPersianDigits(index + 1)}</span>
+                <h3 className="al-card-title"><RichText text={note.title} /></h3>
+                <p className="al-card-summary"><RichText text={note.summary} /></p>
+                {note.topics.length > 0 && (
+                  <ul className="al-card-tags">
+                    {note.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                  </ul>
+                )}
+                <span className="al-card-meta">
+                  <span>خواندن درس‌نامه ←</span>
+                  <span className="al-card-time">
+                    <Glyph name="pace" />
+                    {toPersianDigits(note.minutes)} دقیقه
+                  </span>
                 </span>
-              )}
-            </header>
-            <ol className="ln-list">
-              {shelf.notes.map((note, index) => (
-                <li key={note.slug}>
-                  <Link href={`/articles/${note.slug}`} className="al-card ln-card">
-                    <span className="ln-card-step">{toPersianDigits(index + 1)}</span>
-                    <h3 className="al-card-title"><RichText text={note.title} /></h3>
-                    <p className="al-card-summary"><RichText text={note.summary} /></p>
-                    {note.topics.length > 0 && (
-                      <ul className="al-card-tags">
-                        {note.topics.map((topic) => <li key={topic}>{topic}</li>)}
-                      </ul>
-                    )}
-                    <span className="al-card-meta">
-                      <span>خواندن درس‌نامه ←</span>
-                      <span className="al-card-time">
-                        <Glyph name="pace" />
-                        {toPersianDigits(note.minutes)} دقیقه
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+              </Link>
+            ),
+          })),
+        }))} />}
 
         <section className="ln-subject" aria-labelledby="ln-companions-title">
           <header className="ln-subject-head">

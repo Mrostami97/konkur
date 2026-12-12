@@ -6,6 +6,7 @@ import { EmptyState } from "./ui";
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
+import { ReadingTools } from "./reading/ReadingTools";
 import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { findSubject } from "../content/editorial";
@@ -401,6 +402,12 @@ export function PublicArticleView({
   const leadSubject = effectiveSubjectCodes.map((code) => findSubject(code)).find(Boolean);
   const tone = leadSubject ? SUBJECT_TONE[leadSubject.slug] ?? "blue" : article.contentType === "GUIDE" ? "teal" : "blue";
 
+  const contents = mainSectionNumbers.size > 0 ? (
+    <nav aria-label="فهرست مطالب">
+      {sections.filter((section) => section.level <= 2).map((section) => <a key={section.id} href={`#${anchorOf(section)}`}><RichText text={section.title} /></a>)}
+    </nav>
+  ) : null;
+
   return (
     <main className="rd-page">
       <ReadingProgress />
@@ -425,6 +432,7 @@ export function PublicArticleView({
 
       <div className="rd-wrap rd-layout">
         <article className="rd-main">
+          <ReadingTools key={path} path={path} title={article.title}>{contents}</ReadingTools>
           {article.quickAnswer && (
             <aside className="answer-first" aria-labelledby="quick-answer-title">
               <strong id="quick-answer-title">پاسخ سریع</strong>
@@ -490,12 +498,10 @@ export function PublicArticleView({
         </article>
 
         <aside className="rd-aside" aria-label="راهنمای صفحه">
-          {sections.length > 0 && (
+          {contents && (
             <div className="rd-toc">
               <strong>در این صفحه</strong>
-              <nav aria-label="فهرست مطالب">
-                {sections.filter((section) => section.level <= 2).map((section) => <a key={section.id} href={`#${anchorOf(section)}`}><RichText text={section.title} /></a>)}
-              </nav>
+              {contents}
             </div>
           )}
           <div className="rd-side-cta">

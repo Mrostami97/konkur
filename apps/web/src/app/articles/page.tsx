@@ -1,3 +1,4 @@
+import { SavedReadings } from "../../components/reading/SavedReadings";
 import type { Metadata } from "next";
 import {
   formatPublicDate,
@@ -50,7 +51,7 @@ export default async function ArticlesPage() {
       slug: article.slug,
       title: article.title,
       summary: article.summary,
-      tags: article.taxonomyTags.slice(0, 3),
+      tags: article.taxonomyTags,
       shelves: shelvesOf(article.taxonomyTags),
       byline: article.authorProfile?.displayName ?? OWNER_NAME,
       date: article.publishedAt ? formatPublicDate(article.publishedAt) : null,
@@ -110,9 +111,9 @@ export default async function ArticlesPage() {
       <header className="al-hero">
         <div className="al-wrap">
           <p className="al-kicker">کتابخانهٔ کنکور کامپیوتر</p>
-          <h1>مقاله‌های کاربردی، نه محتوای پُرکننده</h1>
+          <h1>مقاله‌های کنکور کامپیوتر</h1>
           <p className="al-lede">
-            تحلیل کارنامه‌ها و رتبه‌ها، راهنمای دانشگاه و انتخاب رشته و برنامه‌ریزی؛ هر مطلب با تاریخ، منبع و نام نویسنده.
+            از برنامه‌ریزی تا انتخاب رشته، موضوعت را انتخاب کن یا بر اساس زمانی که برای مطالعه داری، مقاله پیدا کن.
           </p>
           {rows.length > 0 && <p className="al-total">{toPersianDigits(rows.length)} مقاله</p>}
         </div>
@@ -128,12 +129,13 @@ export default async function ArticlesPage() {
         </div>
       )}
 
+      <div id="reading-list"><SavedReadings /></div>
       <ArticlesExplorer
         rows={rows}
         notice={lessonNotes > 0 ? (
           <Link href={LESSON_NOTES_PATH} className="al-notes-link">
             <span>
-              <strong>دنبال درس‌نامه‌ای؟</strong> درس‌نامه‌ها صفحهٔ خودشان را دارند، درس‌به‌درس و مبحث‌به‌مبحث.
+              <strong>دنبال یک مبحث درسی هستی؟</strong> در درس‌نامه‌ها می‌توانی با نام درس یا مبحث جست‌وجو کنی.
             </span>
             <span className="al-notes-cta">{toPersianDigits(lessonNotes)} درس‌نامه ←</span>
           </Link>

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Glyph } from "../../components/SubjectIcon";
 import { toPersianDigits } from "../../lib/format";
+import { foldSearch, scoreSearch } from "../../lib/site-nav";
+import { LibraryFilters, useLibraryFilters } from "../lesson-notes/LibraryFilters";
 import { SHELVES } from "./shelves";
 
 export interface ArticleRow {
@@ -17,17 +19,6 @@ export interface ArticleRow {
   minutes: number;
 }
 
-/** Arabic letters and spacing typed on a non-Persian keyboard still match. */
-function normalise(value: string) {
-  return value
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/[‌ً-ٟ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
 function shelfOf(row: ArticleRow) {
   return SHELVES.find((shelf) => shelf.key === row.shelves[0]) ?? SHELVES[0];
 }
@@ -35,7 +26,7 @@ function shelfOf(row: ArticleRow) {
 function ArticleCard({ row, lead = false }: { row: ArticleRow; lead?: boolean }) {
   const shelf = shelfOf(row);
   return (
-    <Link href={`/articles/${row.slug}`} className={`al-card${lead ? " al-card-lead" : ""}`} data-tone={shelf.tone}>
+    <Link href={`/articles/${row.slug}`} prefetch={false} className={`al-card${lead ? " al-card-lead" : ""}`} data-tone={shelf.tone}>
       <span className="al-card-shelf">
         <span className="al-card-icon"><Glyph name={shelf.icon} /></span>
         {shelf.label}
@@ -59,64 +50,43 @@ function ArticleCard({ row, lead = false }: { row: ArticleRow; lead?: boolean })
  * server-rendered page; filtering only hides some, so crawlers see them all.
  */
 export function ArticlesExplorer({ rows, notice }: { rows: ArticleRow[]; notice?: ReactNode }) {
-  const [shelf, setShelf] = useState("all");
-  const [query, setQuery] = useState("");
-
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const row of rows) for (const key of row.shelves) map.set(key, (map.get(key) ?? 0) + 1);
-    return map;
-  }, [rows]);
-
-  const needle = normalise(query);
-  const visible = rows.filter(
-    (row) =>
-      (shelf === "all" || row.shelves.includes(shelf)) &&
-      (!needle || normalise(`${row.title} ${row.summary} ${row.tags.join(" ")}`).includes(needle)),
-  );
-  const featured = shelf === "all" && !needle && visible.length >= 4;
+  const categories = useMemo(() => SHELVES.filter((item) => rows.some((row) => row.shelves.includes(item.key))), [rows]);
+  const { filters, update } = useLibraryFilters(categories.map((item) => item.key));
+  const needle = foldSearch(filters.q);
+  const matches = useMemo(() => {
+    const timed = rows.filter((row) => !filters.minutes || row.minutes <= Number(filters.minutes));
+    if (!needle) return timed;
+    return timed.map((row) => ({ row, score: scoreSearch(row.title, [row.summary, row.byline, ...row.tags].join(" "), needle) }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(({ row }) => row);
+  }, [rows, filters.minutes, needle]);
+  const counts = new Map<string, number>();
+  for (const row of matches) for (const key of row.shelves) counts.set(key, (counts.get(key) ?? 0) + 1);
+  const visible = filters.shelf ? matches.filter((row) => row.shelves.includes(filters.shelf)) : matches;
+  const featured = !filters.shelf && !filters.minutes && !needle && visible.length >= 4;
   const lead = featured ? visible[0] : null;
   const side = featured ? visible.slice(1, 3) : [];
   const rest = featured ? visible.slice(3) : visible;
 
   return (
     <div className="al-wrap al-body">
-      <div className="al-toolbar">
-        <label className="al-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="جست‌وجو در مقاله‌ها؛ مثلاً «شریف» یا «رتبهٔ ۱۰۰۰»"
-            aria-label="جست‌وجو در مقاله‌ها"
-          />
-        </label>
+      <LibraryFilters filters={filters} update={update} label="مقاله" example="جست‌وجوی مقاله، موضوع یا نویسنده" count={visible.length}>
         <div className="al-shelves" role="group" aria-label="دسته‌بندی مقاله‌ها">
-          <button type="button" aria-pressed={shelf === "all"} onClick={() => setShelf("all")}>
-            همه <span>{toPersianDigits(rows.length)}</span>
+          <button type="button" aria-pressed={!filters.shelf} onClick={() => update({ shelf: "" })}>
+            <Glyph name="layers" />همه <span>{toPersianDigits(matches.length)}</span>
           </button>
-          {SHELVES.filter((item) => counts.get(item.key)).map((item) => (
-            <button type="button" key={item.key} aria-pressed={shelf === item.key} data-tone={item.tone} onClick={() => setShelf(item.key)}>
+          {categories.map((item) => (
+            <button type="button" key={item.key} aria-pressed={filters.shelf === item.key} data-tone={item.tone}
+              onClick={() => update({ shelf: filters.shelf === item.key ? "" : item.key })}>
               <Glyph name={item.icon} />
               {item.label} <span>{toPersianDigits(counts.get(item.key) ?? 0)}</span>
             </button>
           ))}
         </div>
-      </div>
+      </LibraryFilters>
 
       {notice}
-
-      {(shelf !== "all" || needle) && (
-        <p className="al-result" role="status">
-          {visible.length > 0 ? `${toPersianDigits(visible.length)} مقاله` : "مقاله‌ای پیدا نشد."}
-          {(shelf !== "all" || needle) && (
-            <button type="button" onClick={() => { setShelf("all"); setQuery(""); }}>
-              نمایش همه
-            </button>
-          )}
-        </p>
-      )}
 
       {lead && (
         <section className="al-featured" aria-label="تازه‌ترین مقاله‌ها">

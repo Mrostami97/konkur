@@ -7,6 +7,7 @@ import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
+import { ReadingTools } from "./reading/ReadingTools";
 import { OWNER_NAME, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { RichText } from "./ContentBlocks";
@@ -81,6 +82,10 @@ export function EditorialPageView({
     ]),
     ...faq.flatMap((item) => [item.question, item.answer]),
   ].join(" ").trim().split(/\s+/).filter(Boolean).length;
+
+  const contents = page.sections.length > 0 || faq.length > 0 ? (
+    <nav aria-label="فهرست مطالب">{page.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}><RichText text={section.title} /></a>)}{faq.length > 0 && <a href="#faq">پرسش‌های رایج</a>}</nav>
+  ) : null;
 
   return (
     <main className="rd-page">
@@ -164,6 +169,7 @@ export function EditorialPageView({
 
       <div className="rd-wrap rd-layout">
         <article className="rd-main">
+          <ReadingTools key={path} path={path} title={page.title}>{contents}</ReadingTools>
           {showOfficialDisclaimer && (
             <aside className="official-disclaimer editorial-disclaimer">
               <strong>اعتبار اطلاعات ۱۴۰۶</strong>
@@ -275,7 +281,7 @@ export function EditorialPageView({
         <aside className="rd-aside" aria-label="راهنمای صفحه">
           <div className="rd-toc">
             <strong>در این صفحه</strong>
-            <nav aria-label="فهرست مطالب">{page.sections.map((section, index) => <a key={section.title} href={`#section-${index + 1}`}><RichText text={section.title} /></a>)}{faq.length > 0 && <a href="#faq">پرسش‌های رایج</a>}</nav>
+            {contents}
           </div>
           <div className="rd-side-cta">
             <strong>خبرها و اصلاحیه‌های کنکور را از دست نده</strong>
