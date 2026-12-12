@@ -192,7 +192,8 @@ function RankEstimate({ report }: { report: CardReport }) {
       </div>
       {!complete ? (
         <p className="rc-note">
-          این آزمون همهٔ شش بخش کنکور را ندارد؛ رتبه فقط برای شبیه‌ساز کامل یک سال تخمین زده می‌شود.
+          برای تخمین رتبهٔ هر کد ضریب در کنکورهای ۱۴۰۰ تا ۱۴۰۵، درصد هر شش بخش لازم است. اگر درصد هر سه بستهٔ ۱۴۰۶ را داری،{" "}
+          <Link href="/rank-calculator/master-computer-engineering">رتبه‌ات را با ضرایب جدید تخمین بزن</Link>.
         </p>
       ) : (
         <>
@@ -231,8 +232,8 @@ function RankEstimate({ report }: { report: CardReport }) {
             );
           })()}
           <p className="rc-note">
-            درصد هر بخش فقط از سؤال‌های درس‌هایی حساب شده که در کنکور ۱۴۰۶ مانده‌اند. برای تخمین دقیق‌تر با درصدهای خودت،{" "}
-            <Link href="/rank-calculator/master-computer-engineering">ماشین‌حساب رتبه</Link> را ببین.
+            درصد هر بخش فقط از سؤال‌های درس‌هایی حساب شده که در کنکور ۱۴۰۶ مانده‌اند. برای محاسبه با ضرایب جدید،{" "}
+            <Link href="/rank-calculator/master-computer-engineering">درصد زبان، ریاضیات و دروس تخصصی را وارد کن</Link>.
           </p>
         </>
       )}

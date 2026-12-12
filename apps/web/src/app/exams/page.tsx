@@ -175,10 +175,10 @@ export default async function ExamsPage() {
             <Link className="text-link" href="/budget">بودجه‌بندی هوشمند دروس ←</Link>
           </article>
           <article className="article-card">
-            <span className="article-meta">۳ · سنجش جایگاه واقعی</span>
+            <span className="article-meta">۳ · مقایسه با سال‌های قبل</span>
             <h3>تبدیل درصدها به بازهٔ رتبه</h3>
             <p>
-              پس از دریافت درصد هر درس در کارنامهٔ آزمون، درصدهایت را کنار معدل در تخمین رتبهٔ کنکور کامپیوتر بررسی کن تا ببینی کدام درس با کمترین زمان بیشترین اثر را روی ترازت دارد.
+              درصد زبان، ریاضیات و دروس تخصصی را وارد کن تا میانگینت را با ضرایب ۱۴۰۶ ببینی. برای تخمین رتبه هم می‌توانی نتیجه‌ات را با کارنامه‌های سال‌های قبل مقایسه کنی.
             </p>
             <Link className="text-link" href="/rank-calculator/master-computer-engineering">تخمین رتبه از روی درصدها ←</Link>
           </article>

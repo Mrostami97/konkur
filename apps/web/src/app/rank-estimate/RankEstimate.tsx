@@ -122,7 +122,7 @@ export function RankEstimate({ subjects }: { subjects: SubjectOption[] }) {
           <p>درصدها با کارنامه‌های ثبت‌شدهٔ مشابه مقایسه می‌شوند؛ خروجی یک بازه است، نه یک عدد قطعی.</p>
           <p>
             ارشد مهندسی کامپیوتر می‌خوانی؟{" "}
-            <Link href="/rank-calculator/master-computer-engineering">تخمین رتبهٔ هر چهار کد با کارنامه‌های ۱۴۰۰ تا ۱۴۰۵، بدون ورود ←</Link>
+            <Link href="/rank-calculator/master-computer-engineering">تخمین رتبه با ضرایب ۱۴۰۶ و مقایسه با سال‌های قبل، بدون ورود ←</Link>
           </p>
         </div>
       </header>

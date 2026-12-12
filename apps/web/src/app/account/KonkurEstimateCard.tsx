@@ -105,7 +105,7 @@ export function KonkurEstimateCard({ attempts, gpa, compact = false }: { attempt
           <p>
             {measured === 0
               ? "آزمون‌هایی که داده‌ای هنوز هیچ بخشی از کنکور ارشد مهندسی کامپیوتر را نسنجیده‌اند."
-              : `${toPersianDigits(measured)} بخش از ۶ بخش سنجیده شده. برای تخمین رتبه هر شش بخش لازم است؛ حدس زدن درصد درسی که نسنجیده‌ای، رتبهٔ گمراه‌کننده می‌دهد.`}
+              : `${toPersianDigits(measured)} بخش از ۶ بخش سنجیده شده. برای تخمین رتبه با الگوی ۱۴۰۰ تا ۱۴۰۵ درصد هر شش بخش لازم است. حدس زدن درصد درسی که نسنجیده‌ای، رتبهٔ گمراه‌کننده می‌دهد.`}
           </p>
           <Link className="st-btn st-btn-primary st-btn-sm" href="/exams">یک آزمون جامع بزن</Link>
         </div>
@@ -153,9 +153,9 @@ export function KonkurEstimateCard({ attempts, gpa, compact = false }: { attempt
           )}
 
           <p className="ke-note">
-            تخمین است، نه پیش‌بینی: درصدهای آخرین آزمون هر درس در شش بخش کارنامهٔ کنکور گذاشته شده
-            {gpa ? ` و معدل ${toPersianDigits(gpa)} پروفایلت حساب شده.` : `؛ معدل در پروفایلت نیست، پس ${toPersianDigits(model.gpaRef)} فرض شد.`}{" "}
-            {compact ? <Link href="/account/exams">جزئیات و روند</Link> : <Link href="/rank-calculator/master-computer-engineering">ماشین‌حساب رتبه</Link>}
+            این تخمین بر پایهٔ درصدهای آخرین آزمون هر درس و ضرایب کنکورهای ۱۴۰۰ تا ۱۴۰۵ است.{" "}
+            {gpa ? `معدل ${toPersianDigits(gpa)} پروفایلت را در نظر گرفتیم.` : `چون معدلت را ثبت نکرده‌ای، معدل ${toPersianDigits(model.gpaRef)} را فرض کردیم.`}{" "}
+            {compact ? <Link href="/account/exams">جزئیات و روند</Link> : <Link href="/rank-calculator/master-computer-engineering">تخمین رتبه با ضرایب ۱۴۰۶</Link>}
           </p>
         </>
       )}

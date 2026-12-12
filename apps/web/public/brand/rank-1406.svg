@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" fill="none">
+  <defs>
+    <linearGradient id="a" x2="0" y2="1">
+      <stop stop-color="#ffc480"/><stop offset="1" stop-color="#a76432" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="v" x2="0" y2="1">
+      <stop stop-color="#b2a2ff"/><stop offset="1" stop-color="#7564da" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="t" x2="0" y2="1">
+      <stop stop-color="#32dfc3"/><stop offset="1" stop-color="#04987f" stop-opacity=".24"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#3af4d8" stop-opacity=".22"/><stop offset="1" stop-color="#3af4d8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0 60 28M60 0 0 28" stroke="#8febe6" stroke-opacity=".19" stroke-width=".7"/>
+    </pattern>
+    <mask id="fade"><ellipse cx="210" cy="150" rx="210" ry="85" fill="url(#mask-glow)"/></mask>
+    <radialGradient id="mask-glow">
+      <stop stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="glint" d="M0-7Q0 0 6 0 0 0 0 7 0 0-6 0 0 0 0-7Z" fill="#b2fff3" stroke="#b2fff3"/>
+  </defs>
+  <ellipse cx="245" cy="110" rx="170" ry="110" fill="url(#halo)"/>
+  <path fill="url(#grid)" mask="url(#fade)" d="M0 0h420v225H0z"/>
+  <g stroke-linejoin="round">
+    <g stroke="#ffc682">
+      <path d="m62 154 47 22 47-22v28l-47 22-47-22Z" fill="url(#a)"/>
+      <path d="m109 176 47-22v28l-47 22Z" fill="#27182f" fill-opacity=".37"/>
+      <path d="m62 154 47-22 47 22-47 22Z" fill="#ffcf91"/>
+    </g>
+    <g stroke="#b9acff">
+      <path d="m150 106 47 22 47-22v61l-47 22-47-22Z" fill="url(#v)"/>
+      <path d="m197 128 47-22v61l-47 22Z" fill="#110e46" fill-opacity=".35"/>
+      <path d="m150 106 47-22 47 22-47 22Z" fill="#cbc1ff"/>
+    </g>
+    <g stroke="#65eed6">
+      <path d="m238 62 47 22 47-22v90l-47 22-47-22Z" fill="url(#t)"/>
+      <path d="m285 84 47-22v90l-47 22Z" fill="#012f36" fill-opacity=".33"/>
+      <path d="m238 62 47-22 47 22-47 22Z" fill="#86ffe5"/>
+    </g>
+    <path d="M77 154l32-15 31 15-31 15Zm88-48 32-15 31 15-31 15Zm88-44 32-15 31 15-31 15Z" stroke="#fff" stroke-opacity=".68"/>
+    <ellipse cx="285" cy="62" rx="11" ry="5" fill="#0f766b" fill-opacity=".4"/>
+    <path d="M285 62V9" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <path d="M286 10c16-8 29 9 46 1l-8 13 8 10c-17 8-30-9-46-1Z" fill="#49eacd" stroke="#a8fff4"/>
+    <path d="M22 147Q57 105 98 102T182 62Q209 32 253 29" stroke="#b9fff3" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+    <path d="m243 22 11 7-10 8" stroke="#b9fff3" stroke-linecap="round" stroke-width="2"/>
+    <g fill="#13263d" stroke="#89f8e9" stroke-width="2.5"><circle cx="98" cy="102" r="4"/><circle cx="182" cy="62" r="4"/></g>
+    <use href="#glint" x="105" y="52"/><use href="#glint" x="358" y="81"/><use href="#glint" x="248" y="200"/>
+    <g fill="#a5f4e9"><circle cx="72" cy="78" r="2"/><circle cx="157" cy="35" r="1.5"/><circle cx="369" cy="122" r="2"/></g>
+  </g>
+</svg>

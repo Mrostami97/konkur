@@ -107,7 +107,7 @@ export const TOOLS_MENU: NavMenu = {
     {
       title: "رتبه و انتخاب رشته",
       links: [
-        { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه", hint: "از درصدها به رتبهٔ هر کد", glyph: "target" },
+        { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه", hint: "با ضرایب جدید ارشد ۱۴۰۶", glyph: "target" },
         { href: "/report-cards", label: "کارنامه‌های قبولی", hint: "درصد، تراز و رتبهٔ پذیرفته‌شدگان", glyph: "trophy" },
         { href: "/admissions", label: "انتخاب رشته", hint: "از رتبه تا فهرست نهایی", glyph: "compass" },
         { href: "/choices", label: "فهرست انتخاب‌های من", hint: "بچین، مرتب کن، ذخیره کن", glyph: "list" },
