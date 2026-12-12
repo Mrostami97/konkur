@@ -94,3 +94,28 @@ to 2026-12-10, the 31-day maximum the policy allows.
 
 Still owed: the Nest 11 / Express 5 migration and a MinIO SDK that drops
 query-string 7 and stream-json 1, which would retire most of these entries.
+
+## Review of 2026-12-12
+
+Rechecked the frozen dependency tree for the 1406 calculator release. The full
+and production-only pnpm reports contain 12 and 7 moderate version findings
+respectively, plus the locally patched decoder in both. These correspond to
+11 distinct moderate advisories in the full report. The reviewed scope ends
+at 2027-01-11 00:00 UTC. No new package, version, consumer or exception was added.
+
+- Checked all six feature guards against 466 application source files. Nest file
+  type validation and SSE remain unused. MinIO 8.0.7 still uses query-string
+  only for stringify and loads stream-json/jsonl/Parser in its notification
+  implementation. The application still uses a single storage wrapper with
+  the reviewed object and bucket operations.
+- The reported glob and minimatch paths belong to CLI, lint or test tools and
+  are absent from the production-only feed. The gate checks the exact paths.
+- Removed the [withdrawn deepmerge exception](https://github.com/advisories/GHSA-gcqx-w48m-w2h4).
+  The [braces advisory](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)
+  was also withdrawn. Both existing backports remain installed. Verified
+  their digests, dependency resolutions, installed file hashes and behavioral
+  regressions again. High severity findings still require verified remediation.
+- Recheck with frozen installation, full and production-only audits, the
+  dependency gate and the two audit/remediation test suites before expiry.
+  Reverting this review restores the expired policy and blocks subsequent
+  deployments until a fresh review.
