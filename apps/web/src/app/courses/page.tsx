@@ -9,6 +9,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { EmptyState } from "../../components/ui";
 import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { CourseFilters } from "./CourseFilters";
 import "./course.css";
 import {
   buildCourseCatalog,
@@ -66,8 +67,8 @@ const FLOW: { icon: Icon3DName; title: string; text: string }[] = [
 /** What every paid course comes with, as the course page lists it. */
 const INCLUDED: { icon: Icon3DName; title: string; text: string }[] = [
   { icon: "play", title: "درس‌به‌درس، با ویدیو", text: "از مفهوم پایه تا تست کنکور، به ترتیب فصل." },
-  { icon: "gift", title: "نمونهٔ رایگان", text: "چند درس هر دوره پیش از خرید برای همه آزاد است." },
-  { icon: "book", title: "جزوه‌های دوره", text: "در پنلت باز می‌شوند؛ برای خواندن و دانلود." },
+  { icon: "gift", title: "نمونهٔ رایگان", text: "با فیلتر نمونهٔ رایگان، دوره‌های دارای پیش‌نمایش را پیدا کن." },
+  { icon: "book", title: "جزوه‌های همراه", text: "جزوه‌های هر دوره را در صفحهٔ همان دوره ببین." },
   { icon: "bookmark", title: "ادامه از همان‌جا", text: "پیشرفتت ذخیره می‌شود و از آخرین درس ادامه می‌دهی." },
 ];
 
@@ -139,23 +140,22 @@ export default async function CoursesPage() {
       <header className="cl-hero">
         <div className="cl-wrap cl-hero-inner">
           <div>
-          <p className="cl-kicker">دوره‌های کنکور کامپیوتر</p>
-          <h1>دوره‌های کامل، از پایه تا تست کنکور</h1>
-          <p className="cl-lede">
-            دوره‌ها دو نوع‌اند: <b>درس‌نامه</b> که مفهوم را از پایه می‌سازد، و <b>حل تست</b> که همان مفهوم را روی سؤال‌های کنکور
-            محک می‌زند.
-          </p>
-          {catalog && catalog.length > 0 && (
-            <p className="cl-count">
-              <span>{toPersianDigits(catalog.length)} دوره</span>
-              <span>{toPersianDigits(shelves.length)} درس</span>
+            <p className="cl-kicker">ارشد و دکتری کامپیوتر</p>
+            <h1>دوره‌های کنکور کامپیوتر</h1>
+            <p className="cl-lede">
+              برای یادگیری از پایه <b>درس‌نامه</b> را انتخاب کن. اگر مفاهیم را بلدی، با <b>حل تست</b> تمرین کن.
             </p>
-          )}
+            {catalog && catalog.length > 0 && (
+              <p className="cl-count">
+                <span>{toPersianDigits(catalog.length)} دوره</span>
+                <span>{toPersianDigits(shelves.length)} درس</span>
+              </p>
+            )}
           </div>
           <ol className="cl-flow" aria-label="مسیر یادگیری هر درس">
             {FLOW.map((step) => (
               <li key={step.title}>
-                <span className="cl-flow-icon"><Icon3D name={step.icon} size={30} priority /></span>
+                <span className="cl-flow-icon"><Icon3D name={step.icon} size={30} /></span>
                 <span>
                   <strong>{step.title}</strong>
                   <small>{step.text}</small>
@@ -184,36 +184,31 @@ export default async function CoursesPage() {
             ]}
           />
         ) : (
-          <div className="cl-shelves">
-            {shelves.map((shelf, shelfIndex) => (
-              <section className="cl-shelf" key={shelf.key} aria-label={shelf.title ?? undefined}>
-                {shelf.title && shelves.length > 1 && (
-                  <h2 className="cl-shelf-title">
-                    {shelf.title}
-                    <small>{toPersianDigits(shelf.items.length)} دوره</small>
-                  </h2>
-                )}
-                <div className="cl-grid">
-                  {shelf.items.map((item, itemIndex) => (
-                    <CourseCard
-                      item={item}
-                      key={item.course.slug}
-                      withCart
-                      headingLevel={shelf.title && shelves.length > 1 ? 3 : 2}
-                      priority={shelfIndex === 0 && itemIndex < 2}
-                    />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+          <CourseFilters shelves={shelves.map((shelf, shelfIndex) => ({
+            key: shelf.key,
+            title: shelf.title,
+            items: shelf.items.map((item, itemIndex) => ({
+              slug: item.course.slug,
+              title: item.course.title,
+              previewCount: item.course.previewCount,
+              card: (
+                <CourseCard
+                  item={item}
+                  key={item.course.slug}
+                  withCart
+                  headingLevel={shelf.title && shelves.length > 1 ? 3 : 2}
+                  priority={shelfIndex === 0 && itemIndex < 2}
+                />
+              ),
+            })),
+          }))} />
         )}
       </section>
 
       {catalog && catalog.length > 0 && (
         <section className="cl-included" aria-labelledby="cl-included-title">
           <div className="cl-wrap">
-            <h2 id="cl-included-title">با هر دوره چه امکاناتی می‌گیری</h2>
+            <h2 id="cl-included-title">پیش از انتخاب دوره چه چیزهایی را ببینی؟</h2>
             <ul>
               {INCLUDED.map((row) => (
                 <li key={row.title}>

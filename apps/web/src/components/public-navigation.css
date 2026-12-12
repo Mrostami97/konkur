@@ -1,0 +1,68 @@
+.hd-skip {
+  position: absolute;
+  inset-block-start: var(--sp-2);
+  inset-inline-start: var(--sp-3);
+  z-index: 1;
+  background: var(--surface);
+  color: var(--accent-hover);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-2);
+  padding: var(--sp-2) var(--sp-4);
+  transform: translateY(-150%);
+}
+.hd-skip:focus { transform: none; }
+#main-content { display: block; scroll-margin-top: 8rem; }
+.hd-shortcuts { display: none; }
+
+@media (min-width: 1101px) {
+  .hd .hd-panel {
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 1100px) {
+  .hd .hd-nav {
+    max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .hd .hd-nav > * { flex-shrink: 0; }
+  .hd-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
+    padding-block: var(--sp-2);
+  }
+  .hd-shortcuts a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--sp-1);
+    min-height: 4.25rem;
+    padding: var(--sp-2) var(--sp-1);
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+  }
+  .hd-shortcuts a:first-child { color: var(--tone-blue); background: var(--tone-blue-soft); }
+  .hd-shortcuts a:last-child { color: var(--tone-violet); background: var(--tone-violet-soft); }
+  .hd-shortcuts svg { width: 1.25rem; height: 1.25rem; }
+  .hd .hd-link { min-height: 3rem; padding-block: var(--sp-2); }
+  .hd .hd-subject, .hd .hd-item { min-height: 2.75rem; align-items: center; }
+}
+@media (max-width: 360px) {
+  .hd .hd-brand img { width: 2rem; height: 2rem; }
+  .hd .hd-brand strong { font-size: var(--text-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd .hd-panel { animation: none; }
+}
+
+
+/* Keep keyboard focus clear of the fixed mobile bar on long public pages. */
+@media (max-width: 860px) {
+  body:has(.mobile-nav) main :focus-visible { scroll-margin-block-end: calc(5rem + env(safe-area-inset-bottom)); }
+}

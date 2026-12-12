@@ -8,7 +8,7 @@ import { Glyph, type GlyphName } from "./SubjectIcon";
 const TABS: { href: string; label: string; glyph: GlyphName; main?: boolean }[] = [
   { href: "/", label: "خانه", glyph: "building" },
   { href: "/courses", label: "دوره‌ها", glyph: "play" },
-  { href: "/results", label: "نتایج", glyph: "trophy", main: true },
+  { href: "/questions/subjects", label: "بانک تست", glyph: "target", main: true },
   { href: "/free-videos", label: "رایگان", glyph: "spark" },
   { href: "/account", label: "حساب من", glyph: "compass" },
 ];
@@ -17,7 +17,10 @@ const TABS: { href: string; label: string; glyph: GlyphName; main?: boolean }[] 
 export function MobileNav() {
   const soon = useComingSoon();
   const pathname = usePathname() ?? "/";
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const isActive = (href: string) => {
+    if (href === "/questions/subjects") return pathname === "/daily" || pathname === "/questions" || pathname.startsWith("/questions/");
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
   return (
     <nav className="mobile-nav" aria-label="ناوبری موبایل">
       {TABS.map((tab) => {

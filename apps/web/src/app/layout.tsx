@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { MobileNav } from "../components/MobileNav";
 import { PublicChrome } from "../components/PublicChrome";
-import { ActivityToasts } from "../components/ActivityToasts";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { TelegramBridge } from "../components/TelegramBridge";
@@ -105,12 +104,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         ]} />
         <PublicChrome>
           <SiteHeader subjects={NAV_SUBJECTS} />
+          <span id="main-content" tabIndex={-1} />
         </PublicChrome>
         {children}
         <PublicChrome>
-        <SiteFooter subjects={FOOTER_SUBJECTS} />
-        <MobileNav />
-        <ActivityToasts />
+          <SiteFooter subjects={FOOTER_SUBJECTS} />
+          <MobileNav />
         </PublicChrome>
         <ServiceWorkerRegistration />
         <TelegramBridge />

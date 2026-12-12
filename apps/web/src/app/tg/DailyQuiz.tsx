@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FigureZoomBox } from "../../components/FigureZoomBox";
 import { loadWebApp } from "../../components/TelegramBridge";
-import { currentStreak, finishToday, type Streak } from "../../lib/daily-quiz";
+import { ANSWERS_KEY, STREAK_KEY, currentStreak, finishToday, type Streak } from "../../lib/daily-quiz";
 import { toPersianDigits } from "../../lib/format";
 
 /** One question of the day, already rendered on the server (formulas included). */
 export interface DailyQuestion {
   id: string;
   subject: string;
+  subjectCode: string;
   source: string;
   stem: ReactNode;
   options: { number: number; content: ReactNode }[];
@@ -19,8 +20,6 @@ export interface DailyQuestion {
   solution: ReactNode;
 }
 
-const ANSWERS_KEY = "kk-daily-answers";
-const STREAK_KEY = "kk-daily-streak";
 const SHARE_LINK = "https://t.me/kunkurcomputerbot?startapp=daily";
 export const STREAK_EVENT = "kk-daily-streak";
 export const PROGRESS_EVENT = "kk-daily-progress";
@@ -53,7 +52,7 @@ function write(key: string, value: unknown) {
 /** Today's answers kept on this device, counted against the day's questions. */
 export function storedProgress(day: string, questions: { id: string; accepted: number[] }[]): DailyProgress {
   const saved = read<{ day: string; answers: Record<string, number> }>(ANSWERS_KEY);
-  if (saved?.day !== day) return { done: 0, right: 0 };
+  if (saved?.day !== day || !saved.answers) return { done: 0, right: 0 };
   const answered = questions.filter((q) => saved.answers[q.id] !== undefined);
   return { done: answered.length, right: answered.filter((q) => q.accepted.includes(saved.answers[q.id])).length };
 }
@@ -76,7 +75,7 @@ function verdict(right: number, total: number) {
  * end a score and the run of days. Answers and the run are kept on the device,
  * so coming back the same day shows where you stopped.
  */
-export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabel: string; questions: DailyQuestion[] }) {
+export function DailyQuiz({ day, dateLabel, questions, web = false }: { day: string; dateLabel: string; questions: DailyQuestion[]; web?: boolean }) {
   const total = questions.length;
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [index, setIndex] = useState(0);
@@ -88,12 +87,15 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
   // What was answered earlier today on this device.
   useEffect(() => {
     const saved = read<{ day: string; answers: Record<string, number> }>(ANSWERS_KEY);
-    const known = saved?.day === day ? Object.fromEntries(Object.entries(saved.answers).filter(([id]) => questions.some((q) => q.id === id))) : {};
+    const known = saved?.day === day && saved.answers
+      ? Object.fromEntries(Object.entries(saved.answers).filter(([id, n]) => questions.some((q) => q.id === id && q.options.some((o) => o.number === n))))
+      : {};
     setAnswers(known);
     setStreak(storedStreak(day));
     const firstOpen = questions.findIndex((q) => known[q.id] === undefined);
-    if (firstOpen === -1 && total > 0) setShowResult(true);
-    else setIndex(Math.max(0, firstOpen));
+    setShowResult(firstOpen === -1 && total > 0);
+    setIndex(Math.max(0, firstOpen));
+    setOpenSolution(false);
   }, [day, questions, total]);
 
   if (total === 0) return null;
@@ -106,7 +108,8 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
   const doneCount = questions.filter((q) => answers[q.id] !== undefined).length;
   const finished = doneCount === total;
 
-  const haptic = (kind: "success" | "error" | "light") =>
+  const haptic = (kind: "success" | "error" | "light") => {
+    if (web) return;
     void loadWebApp().then((webApp) => {
       try {
         if (kind === "light") webApp?.HapticFeedback?.impactOccurred("light");
@@ -115,6 +118,7 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
         // An older Telegram without haptics.
       }
     });
+  };
 
   const choose = (option: number) => {
     if (answered) return;
@@ -137,12 +141,19 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
     }
   };
 
+  const focusQuestion = () => {
+    requestAnimationFrame(() => {
+      if (web) card.current?.focus({ preventScroll: true });
+      card.current?.scrollIntoView({ block: web ? "start" : "nearest" });
+    });
+  };
+
   const go = (target: number) => {
     setShowResult(false);
     setOpenSolution(false);
     setIndex(target);
     haptic("light");
-    card.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    focusQuestion();
   };
 
   const next = () => {
@@ -152,6 +163,7 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
     else if (anyOpen !== -1) go(anyOpen);
     else {
       setShowResult(true);
+      focusQuestion();
       haptic("light");
     }
   };
@@ -166,10 +178,10 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
   };
 
   return (
-    <section className="tgq" aria-labelledby="tgq-title" ref={card}>
+    <section className="tgq" aria-labelledby="tgq-title" ref={card} tabIndex={web ? -1 : undefined}>
       <header className="tgq-head">
         <div>
-          <h2 id="tgq-title">تست امروز</h2>
+          <h2 id="tgq-title">{web ? (showResult && finished ? "نتیجهٔ امروز" : `سؤال ${fa(index + 1)} از ${fa(total)}`) : "تست امروز"}</h2>
           <p>{dateLabel} · {fa(total)} تست واقعی کنکور</p>
         </div>
         <span className="tgq-progress tnum" aria-label={`${fa(doneCount)} تست از ${fa(total)} زده شده`}>
@@ -204,9 +216,26 @@ export function DailyQuiz({ day, dateLabel, questions }: { day: string; dateLabe
           </p>
           <p className="tgq-verdict">{verdict(rightCount, total)}</p>
           {streak > 1 && <p className="tgq-run">{fa(streak)} روز پشت‌سرهم تست امروز را زده‌ای.</p>}
+          {web && (
+            <ul className="dq-topics">
+              {questions.map((q, i) => (
+                <li key={q.id}>
+                  <button type="button" onClick={() => go(i)}>
+                    <span data-right={isRight(q)}>{isRight(q) ? "درست" : "نادرست"}</span>
+                    مرور {q.subject}
+                  </button>
+                  <Link href={`/questions?subject=${q.subjectCode}&sample=1`} aria-label={`تمرین رایگان بیشتر در درس ${q.subject}`}>تمرین بیشتر ←</Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="tgq-actions">
             <Link className="tgq-btn tgq-btn-primary" href="/questions/subjects">ادامه در بانک سؤال</Link>
-            <button type="button" className="tgq-btn" onClick={share}>برای دوستت بفرست</button>
+            {web ? (
+              <Link className="tgq-btn" href="/questions?sample=1">تست‌های رایگان بیشتر</Link>
+            ) : (
+              <button type="button" className="tgq-btn" onClick={share}>برای دوستت بفرست</button>
+            )}
           </div>
           <button type="button" className="tgq-review" onClick={() => go(0)}>مرور تست‌ها و راه‌حل‌ها</button>
         </div>

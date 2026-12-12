@@ -17,6 +17,9 @@ import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
 import { HeroSearch, type HeroEntry } from "./HeroSearch";
 import { SHELVES, shelvesOf } from "./articles/shelves";
+import { searchDestinations } from "../lib/site-nav";
+import { RecentActivity } from "./RecentActivity";
+import { DailyStart } from "./DailyStart";
 import { HomeHeroArt } from "./HomeHeroArt";
 import "./home.css";
 
@@ -54,7 +57,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
   },
   {
     title: "درس‌به‌درس یاد بگیر",
-    body: "از نقشهٔ درس‌ها شروع کن؛ برای هر درس ویدیوی رایگان و دورهٔ کامل کنکوری هست.",
+    body: "پیش‌نیازهای هر درس را روی نقشه ببین و با ویدیوهای رایگان و درس‌نامه‌ها شروع کن.",
     href: "/subjects",
     link: "نقشهٔ درس‌ها",
     icon: "book",
@@ -79,8 +82,8 @@ const TOOLS: HeroEntry[] = [
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
 
-/** The free tools, each a page of its own. */
-const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
+/** The decision tools, each a page of its own. */
+const EXAM_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
   { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "میانگینت را با ضرایب ۱۴۰۶ حساب کن و با کارنامه‌های سال‌های قبل بسنج." },
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
   { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
@@ -88,10 +91,7 @@ const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "viol
 ];
 
 /** GET /questions/counts: questions and worked solutions per subject. */
-interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
-
-/** What the search box suggests trying while it is empty. */
-const SEARCH_EXAMPLES = ["درخت AVL", "ضرایب ۱۴۰۶", "الگوریتم دایکسترا", "برنامهٔ شش‌ماهه", "نظریهٔ زبان‌ها", "تخمین رتبه"];
+interface BankCounts { samples?: number; subjects: Record<string, number>; solved?: Record<string, number> }
 
 /** Official 1406 guides shown until enough published articles exist; a
  * published article always comes first. */
@@ -182,7 +182,10 @@ export default async function HomePage() {
     const hrefs = new Set<string>();
     return list.filter((entry) => !hrefs.has(entry.href) && hrefs.add(entry.href));
   };
-  const searchEntries = unique([...TOOLS, ...articleEntries, ...guideEntries, ...subjectEntries]);
+  const courseEntries = catalog.map(({ course, href }) => ({
+    title: course.title, href, kind: "دوره", keywords: `دوره ${course.subject?.title ?? ""} ${courseFormat(course)}`,
+  }));
+  const searchEntries = unique([...searchDestinations, ...TOOLS, ...subjectEntries, ...courseEntries, ...guideEntries, ...articleEntries]);
 
   const homeWebPage = {
     "@context": "https://schema.org",
@@ -212,21 +215,27 @@ export default async function HomePage() {
           <div className="hx-hero-text">
             <p className="hx-pill">
               <span className="hx-pill-dot" aria-hidden="true" />
-              ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر
+              کنکور ارشد و دکتری ۱۴۰۶
             </p>
             <h1>
-              کنکور کامپیوتر را
+              کنکور کامپیوتر
               <br />
-              <span className="hx-h1-accent">از همین‌جا</span> شروع کن
+              <span className="hx-h1-accent">با یک تست شروع کن</span>
             </h1>
-            <p className="hx-lede">راهنمای رسمی ۱۴۰۶، ویدیوی رایگان هر درس، دوره‌های کامل، بانک تست و تخمین رتبه؛ همه در یک جا.</p>
+            <p className="hx-lede">
+              هر روز چند سؤال واقعی کنکور را بدون ثبت‌نام حل کن، پاسخ تشریحی را بخوان و برای هر درس بیشتر تمرین کن.
+            </p>
             <div className="hx-actions">
-              <Link href="/products" className="hx-btn hx-btn-primary">
-                دیدن محصولات
-              </Link>
-              <Link href="/articles/study-plan-from-zero" className="hx-btn hx-btn-ghost">از صفر شروع کن</Link>
+              <DailyStart />
+              <Link href="/products" className="hx-btn hx-btn-ghost">دوره‌ها و محصولات</Link>
             </div>
-            <HeroSearch entries={searchEntries} examples={SEARCH_EXAMPLES} rows={[]} />
+            <HeroSearch entries={searchEntries} />
+            <nav className="hx-shortcuts" aria-label="شروع رایگان">
+              <Link href="/articles/study-plan-from-zero">شروع از صفر</Link>
+              <Link href="/free-videos">ویدیوی رایگان</Link>
+              <Link href="/guides/master-computer-engineering-1406">ضرایب ۱۴۰۶</Link>
+              <Link href="/questions?sample=1">{bank?.samples ? toPersianDigits(bank.samples) + " " : ""}تست رایگان</Link>
+            </nav>
           </div>
           <HomeHeroArt />
         </div>
@@ -249,6 +258,7 @@ export default async function HomePage() {
                 <CourseCard item={item} key={item.course.slug} />
               ))}
             </div>
+            <RecentActivity />
           </div>
         </section>
       )}
@@ -262,9 +272,9 @@ export default async function HomePage() {
               <h2 id="hb-title">
                 <span className="hb-num tnum">{toPersianDigits(bankTotal.toLocaleString("en-US")).replace(/,/g, "٬")}</span> تست کنکور،
                 <br />
-                فصل‌به‌فصل و با پاسخ تشریحی
+                به تفکیک درس و فصل
               </h2>
-              <p className="hb-lede">تست‌های کنکور ارشد و دکتری کامپیوتر را به ترتیب سرفصل ۱۴۰۶ بزن، پاسخ تشریحی را همان‌جا ببین و هر فصل را جداگانه تمرین کن.</p>
+              <p className="hb-lede">سؤال‌های ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر را بر اساس سرفصل‌های هر درس تمرین کن.</p>
               <ul className="hb-points">
                 {bankSolved > 0 && <li><Glyph name="hint" /><span><b className="tnum">{toPersianDigits(bankSolved.toLocaleString("en-US")).replace(/,/g, "٬")}</b> تست با پاسخ تشریحی گام‌به‌گام</span></li>}
                 <li><Glyph name="list" /><span>هر درس فصل‌به‌فصل، با سهم هر فصل در کنکورهای اخیر</span></li>
@@ -340,15 +350,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* The free tools, one card each. */}
+      {/* The decision tools, one card each. */}
       <section className="hc-sec" aria-labelledby="ht-title">
         <div className="h-wrap">
           <header className="hc-head">
-            <p className="hc-eyebrow">ابزارهای رایگان</p>
+            <p className="hc-eyebrow">سنجش و انتخاب رشته</p>
             <h2 id="ht-title">قبل از تصمیم، عدد و سند ببین</h2>
           </header>
           <div className="ht-grid">
-            {FREE_TOOLS.map((tool) => (
+            {EXAM_TOOLS.map((tool) => (
               <Link href={tool.href} className="ht-card" data-tone={tool.tone} key={tool.href}>
                 <span className="ht-icon" aria-hidden="true"><Glyph name={tool.icon} /></span>
                 <h3>{tool.title}</h3>

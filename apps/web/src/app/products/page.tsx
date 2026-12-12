@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
-import { formatRial, formatToman, toPersianDigits } from "../../lib/format";
+import { formatToman, toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { TELEGRAM_URL } from "../../lib/site-nav";
 import { subjects as EDITORIAL_SUBJECTS } from "../../content/editorial";
@@ -89,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "محصولات کنکور کامپیوتر؛ دوره‌ها، جزوه‌ها و بانک تست",
     description:
-      "فهرست کامل محصولات آموزشی کنکور ارشد و دکتری کامپیوتر: جزوهٔ سیستم عامل ۱۴۰۶، دوره‌های ویدیویی درس‌نامه و حل تست، و بانک تست کامل با پاسخ تشریحی.",
+      "قیمت و نمونهٔ محصولات آموزشی کنکور ارشد و دکتری کامپیوتر را ببینید. جزوه‌های تخصصی، دوره‌های ویدیویی درس‌نامه و حل تست و بانک تست فصل‌به‌فصل.",
     path: "/products",
     noIndex: state.unavailable,
   });
@@ -106,8 +106,10 @@ function trialSummaryLabel(trial: PublicTrialSummary | null): string | null {
         ? "نیمی از سؤال‌ها"
         : pct >= 100 && cap
           ? `تا ${toPersianDigits(cap)} سؤال در هر درس`
-          : `${toPersianDigits(pct)}٪ سؤال‌ها`;
-  return `${toPersianDigits(trial.days)} روز دسترسی رایگان به ${scope} قبل از خرید`;
+          : cap
+            ? `${toPersianDigits(pct)}٪ سؤال‌های هر درس (تا سقف ${toPersianDigits(cap)} سؤال)`
+            : `${toPersianDigits(pct)}٪ سؤال‌های هر درس`;
+  return `${toPersianDigits(trial.days)} روز دسترسی رایگان به ${scope} با ورود به حساب`;
 }
 
 export default async function ProductsPage() {
@@ -139,9 +141,9 @@ export default async function ProductsPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/products")}#webpage`,
-      name: "محصولات کنکور کامپیوتر؛ دوره‌های ویدیویی، جزوهٔ سیستم عامل و بانک تست",
+      name: "محصولات کنکور کامپیوتر؛ دوره‌های ویدیویی، جزوه‌ها و بانک تست",
       description:
-        "فهرست کامل محصولات آموزشی کنکور ارشد و دکتری کامپیوتر شامل جزوهٔ سیستم عامل، دوره‌های ویدیویی درس‌نامه و حل تست و بانک تست کامل.",
+        "فهرست کامل محصولات آموزشی کنکور ارشد و دکتری کامپیوتر شامل جزوه‌های تخصصی، دوره‌های ویدیویی درس‌نامه و حل تست و بانک تست کامل.",
       url: absoluteUrl("/products"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -190,7 +192,7 @@ export default async function ProductsPage() {
               <small>{toPersianDigits(catalog.handouts.length)} محصول</small>
             </h2>
             <p className="pr-sec-desc">
-              جزوه‌های تألیفی مطابق رفرنس و کنکور ۱۴۰۶ با امکان مشاهدهٔ فصل نمونهٔ رایگان پیش از خرید و دانلود مستقیم PDF از پروفایل کاربری.
+              برای مقایسه، سرفصل‌ها و تعداد فصل‌های هر جزوه را ببین. اگر جزوه نمونهٔ رایگان داشته باشد، می‌توانی آن را از حساب کاربری دریافت کنی.
             </p>
           </div>
           <Link className="pr-sec-link" href="/resources">
@@ -274,7 +276,7 @@ export default async function ProductsPage() {
                       </Link>
                       {item.sampleSlug && (
                         <Link className="pr-sp-sublink" href={`/account/library/${item.sampleSlug}`}>
-                          <span>دانلود نمونهٔ رایگان</span>
+                          <span>نمونهٔ رایگان در حساب کاربری</span>
                           <span aria-hidden="true">←</span>
                         </Link>
                       )}
@@ -299,7 +301,7 @@ export default async function ProductsPage() {
               <small>{toPersianDigits(catalog.questionBanks.length)} بسته</small>
             </h2>
             <p className="pr-sec-desc">
-              دسترسی کامل به سؤالات کنکور ارشد و دکتری کامپیوتر به تفکیک درس و فصل، همراه با کلید، پاسخ تشریحی گام‌به‌گام و آزمون‌ساز شخصی.
+              درس و فصل را انتخاب کن، تست‌های سال‌های قبل را بزن و برای مرور، سؤال‌های اشتباهت را نگه دار.
             </p>
           </div>
           <Link className="pr-sec-link" href="/questions/subjects">
@@ -336,7 +338,7 @@ export default async function ProductsPage() {
                   <ul className="pr-sp-metrics">
                     <li>
                       <strong className="tnum">{fa(item.totalQuestions)}</strong>
-                      <span>تست کنکور ارشد و دکتری</span>
+                      <span>تست در مجموع</span>
                     </li>
                     {item.solvedQuestions > 0 && (
                       <li>
@@ -346,7 +348,7 @@ export default async function ProductsPage() {
                     )}
                     <li>
                       <strong className="tnum">{toPersianDigits(item.subjectCodes.length)}</strong>
-                      <span>درس مطابق سرفصل ۱۴۰۶</span>
+                      <span>درس در این بسته</span>
                     </li>
                   </ul>
                 )}
@@ -354,7 +356,7 @@ export default async function ProductsPage() {
                 <ul className="pr-sp-points">
                   <li>
                     <Glyph name="checkCircle" />
-                    <span>باز شدن ۱۰۰٪ سؤال‌ها همراه با پاسخ تشریحی کامل، نکته و راه سریع</span>
+                    <span>با خرید این بسته، همهٔ تست‌های درس‌های زیر برایت باز می‌شوند.</span>
                   </li>
                   <li>
                     <Glyph name="checkCircle" />
@@ -405,9 +407,15 @@ export default async function ProductsPage() {
 
                   <div className="pr-sp-sublinks">
                     <Link className="pr-sp-sublink" href={item.href}>
-                      <span>مرور درس‌ها و تست‌های رایگان</span>
+                      <span>فهرست درس‌ها و فصل‌ها</span>
                       <span aria-hidden="true">←</span>
                     </Link>
+                    {(state.bankCounts?.samples ?? 0) > 0 && (
+                      <Link className="pr-sp-sublink" href="/questions?sample=1">
+                        <span>تست‌های رایگان بانک سؤال</span>
+                        <span aria-hidden="true">←</span>
+                      </Link>
+                    )}
                     <Link className="pr-sp-sublink" href="/questions/build">
                       <span>ساخت آزمون زمان‌دار</span>
                       <span aria-hidden="true">←</span>
@@ -432,7 +440,7 @@ export default async function ProductsPage() {
               <small>{toPersianDigits(catalog.videoCourses.length)} دوره</small>
             </h2>
             <p className="pr-sec-desc">
-              دوره‌های ویدیویی درس‌نامه (از پایه تا پیشرفته) و حل تست کنکور ارشد و دکتری، فصل‌به‌فصل همراه با جلسات نمونهٔ رایگان و جزوهٔ دوره.
+              مدت تدریس، سرفصل‌ها و قیمت دوره‌های درس‌نامه و حل تست را مقایسه کن. هر دوره‌ای که جلسهٔ آزاد داشته باشد، پیوند نمونهٔ رایگان دارد.
             </p>
           </div>
           <Link className="pr-sec-link" href="/courses">
@@ -485,7 +493,7 @@ export default async function ProductsPage() {
                       <span className="pr-price-toman tnum">معادل {formatToman(item.amountRial)}</span>
                     </>
                   ) : (
-                    <span className="pr-price-main">{formatRial(0)}</span>
+                    <span className="pr-price-main">فروش به‌زودی</span>
                   )}
                 </div>
                 {item.amountRial !== null && <AddToCartButton productId={item.product.id} title={item.product.title} amountRial={item.amountRial} />}
@@ -495,6 +503,13 @@ export default async function ProductsPage() {
         </div>
       </section>
     ) : null;
+
+  const categories = ([
+    { visible: handoutsSection, href: "#handouts", icon: "book", title: "جزوه‌های تخصصی", hint: "فایل PDF برای مطالعه و مرور" },
+    { visible: banksSection, href: "#question-bank", icon: "target", title: "بانک تست", hint: "تمرین فصل‌به‌فصل و ساخت آزمون" },
+    { visible: coursesSection, href: "#video-courses", icon: "play", title: "دوره‌های ویدیویی", hint: "درس‌نامه و حل تست فصل‌به‌فصل" },
+    { visible: bundlesSection, href: "#bundles", icon: "gift", title: "بسته‌های ویژه", hint: "محصولات ترکیبی" },
+  ] as const).filter((entry) => entry.visible);
 
   return (
     <main className="pr">
@@ -508,65 +523,37 @@ export default async function ProductsPage() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">محصولات</span>
             </nav>
-            <p className="pr-kicker">فروشگاه محصولات آموزشی</p>
-            <h1>همهٔ محصولات کنکور کامپیوتر در یک جا</h1>
+            <h1>محصولات کنکور کامپیوتر</h1>
             <p className="pr-lede">
-              از <b>جزوهٔ سیستم عامل</b> و <b>دوره‌های ویدیویی درس‌نامه و حل تست</b> تا <b>بانک تست کامل</b> کنکور ارشد و دکتری؛ قیمت،
-              محتوا و نمونهٔ رایگان هر محصول را یک‌جا ببین و مستقیم تهیه کن.
+              برای یادگیری از پایه سراغ <b>درس‌نامه</b> برو. برای مرور، <b>جزوه‌ها</b> را ببین و با <b>تست‌های کنکور</b> خودت را بسنج.
             </p>
             {catalog.totalCount > 0 && (
               <p className="pr-hero-stats tnum">
-                <span>{toPersianDigits(catalog.totalCount)} محصول فعال</span>
+                <span>{toPersianDigits(catalog.totalCount)} محصول</span>
                 {catalog.videoCourses.length > 0 && <span>{toPersianDigits(catalog.videoCourses.length)} دورهٔ ویدیویی</span>}
                 {bankTotalQuestions > 0 && <span>{fa(bankTotalQuestions)} تست کنکور</span>}
               </p>
             )}
           </div>
 
-          <ul className="pr-pillars" aria-label="دسته‌بندی‌های اصلی محصولات">
-            <li>
-              <a className="pr-pillar" href="#handouts">
-                <span className="pr-pillar-ico">
-                  <Icon3D name="book" size={32} priority />
-                </span>
-                <span className="pr-pillar-text">
-                  <strong>جزوهٔ سیستم عامل و جزوه‌ها</strong>
-                  <small>PDF کامل و قابل دانلود با نمونهٔ رایگان فصل ۲</small>
-                </span>
-                <span className="pr-pillar-go">مشاهده ←</span>
-              </a>
-            </li>
-            <li>
-              <a className="pr-pillar" href="#question-bank">
-                <span className="pr-pillar-ico">
-                  <Icon3D name="target" size={32} priority />
-                </span>
-                <span className="pr-pillar-text">
-                  <strong>بانک تست کامل</strong>
-                  <small>
-                    {bankTotalQuestions > 0 ? `${fa(bankTotalQuestions)} تست فصل‌به‌فصل با پاسخ تشریحی` : "تست‌های کنکور با پاسخ تشریحی"}
-                  </small>
-                </span>
-                <span className="pr-pillar-go">مشاهده ←</span>
-              </a>
-            </li>
-            <li>
-              <a className="pr-pillar" href="#video-courses">
-                <span className="pr-pillar-ico">
-                  <Icon3D name="play" size={32} priority />
-                </span>
-                <span className="pr-pillar-text">
-                  <strong>دوره‌های ویدیویی</strong>
-                  <small>
-                    {catalog.videoCourses.length > 0
-                      ? `${toPersianDigits(catalog.videoCourses.length)} دورهٔ درس‌نامه و حل تست با تخفیف`
-                      : "درس‌نامه و حل تست فصل‌به‌فصل"}
-                  </small>
-                </span>
-                <span className="pr-pillar-go">مشاهده ←</span>
-              </a>
-            </li>
-          </ul>
+          {categories.length > 0 && (
+            <ul className="pr-pillars" aria-label="دسته‌بندی‌های اصلی محصولات">
+              {categories.map((category) => (
+                <li key={category.href}>
+                  <a className="pr-pillar" href={category.href}>
+                    <span className="pr-pillar-ico">
+                      <Icon3D name={category.icon} size={32} />
+                    </span>
+                    <span className="pr-pillar-text">
+                      <strong>{category.title}</strong>
+                      <small>{category.hint}</small>
+                    </span>
+                    <span className="pr-pillar-go">مشاهده ←</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </header>
 

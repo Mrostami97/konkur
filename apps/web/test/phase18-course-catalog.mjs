@@ -77,4 +77,15 @@ const legacyCatalog = buildCourseCatalog([legacyCourse], [legacyProduct]);
 assert.equal(legacyCatalog[0].accessLabel, "دورهٔ تخصصی", "missing legacy accessMode must remain entitlement-gated");
 assert.equal(legacyCatalog[0].product.id, "legacy-product");
 
+const { matchesCourseGoal } = module.exports;
+const preview = { ...paidCourse, previewCount: 1 };
+assert.equal(matchesCourseGoal(preview, "previews"), true);
+assert.equal(matchesCourseGoal(publicCourse, "previews"), false, "a free course without sample lessons must not link to a missing preview");
+assert.equal(matchesCourseGoal({ ...paidCourse, previewCount: 0 }, "previews"), false);
+assert.equal(matchesCourseGoal({ ...paidCourse, slug: "automata-test" }, "tests"), true);
+assert.equal(matchesCourseGoal({ ...paidCourse, title: "حل تست گراف" }, "lessons"), false);
+assert.equal(matchesCourseGoal(publicCourse, "lessons"), true);
+assert.equal(matchesCourseGoal(legacyCourse, "all"), true);
+assert.equal(buildCourseCatalog([paidCourse], [{ ...products[2], prices: [] }])[0].ctaLabel, "مشاهدهٔ سرفصل‌ها");
+
 console.log("Phase 18 course catalog tests passed.");

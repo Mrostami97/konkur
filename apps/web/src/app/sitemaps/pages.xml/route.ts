@@ -13,6 +13,7 @@ const publicPages = [
   "/exams",
   "/instructors",
   "/products",
+  "/daily",
   "/rank-calculator/master-computer-engineering",
   "/source-policy",
 ] as const;

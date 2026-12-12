@@ -201,7 +201,6 @@
   font-weight: 700;
   line-height: 1;
 }
-.hd-drawer-search { display: none; }
 .cart-action { display: inline-flex; align-items: flex-start; flex-direction: column; gap: var(--sp-2); }
 .cart-add-error { color: var(--danger, #9c202b); font-size: var(--text-sm); }
 
@@ -279,7 +278,6 @@
   .hd-side { gap: 0.35rem; }
   .hd-brand { gap: var(--sp-2); }
   .hd-search { display: none; }
-  .hd-drawer-search { display: flex; }
 }
 
 /* ------------------------------------------------------------- site footer */
@@ -358,7 +356,7 @@
 }
 
 /* ---------------------------------------------------------- mobile tab bar */
-/* Five equal tabs on a flat bar. The results tab keeps its emphasis as a
+/* Five equal tabs on a flat bar. The question bank tab keeps its emphasis as a
    filled accent chip rather than a floating orange disc. */
 @media (max-width: 860px) {
   .mobile-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 25; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.15rem; padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,0.97); }
@@ -1417,40 +1415,6 @@ ol.cb-list { list-style: persian; }
 /* Inside an answer option the formula is the answer itself: it sits at the
    reading start beside its number, not centred like a display equation. */
 :is(.at-opt-body, .rp-opt-body, .qv-opt-body) .cb-math { margin: 0; text-align: right; }
-
-/* ------------------------------------------------------ activity notices */
-/* "Someone just joined / bought": a small card in the reading-start corner,
-   above the phone tab bar, sliding in once and gone after a few seconds. */
-.act-toast {
-  position: fixed;
-  inset-inline-start: 1rem;
-  bottom: 1rem;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: min(22rem, calc(100vw - 2rem));
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--elev-3);
-  animation: act-in 0.4s var(--ease) both;
-}
-@keyframes act-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.act-toast-icon { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; }
-.act-toast-icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.act-toast-signup { color: var(--accent); background: var(--accent-soft); }
-.act-toast-purchase { color: var(--warning); background: var(--warning-soft); }
-.act-toast-body { flex: 1; min-width: 0; }
-.act-toast-body p { margin: 0; color: var(--ink); font-size: var(--text-sm); line-height: 1.7; }
-.act-toast-body b { font-weight: var(--weight-bold); }
-.act-toast-body small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: var(--text-xs); }
-.act-toast-body a { color: var(--accent); font-weight: var(--weight-semibold); }
-.act-toast-close { flex: none; align-self: flex-start; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 50%; color: var(--ink-400); background: transparent; font-size: 1.1rem; line-height: 1; cursor: pointer; }
-.act-toast-close:hover { color: var(--ink); background: var(--surface-sunken); }
-@media (max-width: 860px) { .act-toast { bottom: calc(4.6rem + env(safe-area-inset-bottom)); } }
-@media (prefers-reduced-motion: reduce) { .act-toast { animation: none; } }
 
 /* Inside Telegram the app has its own frame: no site strip, footer or tab bar. */
 html[data-tg] .hd-strip,

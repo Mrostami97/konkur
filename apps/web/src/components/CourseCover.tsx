@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { API_URL } from "../lib/api";
 import { SubjectGlyph } from "./SubjectIcon";
 import "./course-cover.css";
@@ -23,12 +26,14 @@ export function CourseCover({
   className?: string;
   priority?: boolean;
 }) {
-  if (coverUrl) {
+  const [unavailable, setUnavailable] = useState<string>();
+  if (coverUrl && unavailable !== coverUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         className={`cc-photo ${className ?? ""}`}
         src={`${API_URL}${coverUrl}`}
+        onError={() => setUnavailable(coverUrl)}
         alt=""
         width={800}
         height={450}

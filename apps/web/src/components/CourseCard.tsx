@@ -3,7 +3,7 @@ import { courseFormat, courseShortTitle, type CourseCatalogItem } from "../app/c
 import { coursePublishers, courseSubject, courseSubjectTitle, courseTone } from "../app/courses/course-visual";
 import { AddToCartButton } from "./AddToCartButton";
 import { CourseCover } from "./CourseCover";
-import { formatDuration, toPersianDigits } from "../lib/format";
+import { formatDuration, formatToman, toPersianDigits } from "../lib/format";
 import { Glyph } from "./SubjectIcon";
 import "./course-card.css";
 import { PriceTag } from "./PriceTag";
@@ -63,7 +63,13 @@ export function CourseCard({
 
         <ul className="ccd-facts">
           {facts.length > 0 ? facts.map((fact) => <li key={fact}>{fact}</li>) : <li>سرفصل‌ها در حال انتشار</li>}
-          {(course.previewCount ?? 0) > 0 && <li className="ccd-free">{toPersianDigits(course.previewCount!)} درس نمونهٔ رایگان</li>}
+          {(course.previewCount ?? 0) > 0 && (
+            <li className="ccd-free">
+              <Link href={`${item.href}#course-preview`} aria-label={`نمونهٔ رایگان ${courseShortTitle(course.title)}`}>
+                <Glyph name="play" />{toPersianDigits(course.previewCount!)} درس نمونهٔ رایگان
+              </Link>
+            </li>
+          )}
         </ul>
 
         <p className="ccd-teachers">
@@ -83,6 +89,7 @@ export function CourseCard({
         <div className="ccd-foot">
           <strong className={item.hasPrice ? "ccd-price tnum" : "ccd-price ccd-price-soon"}>
             {item.sale ? <PriceTag amountRial={item.sale.amountRial} compareAtRial={item.sale.compareAtRial} /> : item.priceLabel}
+            {typeof amountRial === "number" && <small>معادل {formatToman(amountRial)}</small>}
           </strong>
           <span className="ccd-cta" aria-hidden="true">
             {item.ctaLabel}

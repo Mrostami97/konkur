@@ -1,5 +1,5 @@
 /**
- * «تست امروز» in the Telegram mini app: which sample questions make up a
+ * «تست امروز» on the site and in the Telegram mini app: which sample questions make up a
  * day's short quiz, and how a run of days is counted. The questions are the
  * public samples of the bank (GET /questions/samples), so nothing here opens
  * a locked question.
@@ -23,6 +23,8 @@ export interface DailyCandidate {
 export const DAILY_STEM_MAX = 340;
 export const DAILY_OPTION_MAX = 95;
 export const DAILY_COUNT = 5;
+export const ANSWERS_KEY = "kk-daily-answers";
+export const STREAK_KEY = "kk-daily-streak";
 
 const textLength = (blocks: Block[]) => blocks.reduce((sum, block) => sum + (typeof block.text === "string" ? block.text.length : 0), 0);
 const plain = (blocks: Block[]) => blocks.every((block) => block.type === "text" || block.type === "latex");

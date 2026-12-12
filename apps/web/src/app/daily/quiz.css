@@ -1,0 +1,92 @@
+/* ------------------------------------------------------------ daily quiz */
+.tgq {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  scroll-margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--tg-radius);
+  background: var(--surface);
+  box-shadow: 0 14px 30px -24px rgba(11, 26, 44, 0.5);
+}
+.tgq-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tgq-head h2 { margin: 0; color: var(--ink); font-size: 1.15rem; font-weight: 800; }
+.tgq-head p { margin: 2px 0 0; color: var(--ink-500); font-size: 0.78rem; }
+.tgq-progress { flex: none; color: var(--accent); font-size: 1.25rem; font-weight: 900; direction: ltr; }
+.tgq-progress small { color: var(--ink-400, var(--ink-500)); font-size: 0.85rem; font-weight: 700; }
+
+.tgq-dots { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tgq-dots li { flex: 1; }
+.tgq-dots button {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink-500);
+  background: var(--surface-sunken);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.tgq-dots button:active { transform: scale(0.94); }
+.tgq-dots button[aria-current="step"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.tgq-dots button[data-state="right"] { border-color: var(--success); color: #fff; background: var(--success); }
+.tgq-dots button[data-state="wrong"] { border-color: var(--danger); color: #fff; background: var(--danger); }
+
+.tgq-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; animation: tg-rise 0.3s var(--ease, ease) both; }
+.tgq-source { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 0.76rem; }
+.tgq-source b { padding: 2px 10px; border-radius: 999px; color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.tgq-source span { color: var(--ink-500); }
+.tgq-stem { min-width: 0; color: var(--ink-900); font-size: 0.98rem; line-height: 2.05; overflow-wrap: anywhere; }
+.tgq-stem .cb > :first-child { margin-top: 0; }
+.tgq-stem .cb > :last-child { margin-bottom: 0; }
+.tgq-stem pre { direction: ltr; text-align: left; max-width: 100%; overflow-x: auto; }
+.tgq .cb-figure { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin: 0.5rem 0; }
+.tgq .cb-figure img,
+.tgq .cb-figure-wide img {
+  width: auto; max-width: 100%; height: auto; max-height: min(32vh, 16rem); object-fit: contain;
+  padding: 0.25rem; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: #fff; box-shadow: none; cursor: zoom-in;
+}
+.tgq-options .cb-figure img,
+.tgq-options .cb-figure-wide img { max-height: 5rem; }
+.tgq-options { grid-template-columns: minmax(0, 1fr); }
+.tgq-options button { min-height: 3rem; border-radius: 14px; font-size: 0.95rem; }
+.tgq-options button:active:not(:disabled) { transform: scale(0.985); }
+/* The answered state stays fully legible: the site dims every disabled button, which would wash out the right answer. */
+.tgq-options button:disabled { color: var(--ink-900); opacity: 1; }
+.tgq-options button[data-state="idle"] { opacity: 0.55; }
+.tgq-answer { margin: 0; color: var(--danger); font-size: 0.95rem; font-weight: 800; }
+.tgq-answer[data-right] { color: var(--success); }
+.tgq .sq-solution-body { font-size: 0.93rem; overflow-wrap: anywhere; }
+
+.tgq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 14px;
+  color: var(--ink-800);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.tgq-btn:active { transform: scale(0.97); }
+.tgq-btn-primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+.tgq-next { width: 100%; }
+
+.tgq-result { display: grid; justify-items: center; gap: 8px; padding: 6px 0 2px; text-align: center; animation: tg-rise 0.35s var(--ease, ease) both; }
+.tgq-score { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.tgq-score b { color: var(--accent); font-size: 3.6rem; font-weight: 900; line-height: 1.1; }
+.tgq-score span { color: var(--ink-700); font-size: 1rem; font-weight: 700; }
+.tgq-verdict { max-width: 30ch; margin: 0; color: var(--ink-800); font-size: 0.95rem; line-height: 1.95; }
+.tgq-run { margin: 0; padding: 4px 12px; border-radius: 999px; color: #92400e; background: #fef3c7; font-size: 0.8rem; font-weight: 600; }
+.tgq-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 6px; }
+.tgq-review { padding: 6px; border: 0; color: var(--ink-500); background: none; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }

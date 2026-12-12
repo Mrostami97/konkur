@@ -41,8 +41,9 @@ export function HomeHeroArt() {
             <line key={node.key} x1={node.x} y1={node.y} x2={W / 2} y2={H / 2 + 6} className="hx-art-spoke" />
           ))}
           {[0, 1, 2].map((index) => (
-            <circle key={index} r="7" className="hx-art-pulse">
-              <animateMotion dur="9s" begin={`${-index * 3}s`} repeatCount="indefinite" path={CYCLE} />
+            <circle key={index} r="7" className="hx-art-pulse" opacity="0">
+              <set attributeName="opacity" to="1" dur="4.5s" begin={`${-index * 1.5}s`} />
+              <animateMotion dur="4.5s" begin={`${-index * 1.5}s`} repeatCount="1" path={CYCLE} />
             </circle>
           ))}
         </svg>

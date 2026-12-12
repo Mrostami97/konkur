@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
-import { formatDuration, isoDuration, toPersianDigits } from "../../../lib/format";
+import { formatDuration, formatToman, isoDuration, toPersianDigits } from "../../../lib/format";
 import { AddToCartButton } from "../../../components/AddToCartButton";
 import { PriceTag } from "../../../components/PriceTag";
 import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
@@ -251,7 +251,13 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
               {course.durationMinutes ? <li><Glyph name="pace" />{formatDuration(course.durationMinutes)}</li> : null}
               <li><Glyph name="list" />{toPersianDigits(course.modules.length)} فصل</li>
               <li><Glyph name="play" />{toPersianDigits(lessons.length)} درس</li>
-              {previewCount > 0 && <li className="cr-fact-free"><Glyph name="spark" />{toPersianDigits(previewCount)} درس نمونهٔ رایگان</li>}
+              {firstPreviewId && (
+                <li className="cr-fact-free">
+                  <Link href={`/lessons/${firstPreviewId}`} id="course-preview">
+                    <Glyph name="play" />شروع نمونهٔ رایگان ({toPersianDigits(previewCount)} درس)
+                  </Link>
+                </li>
+              )}
               {materials.length > 0 && <li><Glyph name="book" />{toPersianDigits(materials.length)} جزوه</li>}
             </ul>
             <div className="cr-teachers">
@@ -384,6 +390,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                 {purchasableProduct?.prices?.[0] && (
                   <p className="cr-price">
                     <PriceTag amountRial={purchasableProduct.prices[0].amountRial} compareAtRial={purchasableProduct.prices[0].compareAtRial} />
+                    <small>معادل {formatToman(purchasableProduct.prices[0].amountRial)}</small>
                   </p>
                 )}
                 {productResult.unavailable ? (
