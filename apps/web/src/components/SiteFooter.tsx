@@ -90,6 +90,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
         <nav className="ft-col" aria-label="راهنما و ابزار">
           <strong>راهنمای ۱۴۰۶</strong>
           {guides.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          <Link href="/guides">همهٔ راهنماها ←</Link>
           <strong className="ft-sub">ابزارها</strong>
           {tools.map((link) => <Link key={link.href} href={link.href}>{link.label}<SoonMark href={link.href} /></Link>)}
         </nav>
@@ -98,6 +99,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
           <strong>اعتماد و شفافیت</strong>
           {TRUST_LINKS.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           <Link href="/articles">مقاله‌ها</Link>
+          <Link href="/search">جست‌وجو در سایت</Link>
           <a href="/rss.xml">خوراک RSS</a>
         </nav>
       </div>

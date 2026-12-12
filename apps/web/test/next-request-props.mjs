@@ -182,6 +182,15 @@ try {
     assert.equal(page.response.status, 200, route);
     metadata(page.body, route.split("?")[0], true);
   }
+  // This fixture has no free questions. A public fallback must remain usable.
+  assert.match(home.body, /href="\/daily"/);
+  const daily = await read("/daily");
+  assert.equal(daily.response.status, 200);
+  metadata(daily.body, "/daily");
+  assert.match(daily.body, /تست امروز فعلاً در دسترس نیست/);
+  assert.match(daily.body, /href="\/questions\?sample=1"/);
+  checks++;
+
   const bank = await read("/questions?subject=operating-systems");
   assert.equal(bank.response.status, 200);
   assert.match(bank.body, /subjectCode[^<]*operating-systems/);

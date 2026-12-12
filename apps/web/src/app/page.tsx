@@ -17,8 +17,14 @@ import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
 import { HeroSearch, type HeroEntry } from "./HeroSearch";
 import { SHELVES, shelvesOf } from "./articles/shelves";
+import { searchDestinations } from "../lib/site-nav";
+import { RecentActivity } from "./RecentActivity";
+import { DailyStart } from "./DailyStart";
 import { HomeHeroArt } from "./HomeHeroArt";
+import { HomePractice } from "./HomePractice";
+import { practiceCards, type PublicSample } from "./home-practice";
 import "./home.css";
+import "./start.css";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -54,7 +60,7 @@ const STEPS: { title: string; body: string; href: string; link: string; icon: Ic
   },
   {
     title: "درس‌به‌درس یاد بگیر",
-    body: "از نقشهٔ درس‌ها شروع کن؛ برای هر درس ویدیوی رایگان و دورهٔ کامل کنکوری هست.",
+    body: "پیش‌نیازهای هر درس را روی نقشه ببین و با ویدیوهای رایگان و درس‌نامه‌ها شروع کن.",
     href: "/subjects",
     link: "نقشهٔ درس‌ها",
     icon: "book",
@@ -79,8 +85,8 @@ const TOOLS: HeroEntry[] = [
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
 
-/** The free tools, each a page of its own. */
-const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
+/** The decision tools, each a page of its own. */
+const EXAM_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
   { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "میانگینت را با ضرایب ۱۴۰۶ حساب کن و با کارنامه‌های سال‌های قبل بسنج." },
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
   { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
@@ -88,10 +94,7 @@ const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "viol
 ];
 
 /** GET /questions/counts: questions and worked solutions per subject. */
-interface BankCounts { subjects: Record<string, number>; solved?: Record<string, number> }
-
-/** What the search box suggests trying while it is empty. */
-const SEARCH_EXAMPLES = ["درخت AVL", "ضرایب ۱۴۰۶", "الگوریتم دایکسترا", "برنامهٔ شش‌ماهه", "نظریهٔ زبان‌ها", "تخمین رتبه"];
+interface BankCounts { samples?: number; subjects: Record<string, number>; solved?: Record<string, number> }
 
 /** Official 1406 guides shown until enough published articles exist; a
  * published article always comes first. */
@@ -130,12 +133,14 @@ interface Reading {
 }
 
 export default async function HomePage() {
-  const [published, courses, products, bank] = await Promise.all([
+  const [published, courses, products, bank, samples] = await Promise.all([
     safe<PublicArticleRecord[]>("/articles?view=summary"),
     safe<CatalogCourse[]>("/courses"),
     safe<CatalogProduct[]>("/products"),
     safe<BankCounts>("/questions/counts"),
+    safe<PublicSample[]>("/questions/samples?subjectCode=artificial-intelligence&limit=12"),
   ]);
+  const cards = practiceCards(samples);
 
   // The bank, counted: only subjects that have a chapter tree and questions.
   const bankSubjects = subjects
@@ -182,7 +187,10 @@ export default async function HomePage() {
     const hrefs = new Set<string>();
     return list.filter((entry) => !hrefs.has(entry.href) && hrefs.add(entry.href));
   };
-  const searchEntries = unique([...TOOLS, ...articleEntries, ...guideEntries, ...subjectEntries]);
+  const courseEntries = catalog.map(({ course, href }) => ({
+    title: course.title, href, kind: "دوره", keywords: `دوره ${course.subject?.title ?? ""} ${courseFormat(course)}`,
+  }));
+  const searchEntries = unique([...searchDestinations, ...TOOLS, ...subjectEntries, ...courseEntries, ...guideEntries, ...articleEntries]);
 
   const homeWebPage = {
     "@context": "https://schema.org",
@@ -208,29 +216,50 @@ export default async function HomePage() {
 
       {/* What the site is for, a search box, and the two ways in. */}
       <section className="hx-hero">
+        <div className="hx-sky" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hx-aurora" x1="0" x2="1" y1="0" y2="0">
+                <stop stopColor="#15e5c4" />
+                <stop offset=".48" stopColor="#5391ff" />
+                <stop offset="1" stopColor="#9574ff" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#hx-aurora)" fill="none" strokeWidth="1">
+              {Array.from({ length: 17 }, (_, i) => <path key={i} d={`M-20 ${290 + i * 18} C280 ${-320 + i * 10} 440 ${460 + i * 12} 735 ${485 + i * 10} S1110 ${380 + i * 20} 1490 ${620 - i * 5}`} />)}
+            </g>
+          </svg>
+        </div>
         <div className="h-wrap hx-hero-inner">
           <div className="hx-hero-text">
             <p className="hx-pill">
               <span className="hx-pill-dot" aria-hidden="true" />
-              ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر
+              ویژهٔ ارشد و دکتری ۱۴۰۶
             </p>
             <h1>
-              کنکور کامپیوتر را
+              کنکور کامپیوتر
               <br />
-              <span className="hx-h1-accent">از همین‌جا</span> شروع کن
+              <span className="hx-h1-accent">با یک تست شروع کن</span>
             </h1>
-            <p className="hx-lede">راهنمای رسمی ۱۴۰۶، ویدیوی رایگان هر درس، دوره‌های کامل، بانک تست و تخمین رتبه؛ همه در یک جا.</p>
+            <p className="hx-lede">
+              تست واقعی با پاسخ تشریحی، بدون ثبت‌نام.<span> هر روز چند سؤال حل کن و ببین کدام درس به تمرین بیشتری نیاز دارد.</span>
+            </p>
             <div className="hx-actions">
-              <Link href="/products" className="hx-btn hx-btn-primary">
-                دیدن محصولات
-              </Link>
-              <Link href="/articles/study-plan-from-zero" className="hx-btn hx-btn-ghost">از صفر شروع کن</Link>
+              <DailyStart />
+              <Link href="/products" className="hx-btn hx-btn-ghost"><Glyph name="play" />دوره‌ها و محصولات</Link>
             </div>
-            <HeroSearch entries={searchEntries} examples={SEARCH_EXAMPLES} rows={[]} />
+            <HeroSearch entries={searchEntries} />
           </div>
-          <HomeHeroArt />
+          {cards.length > 0 ? <HomePractice cards={cards} /> : <HomeHeroArt />}
         </div>
       </section>
+
+      <nav className="h-wrap hx-shortcuts" aria-label="شروع رایگان">
+        <Link href="/articles/study-plan-from-zero"><span><Glyph name="compass" /></span>شروع از صفر<Glyph name="arrowLeft" /></Link>
+        <Link href="/free-videos"><span><Glyph name="play" /></span>ویدیوی رایگان<Glyph name="arrowLeft" /></Link>
+        <Link href="/questions?sample=1"><span><Glyph name="list" /></span>{bank?.samples ? toPersianDigits(bank.samples) + " " : ""}تست رایگان<Glyph name="arrowLeft" /></Link>
+        <Link href="/rank-calculator/master-computer-engineering"><span><Glyph name="curve" /></span>تخمین رتبهٔ ۱۴۰۶<Glyph name="arrowLeft" /></Link>
+      </nav>
 
       {/* The courses: the product, right after the promise. */}
       {catalog.length > 0 && (
@@ -238,17 +267,18 @@ export default async function HomePage() {
           <div className="h-wrap">
             <header className="hx-head">
               <div>
-                <p className="hc-eyebrow">دوره‌ها</p>
-                <h2 id="hc-courses-title">دوره‌های کامل، از پایه تا تست</h2>
-                <p>درس‌نامه مفاهیم را از پایه می‌سازد و حل تست، همان‌ها را روی سؤال‌های کنکور محک می‌زند.</p>
+                <p className="hc-eyebrow">کلاس‌های کنکور</p>
+                <h2 id="hc-courses-title">کدام درس را می‌خواهی شروع کنی؟</h2>
+                <p>برای یادگیری مفاهیم، درس‌نامه را ببین. برای تمرین بیشتر، حل تست همان درس را انتخاب کن.</p>
               </div>
-              <Link href="/courses" className="h-link">همهٔ دوره‌ها ←</Link>
+              <Link href="/courses" className="h-link">مقایسهٔ دوره‌ها ←</Link>
             </header>
             <div className="hx-courses">
               {catalog.slice(0, 4).map((item) => (
                 <CourseCard item={item} key={item.course.slug} />
               ))}
             </div>
+            <RecentActivity />
           </div>
         </section>
       )}
@@ -262,9 +292,9 @@ export default async function HomePage() {
               <h2 id="hb-title">
                 <span className="hb-num tnum">{toPersianDigits(bankTotal.toLocaleString("en-US")).replace(/,/g, "٬")}</span> تست کنکور،
                 <br />
-                فصل‌به‌فصل و با پاسخ تشریحی
+                به تفکیک درس و فصل
               </h2>
-              <p className="hb-lede">تست‌های کنکور ارشد و دکتری کامپیوتر را به ترتیب سرفصل ۱۴۰۶ بزن، پاسخ تشریحی را همان‌جا ببین و هر فصل را جداگانه تمرین کن.</p>
+              <p className="hb-lede">سؤال‌های ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر را بر اساس سرفصل‌های هر درس تمرین کن.</p>
               <ul className="hb-points">
                 {bankSolved > 0 && <li><Glyph name="hint" /><span><b className="tnum">{toPersianDigits(bankSolved.toLocaleString("en-US")).replace(/,/g, "٬")}</b> تست با پاسخ تشریحی گام‌به‌گام</span></li>}
                 <li><Glyph name="list" /><span>هر درس فصل‌به‌فصل، با سهم هر فصل در کنکورهای اخیر</span></li>
@@ -289,7 +319,7 @@ export default async function HomePage() {
       )}
 
       {/* The path in three steps, one link each. */}
-      <section className="hc-sec" aria-labelledby="hc-steps-title">
+      <section className={`hc-sec hx-route${cards.length ? " hx-has-map" : ""}`} aria-labelledby="hc-steps-title">
         <div className="h-wrap">
           <header className="hc-head">
             <p className="hc-eyebrow">مسیر کنکور</p>
@@ -308,6 +338,7 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+          {cards.length > 0 && <HomeHeroArt />}
         </div>
       </section>
 
@@ -340,15 +371,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* The free tools, one card each. */}
+      {/* The decision tools, one card each. */}
       <section className="hc-sec" aria-labelledby="ht-title">
         <div className="h-wrap">
           <header className="hc-head">
-            <p className="hc-eyebrow">ابزارهای رایگان</p>
+            <p className="hc-eyebrow">سنجش و انتخاب رشته</p>
             <h2 id="ht-title">قبل از تصمیم، عدد و سند ببین</h2>
           </header>
           <div className="ht-grid">
-            {FREE_TOOLS.map((tool) => (
+            {EXAM_TOOLS.map((tool) => (
               <Link href={tool.href} className="ht-card" data-tone={tool.tone} key={tool.href}>
                 <span className="ht-icon" aria-hidden="true"><Glyph name={tool.icon} /></span>
                 <h3>{tool.title}</h3>

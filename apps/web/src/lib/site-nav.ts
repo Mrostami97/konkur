@@ -41,7 +41,7 @@ export const LEARN_MENU: NavMenu = {
         { href: "/products", label: "همهٔ محصولات", hint: "جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست", glyph: "spark" },
         { href: "/courses", label: "دوره‌های کامل", hint: "کلاس درس‌به‌درس تا تست کنکور", glyph: "play" },
         { href: "/lesson-notes", label: "درس‌نامه‌ها", hint: "مبحث‌به‌مبحث، همراه با تست و پاسخ", glyph: "book" },
-        { href: "/free-videos", label: "ویدیوی رایگان هر درس", hint: "کلاس ضبط‌شدهٔ دانشگاه‌های برتر", glyph: "spark" },
+        { href: "/free-videos", label: "ویدیوهای رایگان", hint: "کلاس ضبط‌شدهٔ دانشگاه‌های برتر", glyph: "spark" },
         { href: "/resources", label: "منابع مطالعه", hint: "جزوه، کتاب و منبع بازبینی‌شده", glyph: "book" },
       ],
     },
@@ -55,7 +55,8 @@ export const LEARN_MENU: NavMenu = {
     {
       title: "تمرین",
       links: [
-        { href: "/questions/subjects", label: "بانک سؤال", hint: "تست‌های کنکور به تفکیک درس و فصل", glyph: "list" },
+        { href: "/daily", label: "تست امروز", hint: "تمرین روزانهٔ رایگان بدون ثبت‌نام", glyph: "bolt" },
+        { href: "/questions/subjects", label: "بانک تست", hint: "تست‌های کنکور به تفکیک درس و فصل", glyph: "list" },
         { href: "/exams", label: "آزمون‌ها", hint: "آزمون زمان‌دار با کارنامه", glyph: "target" },
       ],
     },
@@ -136,3 +137,70 @@ export const SUBJECT_FAMILIES: { tone: "violet" | "teal" | "blue" | "rose" | "am
 ];
 
 export const TELEGRAM_URL = "https://t.me/kunkurcomputer";
+
+
+/** Search both the spelling people type and the site's editorial spelling. */
+export function foldSearch(value: string) {
+  return value
+    .normalize("NFKC")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[ۀة]/g, "ه")
+    .replace(/ؤ/g, "و")
+    .replace(/[إأٱآ]/g, "ا")
+    .replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) & 15))
+    .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u200E\u200F]/g, "")
+    .replace(/[\s\u200B-\u200D\u2060،()–-]+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** Exact titles first, then phrases, then all words in the title or supporting text. */
+export function scoreSearch(title: string, body: string, query: string): number {
+  const needle = foldSearch(query);
+  if (!needle) return 0;
+  const key = foldSearch(title);
+  const joined = key.replaceAll(" ", "");
+  const phrase = needle.replaceAll(" ", "");
+  if (joined === phrase) return 1200;
+  if (joined.startsWith(phrase)) return 800;
+  if (joined.includes(phrase)) return 500;
+  const text = foldSearch(body).replaceAll(" ", "");
+  let score = text.includes(phrase) ? 120 : 0;
+  for (const token of new Set(needle.split(" "))) {
+    if (joined.includes(token)) score += 90;
+    else if (text.includes(token)) score += 20;
+    else return 0;
+  }
+  return Math.min(score, 490);
+}
+
+// Keep search and navigation in sync. Only add aliases a student might type
+// which are missing from the public label and hint.
+const aliases: Record<string, string> = {
+  "/rank-calculator/master-computer-engineering": "محاسبه درصد میانگین رتبه کنکور مهندسی کامپیوتر ماشین حساب",
+  "/daily": "سوال سؤال تست روزانه",
+  "/questions/subjects": "بانک سؤال سوالات کنکور پاسخ تشریحی",
+  "/guides/master-computer-engineering-1406": "مهندسی کامپیوتر ۱۴۰۶",
+  "/free-videos": "ویدئو فیلم آموزشی رایگان",
+  "/lesson-notes": "درسنامه آموزش فصل",
+  "/guides/master-information-technology-1406": "ارشد ۱۴۰۶",
+  "/guides/master-computer-science-1406": "ارشد ۱۴۰۶",
+  "/exams": "شبیه ساز کنکور",
+  "/programs": "ظرفیت پذیرش دانشگاه",
+  "/report-cards": "نمونه کارنامه ارشد",
+};
+
+export const searchDestinations = [
+  ...MEGA_MENUS.flatMap((menu) =>
+    menu.columns.flatMap((column) => column.links.map(({ href, label, hint }) => ({
+      href,
+      title: label,
+      kind: menu.id === "guides" ? "راهنما" : menu.id === "tools" ? "ابزار" : column.title,
+      keywords: [hint, aliases[href]].filter(Boolean).join(" "),
+    }))),
+  ),
+  { href: "/questions?sample=1", title: "نمونه تست رایگان", kind: "تمرین", keywords: "سوالات سؤال کنکور با پاسخ تشریحی" },
+  { href: "/subjects", title: "نقشهٔ درس‌ها", kind: "یادگیری", keywords: "پیش نیاز ضرایب دروس" },
+  { href: "/results", title: "نتایج شاگردان", kind: "نتایج", keywords: "رتبه قبولی کلاس ها" },
+];

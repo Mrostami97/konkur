@@ -3,13 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type JSX } from "react";
+import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 import { apiFetch } from "../lib/api";
 import { useCart } from "../lib/cart";
 import { useComingSoon } from "../lib/availability";
-import { EXAM_DATES, daysUntil } from "../lib/exam-dates";
+import { EXAM_DATES, EXAM_DATES_SOURCE, daysUntil } from "../lib/exam-dates";
 import { toPersianDigits } from "../lib/format";
 import { MEGA_MENUS, SUBJECT_FAMILIES, TELEGRAM_URL, type NavMenu } from "../lib/site-nav";
+import "./public-navigation.css";
 import { CartIcon } from "./CartIcon";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 
@@ -35,9 +36,10 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
   const [checked, setChecked] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openedByHover = useRef(false);
   const navRef = useRef<HTMLElement | null>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const soon = useComingSoon();
   const { items: cartItems } = useCart();
 
@@ -53,60 +55,77 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
       .finally(() => setChecked(true));
   }, []);
 
-  // A route change closes whatever was open, so a panel never sits over the
-  // page the person just navigated to.
-  useEffect(() => {
+  const cancelHover = useCallback(() => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+  }, []);
+
+  const closeNavigation = useCallback(() => {
+    cancelHover();
     setDrawer(false);
     setMenu(null);
-  }, [pathname]);
+  }, [cancelHover]);
+
+  useEffect(() => {
+    closeNavigation();
+    return cancelHover;
+  }, [pathname, cancelHover, closeNavigation]);
+
+  useEffect(() => {
+    if (!drawer) return;
+    // The drawer comes before its toggle in the DOM. Move keyboard focus
+    // inside it, then close when switching back to the desktop layout.
+    navRef.current?.querySelector<HTMLElement>(".hd-shortcuts a")?.focus({ preventScroll: true });
+    const desktop = window.matchMedia("(min-width: 1101px)");
+    desktop.addEventListener("change", closeNavigation);
+    return () => desktop.removeEventListener("change", closeNavigation);
+  }, [drawer, closeNavigation]);
 
   useEffect(() => {
     if (!menu && !drawer) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenu(null);
-        setDrawer(false);
+      if (event.key !== "Escape") return;
+      if (drawer) burgerRef.current?.focus({ preventScroll: true });
+      else if (navRef.current?.contains(document.activeElement)) {
+        navRef.current.querySelector<HTMLButtonElement>(".hd-trigger[aria-expanded=true]")?.focus();
       }
+      closeNavigation();
     };
-    const onClick = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) setMenu(null);
+    const closeOutside = (event: Event) => {
+      const target = event.target as Node;
+      if (!navRef.current?.contains(target) && !burgerRef.current?.contains(target)) closeNavigation();
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
     };
-  }, [menu, drawer]);
+  }, [menu, drawer, closeNavigation]);
 
-  // Hover opens panels only where there is a real hover and the bar is not a
-  // drawer; on touch, a tap fires mouseenter before click, which would open
-  // the panel and then immediately toggle it shut.
-  const canHover = () =>
-    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (min-width: 1101px)").matches;
+  // A brief pause prevents a pointer crossing the bar from opening a panel
+  // over the content. Taps and keyboard activation work immediately.
+  const canHover = () => window.matchMedia("(hover: hover) and (min-width: 1101px)").matches;
   const hoverOpen = (id: string) => {
     if (!canHover()) return;
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    openedByHover.current = true;
-    setMenu(id);
+    cancelHover();
+    if (menu === id) return;
+    hoverTimer.current = setTimeout(() => {
+      openedByHover.current = true;
+      setMenu(id);
+    }, 170);
   };
-  // A short grace period, so crossing the gap between the bar and the panel
-  // does not snap the panel shut.
   const hoverClose = () => {
     if (!canHover()) return;
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setMenu(null), 160);
+    cancelHover();
+    hoverTimer.current = setTimeout(() => setMenu(null), 160);
   };
-  // Reaching the trigger with a mouse opens its panel on hover, so the click
-  // that follows must keep it open rather than toggle it shut; only a second
-  // click closes it.
   const toggle = (id: string) => {
-    if (menu === id && openedByHover.current) {
-      openedByHover.current = false;
-      return;
-    }
+    cancelHover();
+    const keepOpen = menu === id && openedByHover.current;
     openedByHover.current = false;
-    setMenu(menu === id ? null : id);
+    setMenu(menu === id && !keepOpen ? null : id);
   };
 
   const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -181,14 +200,16 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
 
   return (
     <header className="hd" onMouseLeave={hoverClose}>
-      <div className="hd-strip">
+      <a className="hd-skip" href="#main-content">رفتن به محتوای اصلی</a>
+      <div className="hd-strip" onMouseEnter={hoverClose}>
         <div className="hd-strip-inner">
-          <p suppressHydrationWarning>
-            <span className="hd-strip-dot" aria-hidden />
-            <b suppressHydrationWarning>{toPersianDigits(master)}</b> روز تا کنکور ارشد ۱۴۰۶
-            <span className="hd-strip-sep" aria-hidden>·</span>
+          <Link className="hd-countdown" href={EXAM_DATES_SOURCE.href}>
+            <Glyph name="calendar" />
+            <span className="sr-only">تقویم آزمون‌ها، </span>
+            <b suppressHydrationWarning>{toPersianDigits(master)}</b> روز تا ارشد ۱۴۰۶
+            <span className="hd-strip-sep" aria-hidden />
             <b suppressHydrationWarning>{toPersianDigits(phd)}</b> روز تا دکتری
-          </p>
+          </Link>
           <nav className="hd-strip-links" aria-label="پیوندهای سریع">
             <Link href="/lesson-notes">درس‌نامه‌ها</Link>
             <Link href="/results">نتایج شاگردان{soon.has("/results") && <span className="soon-pill">به‌زودی</span>}</Link>
@@ -199,7 +220,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
       </div>
 
       <div className="hd-inner">
-        <Link href="/" className="hd-brand" aria-label="کنکور کامپیوتر، صفحهٔ اصلی">
+        <Link href="/" className="hd-brand" onMouseEnter={hoverClose} aria-label="کنکور کامپیوتر، صفحهٔ اصلی">
           <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={42} height={42} priority unoptimized />
           <span>
             <strong>کنکور کامپیوتر</strong>
@@ -207,7 +228,23 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
           </span>
         </Link>
 
-        <nav ref={navRef} className={`hd-nav ${drawer ? "hd-nav-open" : ""}`} aria-label="منوی اصلی">
+        <nav
+          ref={navRef}
+          id="hd-navigation"
+          className={`hd-nav ${drawer ? "hd-nav-open" : ""}`}
+          aria-label="منوی اصلی"
+          onClick={(event) => {
+            if ((event.target as Element).closest("a")) closeNavigation();
+          }}
+          onFocus={(event) => {
+            if (!drawer && menu && !event.target.closest(".hd-menu")?.querySelector("[data-open]")) setMenu(null);
+          }}
+        >
+          <div className="hd-shortcuts">
+            <Link href="/search"><Glyph name="zoom" />جست‌وجو</Link>
+            <Link href="/daily"><Glyph name="bolt" />تست امروز</Link>
+            <Link href="/rank-calculator/master-computer-engineering"><Glyph name="target" />تخمین رتبه</Link>
+          </div>
           <Link
             href="/products"
             className="hd-link"
@@ -294,14 +331,13 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
             مقاله‌ها
           </Link>
 
-          <Link className="hd-link hd-drawer-search" href="/search">جست‌وجو</Link>
           <a className="hd-drawer-telegram" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
             کانال تلگرام @kunkurcomputer
           </a>
         </nav>
 
-        <div className="hd-side">
-          <Link className="hd-icon-btn hd-search" href="/search" aria-label="جست‌وجو">
+        <div className="hd-side" onMouseEnter={hoverClose}>
+          <Link className="hd-icon-btn hd-search" href="/search" aria-label="جست‌وجو" aria-current={within("/search") ? "page" : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
           </Link>
 
@@ -334,9 +370,11 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
           <button
             type="button"
             className="hd-burger"
+            ref={burgerRef}
+            aria-controls="hd-navigation"
             aria-expanded={drawer}
             aria-label={drawer ? "بستن منو" : "باز کردن منو"}
-            onClick={() => setDrawer((value) => !value)}
+            onClick={() => drawer ? closeNavigation() : setDrawer(true)}
           >
             <svg viewBox="0 0 24 24" aria-hidden>
               {drawer ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

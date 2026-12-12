@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { ContentBlocks, InlineBlocks } from "../../components/ContentBlocks";
 import { publicArticlePath, type PublicArticleRecord } from "../../components/PublicContent";
-import type { SampleQuestion } from "../../components/samples/SubjectSamples";
 import { subjects } from "../../content/editorial";
-import { examSetTitle } from "../../lib/admissions";
 import { PUBLIC_CONTENT_TAG, apiGetPublic } from "../../lib/api";
-import { DAILY_COUNT, dayNumber, fitsDailyCard, pickDaily, tehranDay } from "../../lib/daily-quiz";
-import { toPersianDigits } from "../../lib/format";
-import { optionBlocks, tidyQuestionBlocks } from "../../lib/question-text";
+import { tehranDay } from "../../lib/daily-quiz";
 import { PRIVATE_PAGE_METADATA } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
-import { DailyQuiz, type DailyQuestion } from "./DailyQuiz";
+import { dailyQuestions } from "../daily/questions";
+import { DailyQuiz } from "./DailyQuiz";
 import { TelegramHome, type BankSubject, type BankTotals, type FreshItem } from "./TelegramHome";
 import "../../components/samples/sample-questions.css";
+import "../daily/quiz.css";
 import "./tg.css";
 
 export const metadata: Metadata = { ...PRIVATE_PAGE_METADATA, title: { absolute: "کنکور کامپیوتر" } };
@@ -23,19 +20,6 @@ export const metadata: Metadata = { ...PRIVATE_PAGE_METADATA, title: { absolute:
 export const dynamic = "force-dynamic";
 
 const HOME_REVALIDATE = 600;
-
-/** The subjects the daily quiz draws from: the 1406 computer-engineering set, in the order of its booklet. */
-const DAILY_SUBJECTS = [
-  "discrete-math",
-  "data-structures-algorithms",
-  "automata",
-  "artificial-intelligence",
-  "digital-logic",
-  "computer-architecture",
-  "operating-systems",
-  "statistics",
-  "linear-algebra",
-];
 
 /**
  * The list of articles is several megabytes, too large for the fetch cache, so the
@@ -83,42 +67,6 @@ async function homeBank(): Promise<{ bank: BankSubject[]; totals: BankTotals | n
   } catch {
     return { bank: [], totals: null };
   }
-}
-
-function sourceOf(question: SampleQuestion) {
-  const set = examSetTitle(question.examCode);
-  return `کنکور ارشد ${set || "کامپیوتر"} ${toPersianDigits(question.examYear)}${question.questionNumber ? `، سؤال ${toPersianDigits(question.questionNumber)}` : ""}`;
-}
-
-/** The day's quiz: free sample questions of the bank that read well on a phone, rendered here with their formulas. */
-async function dailyQuestions(day: string): Promise<DailyQuestion[]> {
-  const pools = await Promise.all(
-    DAILY_SUBJECTS.map(async (code) => {
-      try {
-        const samples = (await apiGetPublic<SampleQuestion[]>(`/questions/samples?subjectCode=${encodeURIComponent(code)}&limit=12`, { revalidate: HOME_REVALIDATE })) ?? [];
-        return { subject: code, items: samples.filter(fitsDailyCard) };
-      } catch {
-        return { subject: code, items: [] as SampleQuestion[] };
-      }
-    }),
-  );
-  return pickDaily(pools, dayNumber(day), DAILY_COUNT).map(({ subject, item }) => {
-    const accepted = item.acceptedOptions?.length ? item.acceptedOptions : [item.correctOption];
-    return {
-      id: item.id,
-      subject: subjects.find((entry) => entry.slug === subject)?.title ?? "",
-      source: sourceOf(item),
-      stem: <ContentBlocks key="stem" blocks={tidyQuestionBlocks(item.stemBlocks)} assets={item.assets} figureMode="question" eagerFigures />,
-      options: item.options.map((option) => ({ number: option.number, content: <InlineBlocks key={option.number} blocks={optionBlocks(option.blocks)} assets={item.assets} figureMode="question" eagerFigures /> })),
-      accepted,
-      solution: (
-        <div key="solution" className="sq-solution-body">
-          <p className="sq-answer">پاسخ: گزینهٔ {accepted.map((n) => toPersianDigits(n)).join(" یا ")}</p>
-          <ContentBlocks blocks={item.solutionBlocks} assets={item.assets} figureMode="question" />
-        </div>
-      ),
-    };
-  });
 }
 
 /** The Telegram mini app's home. */

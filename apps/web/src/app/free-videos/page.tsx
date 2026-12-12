@@ -20,7 +20,7 @@ export const revalidate = 60;
 interface Course {
   slug: string;
   title: string;
-  subject?: { slug: string } | null;
+  subject?: { slug?: string; code?: string } | null;
   previewCount?: number;
   hasVideo?: boolean;
 }
@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
     description:
-      "جلسه‌های رایگان دوره‌های کنکور کامپیوتر و کلاس‌های ضبط‌شدهٔ دانشگاهی برای ارشد کامپیوتر و IT؛ بدون ثبت‌نام ببین و از پایهٔ درست شروع کن.",
+      "نمونه‌های ویدیویی دوره‌های کنکور کامپیوتر را بدون خرید ببین، سبک تدریس را مقایسه کن و با تست‌های واقعی کنکور تمرین کن.",
     path: "/free-videos",
     noIndex: (videos === null && courses === null) || (!hasVideos && !hasSamples),
   });
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** The course that teaches a subject: its linked subject first, then its title. */
 function courseFor(courses: Course[], slug: string, titles: string[]) {
   return (
-    courses.find((course) => course.subject?.slug === slug) ??
+    courses.find((course) => (course.subject?.code ?? course.subject?.slug) === slug) ??
     courses.find((course) => titles.some((title) => course.title.includes(title)))
   );
 }
@@ -145,18 +145,18 @@ export default async function FreeVideosPage() {
             <span>ویدیوی رایگان</span>
           </nav>
           <p className="h-kicker h-kicker-light">
-            <span className="h-free-badge">رایگان</span> برای شروع هر درس
+            <span className="h-free-badge">رایگان</span> برای شروع مطالعه
           </p>
           <h1>ویدیوی رایگان دروس کنکور کامپیوتر</h1>
           <p className="lp-lede">
-            برای هر درسی که هنوز دورهٔ کنکوری‌اش را نداری، بهترین کلاس ضبط‌شدهٔ رایگان دانشگاهی را اینجا
-            جمع کرده‌ایم. با آن پایه را بساز، بعد با تست و دورهٔ کنکوری جلو برو.
+            {sampleCount > 0
+              ? "قبل از خرید، یک جلسهٔ نمونه ببین تا با روش تدریس آشنا شوی. بعد با چند تست از همان درس خودت را بسنج."
+              : "یک درس انتخاب کن و از ویدیوهای آموزشی آن شروع کن."}
           </p>
           {list.length === 0 && sampleCount > 0 && (
             <div className="lp-facts">
-              <span><b>{toPersianDigits(sampleCount)}</b> جلسهٔ رایگان از دوره‌ها</span>
-              <span><b>{toPersianDigits(samples.length)}</b> دوره</span>
-              <span><b>۱۰۰٪</b> رایگان</span>
+              <span><b>{toPersianDigits(sampleCount)}</b> جلسهٔ رایگان</span>
+              <span><b>{toPersianDigits(samples.length)}</b> دوره با نمونهٔ رایگان</span>
             </div>
           )}
           {list.length > 0 && (
@@ -176,18 +176,18 @@ export default async function FreeVideosPage() {
               <span className="lp-group-icon h-t-teal"><SubjectGlyph slug="data-structures-algorithms" /></span>
               <div>
                 <h2>جلسه‌های رایگان دوره‌های کنکور کامپیوتر</h2>
-                <p>از هر دوره چند جلسه بدون خرید باز است؛ همین‌جا در سایت ببین و بعد تصمیم بگیر.</p>
+                <p>دوره را انتخاب کن و در صفحهٔ آن روی «شروع نمونهٔ رایگان» بزن. برای دیدن جلسه‌های نمونه نیازی به خرید دوره نداری.</p>
               </div>
             </header>
             <div className="lp-samples">
               {samples.map((course) => (
-                <Link href={`/courses/${course.slug}`} key={course.slug} className="lp-sample">
+                <Link href={`/courses/${course.slug}#course-preview`} key={course.slug} className="lp-sample">
                   <span className="lp-sample-play" aria-hidden="true"><Glyph name="play" /></span>
                   <span className="lp-sample-body">
                     <strong>{course.title}</strong>
                     <small><b>{toPersianDigits(course.previewCount ?? 0)}</b> جلسهٔ رایگان، بدون ثبت‌نام</small>
                   </span>
-                  <span className="lp-sample-go">تماشا ←</span>
+                  <span className="lp-sample-go">دیدن نمونه ←</span>
                 </Link>
               ))}
             </div>
@@ -207,7 +207,7 @@ export default async function FreeVideosPage() {
                 <span className="article-meta">گام اول · ارزیابی سبک تدریس</span>
                 <h3>پیش‌نمایش را با جزوه و دفترچهٔ خودت ببین</h3>
                 <p>
-                  پیش از انتخاب هر دوره، دو جلسهٔ رایگان همان درس را با سرعت عادی ببین، نکته‌ها را خلاصه کن و بسنج آیا روند حل مثال‌ها و عمق توضیح‌ها با پایهٔ فعلی تو سازگار است.
+                  پیش از انتخاب هر دوره، یک جلسهٔ نمونه را با سرعت عادی ببین، نکته‌ها را خلاصه کن و بسنج آیا روند حل مثال‌ها و عمق توضیح‌ها با پایهٔ فعلی تو سازگار است.
                 </p>
                 <Link className="text-link" href="/courses">مقایسهٔ سرفصل دوره‌ها ←</Link>
               </article>
@@ -215,7 +215,7 @@ export default async function FreeVideosPage() {
                 <span className="article-meta">گام دوم · تثبیت با تست واقعی</span>
                 <h3>بلافاصله سراغ تست‌های همان فصل برو</h3>
                 <p>
-                  بعد از تماشای هر جلسه، ۱۰ تا ۱۵ تست کنکور ارشد و دکتری از همان مبحث در بانک سؤال حل کن تا فاصلهٔ میان «فهمیدن ویدیو» و «حل تست زمان‌دار» سریع‌تر بسته شود.
+                  بعد از تماشا چند سؤال از همان مبحث حل کن. اگر جایی گیر کردی، پاسخ تشریحی را بخوان و آن قسمت از ویدیو را دوباره ببین.
                 </p>
                 <Link className="text-link" href="/questions/subjects">بانک تست فصل‌به‌فصل ←</Link>
               </article>
@@ -232,7 +232,7 @@ export default async function FreeVideosPage() {
         )}
         {videos === null ? (
           <div className="lp-empty">
-            <h2>فهرست ویدیوها فعلاً در دسترس نیست</h2>
+            <h2>فهرست ویدیوهای دانشگاهی فعلاً در دسترس نیست</h2>
             <p>چند دقیقهٔ دیگر دوباره سر بزن، یا تا آن زمان از صفحهٔ درس‌ها شروع کن.</p>
             <Link href="/subjects" className="h-btn h-btn-primary">دیدن درس‌ها</Link>
           </div>

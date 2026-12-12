@@ -116,7 +116,19 @@ export function buildCourseCatalog(
           : "فروش به‌زودی",
       hasPrice: typeof amountRial === "number",
       ...(typeof amountRial === "number" && compareAtRial && compareAtRial > amountRial ? { sale: { amountRial, compareAtRial } } : {}),
-      ctaLabel: product ? "مشاهده و تهیهٔ دوره" : "مشاهدهٔ سرفصل‌ها",
+      ctaLabel: typeof amountRial === "number" ? "جزئیات دوره" : "مشاهدهٔ سرفصل‌ها",
     };
   });
+}
+
+
+export type CourseGoal = "all" | "lessons" | "tests" | "previews";
+
+export function matchesCourseGoal(
+  course: Pick<CatalogCourse, "title" | "slug" | "previewCount">,
+  goal: CourseGoal,
+) {
+  if (goal === "all") return true;
+  if (goal === "previews") return (course.previewCount ?? 0) > 0;
+  return courseFormat(course) === (goal === "tests" ? "حل تست" : "درس‌نامه");
 }
