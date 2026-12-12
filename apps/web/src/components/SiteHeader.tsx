@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 import { apiFetch } from "../lib/api";
 import { useCart } from "../lib/cart";
 import { useComingSoon } from "../lib/availability";
-import { EXAM_DATES, daysUntil } from "../lib/exam-dates";
+import { EXAM_DATES, EXAM_DATES_SOURCE, daysUntil } from "../lib/exam-dates";
 import { toPersianDigits } from "../lib/format";
 import { MEGA_MENUS, SUBJECT_FAMILIES, TELEGRAM_URL, type NavMenu } from "../lib/site-nav";
 import "./public-navigation.css";
@@ -203,12 +203,13 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
       <a className="hd-skip" href="#main-content">رفتن به محتوای اصلی</a>
       <div className="hd-strip" onMouseEnter={hoverClose}>
         <div className="hd-strip-inner">
-          <p suppressHydrationWarning>
-            <span className="hd-strip-dot" aria-hidden />
-            <b suppressHydrationWarning>{toPersianDigits(master)}</b> روز تا کنکور ارشد ۱۴۰۶
-            <span className="hd-strip-sep" aria-hidden>·</span>
+          <Link className="hd-countdown" href={EXAM_DATES_SOURCE.href}>
+            <Glyph name="calendar" />
+            <span className="sr-only">تقویم آزمون‌ها، </span>
+            <b suppressHydrationWarning>{toPersianDigits(master)}</b> روز تا ارشد ۱۴۰۶
+            <span className="hd-strip-sep" aria-hidden />
             <b suppressHydrationWarning>{toPersianDigits(phd)}</b> روز تا دکتری
-          </p>
+          </Link>
           <nav className="hd-strip-links" aria-label="پیوندهای سریع">
             <Link href="/lesson-notes">درس‌نامه‌ها</Link>
             <Link href="/results">نتایج شاگردان{soon.has("/results") && <span className="soon-pill">به‌زودی</span>}</Link>
@@ -336,7 +337,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
         </nav>
 
         <div className="hd-side" onMouseEnter={hoverClose}>
-          <Link className="hd-icon-btn hd-search" href="/search" aria-label="جست‌وجو">
+          <Link className="hd-icon-btn hd-search" href="/search" aria-label="جست‌وجو" aria-current={within("/search") ? "page" : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
           </Link>
 

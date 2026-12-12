@@ -211,51 +211,6 @@
 .hx-btn-ghost-light { border-color: rgba(255, 255, 255, 0.3); color: #fff; }
 .hx-btn-ghost-light:hover { border-color: #fff; color: #fff; background: rgba(255, 255, 255, 0.08); }
 
-/* ---------------------------------------------------------------- hero */
-.hx-hero {
-  position: relative;
-  overflow: hidden;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  background:
-    radial-gradient(ellipse 45% 60% at 12% 30%, rgba(8, 110, 246, 0.09), transparent 70%),
-    radial-gradient(ellipse 40% 55% at 25% 90%, rgba(9, 185, 13, 0.07), transparent 70%),
-    radial-gradient(ellipse 40% 50% at 95% 10%, rgba(25, 194, 166, 0.1), transparent 70%),
-    var(--surface);
-}
-/* The search suggestions hang below the hero: while they are open the hero
-   stops clipping, and it stacks above the next section, whose render-skipping
-   (content-visibility) would otherwise paint over them. */
-.hx-hero { z-index: 2; }
-.hx-hero:has(.hs-list) { overflow: visible; }
-.hx-hero::before {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 30% 45%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 60% 70% at 30% 45%, #000 10%, transparent 75%);
-  opacity: 0.5;
-  content: "";
-  pointer-events: none;
-}
-.hx-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
-.hx-hero-text { min-width: 0; }
-.hx-pill { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; padding: 0.35rem 0.9rem; border: 1px solid var(--accent-line); border-radius: var(--radius-pill); color: var(--accent-hover); background: var(--accent-soft); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
-.hx-pill-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(11, 122, 106, 0.5); animation: hx-ping 2.4s ease-out 1; }
-@keyframes hx-ping { 0% { box-shadow: 0 0 0 0 rgba(11, 122, 106, 0.45); } 80%, 100% { box-shadow: 0 0 0 9px rgba(11, 122, 106, 0); } }
-.hx-hero h1 { margin: 1.1rem 0 0; color: var(--ink); font-size: clamp(2rem, 4.7vw, 3.6rem); font-weight: var(--weight-heavy); line-height: 1.28; }
-.hx-h1-accent { background: linear-gradient(90deg, #087765, #125fc2); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hx-lede { max-width: 36rem; margin: 1.1rem 0 0; color: var(--ink-700); font-size: var(--text-read); line-height: 2; }
-.hx-hero .hx-actions { margin-top: 1.6rem; }
-/* The search box sits under the buttons, full width of the text column. */
-.hx-hero .hs { align-items: stretch; margin-top: 1.75rem; }
-.hx-hero .hs-box { width: 100%; }
-.hx-hero .hx-btn { gap: .45rem; }
-.hx-hero .hx-btn svg { width: 1.25rem; height: 1.25rem; }
-.hx-shortcuts { display: flex; flex-wrap: wrap; gap: .2rem .55rem; margin-block-start: .7rem; }
-.hx-shortcuts a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-700); font-size: .87rem; font-weight: 650; }
-.hx-shortcuts a + a::before { content: ""; width: 4px; height: 4px; margin-inline-end: .55rem; border-radius: 50%; background: var(--accent); }
-.hx-shortcuts a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: .3em; }
 .hx-recent { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); padding-inline: 1rem; background: var(--paper); color: var(--ink-700); font-size: var(--text-sm); }
 .hx-recent summary { padding-block: .85rem; cursor: pointer; color: var(--ink); font-weight: 650; }
 .hx-recent summary::marker { color: var(--accent); }
@@ -464,7 +419,6 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 @media (max-width: 1000px) {
   .hb { grid-template-columns: minmax(0, 1fr); }
   .ht-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hx-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hx-art { width: min(100%, 26rem); }
   .hx-teacher-inner { grid-template-columns: minmax(0, 1fr); }
 }
@@ -479,15 +433,6 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
   .hb-tile strong { font-size: var(--text-sm); }
   .hs-box { border-radius: var(--radius-lg); }
   .hs-box button { padding: 0 1rem; border-radius: var(--radius-md); }
-  .hx-hero { padding-block: 1.6rem; }
-  .hx-hero .hx-btn { padding-inline: .5rem; font-size: .9rem; }
-  .hx-hero .hx-actions { margin-top: 1.1rem; }
-  .hx-hero .hs { margin-top: 1rem; }
-  .hx-lede { font-size: 1rem; margin-block-start: .7rem; }
-  .hx-hero-inner { gap: 1rem; }
-  .hx-shortcuts { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
-  .hx-shortcuts a { background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: .8rem; justify-content: center; }
-  .hx-shortcuts a + a::before { display: none; }
   .hs-box { gap: .35rem; padding-inline-start: .7rem; }
   .hs-field input { font-size: 1rem; }
   .hs-field input::placeholder { font-size: .84rem; }
@@ -506,7 +451,7 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 
 @media (prefers-reduced-motion: reduce) {
   .h *, .h *::before { transition: none !important; }
-  .hx-pill-dot, .hx-art-node { animation: none; }
+  .hx-art-node { animation: none; }
   .hx-art-pulse { display: none; }
   .hx-step:hover, .hx-read:hover, .hb-tile:hover, .ht-card:hover { transform: none; }
 }

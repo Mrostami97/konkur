@@ -21,7 +21,10 @@ import { searchDestinations } from "../lib/site-nav";
 import { RecentActivity } from "./RecentActivity";
 import { DailyStart } from "./DailyStart";
 import { HomeHeroArt } from "./HomeHeroArt";
+import { HomePractice } from "./HomePractice";
+import { practiceCards, type PublicSample } from "./home-practice";
 import "./home.css";
+import "./start.css";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -130,12 +133,14 @@ interface Reading {
 }
 
 export default async function HomePage() {
-  const [published, courses, products, bank] = await Promise.all([
+  const [published, courses, products, bank, samples] = await Promise.all([
     safe<PublicArticleRecord[]>("/articles?view=summary"),
     safe<CatalogCourse[]>("/courses"),
     safe<CatalogProduct[]>("/products"),
     safe<BankCounts>("/questions/counts"),
+    safe<PublicSample[]>("/questions/samples?subjectCode=artificial-intelligence&limit=12"),
   ]);
+  const cards = practiceCards(samples);
 
   // The bank, counted: only subjects that have a chapter tree and questions.
   const bankSubjects = subjects
@@ -211,11 +216,25 @@ export default async function HomePage() {
 
       {/* What the site is for, a search box, and the two ways in. */}
       <section className="hx-hero">
+        <div className="hx-sky" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hx-aurora" x1="0" x2="1" y1="0" y2="0">
+                <stop stopColor="#15e5c4" />
+                <stop offset=".48" stopColor="#5391ff" />
+                <stop offset="1" stopColor="#9574ff" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#hx-aurora)" fill="none" strokeWidth="1">
+              {Array.from({ length: 17 }, (_, i) => <path key={i} d={`M-20 ${290 + i * 18} C280 ${-320 + i * 10} 440 ${460 + i * 12} 735 ${485 + i * 10} S1110 ${380 + i * 20} 1490 ${620 - i * 5}`} />)}
+            </g>
+          </svg>
+        </div>
         <div className="h-wrap hx-hero-inner">
           <div className="hx-hero-text">
             <p className="hx-pill">
               <span className="hx-pill-dot" aria-hidden="true" />
-              کنکور ارشد و دکتری ۱۴۰۶
+              ویژهٔ ارشد و دکتری ۱۴۰۶
             </p>
             <h1>
               کنکور کامپیوتر
@@ -223,23 +242,24 @@ export default async function HomePage() {
               <span className="hx-h1-accent">با یک تست شروع کن</span>
             </h1>
             <p className="hx-lede">
-              هر روز چند سؤال واقعی کنکور را بدون ثبت‌نام حل کن، پاسخ تشریحی را بخوان و برای هر درس بیشتر تمرین کن.
+              تست واقعی با پاسخ تشریحی، بدون ثبت‌نام.<span> هر روز چند سؤال حل کن و ببین کدام درس به تمرین بیشتری نیاز دارد.</span>
             </p>
             <div className="hx-actions">
               <DailyStart />
-              <Link href="/products" className="hx-btn hx-btn-ghost">دوره‌ها و محصولات</Link>
+              <Link href="/products" className="hx-btn hx-btn-ghost"><Glyph name="play" />دوره‌ها و محصولات</Link>
             </div>
             <HeroSearch entries={searchEntries} />
-            <nav className="hx-shortcuts" aria-label="شروع رایگان">
-              <Link href="/articles/study-plan-from-zero">شروع از صفر</Link>
-              <Link href="/free-videos">ویدیوی رایگان</Link>
-              <Link href="/guides/master-computer-engineering-1406">ضرایب ۱۴۰۶</Link>
-              <Link href="/questions?sample=1">{bank?.samples ? toPersianDigits(bank.samples) + " " : ""}تست رایگان</Link>
-            </nav>
           </div>
-          <HomeHeroArt />
+          {cards.length > 0 ? <HomePractice cards={cards} /> : <HomeHeroArt />}
         </div>
       </section>
+
+      <nav className="h-wrap hx-shortcuts" aria-label="شروع رایگان">
+        <Link href="/articles/study-plan-from-zero"><span><Glyph name="compass" /></span>شروع از صفر<Glyph name="arrowLeft" /></Link>
+        <Link href="/free-videos"><span><Glyph name="play" /></span>ویدیوی رایگان<Glyph name="arrowLeft" /></Link>
+        <Link href="/questions?sample=1"><span><Glyph name="list" /></span>{bank?.samples ? toPersianDigits(bank.samples) + " " : ""}تست رایگان<Glyph name="arrowLeft" /></Link>
+        <Link href="/rank-calculator/master-computer-engineering"><span><Glyph name="curve" /></span>تخمین رتبهٔ ۱۴۰۶<Glyph name="arrowLeft" /></Link>
+      </nav>
 
       {/* The courses: the product, right after the promise. */}
       {catalog.length > 0 && (
@@ -247,11 +267,11 @@ export default async function HomePage() {
           <div className="h-wrap">
             <header className="hx-head">
               <div>
-                <p className="hc-eyebrow">دوره‌ها</p>
-                <h2 id="hc-courses-title">دوره‌های کامل، از پایه تا تست</h2>
-                <p>درس‌نامه مفاهیم را از پایه می‌سازد و حل تست، همان‌ها را روی سؤال‌های کنکور محک می‌زند.</p>
+                <p className="hc-eyebrow">کلاس‌های کنکور</p>
+                <h2 id="hc-courses-title">کدام درس را می‌خواهی شروع کنی؟</h2>
+                <p>برای یادگیری مفاهیم، درس‌نامه را ببین. برای تمرین بیشتر، حل تست همان درس را انتخاب کن.</p>
               </div>
-              <Link href="/courses" className="h-link">همهٔ دوره‌ها ←</Link>
+              <Link href="/courses" className="h-link">مقایسهٔ دوره‌ها ←</Link>
             </header>
             <div className="hx-courses">
               {catalog.slice(0, 4).map((item) => (
@@ -299,7 +319,7 @@ export default async function HomePage() {
       )}
 
       {/* The path in three steps, one link each. */}
-      <section className="hc-sec" aria-labelledby="hc-steps-title">
+      <section className={`hc-sec hx-route${cards.length ? " hx-has-map" : ""}`} aria-labelledby="hc-steps-title">
         <div className="h-wrap">
           <header className="hc-head">
             <p className="hc-eyebrow">مسیر کنکور</p>
@@ -318,6 +338,7 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+          {cards.length > 0 && <HomeHeroArt />}
         </div>
       </section>
 

@@ -73,3 +73,32 @@ toggle(false);
 toggle(true);
 assert.equal(requests, 1);
 console.log("Public journey, quiet layout and on-demand activity checks passed.");
+
+
+// The home card only handles approved, fully text-based samples. A formula,
+// missing key, deleted item or long stem must leave the normal route usable.
+const practice = {};
+vm.runInNewContext(ts.transpileModule(source("home-practice.ts"), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText, { exports: practice });
+const blocks = (text) => [{ type: "text", text }];
+const sample = {
+  isSample: true, examDegree: "MASTER", examCode: "1277", examYear: 1405, questionNumber: 69,
+  stemBlocks: blocks("متن سؤال"), assets: [], keyState: "NORMAL", passage: null,
+  options: [1, 2, 3, 4].map((number) => ({ number, blocks: blocks(String(number)) })),
+  correctOption: 2, solutionBlocks: blocks("راه‌حل نمونه"),
+};
+assert.equal(practice.practiceCards(null).length, 0);
+for (const over of [
+  { isSample: false }, { examDegree: "PHD" }, { keyState: "DELETED" },
+  { assets: [{}] }, { passage: {} }, { correctOption: 0 }, { acceptedOptions: [1, 2] },
+  { stemBlocks: blocks("$x^2$") }, { stemBlocks: blocks("x".repeat(200)) },
+  { options: sample.options.slice(1) }, { options: [...sample.options].reverse() }, { solutionBlocks: [] },
+]) assert.equal(practice.practiceCards([{ ...sample, ...over }]).length, 0);
+const cards = practice.practiceCards([{ ...sample, examCode: "1276" }, sample, { ...sample, examYear: 1403 }, { ...sample, examYear: 1401 }]);
+assert.equal(cards.length, 3);
+assert.equal(cards[0].number, 69);
+assert.equal(cards[0].examCode, "1277");
+assert.equal(cards[0].options[cards[0].answer - 1], "2");
+assert.equal(cards[0].solution, "راه‌حل نمونه");
+console.log("Home practice sample selection checks passed.");
