@@ -8,52 +8,62 @@
 .al-hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.75rem, 6vw, 4.25rem) clamp(4rem, 8vw, 5.5rem);
+  padding-block: clamp(1.8rem, 4vw, 3.2rem) clamp(4rem, 7vw, 5rem);
+  color: #fff;
   background:
-    radial-gradient(ellipse 45% 80% at 0% 0%, rgba(25, 194, 166, 0.14), transparent 70%),
-    radial-gradient(ellipse 40% 70% at 100% 100%, rgba(8, 110, 246, 0.1), transparent 70%),
-    var(--surface);
-  border-bottom: 1px solid var(--line);
+    radial-gradient(ellipse 48% 130% at 5% 8%, #1e5079, transparent 92%),
+    radial-gradient(ellipse 36% 140% at 99% -30%, #124e4f, transparent 96%),
+    #0a1a31;
 }
 .al-hero::before {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+  background-image: radial-gradient(#a7cce270 1px, transparent 1.2px);
   background-size: 22px 22px;
   -webkit-mask-image: linear-gradient(to right, #000, transparent 55%);
   mask-image: linear-gradient(to right, #000, transparent 55%);
   opacity: 0.5;
   content: "";
 }
-.al-hero .al-wrap { position: relative; }
-.al-kicker { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.al-hero::after {
+  position: absolute; inset-inline-end: -7rem; top: -9rem; width: 38rem; aspect-ratio: 1;
+  background: repeating-radial-gradient(circle, transparent 0 22px, #75f4d324 23px 24px);
+  mask-image: linear-gradient(to right, #000, transparent 87%);
+  pointer-events: none; content: "";
+}
+.al-hero .al-wrap { position: relative; z-index: 1; }
+.al-kicker { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; color: #8defd4; font-size: var(--text-sm); font-weight: var(--weight-bold); }
 .al-kicker::before { width: 1.1rem; height: 2px; border-radius: 2px; background: currentColor; content: ""; }
-.al-hero h1 { margin: 0.7rem 0 0; color: var(--ink); font-size: clamp(1.9rem, 4.4vw, 3rem); font-weight: var(--weight-heavy); line-height: 1.3; }
-.al-lede { max-width: 42rem; margin: 0.9rem 0 0; color: var(--ink-700); font-size: var(--text-read); line-height: 2; }
-.al-total { display: inline-block; margin: 1.25rem 0 0; padding: 0.3rem 0.9rem; border-radius: var(--radius-pill); color: var(--accent-hover); background: var(--accent-soft); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.al-hero h1 { margin: 0.45rem 0 0; color: #fff; font-size: clamp(1.9rem, 4.4vw, 3rem); font-weight: var(--weight-heavy); line-height: 1.3; }
+.al-lede { max-width: 42rem; margin: 0.6rem 0 0; color: #e2eff8; font-size: var(--text-read); line-height: 2; }
+.al-total { display: inline-block; margin: .9rem 0 0; padding: .28rem .85rem; border: 1px solid #95fadd55; border-radius: var(--radius-pill); color: #9bf9df; background: #73ecc616; font-size: var(--text-sm); font-weight: var(--weight-bold); }
 .al-offline { margin-top: 1rem; }
 
-/* Toolbar: lifted over the hero's bottom edge, sticky while scrolling. */
+/* Keep the filters in the normal flow so they never obscure cards or the header. */
 .al-body { padding-bottom: clamp(3rem, 7vw, 5rem); }
 .al-toolbar {
   position: relative;
-  z-index: 5;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-top: clamp(-3rem, -5vw, -2.25rem);
   padding: 0.85rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--surface);
   box-shadow: var(--elev-3);
-  backdrop-filter: blur(10px);
 }
-.al-search { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface); transition: border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease); }
+#reading-list:is(:not(:empty), :target) + .al-body .al-toolbar, .al-offline ~ .al-body .al-toolbar { margin-top: 1.5rem; }
+.al-fields { display: grid; grid-template-columns: minmax(0,1fr) 12rem; gap: .65rem; }
+.al-time { display: flex; align-items: center; padding-inline-start: .9rem; gap: .3rem; border-radius: .95rem; border: 1px solid var(--line-strong); color: var(--ink-700); }
+.al-time svg { width: 1.2rem; height: 1.2rem; flex: none; color: var(--accent); }
+.al-time select { color: inherit; border: none; background: transparent; font: inherit; padding-inline: .35rem; font-size: .93rem; min-height: 2.95rem; flex: 1; cursor: pointer; }
+.al-search { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border: 1px solid var(--line-strong); border-radius: .95rem; background: var(--surface); transition: border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease); }
 .al-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(11, 122, 106, 0.14); }
-.al-search svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--ink-400); stroke-width: 1.8; stroke-linecap: round; }
-.al-search input { flex: 1; min-width: 0; min-height: 2.8rem; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: var(--text-base); }
-.al-shelves { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; }
-.al-shelves::-webkit-scrollbar { display: none; }
+.al-search svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--ink-500); stroke-width: 1.8; stroke-linecap: round; }
+.al-search input { flex: 1; min-width: 0; min-height: 2.95rem; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 1rem; }
+.al-search input::placeholder { color: var(--ink-500); opacity: 1; }
+.al-shelves { display: flex; flex-wrap: wrap; gap: .45rem; }
 .al-shelves button {
   --t: var(--accent);
   --t-soft: var(--accent-soft);
@@ -61,10 +71,10 @@
   flex: none;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.4rem;
-  padding: 0 0.95rem;
+  min-height: 2.8rem;
+  padding: .3rem .72rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: .85rem;
   color: var(--ink-700);
   background: var(--surface);
   font: inherit;
@@ -73,7 +83,7 @@
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
 }
-.al-shelves button svg { width: 1rem; height: 1rem; color: var(--t); }
+.al-shelves button svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--t); }
 .al-shelves button > span { padding: 0 0.4rem; border-radius: var(--radius-pill); color: var(--ink-500); background: var(--surface-sunken); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; }
 .al-shelves button:hover { border-color: var(--t); color: var(--ink); }
 .al-shelves button[aria-pressed="true"] { border-color: var(--t); color: #fff; background: var(--t); }
@@ -88,8 +98,11 @@
 .al [data-tone="rose"] { --t: var(--tone-rose); --t-soft: var(--tone-rose-soft); --t-2: #e0708f; }
 .al [data-tone="amber"] { --t: var(--tone-amber); --t-soft: var(--tone-amber-soft); --t-2: #e3a33a; }
 
-.al-result { display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0; color: var(--ink-700); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
-.al-result button { padding: 0.25rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--accent-hover); background: var(--surface); font: inherit; font-size: var(--text-xs); cursor: pointer; }
+.al-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .85rem; padding-inline: .45rem; color: var(--ink-700); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.al-result button, .al-result a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; border: none; color: var(--accent-hover); background: transparent; font: inherit; cursor: pointer; }
+.al-result button svg { width: 1.2rem; height: 1.2rem; }
+.al-result button:hover, .al-result a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.al-toolbar :is(button,select,a):focus-visible, .al-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Cards. */
 .al-card {
@@ -117,7 +130,7 @@
 .al-card-summary { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-sm); line-height: 1.9; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .al-card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
 .al-card-tags li { padding: 0.05rem 0.5rem; border-radius: var(--radius-pill); color: var(--ink-500); background: var(--surface-sunken); font-size: var(--text-2xs); }
-.al-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--line); color: var(--ink-400); font-size: var(--text-xs); }
+.al-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--line); color: var(--ink-500); font-size: var(--text-xs); }
 .al-card-time { display: inline-flex; flex: none; align-items: center; gap: 0.3rem; color: var(--ink-500); font-weight: var(--weight-semibold); }
 .al-card-time svg { width: 0.95rem; height: 0.95rem; }
 
@@ -131,7 +144,7 @@
   border: 0;
   color: #fff;
   background:
-    radial-gradient(ellipse 65% 60% at 100% 0%, color-mix(in srgb, var(--t-2) 55%, transparent), transparent 70%),
+    radial-gradient(ellipse 65% 60% at 100% 0%, color-mix(in srgb, var(--t-2) 32%, transparent), transparent 70%),
     linear-gradient(160deg, color-mix(in srgb, var(--t) 55%, #0c1b2e), #0c1b2e);
 }
 .al-card-lead::before { display: none; }
@@ -165,16 +178,22 @@
 .al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
 .al-result + .al-grid { margin-top: 1rem; }
 
-@media (min-width: 861px) {
-  /* "top" only while sticky: on a relative box it pushed the toolbar down over the next block. */
-  .al-toolbar { position: sticky; top: 4.75rem; }
-}
 @media (max-width: 860px) {
   .al-featured { grid-template-columns: minmax(0, 1fr); }
   .al-card-lead { min-height: 16rem; }
 }
 @media (max-width: 560px) {
-  .al-toolbar { padding: 0.65rem; border-radius: var(--radius-lg); }
+  .al-wrap { padding-inline: .85rem; }
+  .al-toolbar { padding: .75rem; border-radius: var(--radius-lg); gap: .6rem; }
+  .al-fields { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .al-shelves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+  .al-shelves button { gap: .24rem; padding: .4rem; line-height: 1.6; font-size: .8rem; text-align: start; }
+  .al-shelves button > span { margin-inline-start: auto; padding: .05rem .3rem; }
+  .al-search input::placeholder { font-size: .85rem; }
+  .al-hero h1 { font-size: 1.65rem; }
+  .al-lede { font-size: .97rem; }
+  .al-card { padding: 1.1rem; }
+  .al-card-meta { flex-wrap: wrap; gap: .35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .al-card { transition: none; }

@@ -13,6 +13,7 @@ export interface NavLink {
   label: string;
   hint?: string;
   glyph?: GlyphName;
+  months?: 3 | 6 | 12;
 }
 
 export interface NavColumn {
@@ -21,7 +22,7 @@ export interface NavColumn {
 }
 
 export interface NavMenu {
-  id: string;
+  id: "learn" | "guides" | "tools";
   label: string;
   /** Where the top-level item itself leads; also its "see all" link. */
   href: string;
@@ -41,8 +42,8 @@ export const LEARN_MENU: NavMenu = {
         { href: "/products", label: "همهٔ محصولات", hint: "جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست", glyph: "spark" },
         { href: "/courses", label: "دوره‌های کامل", hint: "کلاس درس‌به‌درس تا تست کنکور", glyph: "play" },
         { href: "/lesson-notes", label: "درس‌نامه‌ها", hint: "مبحث‌به‌مبحث، همراه با تست و پاسخ", glyph: "book" },
-        { href: "/free-videos", label: "ویدیوهای رایگان", hint: "کلاس ضبط‌شدهٔ دانشگاه‌های برتر", glyph: "spark" },
-        { href: "/resources", label: "منابع مطالعه", hint: "جزوه، کتاب و منبع بازبینی‌شده", glyph: "book" },
+        { href: "/free-videos", label: "ویدیوهای رایگان", hint: "جلسه‌های نمونه پیش از خرید", glyph: "play" },
+        { href: "/resources", label: "منابع مطالعه", hint: "جزوه، کتاب و منبع بازبینی‌شده", glyph: "doc" },
       ],
     },
     {
@@ -72,28 +73,28 @@ export const GUIDES_MENU: NavMenu = {
     {
       title: "رشتهٔ من",
       links: [
-        { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷" },
-        { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶" },
-        { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹" },
-        { href: "/guides/registration-calendar-1406", label: "تقویم ثبت‌نام و آزمون", hint: "تاریخ‌های رسمی سنجش" },
+        { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷", glyph: "chip" },
+        { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶", glyph: "hub" },
+        { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹", glyph: "matrix" },
+        { href: "/guides/registration-calendar-1406", label: "تقویم ثبت‌نام و آزمون", hint: "تاریخ‌های رسمی سنجش", glyph: "calendar" },
       ],
     },
     {
       title: "برنامه‌ریزی",
       links: [
-        { href: "/articles/study-plan-from-zero", label: "شروع از صفر" },
-        { href: "/guides/twelve-month-study-plan", label: "برنامهٔ دوازده‌ماهه" },
-        { href: "/guides/six-month-study-plan", label: "برنامهٔ شش‌ماهه" },
-        { href: "/guides/three-month-study-plan", label: "برنامهٔ سه‌ماهه" },
-        { href: "/guides/working-candidate-study-plan", label: "داوطلب شاغل" },
+        { href: "/articles/study-plan-from-zero", label: "شروع از صفر", glyph: "compass" },
+        { href: "/guides/twelve-month-study-plan", label: "برنامهٔ دوازده‌ماهه", glyph: "calendar", months: 12 },
+        { href: "/guides/six-month-study-plan", label: "برنامهٔ شش‌ماهه", glyph: "calendar", months: 6 },
+        { href: "/guides/three-month-study-plan", label: "برنامهٔ سه‌ماهه", glyph: "calendar", months: 3 },
+        { href: "/guides/working-candidate-study-plan", label: "داوطلب شاغل", glyph: "pace" },
       ],
     },
     {
       title: "رسمی و تحلیلی",
       links: [
-        { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶" },
-        { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر" },
-        { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید آزمون" },
+        { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶", glyph: "doc" },
+        { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر", glyph: "curve" },
+        { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید آزمون", glyph: "list" },
       ],
     },
   ],
@@ -204,3 +205,33 @@ export const searchDestinations = [
   { href: "/subjects", title: "نقشهٔ درس‌ها", kind: "یادگیری", keywords: "پیش نیاز ضرایب دروس" },
   { href: "/results", title: "نتایج شاگردان", kind: "نتایج", keywords: "رتبه قبولی کلاس ها" },
 ];
+
+
+const shortcuts = [
+  { title: "درس‌نامه‌ها", kind: "مطالعه", href: "/lesson-notes", keywords: "آموزش" },
+  { title: "ویدیوهای رایگان", kind: "تماشا", href: "/free-videos", keywords: "فیلم" },
+  { title: "شروع از صفر", kind: "راهنما", href: "/articles/study-plan-from-zero", keywords: "برنامه" },
+  { title: "نوشته‌های ذخیره‌شده", kind: "کتابخانه", href: "/articles#reading-list", keywords: "نشان شده ها ذخیره شده های من" },
+];
+
+export function menuMatches(subjects: { title: string; slug: string }[], query: string) {
+  const needle = foldSearch(query);
+  if (!needle) return shortcuts;
+  const links = [
+    ...subjects.map(({ title, slug }) => ({ title, href: `/subjects/${slug}`, keywords: "درس سرفصل", kind: "درس" })),
+    ...searchDestinations,
+    ...shortcuts,
+    { title: "مقاله‌ها", kind: "کتابخانه", href: "/articles", keywords: "مقالات" },
+    { title: "نتایج شاگردان", kind: "نتایج", href: "/results", keywords: "قبولی ها" },
+  ];
+  const ranked = links
+    .map((item) => ({ item, score: scoreSearch(item.title, item.keywords, needle) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score);
+  const seen = new Set<string>();
+  return ranked.filter(({ item }) => {
+    if (seen.has(item.href)) return false;
+    seen.add(item.href);
+    return true;
+  }).slice(0, 6).map(({ item }) => item);
+}

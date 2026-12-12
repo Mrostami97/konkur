@@ -57,7 +57,7 @@
 
 .rd-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; }
 .rd-hero-copy { min-width: 0; }
-.rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; color: var(--on-ink-subtle); font-size: 0.8rem; }
+.rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; color: var(--on-ink-muted); font-size: 0.8rem; }
 .rd-crumbs a { color: var(--on-ink-muted); text-decoration: none; }
 .rd-crumbs a:hover { color: #fff; }
 .rd-crumbs i { font-style: normal; opacity: 0.5; margin-inline: 0.15rem; }
@@ -523,3 +523,71 @@
 }
 .rd-author-photo { flex: none; width: 3.5rem; height: 3.5rem; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 3px var(--rd-card), 0 0 0 4px var(--rd-line); }
 .rd-author-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Reading preferences and saved sections stay within the article column. */
+.rd-tools {
+  padding: .75rem 1rem;
+  background: var(--rd-card);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--radius-lg);
+  color: var(--rd-ink);
+  font-size: .88rem;
+}
+.rd-tools-row, .rd-bookmarks, .rd-size, .rd-tools button, .rd-tools summary, .rd-bookmarks a {
+  display: flex;
+  align-items: center;
+}
+.rd-tools-row, .rd-bookmarks { flex-wrap: wrap; justify-content: space-between; gap: .3rem; }
+.rd-tools button, .rd-bookmarks a, .rd-tools summary {
+  min-height: 44px;
+  gap: .4rem;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.rd-tools button { justify-content: center; min-width: 44px; border: 0; border-radius: .8rem; }
+.rd-tools svg { width: 1.2rem; height: 1.2rem; }
+.rd-save { background: var(--rd-wash); color: var(--accent-hover); padding-inline: .9rem; }
+.rd-save:hover { box-shadow: inset 0 0 0 1px var(--rd-accent); }
+.rd-save[aria-pressed="true"] { background: var(--surface-ink); color: var(--accent-on-ink); }
+.rd-size { padding: .125rem; border-radius: .9rem; background: var(--rd-soft); }
+.rd-size span[role="status"] { min-width: 5.5rem; text-align: center; font-size: .8rem; font-weight: 700; }
+.rd-size button { color: var(--accent-hover); background: transparent; font: 600 1.25rem/1 sans-serif; }
+.rd-size button:hover:enabled { background: var(--rd-wash); }
+.rd-size button:disabled { color: var(--rd-muted); opacity: .55; cursor: default; }
+.rd-tools-note:not(:empty) { margin-top: .5rem; font-size: .84rem; line-height: 1.9; color: var(--ink-700); }
+.rd-bookmarks a { color: var(--accent-hover); text-underline-offset: .25rem; }
+.rd-tools .rd-toc-mobile { display: none; padding: .35rem 0 0; margin-top: .55rem; border: 0; border-radius: 0; border-top: 1px solid var(--rd-line); }
+.rd-toc-mobile summary { list-style: none; }
+.rd-toc-mobile summary::-webkit-details-marker { display: none; }
+.rd-toc-mobile summary::after {
+  content: "";
+  width: .52rem;
+  height: .52rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-inline: auto .75rem;
+}
+.rd-toc-mobile[open] summary::after { transform: rotate(225deg); }
+.rd-toc-mobile summary svg { color: var(--rd-accent); }
+.rd-toc-mobile a { align-items: center; min-height: 44px; color: var(--ink-700); }
+.rd-tools[data-size="1"] ~ :is(.editorial-body, .answer-first) { --rd-font-size: 1.16rem; }
+.rd-tools[data-size="2"] ~ :is(.editorial-body, .answer-first) { --rd-font-size: 1.3rem; }
+.rd-page .rd-tools:is([data-size="1"], [data-size="2"]) ~ :is(.editorial-body, .answer-first) :is(p, li:not(.cb-key li), td, th) {
+  font-size: var(--rd-font-size);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1025px) {
+  .rd-main:has(.rd-tools) + .rd-aside .rd-toc nav { max-height: max(10rem, calc(100dvh - 18rem)); overflow-y: auto; }
+}
+@media (max-width: 1024px) {
+  .rd-tools .rd-toc-mobile { display: block; }
+  .rd-main:has(.rd-tools) + .rd-aside .rd-toc { display: none; }
+}
+@media (max-width: 400px) {
+  .rd-tools { padding: .6rem; font-size: .82rem; }
+  .rd-save { padding-inline: .55rem; }
+  .rd-size span[role="status"] { min-width: 4.25rem; font-size: .73rem; }
+}
+@media print { .rd-tools { display: none; } }

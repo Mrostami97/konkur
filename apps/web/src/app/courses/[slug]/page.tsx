@@ -132,8 +132,9 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
   const subject = courseSubject(course);
   const subjectTitle = courseSubjectTitle(course);
   const firstLessonId = lessons[0]?.id;
-  const previewCount = lessons.filter((lesson) => lesson.isPreview).length;
-  const firstPreviewId = lessons.find((lesson) => lesson.isPreview)?.id;
+  const previews = lessons.filter((lesson) => lesson.isPreview);
+  const previewCount = previews.length;
+  const firstPreviewId = previews[0]?.id;
   const purchasableProduct = accessMode === "ENTITLEMENT" ? product : null;
   const courseImage = course.coverUrl
     ? absoluteMediaUrl(course.coverUrl)
@@ -250,7 +251,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
             <ul className="cr-facts">
               {course.durationMinutes ? <li><Glyph name="pace" />{formatDuration(course.durationMinutes)}</li> : null}
               <li><Glyph name="list" />{toPersianDigits(course.modules.length)} فصل</li>
-              <li><Glyph name="play" />{toPersianDigits(lessons.length)} درس</li>
+              {lessons.length > previewCount && <li><Glyph name="play" />{toPersianDigits(lessons.length)} درس</li>}
               {firstPreviewId && (
                 <li className="cr-fact-free">
                   <Link href={`/lessons/${firstPreviewId}`} id="course-preview">
@@ -284,6 +285,28 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       </header>
 
       <div className="cr-wrap cr-layout">
+        {previewCount > 1 && (
+          <nav className="cr-preview-list" aria-labelledby="cr-previews-title">
+            <div className="cr-preview-head">
+              <span><Glyph name="play" /></span>
+              <div>
+                <h2 id="cr-previews-title">جلسه‌های رایگان این دوره</h2>
+                <p>بدون ثبت‌نام، از هر جلسه‌ای که می‌خواهی شروع کن.</p>
+              </div>
+            </div>
+            <ol>
+              {previews.map((lesson, index) => (
+                <li key={lesson.id}>
+                  <Link href={`/lessons/${lesson.id}`} prefetch={false}>
+                    <span>{toPersianDigits(index + 1)}</span>
+                    <strong>{lesson.title}</strong>
+                    <Glyph name="arrowLeft" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         {/* ----------------------------------------------------- curriculum */}
         <section className="cr-main" aria-labelledby="cr-outline-title">
           <h2 id="cr-outline-title">سرفصل‌ها</h2>
