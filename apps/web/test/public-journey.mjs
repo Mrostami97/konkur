@@ -13,6 +13,8 @@ assert.doesNotMatch(source("design-system.css"), /act-toast/);
 assert.match(source("layout.tsx"), /id="main-content"/);
 const home = source("page.tsx");
 assert.match(home, /<DailyStart/);
+assert.match(source("free-videos/page.tsx"), /#course-preview/);
+assert.match(source("courses/[slug]/page.tsx"), /id="course-preview"/);
 assert.match(home, /<RecentActivity/);
 assert.match(home, /href="\/free-videos"/);
 assert.match(source("DailyStart.tsx"), /href="\/daily" prefetch=\{false\}/);
