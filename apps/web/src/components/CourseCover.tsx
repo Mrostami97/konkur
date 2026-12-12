@@ -33,6 +33,10 @@ export function CourseCover({
       <img
         className={`cc-photo ${className ?? ""}`}
         src={`${API_URL}${coverUrl}`}
+        ref={(image) => {
+          // A fast failure can precede hydration and the React error handler.
+          if (image?.complete && !image.naturalWidth) setUnavailable(coverUrl);
+        }}
         onError={() => setUnavailable(coverUrl)}
         alt=""
         width={800}
