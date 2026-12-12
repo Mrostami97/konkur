@@ -48,6 +48,17 @@ export interface RankModel {
 
 export const CODES: CodeKey[] = ["1", "2", "3", "4"];
 
+/** Set 1277 in 1406 has one weighting shared by all listed programs. */
+export const BENCHMARK_1406_VERSION = "1277-1406-v1";
+export const SECTIONS_1406 = [
+  { key: "language", title: "زبان", weight: 1, subjects: "زبان عمومی و تخصصی انگلیسی" },
+  { key: "math", title: "ریاضیات", weight: 2, subjects: "ریاضیات گسسته، آمار و احتمال مهندسی، جبر خطی" },
+  {
+    key: "specialty", title: "تخصصی", weight: 4,
+    subjects: "مبانی کامپیوتر و برنامه‌سازی، مدارهای منطقی، معماری کامپیوتر، داده‌ساختارها و الگوریتم‌ها، نظریه زبان‌ها و ماشین‌ها، سیستم‌های عامل، هوش مصنوعی",
+  },
+] as const;
+
 /** The six boxes of the report card, in the model's order. */
 export const BOXES = [
   { key: "language", title: "زبان عمومی و تخصصی", short: "زبان" },
@@ -70,6 +81,25 @@ export const CODE_LABELS: Record<CodeKey, { title: string; programs: string }> =
 };
 
 export const PERCENT_MIN = -100 / 3;
+const ROUNDING_EPSILON = 1e-9;
+
+function validPercent(value: number): boolean {
+  return Number.isFinite(value) && value >= PERCENT_MIN - ROUNDING_EPSILON && value <= 100 + ROUNDING_EPSILON;
+}
+
+/** Raw weighted percent, without GPA. Never treat an absent section as zero. */
+export function average1406(percents: readonly number[]): number {
+  if (percents.length !== SECTIONS_1406.length) return Number.NaN;
+  let sum = 0;
+  let total = 0;
+  for (const [index, { weight }] of SECTIONS_1406.entries()) {
+    const value = percents[index];
+    if (!validPercent(value)) return Number.NaN;
+    sum += weight * Math.max(PERCENT_MIN, Math.min(value, 100));
+    total += weight;
+  }
+  return sum / total;
+}
 
 /** Konkur percent: a wrong answer takes back a third of a right one. */
 export function percentFromAnswers(correct: number, wrong: number, questions: number): number {
@@ -101,9 +131,12 @@ function bandFor(model: RankModel, quota: Quota, rank: number): ResidualBand {
 }
 
 export function estimateCode(model: RankModel, year: YearModel, code: CodeKey, percents: readonly number[], gpa: number): CodeEstimate | null {
+  return estimateAtAverage(model, year, code, weightedAverage(model, code, percents), gpa);
+}
+
+function estimateAtAverage(model: RankModel, year: YearModel, code: CodeKey, average: number, gpa: number): CodeEstimate | null {
   const curve = year.codes[code];
-  if (!curve) return null;
-  const average = weightedAverage(model, code, percents);
+  if (!curve?.lnRank.length) return null;
   const score = average + year.gpaShift * (gpa - model.gpaRef);
   const last = curve.lnRank.length - 1;
   const position = (score - curve.start) / model.step;
@@ -111,10 +144,10 @@ export function estimateCode(model: RankModel, year: YearModel, code: CodeKey, p
   let edge: CodeEstimate["edge"] = "inside";
   if (position <= 0) {
     ln = curve.lnRank[0];
-    edge = position < 0 ? "worse" : "inside";
+    edge = position < -ROUNDING_EPSILON ? "worse" : "inside";
   } else if (position >= last) {
     ln = curve.lnRank[last];
-    edge = position > last ? "better" : "inside";
+    edge = position > last + ROUNDING_EPSILON ? "better" : "inside";
   } else {
     const index = Math.floor(position);
     const t = position - index;
@@ -124,6 +157,23 @@ export function estimateCode(model: RankModel, year: YearModel, code: CodeKey, p
   const band = bandFor(model, year.quota, rank);
   const at = (offset: number) => Math.max(1, Math.exp(ln + offset));
   return { code, average, rank: Math.max(1, rank), low80: at(band.q10), high80: at(band.q90), low50: at(band.q25), high50: at(band.q75), edge };
+}
+
+/**
+ * Find historical ranks at the same weighted percent in one year and quota.
+ * The spread describes differences across the four historical codes.
+ * Require support from all four curves so the comparison stays monotone.
+ */
+export function compare1406(model: RankModel, year: YearModel, average: number, gpa: number): { rank: number; min: number; max: number } | null {
+  if (!validPercent(average) || !Number.isFinite(gpa) || gpa < 10 || gpa > 20) return null;
+  const ranks: number[] = [];
+  for (const code of CODES) {
+    const estimate = estimateAtAverage(model, year, code, average, gpa);
+    if (estimate?.edge !== "inside" || !Number.isFinite(estimate.rank)) return null;
+    ranks.push(estimate.rank);
+  }
+  ranks.sort((a, b) => a - b);
+  return { rank: (ranks[1] + ranks[2]) / 2, min: ranks[0], max: ranks[3] };
 }
 
 export function yearsFor(model: RankModel, quota: Quota): YearModel[] {

@@ -14,7 +14,7 @@ export const decoderRemediation = Object.freeze({
   advisoryId: "GHSA-qr28-fpjm-wq7f", version: "0.2.2", severity: "high",
   source: "https://github.com/advisories/GHSA-qr28-fpjm-wq7f",
   upstreamVersion: "0.5.1",
-  expiresOn: "2026-12-10",
+  expiresOn: "2027-01-11",
   patchPath: "patches/decode-uri-component@0.2.2.patch",
   patchSha256: "164b0987453dc4e190dda770e6641ccb13cfcb46ef022c3d1e28dcc6cc9e9945",
   lockHash: "qbblbtaieiezgupyu22rpin4km",

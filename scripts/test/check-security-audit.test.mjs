@@ -4,7 +4,7 @@ import test from "node:test";
 import { checkAudit, guardFailures, loadFeatureState, parseAudit } from "../check-security-audit.mjs";
 
 const policy = JSON.parse(await readFile(new URL("../security-audit-exceptions.json", import.meta.url), "utf8"));
-const now = new Date("2026-12-05T12:00:00Z");
+const now = new Date("2026-12-12T12:00:00Z");
 const cleanState = {
   minioVersion: "8.0.7",
   sources: [{ path: "apps/api/src/modules/ingestion/object-storage.service.ts", text: 'import { Client } from "minio"; class Storage { get() { return this.client.getObject("bucket", "key"); } }' }],
@@ -45,18 +45,18 @@ function check(feed, changes = {}, nextPolicy = policy) {
   return checkAudit(feed, nextPolicy, { now, auditStatus: Object.keys(feed.advisories).length ? 1 : 0, featureState: cleanState, ...changes });
 }
 
-test("accepts a clean full audit and the twelve exact reviewed unused-feature exceptions", () => {
+test("accepts a clean full audit and the eleven exact reviewed unused-feature exceptions", () => {
   assert.equal(check(audit()).passed, true);
   const records = policy.exceptions.map((exception) => record(exception, exception.advisoryId === globIgnoreAdvisory
     ? { findings: globIgnoreFindings }
     : {}));
   const result = check(audit(records));
   assert.equal(result.passed, true);
-  assert.equal(result.accepted.length, 12);
+  assert.equal(result.accepted.length, 11);
 });
-test("deepmerge is accepted only through build and test tooling and only while application code does not import it", () => {
-  const exception = policy.exceptions.find((item) => item.moduleName === "deepmerge");
-  assert.equal(check(audit([record(exception)])).passed, true);
+test("the withdrawn deepmerge advisory is no longer excepted, even for tooling", () => {
+  const exception = { advisoryId: "GHSA-gcqx-w48m-w2h4", moduleName: "deepmerge", versions: ["4.3.1"], severity: "low" };
+  assert.match(check(audit([record(exception)])).failures[0], /unreviewed/);
   const runtime = record(exception, { findings: [{ version: "4.3.1", paths: ["apps/api > some-runtime@1.0.0 > deepmerge@4.3.1"] }] });
   assert.equal(check(audit([runtime])).passed, false);
   const imported = { ...cleanState, sources: [...cleanState.sources, { path: "apps/api/src/x.ts", text: 'import merge from "deepmerge";' }] };
@@ -81,8 +81,8 @@ test("Windows dependency path separators normalize without broadening allowed co
   assert.equal(check(audit([known])).passed, true);
 });
 test("exceptions expire at the start of the stated day and cannot be permanent", () => {
-  assert.equal(check(audit([record()]), { now: new Date("2026-12-09T23:59:59Z") }).passed, true);
-  assert.equal(check(audit([record()]), { now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+  assert.equal(check(audit([record()]), { now: new Date("2027-01-10T23:59:59Z") }).passed, true);
+  assert.equal(check(audit([record()]), { now: new Date("2027-01-11T00:00:00Z") }).passed, false);
   const permanent = structuredClone(policy);
   permanent.exceptions[0].expiresOn = "2027-10-02";
   assert.throws(() => check(audit([record()]), {}, permanent), /31 days/);
@@ -108,7 +108,7 @@ test("invalid, duplicated or unsupported policy entries cannot become broad exce
     (next) => { next.exceptions[0].guard = "anything"; },
     (next) => { next.exceptions[0].severity = "high"; },
     (next) => { next.exceptions[0].expiresOn = "2026-02-30"; },
-    (next) => { next.reviewedOn = "2026-12-06"; },
+    (next) => { next.reviewedOn = "2026-12-13"; },
   ]) { const next = structuredClone(policy); mutate(next); assert.throws(() => check(audit([record()]), {}, next)); }
 });
 test("new file sniffing, SSE, decoder and stream operations invalidate their exceptions", () => {
@@ -165,7 +165,7 @@ test("a high advisory remains visible and requires verified local remediation", 
     { findings: [{ version: "3.0.3", paths: ["apps/api > new-parser@1.0.0 > braces@3.0.3"] }] },
   ]) assert.equal(check(audit([{ ...locallyPatchedBraces, ...changes }]), { featureState: state }).passed, false);
   assert.equal(check(audit([locallyPatchedBraces]), { featureState: { ...state, bracesRemediation: { verified: false, failures: ["missing patch"] } } }).passed, false);
-  assert.equal(check(audit([locallyPatchedBraces]), { featureState: state, now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+  assert.equal(check(audit([locallyPatchedBraces]), { featureState: state, now: new Date("2027-01-11T00:00:00Z") }).passed, false);
 });
 
 test("glob and minimatch are accepted only through the build and lint toolchain, and only while application code imports neither", () => {
@@ -194,8 +194,8 @@ test("counts each affected glob version and keeps the new exception scoped to re
   const mismatch = structuredClone(feed);
   mismatch.metadata.vulnerabilities.moderate = 1;
   assert.throws(() => check(mismatch), /totals do not match/);
-  assert.throws(() => check(feed, { now: new Date("2026-12-04T23:59:59Z") }), /future/);
-  assert.equal(check(feed, { now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+  assert.throws(() => check(feed, { now: new Date("2026-12-11T23:59:59Z") }), /future/);
+  assert.equal(check(feed, { now: new Date("2027-01-11T00:00:00Z") }).passed, false);
 
   for (const path of [
     "apps/api > some-runtime@1.0.0 > glob@7.2.3",
@@ -240,7 +240,7 @@ test("the decoder's high advisory is closed only by the verified local backport,
   const broken = { ...state, decoderRemediation: { verified: false, failures: ["patch SHA256 differs"] } };
   assert.equal(check(audit([locallyPatchedDecoder]), { featureState: broken }).passed, false);
   assert.equal(check(audit(), { featureState: broken }).passed, false);
-  assert.equal(check(audit([locallyPatchedDecoder]), { featureState: state, now: new Date("2026-12-10T00:00:00Z") }).passed, false);
+  assert.equal(check(audit([locallyPatchedDecoder]), { featureState: state, now: new Date("2027-01-11T00:00:00Z") }).passed, false);
   // The policy file cannot carry a high exception for it either.
   const excepted = structuredClone(policy);
   excepted.exceptions.push({ ...excepted.exceptions[3], advisoryId: "GHSA-qr28-fpjm-wq7f", severity: "high" });

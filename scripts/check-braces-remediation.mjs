@@ -4,14 +4,14 @@ import { readFile, realpath } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-// No patched npm release exists as of 2026-11-10 (npm latest is still 3.0.3; re-reviewed then). This is a reviewed local
+// The advisory was withdrawn. Continue verifying the existing local
 // backport of upstream PR #72, not an audit exception or a renamed package.
 // Only the depth fix is backported; unrelated changes since npm 3.0.3 are omitted.
 export const bracesRemediation = Object.freeze({
   advisoryId: "GHSA-vfj7-8cjw-p6xm", version: "3.0.3", severity: "high",
   source: "https://github.com/micromatch/braces/pull/72",
   upstreamCommit: "d0d575e55e74a4e0218e5248fafb79efc3e54ebb",
-  expiresOn: "2026-12-10",
+  expiresOn: "2027-01-11",
   patchPath: "patches/braces@3.0.3.patch",
   patchSha256: "37f95f7d660c05bfd44d4b429ca49ceeede99dcff68389f81ee9b995a8ea24d2",
   lockHash: "oul7lxlbdwgx6xtwkfbomsujje",

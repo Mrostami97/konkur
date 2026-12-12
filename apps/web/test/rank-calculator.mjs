@@ -33,6 +33,23 @@ assert.equal(lib.percentFromAnswers(10, 0, 20), 50);
 assert.equal(lib.percentFromAnswers(3, 9, 20), 0);
 assert.ok(Math.abs(lib.percentFromAnswers(0, 20, 20) - lib.PERCENT_MIN) < 1e-9);
 
+// 1406: three compulsory sections with the same weights for every program.
+assert.ok(lib.BENCHMARK_1406_VERSION);
+assert.deepEqual(lib.SECTIONS_1406.map(({ key, weight }) => [key, weight]), [
+  ["language", 1], ["math", 2], ["specialty", 4],
+]);
+for (const value of [lib.PERCENT_MIN, 0, 37.5, 100]) {
+  assert.equal(lib.average1406([value, value, value]), value);
+}
+assert.equal(lib.average1406([70, 0, 0]), 10);
+assert.equal(lib.average1406([0, 70, 0]), 20);
+assert.equal(lib.average1406([0, 0, 70]), 40);
+assert.equal(lib.average1406([-7, 14, 35]), 23);
+assert.equal(lib.average1406([100 + 1e-12, 100, 100]), 100);
+for (const invalid of [[], [13, 14], [1, 2, 3, 4], [0, , 0], [NaN, 0, 0], [0, Infinity, 0], [0, 0, -33.34], [0, 100.01, 0]]) {
+  assert.ok(Number.isNaN(lib.average1406(invalid)));
+}
+
 // Every curve is non-increasing: more percent never means a worse rank.
 for (const year of model.years) {
   for (const [code, curve] of Object.entries(year.codes)) {
@@ -43,6 +60,41 @@ for (const year of model.years) {
 }
 
 const free1404 = model.years.find((year) => year.year === 1404 && year.quota === "free");
+const quota1404 = model.years.find((year) => year.year === 1404 && year.quota === "5_percent");
+const free1405 = model.years.find((year) => year.year === 1405 && year.quota === "free");
+
+// Match the median of the four historical ranks at the same weighted percent.
+const comparison = lib.compare1406(model, free1404, 35, 17.8);
+const ranks = lib.CODES.map((code) => lib.estimateCode(model, free1404, code, Array(6).fill(35), 17.8).rank)
+  .sort((a, b) => a - b);
+assert.deepEqual(comparison, { rank: (ranks[1] + ranks[2]) / 2, min: ranks[0], max: ranks[3] });
+assert.ok(lib.compare1406(model, free1404, 35, 18.8).rank < comparison.rank);
+assert.ok(lib.compare1406(model, quota1404, 35, 17.8).rank < comparison.rank);
+assert.ok(lib.compare1406(model, free1404, 35, 10));
+assert.ok(lib.compare1406(model, free1404, 35, 20));
+for (const gpa of [NaN, Infinity, 9.99, 20.01]) assert.equal(lib.compare1406(model, free1404, 35, gpa), null);
+for (const average of [NaN, Infinity, -34, 101]) assert.equal(lib.compare1406(model, free1404, average, 17), null);
+
+// 1405 has limited coverage. A missing or out-of-bounds code invalidates that year.
+assert.equal(lib.compare1406(model, free1405, 35, model.gpaRef), null);
+assert.ok(lib.compare1406(model, free1405, 40, model.gpaRef));
+assert.equal(lib.compare1406(model, free1405, 61, model.gpaRef), null);
+assert.equal(lib.compare1406(model, { ...free1404, codes: { ...free1404.codes, "2": undefined } }, 35, 17), null);
+for (const year of model.years) {
+  const curves = Object.values(year.codes);
+  const lo = Math.max(...curves.map((curve) => curve.start));
+  const hi = Math.min(...curves.map((curve) => curve.start + (curve.lnRank.length - 1) * model.step));
+  assert.equal(lib.compare1406(model, year, lo - 0.001, model.gpaRef), null);
+  assert.equal(lib.compare1406(model, year, hi + 0.001, model.gpaRef), null);
+  let previous = Infinity;
+  for (let i = 0; i <= 250; i += 1) {
+    const result = lib.compare1406(model, year, lo + (hi - lo) * i / 250, model.gpaRef);
+    assert.ok(result && result.min <= result.rank && result.rank <= result.max);
+    assert.ok(result.rank <= previous + 1e-9, `${year.year} ${year.quota}: higher score worsened rank`);
+    previous = result.rank;
+  }
+}
+
 const mid = [56, 21, 30, 47, 42, 35];
 const estimate = lib.estimateCode(model, free1404, "2", mid, 17.8);
 assert.equal(estimate.edge, "inside");

@@ -75,13 +75,13 @@ const TOOLS: HeroEntry[] = [
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
   { title: "ویدیوی رایگان هر درس", href: "/free-videos", kind: "ویدیو" },
-  { title: "تخمین رتبه با درصدهایت", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
+  { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
 
 /** The free tools, each a page of its own. */
 const FREE_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
-  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "درصدهایت را وارد کن و ببین کارنامه‌های واقعی با همین درصدها چه رتبه‌ای آورده‌اند." },
+  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "میانگینت را با ضرایب ۱۴۰۶ حساب کن و با کارنامه‌های سال‌های قبل بسنج." },
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
   { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
   { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را در زمان واقعی بزن و کارنامهٔ مشابه کنکور بگیر." },
