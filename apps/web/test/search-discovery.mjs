@@ -59,7 +59,7 @@ const { bankBreakdown } = load("bank-breakdown");
 const input = (...counts) => counts.map((count, i) => ({ slug: String(i), title: String(i), count }));
 const bank = bankBreakdown(input(687, 168, 127, 245, 640, 167, 1996, 683, 312, 432, 716, 131, 242));
 assert.equal(bank.total, 6546);
-assert.equal(bank.featured.length, 8);
+assert.equal(bank.slices.filter(({ slug }) => slug).length, 8);
 assert.equal(bank.slices.length, 9);
 assert.equal(bank.slices[0].count, 1996);
 assert.equal(bank.slices.at(-1).count, 835);

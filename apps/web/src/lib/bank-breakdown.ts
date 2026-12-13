@@ -25,5 +25,5 @@ export function bankBreakdown(subjects: BankSubject[]) {
       y: (50 - 38 * Math.cos(angle)).toFixed(3) + "%",
     };
   });
-  return { total, slices, featured };
+  return { total, slices };
 }
