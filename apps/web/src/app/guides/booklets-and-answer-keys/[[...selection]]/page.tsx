@@ -8,7 +8,7 @@ import { findPhase12Page } from "../../../../content/phase12";
 import { BOOKLET_ARCHIVE_PATH, bookletArchiveHref, bookletArchiveSubpages, getBookletArchiveSelection, isIndexableBookletSelection } from "../../../../lib/booklet-archive-routes";
 import { faqSchemaFromPairs } from "../../../../lib/faq-schema";
 import { toPersianDigits } from "../../../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../../../lib/seo";
+import { absoluteUrl, datasetCreator, pageMetadata } from "../../../../lib/seo";
 import { HostedBookletFiles } from "../HostedBookletFiles";
 import { SharedBookletTracks } from "../SharedBookletTracks";
 import "../archive.css";
@@ -191,7 +191,8 @@ export default async function BookletArchivePage({ params }: PageProps) {
             url: absoluteUrl(BOOKLET_ARCHIVE_PATH),
             inLanguage: "fa-IR",
             isAccessibleForFree: true,
-            creator: { "@id": absoluteUrl("/#organization") },
+            license: absoluteUrl("/source-policy"),
+            creator: datasetCreator(),
           },
         ]
       : []),

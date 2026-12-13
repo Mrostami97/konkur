@@ -8,7 +8,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { apiGetPublic } from "../../lib/api";
 import { EXAM_SETS } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import { ChoiceFinder, type CatalogRow, type FinderFilters } from "./ChoiceFinder";
 import { ChoiceHeroArt } from "./ChoiceHeroArt";
 import "./admissions.css";
@@ -166,7 +166,8 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                   url: absoluteUrl("/programs"),
                   inLanguage: "fa-IR",
                   isAccessibleForFree: true,
-                  creator: { "@id": absoluteUrl("/#organization") },
+                  license: absoluteUrl("/source-policy"),
+                  creator: datasetCreator(),
                   ...(catalog.source ? { citation: catalog.source.canonicalUrl } : {}),
                 },
               ]

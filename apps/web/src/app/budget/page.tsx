@@ -3,7 +3,7 @@ import Link from "next/link";
 import { StructuredData } from "../../components/StructuredData";
 import budgetData from "../../content/budget-data.json";
 import { toPersianDigits } from "../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import { BudgetExplorer, type BudgetData } from "./BudgetExplorer";
 import "./budget.css";
 
@@ -65,7 +65,7 @@ export default function BudgetPage() {
             inLanguage: "fa-IR",
             isAccessibleForFree: true,
             license: absoluteUrl("/source-policy"),
-            creator: { "@id": absoluteUrl("/#organization") },
+            creator: datasetCreator(),
           },
           {
             "@context": "https://schema.org",

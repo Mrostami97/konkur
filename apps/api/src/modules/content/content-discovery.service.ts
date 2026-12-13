@@ -215,6 +215,14 @@ export class ContentDiscoveryService {
       .filter((candidate) => candidate.score > 0)
       .sort((left, right) => this.compareRanked(left, right));
     const total = ranked.length;
+    // Record anonymous first-page searches (no user ID, IP, or session) to surface
+    // content gaps and zero-result queries in /admin/analytics.
+    if (query.page === 1 && normalizedQuery.length >= 2) {
+      const loggedQuery = normalizedQuery.slice(0, 120);
+      void this.prisma.siteSearchLog
+        ?.create({ data: { query: loggedQuery, resultCount: total } })
+        .catch(() => undefined);
+    }
     const start = (query.page - 1) * query.limit;
     const items = ranked.slice(start, start + query.limit).map((candidate) => ({
       type: candidate.type,

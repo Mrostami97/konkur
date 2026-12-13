@@ -295,4 +295,46 @@ describe("Analytics (rank estimation/backtest) + Admissions (e2e)", () => {
       .expect(200);
     expect(listRes.body.length).toBeGreaterThan(0);
   });
+
+  it("records anonymous site search logs and RUM web vitals and reports them to admin only", async () => {
+    const uniqueQuery = `مبحث-تستی-ناشناس-${Date.now()}`;
+    await request(app.getHttpServer())
+      .get(`/content/search?q=${encodeURIComponent(uniqueQuery)}&page=1&limit=12`)
+      .expect(200);
+
+    const vitalRes = await request(app.getHttpServer())
+      .post("/analytics/web-vitals")
+      .send({
+        metric: "LCP",
+        value: 2340,
+        route: "/articles/exam-1405-analysis?utm=gsc",
+        device: "mobile",
+      })
+      .expect(202);
+    expect(vitalRes.body).toEqual({
+      accepted: true,
+      routeGroup: "/articles/[slug]",
+      rating: "good",
+    });
+
+    // Reject unauthenticated or student reads of admin SEO telemetry.
+    await request(app.getHttpServer()).get("/admin/analytics/seo-telemetry").expect(401);
+
+    // Wait briefly for fire-and-forget search log persistence, then assert admin telemetry summary.
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const telemetryRes = await request(app.getHttpServer())
+      .get("/admin/analytics/seo-telemetry?days=7")
+      .set("Cookie", adminCookie)
+      .expect(200);
+    expect(telemetryRes.body.windowDays).toBe(7);
+    expect(
+      telemetryRes.body.searches.topZeroResult.some((row: { query: string }) => row.query === uniqueQuery),
+    ).toBe(true);
+    expect(telemetryRes.body.webVitals.totalSamples).toBeGreaterThanOrEqual(1);
+    expect(
+      telemetryRes.body.webVitals.slowestRoutes.some(
+        (row: { routeGroup: string; device: string }) => row.routeGroup === "/articles/[slug]" && row.device === "mobile",
+      ),
+    ).toBe(true);
+  });
 });
