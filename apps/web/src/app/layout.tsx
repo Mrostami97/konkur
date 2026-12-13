@@ -85,7 +85,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             areaServed: "IR",
             knowsLanguage: "fa-IR",
             founder: { "@id": OWNER_PERSON_ID },
-            sameAs: ["https://t.me/kunkurcomputer", "https://t.me/kunkurcomputerbot"],
+            sameAs: [
+              "https://t.me/kunkurcomputer",
+              "https://t.me/kunkurcomputerbot",
+              "https://github.com/Mrostami97",
+              "https://github.com/Mrostami97/konkur-computer-1406",
+              "https://mrostami97.github.io/konkur-computer-1406/",
+            ],
           },
           {
             "@context": "https://schema.org",

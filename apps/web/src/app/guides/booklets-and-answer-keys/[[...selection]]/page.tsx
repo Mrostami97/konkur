@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CiteDataBox } from "../../../../components/CiteDataBox";
 import { StructuredData } from "../../../../components/StructuredData";
 import { Glyph, type GlyphName } from "../../../../components/SubjectIcon";
 import { bookletCollectionsForYear, bookletYears, getBookletEntry } from "../../../../content/exam-booklet-archive";
@@ -380,6 +381,10 @@ export default async function BookletArchivePage({ params }: PageProps) {
         ) : (
           <Link className="text-link" href={BOOKLET_ARCHIVE_PATH + "#matching-keys"}>راهنمای تطبیق دفترچه و کلید ←</Link>
         )}
+        <CiteDataBox
+          url={absoluteUrl(BOOKLET_ARCHIVE_PATH)}
+          label="آرشیو دفترچه‌های کنکور ارشد و دکتری کامپیوتر (۱۳۸۴ تا ۱۴۰۵) — کنکور کامپیوتر"
+        />
         <footer className="ba-credit">
           از <a href="https://t.me/rayanazmoon" target="_blank" rel="noreferrer">کانال رایان آزمون</a> و سید علی حسینی، مدیر کانال، برای گردآوری و در دسترس قرار دادن دفترچه‌ها و کلیدهای سال‌های گذشته سپاسگزاریم.
         </footer>
