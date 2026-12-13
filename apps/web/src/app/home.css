@@ -365,31 +365,9 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 .hb-points li { display: flex; align-items: center; gap: 0.65rem; color: var(--ink-800); font-size: var(--text-md); line-height: 1.8; }
 .hb-points svg { flex: none; width: 1.9rem; height: 1.9rem; padding: 0.4rem; border-radius: var(--radius-sm); color: var(--accent); background: var(--accent-soft); }
 .hb-points b { color: var(--ink); font-weight: var(--weight-heavy); }
-.hb-grid { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
-.hb-tile {
-  --t: var(--tone-teal);
-  --t-soft: color-mix(in srgb, var(--t) 10%, white);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.05rem 0.8rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  color: var(--ink);
-  background: var(--surface);
-  text-decoration: none;
-  transition: transform var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease);
-}
 .ht-card[data-tone="blue"] { --t: var(--tone-blue); --t-soft: var(--tone-blue-soft); }
 .ht-card[data-tone="violet"] { --t: var(--tone-violet); --t-soft: var(--tone-violet-soft); }
 .ht-card[data-tone="amber"] { --t: var(--tone-amber); --t-soft: var(--tone-amber-soft); }
-.hb-tile:hover, .hb-tile[data-active="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--t) 45%, var(--line)); transform: translateY(-2px); box-shadow: var(--elev-2); }
-.hb-tile-icon { display: grid; grid-row: span 2; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--radius-md); color: var(--t); background: var(--t-soft); }
-.hb-tile-icon svg { width: 1.35rem; height: 1.35rem; }
-.hb-tile strong { font-size: .93rem; font-weight: var(--weight-bold); line-height: 1.7; }
-.hb-tile:hover strong { color: var(--t); }
-.hb-tile small { color: var(--ink-500); font-size: var(--text-sm); }
 
 /* ---------------------------------------------------------------- tools */
 .ht-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
@@ -421,7 +399,6 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 
 /* ----------------------------------------------------------- responsive */
 @media (max-width: 1000px) {
-  .hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ht-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hx-art { width: min(100%, 26rem); }
   .hx-teacher-inner { grid-template-columns: minmax(0, 1fr); }
@@ -432,13 +409,6 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 @media (max-width: 560px) {
   .ht-grid { grid-template-columns: minmax(0, 1fr); }
   .ht-card { padding: 1.15rem 1.15rem 1rem; }
-  .hb-grid { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .hb-tile { grid-template-columns: auto 1fr auto; }
-  .hb-tile .hb-tile-icon { grid-row: 1; }
-  .hb-tile small { font-size: .74rem; }
-  .hb-tile { padding: 0.7rem 0.75rem; gap: 0.05rem 0.6rem; }
-  .hb-tile-icon { width: 2.25rem; height: 2.25rem; }
-  .hb-tile strong { font-size: var(--text-sm); }
   .hs-box { border-radius: var(--radius-lg); }
   .hs-box button { padding: 0 1rem; border-radius: var(--radius-md); }
   .hs-box { gap: .35rem; padding-inline-start: .7rem; }
@@ -461,10 +431,10 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
   .h *, .h *::before { transition: none !important; }
   .hx-art-node { animation: none; }
   .hx-art-pulse { display: none; }
-  .hx-step:hover, .hx-read:hover, .hb-tile:hover, .ht-card:hover { transform: none; }
+  .hx-step:hover, .hx-read:hover, .ht-card:hover { transform: none; }
 }
 
-/* Bank distribution. The segments and list share counts and colours. */
+/* Interactive distribution of questions across subjects. */
 .hb-figure { width: min(100%, 26rem); margin: 0 auto; text-align: center; }
 .hb-wheel { position: relative; aspect-ratio: 1; isolation: isolate; container-type: inline-size; }
 .hb-chart { display: block; width: 100%; height: 100%; overflow: visible; fill: none; }
