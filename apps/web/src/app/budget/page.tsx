@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CiteDataBox } from "../../components/CiteDataBox";
 import { StructuredData } from "../../components/StructuredData";
 import budgetData from "../../content/budget-data.json";
 import { toPersianDigits } from "../../lib/format";
@@ -176,6 +177,10 @@ export default function BudgetPage() {
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه از درصدها</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>
+          <CiteDataBox
+            url={absoluteUrl("/budget")}
+            label="بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۳۸۹ تا ۱۴۰۵) — کنکور کامپیوتر"
+          />
         </section>
       </div>
     </main>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CiteDataBox } from "../../../components/CiteDataBox";
 import { PublicBreadcrumbs } from "../../../components/PublicContent";
 import { StructuredData } from "../../../components/StructuredData";
 import modelJson from "../../../content/rank-model-1277.json";
@@ -172,6 +173,11 @@ export default function RankCalculatorPage() {
               <li><Link href="/guides/master-computer-engineering-1406">راهنمای ارشد مهندسی کامپیوتر ۱۴۰۶</Link></li>
               <li><Link href="/admissions">مسیر انتخاب رشته</Link></li>
             </ul>
+            <CiteDataBox
+              url={url}
+              label="تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ با درصد و معدل — کنکور کامپیوتر"
+              datasetRepoUrl="https://github.com/Mrostami97/konkur-computer-rank-1406"
+            />
           </section>
         </article>
       </div>
