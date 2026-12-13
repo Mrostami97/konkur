@@ -1,4 +1,5 @@
 import { cache } from "react";
+import Link from "next/link";
 import { subjects } from "../../../content/editorial";
 import { SYLLABUS } from "../../../lib/syllabus";
 import { SubjectsIndex, type BankCounts } from "./SubjectsIndex";
@@ -41,6 +42,28 @@ export default async function SubjectsIndexPage() {
   // Counts on the server, so search engines see them; the student's progress loads in the browser.
   const counts = await bankCounts();
   const listed = catalog.filter((subject) => !counts || counts.subjects[subject.code]);
+  const totalQuestions = sumOver(counts?.subjects);
+  const totalSolved = sumOver(counts?.solved);
+  const faqs = [
+    {
+      question: "بانک تست کنکور کامپیوتر شامل چه آزمون‌هایی است؟",
+      answer: totalQuestions
+        ? `این بانک شامل ${toPersianDigits(totalQuestions)} تست رسمی کنکور کارشناسی ارشد و دکتری کامپیوتر (مجموعه‌های مهندسی کامپیوتر ۱۲۷۷، فناوری اطلاعات ۱۲۷۶، علوم کامپیوتر ۱۲۰۹ و دکتری) است که ${toPersianDigits(totalSolved)} تست آن پاسخ تشریحی کامل دارد و بر اساس سرفصل ۱۴۰۶ فصل‌بندی شده است.`
+        : "این بانک شامل تست‌های رسمی کنکور کارشناسی ارشد و دکتری کامپیوتر (مجموعه‌های مهندسی کامپیوتر، فناوری اطلاعات، علوم کامپیوتر و دکتری) است که مطابق سرفصل ۱۴۰۶ فصل‌بندی شده‌اند.",
+    },
+    {
+      question: "آیا می‌توانم پیش از خرید، تست‌های بانک سؤال را رایگان امتحان کنم؟",
+      answer: "بله. مجموعهٔ تست‌های نمونهٔ رایگان بدون نیاز به خرید در دسترس است و پس از ورود با شمارهٔ موبایل نیز در دورهٔ آزمایشی رایگان می‌توانید محیط تمرین تست‌به‌تست و ساخت آزمون شخصی را بررسی کنید.",
+    },
+    {
+      question: "فرق بانک تست تک‌درس با اشتراک کل بانک سؤال چیست؟",
+      answer: "اگر فقط روی چند درس کلیدی (مثلاً داده‌ساختارها و الگوریتم‌ها، سیستم‌های عامل یا نظریهٔ زبان‌ها) تمرکز دارید می‌توانید بانک تست همان درس را جداگانه فعال کنید؛ در اشتراک جامع به تمام دروس فعال سرفصل ۱۴۰۶ همراه با پاسخ تشریحی و آزمون‌ساز فصل‌به‌فصل دسترسی دارید.",
+    },
+    {
+      question: "بهترین روش استفاده از بانک تست برای کنکور ۱۴۰۶ چیست؟",
+      answer: "پس از مطالعهٔ هر فصل از درس‌نامه یا منبع اصلی، همان فصل را در صفحهٔ درس باز کنید، تست‌های ۵ سال اخیر را زمان‌دار بزنید و پاسخ تشریحی گزینه‌های غلط یا نزده را یادداشت کنید تا در مرورهای بعدی سریع جمع‌بندی شود.",
+    },
+  ];
   return (
     <>
       <StructuredData
@@ -74,9 +97,38 @@ export default async function SubjectsIndexPage() {
               })),
             },
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          },
         ]}
       />
       <SubjectsIndex catalog={catalog} initialCounts={counts} />
+      <section className="qb" aria-label="راهنمای بانک تست و پرسش‌های پرتکرار" style={{ minHeight: "auto", paddingBottom: "2.5rem" }}>
+        <div className="qb-wrap" style={{ display: "grid", gap: "1rem" }}>
+          <div className="sb-faq">
+            <h2>پرسش‌های پرتکرار دربارهٔ بانک تست کنکور کامپیوتر</h2>
+            {faqs.map((item) => (
+              <details key={item.question}>
+                <summary><h3>{item.question}</h3></summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <nav className="sb-more" aria-label="مسیرهای مکمل تمرین">
+            <Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶؛ جدول دروس، ضرایب و منابع ←</Link>
+            <Link href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (تعداد سؤالات ۱۳۸۹ تا ۱۴۰۵) ←</Link>
+            <Link href="/guides/booklets-and-answer-keys">آرشیو PDF دفترچه و کلید رسمی کنکور ارشد و دکتری ←</Link>
+            <Link href="/lesson-notes">درس‌نامه‌ها و تمرین‌های حل‌شده به تفکیک درس ←</Link>
+            <Link href="/products">مشاهدهٔ بسته‌های بانک تست، جزوه‌ها و دوره‌های ویدیویی ←</Link>
+          </nav>
+        </div>
+      </section>
     </>
   );
 }

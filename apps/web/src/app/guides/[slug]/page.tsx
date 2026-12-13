@@ -10,7 +10,7 @@ import {
   type PublicArticleRecord,
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
-import { editorialDateIso, findEditorialPage, guides, subjects as editorialSubjects } from "../../../content/editorial";
+import { editorialDateIso, findEditorialPage, guides, subjects as editorialSubjects, type EditorialPage } from "../../../content/editorial";
 import {
   findPhase12EditorialPage,
   findPhase12Page,
@@ -76,6 +76,85 @@ const STATIC_GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: s
   },
 };
 
+/**
+ * Differentiates DB-published sibling guides so they reinforce (never compete with)
+ * the canonical Master 1406 pillar (/guides/master-computer-engineering-1406) on
+ * the head query «کنکور ارشد کامپیوتر», while matching each guide's exact intent.
+ */
+const DB_GUIDE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: string }> = {
+  "master-computer-exam-years-guide": {
+    seoTitle: "تحلیل سال‌به‌سال آزمون‌های ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵",
+    seoDescription:
+      "مقایسهٔ سطح دشواری، درصد لازم برای هر رتبه و روند تغییرات آزمون‌های ارشد کامپیوتر از ۱۴۰۰ تا ۱۴۰۵ بر پایهٔ کارنامه‌های واقعی و کلید رسمی.",
+  },
+  "master-computer-1406-preparation-guide": {
+    seoTitle: "برنامهٔ جامع مطالعه و آمادگی ارشد کامپیوتر ۱۴۰۶",
+    seoDescription:
+      "نقشهٔ قدم‌به‌قدم مطالعهٔ ارشد کامپیوتر ۱۴۰۶: تقسیم‌بندی زمان تا اردیبهشت، اولویت درس‌های ضریب ۴، برنامهٔ مرور و تست‌زنی فصل‌به‌فصل.",
+  },
+  "master-computer-subjects-and-coefficients-guide": {
+    seoTitle: "ارزش و ضرایب هر درس در ارشد مهندسی کامپیوتر ۱۴۰۶",
+    seoDescription:
+      "تحلیل اثر هر درس در رتبهٔ نهایی ارشد کامپیوتر ۱۴۰۶: مقایسهٔ ضرایب جدید (زبان ۱، ریاضی ۲، تخصصی ۴) با بازده مطالعه و درصد رتبه‌های برتر.",
+  },
+  "master-computer-admissions-guide": {
+    seoTitle: "رتبه و درصد قبولی دانشگاه‌ها و گرایش‌های ارشد کامپیوتر",
+    seoDescription:
+      "جدول و تحلیل رتبه و درصد قبولی روزانه و شبانه در شریف، تهران، امیرکبیر، علم و صنعت و دانشگاه‌های برتر کشور به تفکیک گرایش‌های ارشد کامپیوتر.",
+  },
+  "computer-engineering-master-specializations": {
+    seoTitle: "مقایسهٔ گرایش‌های ارشد کامپیوتر ۱۴۰۶؛ چارت، پژوهش و بازار",
+    seoDescription:
+      "مقایسهٔ عملی هوش مصنوعی، نرم‌افزار، معماری، شبکه، رایانش امن و الگوریتم در ارشد کامپیوتر بر پایهٔ چارت رسمی، ظرفیت پذیرش و مسیر پژوهشی.",
+  },
+  "phd-computer-engineering-1406": {
+    seoTitle: "کنکور دکتری کامپیوتر ۱۴۰۶؛ آزمون ۱۶ بهمن، دروس و منابع",
+    seoDescription:
+      "راهنمای کامل دکتری مهندسی و علم کامپیوتر ۱۴۰۶ (کد ۲۳۵۴): تاریخ آزمون ۱۶ بهمن ۱۴۰۵، مواد و ضرایب رسمی، رشته‌های کارشناسی ارشد مجاز و منابع.",
+  },
+};
+
+function withGuideSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
+  const override = DB_GUIDE_SEO_OVERRIDES[article.slug];
+  return override ? { ...article, ...override } : article;
+}
+
+const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
+  {
+    href: "/guides/master-computer-engineering-1406",
+    title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای جامع دروس، ضرایب، منابع و گرایش‌ها",
+    label: "راهنمای مرجع ۱۴۰۶",
+    summary: "نمای کامل مجموعهٔ ۱۲۷۷، جدول ۱۱ درس، تغییرات ۱۴۰۶ نسبت به ۱۴۰۵، منابع و ظرفیت پذیرش.",
+  },
+  {
+    href: "/questions/subjects",
+    title: "بانک تست فصل‌به‌فصل کنکور ارشد و دکتری کامپیوتر",
+    label: "بانک سؤال",
+    summary: "بیش از ۶٬۶۰۰ تست کنکور با پاسخ تشریحی به تفکیک درس و فصل‌های سرفصل ۱۴۰۶.",
+  },
+  {
+    href: "/rank-calculator/master-computer-engineering",
+    title: "تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ با درصد و معدل",
+    label: "تخمین رتبه",
+    summary: "محاسبهٔ میانگین وزنی با ضرایب ۱۴۰۶ و مقایسه با ۱٬۹۲۸ کارنامهٔ واقعی.",
+  },
+  {
+    href: "/budget",
+    title: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۳۸۹ تا ۱۴۰۵)",
+    label: "بودجه‌بندی",
+    summary: "تعداد سؤالات هر درس در ادوار گذشته و میانهٔ درصدها در هر بازهٔ رتبه.",
+  },
+];
+
+const MASTER_CE_SIBLING_GUIDES = new Set([
+  "master-computer-exam-years-guide",
+  "master-computer-admissions-guide",
+  "master-computer-subjects-and-coefficients-guide",
+  "master-computer-1406-preparation-guide",
+  "computer-engineering-master-specializations",
+  "registration-calendar-1406",
+]);
+
 async function loadGuideFallbackImage(article: PublicArticleRecord) {
   if (articleShareImage(article)) return undefined;
   const direct = articleFallbackShareImage(article.slug, article.title);
@@ -94,16 +173,17 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const params = await pendingParams;
   const result = await loadGuide(params.slug);
   if (result.article) {
-    const update = result.article.slug === REGISTRATION_SLUG && needsScheduleNotice(result.article);
-    const fallbackImage = update ? undefined : await loadGuideFallbackImage(result.article);
+    const article = withGuideSeoOverride(result.article);
+    const update = article.slug === REGISTRATION_SLUG && needsScheduleNotice(article);
+    const fallbackImage = update ? undefined : await loadGuideFallbackImage(article);
     return pageMetadata({
-      title: update ? REGISTRATION_NOTICE.title : result.article.seoTitle ?? result.article.title,
-      description: update ? REGISTRATION_NOTICE.description : result.article.seoDescription ?? result.article.summary,
-      path: publicArticlePath(result.article),
+      title: update ? REGISTRATION_NOTICE.title : article.seoTitle ?? article.title,
+      description: update ? REGISTRATION_NOTICE.description : article.seoDescription ?? article.summary,
+      path: publicArticlePath(article),
       type: "article",
-      publishedTime: result.article.publishedAt,
-      modifiedTime: result.article.reviewedAt,
-      image: update ? undefined : articleShareImage(result.article) ?? fallbackImage,
+      publishedTime: article.publishedAt,
+      modifiedTime: article.reviewedAt,
+      image: update ? undefined : articleShareImage(article) ?? fallbackImage,
     });
   }
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
@@ -143,7 +223,9 @@ async function relatedContent(article: PublicArticleRecord): Promise<RelatedPubl
   const enrichedArticle = withEffectiveArticleTaxonomy(article);
   const enrichedCatalog = (catalog ?? []).map((item) => withEffectiveArticleTaxonomy(item));
   const topicHubs = relatedTopicItemsForArticle(enrichedArticle, new Map(statsEntries), 3);
+  const pillarLinks = MASTER_CE_SIBLING_GUIDES.has(article.slug) ? MASTER_PILLAR_UPWARD_LINKS : [];
   const combined: RelatedPublicItem[] = [
+    ...pillarLinks,
     ...relatedTaxonomyItems(enrichedArticle, subjects ?? [], topics ?? []),
     ...topicHubs,
     ...relatedArticleItems(enrichedArticle, enrichedCatalog, 4),
@@ -162,6 +244,18 @@ const PLANNING_SIBLING_PRIORITY = [
 
 const TRACK_COMPANION_LINKS: Record<string, RelatedPublicItem[]> = {
   "master-computer-engineering-1406": [
+    {
+      href: "/questions/subjects",
+      title: "بانک تست فصل‌به‌فصل کنکور ارشد و دکتری کامپیوتر",
+      label: "بانک سؤال ۱۴۰۶",
+      summary: "بیش از ۶٬۶۰۰ تست کنکور با پاسخ تشریحی به تفکیک درس و فصل‌های سرفصل ۱۴۰۶.",
+    },
+    {
+      href: "/rank-calculator/master-computer-engineering",
+      title: "تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ با درصد و معدل",
+      label: "تخمین رتبه",
+      summary: "محاسبهٔ میانگین وزنی با ضرایب ۱۴۰۶ و مقایسه با ۱٬۹۲۸ کارنامهٔ واقعی.",
+    },
     {
       href: "/articles/exam-1405-analysis",
       title: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵؛ کلید، سطح دشواری و درصد هر رتبه",
@@ -316,6 +410,65 @@ function staticGuideRelated(slug: string, phase12?: Phase12Page): RelatedPublicI
   return base;
 }
 
+const MASTER_1406_SUBJECTS_SECTION: EditorialPage["sections"][number] = {
+  title: "جدول ۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶ و لینک تمرین هر درس",
+  paragraphs: [
+    "برای مطالعهٔ هدفمند در مجموعهٔ ۱۲۷۷، بهتر است هر یک از ۱۱ درس رسمی ۱۴۰۶ را کنار جایگاه آن در سه بستهٔ ضریب‌دار ببینی و هم‌زمان پس از خواندن هر فصل، تست‌های کنکور همان فصل را حل کنی.",
+  ],
+  table: {
+    headers: ["درس رسمی ۱۴۰۶", "بسته و ضریب", "وضعیت نسبت به ۱۴۰۵"],
+    rows: [
+      ["زبان عمومی و تخصصی انگلیسی", "زبان (ضریب ۱)", "تداوم از سال‌های قبل (۲۰ تا ۲۵ تست در ادوار گذشته)"],
+      ["ریاضیات گسسته", "ریاضیات (ضریب ۲)", "مشترک با ۱۴۰۵؛ فصل‌های گراف و ترکیبیات پرتکرار"],
+      ["آمار و احتمال مهندسی", "ریاضیات (ضریب ۲)", "مشترک با ۱۴۰۵؛ احتمال، متغیر تصادفی و آزمون فرض"],
+      ["جبر خطی", "ریاضیات (ضریب ۲)", "جدید در ۱۴۰۶ (جایگزین ریاضی عمومی ۱ و ۲)"],
+      ["مبانی کامپیوتر و برنامه‌سازی", "تخصصی (ضریب ۴)", "جدید در ۱۴۰۶ (متمرکز بر C/C++، اشاره‌گر و بازگشت)"],
+      ["مدارهای منطقی", "تخصصی (ضریب ۴)", "مشترک؛ مدارهای ترکیبی و ترتیبی سنکرون"],
+      ["معماری کامپیوتر", "تخصصی (ضریب ۴)", "مشترک؛ حافظهٔ نهان، پایپ‌لاین و محاسبات"],
+      ["داده‌ساختارها و الگوریتم‌ها", "تخصصی (ضریب ۴)", "پرتست‌ترین محور تخصصی در ادوار گذشته (درخت، گراف، پیچیدگی و DP)"],
+      ["نظریه زبان‌ها و ماشین‌ها", "تخصصی (ضریب ۴)", "مشترک؛ زبان‌های منظم، مستقل از متن و تورینگ"],
+      ["سیستم‌های عامل", "تخصصی (ضریب ۴)", "مشترک؛ همگام‌سازی، زمان‌بندی CPU و مدیریت حافظه"],
+      ["هوش مصنوعی", "تخصصی (ضریب ۴)", "مشترک؛ جست‌وجوی آگاهانه، CSP، منطق و یادگیری ماشین"],
+    ],
+  },
+  links: [
+    { label: "نقشهٔ کامل درس‌ها و پیش‌نیازها", href: "/subjects" },
+    { label: "بانک تست فصل‌به‌فصل کنکور کامپیوتر", href: "/questions/subjects" },
+    { label: "درس‌نامه‌ها و تمرین‌های حل‌شده", href: "/lesson-notes" },
+    { label: "تخمین رتبه با ضرایب جدید ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
+    { label: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶", href: "/budget" },
+    { label: "راهنمای انتخاب رشته و کارنامه‌ها", href: "/admissions" },
+    { label: "دوره‌های ویدیویی و جزوه‌های تخصصی", href: "/products" },
+  ],
+};
+
+const MASTER_1406_EXTRA_FAQS: NonNullable<EditorialPage["faq"]> = [
+  {
+    question: "تعداد سؤالات کنکور ارشد کامپیوتر ۱۴۰۶ چقدر است؟",
+    answer:
+      "تعداد قطعی سؤالات هر درس در فرمت جدید ۱۴۰۶ با انتشار دفترچهٔ آزمون مشخص می‌شود. در کنکور ۱۴۰۵ مهندسی کامپیوتر ۱۲۵ سؤال در بخش‌های زبان، ریاضی و تخصصی مطرح شد که جزئیات کامل ۱۳۸۹ تا ۱۴۰۵ در صفحهٔ بودجه‌بندی آمده است.",
+  },
+  {
+    question: "بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ چیست؟",
+    answer:
+      "برای هر درس یک کتاب مرجع استاندارد (مثل کورمن برای الگوریتم، پترسون برای معماری، سیلبرشاتز برای سیستم‌عامل، مانو برای مدار منطقی و روزن برای گسسته) یا جزوهٔ خلاصهٔ کنکوری را در کنار حل فصل‌به‌فصل تست‌های کنکور ۱۰ تا ۱۵ سال اخیر با پاسخ تشریحی انتخاب کن.",
+  },
+  {
+    question: "تفاوت مجموعهٔ ۱۲۷۷ مهندسی کامپیوتر با IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹) چیست؟",
+    answer:
+      "در سال ۱۴۰۶ مجموعهٔ ۱۲۷۷ شامل جبر خطی، مدار منطقی، معماری و نظریهٔ زبان‌هاست اما شبکه و پایگاه داده ندارد؛ در مقابل مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) شبکه و پایگاه داده دارد و جبر خطی و معماری ندارد. مجموعهٔ ۱۲۰۹ (علوم کامپیوتر) دو کد ضریب مجزا و تمرکز ریاضی و نظری بالاتری دارد.",
+  },
+];
+
+function withMaster1406PillarEnrichment(guide: EditorialPage): EditorialPage {
+  if (guide.slug !== "master-computer-engineering-1406") return guide;
+  return {
+    ...guide,
+    sections: [...guide.sections, MASTER_1406_SUBJECTS_SECTION],
+    faq: [...(guide.faq ?? []), ...MASTER_1406_EXTRA_FAQS],
+  };
+}
+
 export default async function GuidePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   // next.config.mjs answers these first; this keeps the merge if that layer is bypassed.
@@ -325,16 +478,17 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
   if (result.article) {
     // An article reached here is redirected to /articles by middleware.ts; if
     // that list was stale, the page still shows it, with its own canonical.
+    const article = withGuideSeoOverride(result.article);
     const [related, fallbackShareImage] = await Promise.all([
-      relatedContent(result.article),
-      loadGuideFallbackImage(result.article),
+      relatedContent(article),
+      loadGuideFallbackImage(article),
     ]);
     const view = (
       <PublicArticleView
-        article={result.article}
+        article={article}
         related={related}
         fallbackShareImage={fallbackShareImage}
-        inferredSubjectCodes={effectiveArticleSubjectCodes(result.article)}
+        inferredSubjectCodes={effectiveArticleSubjectCodes(article)}
       />
     );
     return phase12 ? <div data-phase12="verified-guide">{view}</div> : view;
@@ -345,12 +499,13 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
-  const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
+  const enrichedStaticGuide = withMaster1406PillarEnrichment(staticGuide);
+  const shareImage = guideShareImage(enrichedStaticGuide.slug, await loadSubjectShareImages(), enrichedStaticGuide.title);
   const view = (
     <EditorialPageView
-      page={staticGuide}
+      page={enrichedStaticGuide}
       basePath="/guides"
-      related={staticGuideRelated(staticGuide.slug, phase12)}
+      related={staticGuideRelated(enrichedStaticGuide.slug, phase12)}
       showOfficialDisclaimer={!phase12 || phase12.kind === "OFFICIAL"}
       shareImage={shareImage}
     />

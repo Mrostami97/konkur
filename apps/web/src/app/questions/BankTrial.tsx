@@ -201,7 +201,7 @@ export function BankTrialNote({
             ? `با شمارهٔ موبایلت وارد شو؛ ${scope} همراه با کلید، پاسخ تشریحی و آزمون تا ${fa(trial.days)} روز برایت باز می‌شود.`
             : `با شمارهٔ موبایلت وارد شو؛ ${scope} همراه با کلید و آزمون تا ${fa(trial.days)} روز برایت باز می‌شود. پاسخ تشریحی در نسخهٔ پولی نمایش داده می‌شود.`}
         </p>
-        <Link className="ds-btn ds-btn-primary ds-btn-sm" href={`/login?next=${encodeURIComponent(next)}`}>
+        <Link className="ds-btn ds-btn-primary ds-btn-sm" href={`/login?next=${encodeURIComponent(next)}`} rel="nofollow">
           شروع {fa(trial.days)} روز رایگان
         </Link>
       </div>

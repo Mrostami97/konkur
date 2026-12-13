@@ -255,7 +255,7 @@ export function ChoiceFinder({ rows, year, initial }: { rows: CatalogRow[]; year
           {filterCount > 0 && <button type="button" onClick={reset}>پاک کردن فیلترها</button>}
         </p>
         {choices.status === "anonymous" && (
-          <p className="af-login">برای ساختن فهرست انتخاب‌ها <Link href="/login?next=/programs">وارد حساب شو</Link>.</p>
+          <p className="af-login">برای ساختن فهرست انتخاب‌ها <Link href="/login?next=/programs" rel="nofollow">وارد حساب شو</Link>.</p>
         )}
       </div>
       {seats > 0 && (
