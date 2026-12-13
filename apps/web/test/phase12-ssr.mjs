@@ -55,6 +55,12 @@ for (const page of pages) {
   }
   assert.match(result.body, /data-phase12="verified-guide"/, `${route} must expose the Phase 12 marker`);
   assert.match(result.body, /پاسخ سریع/, `${route} must render its answer-first block`);
+  if (page.slug === "registration-calendar-1406") {
+    const notice = result.body.match(/<aside[^>]+id="registration-update"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? "";
+    assert.match(notice, /۳۰ آذر تا ۶ دی ۱۴۰۵/, "the quick answer must show the revised registration window");
+    assert.match(notice, /sanjesh\.org\/[^"]+\/14016\/Staging/, "the update must cite the official notice");
+    assert.doesNotMatch(notice, /۱۶ تا ۲۲ آذر/, "the quick answer must not repeat the superseded dates");
+  }
   assert.match(result.body, /منابع و اعتبارسنجی/, `${route} must render sources`);
   assert.match(result.body, /تاریخ ثبت/, `${route} must show the date recorded for the unreviewed fallback`);
   assert.doesNotMatch(result.body, / · بازبین: /, `${route} must not claim a reviewer before one has reviewed it`);

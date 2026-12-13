@@ -5,6 +5,7 @@ const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { isSupersededCalendarImage } from "../../lib/registration-notice";
 import { absoluteUrl, SITE_DESCRIPTION, type PageShareImage } from "../../lib/seo";
 import { buildSubjectShareImageMap, resolveArticleFallbackShareImage } from "../../lib/subject-share-image";
 import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
@@ -58,7 +59,7 @@ export async function GET() {
         articleShareImage({
           title: item.title,
           contentBlocks: Array.isArray(item.contentBlocks) ? item.contentBlocks : [],
-          assets: Array.isArray(item.assets) ? item.assets : [],
+          assets: Array.isArray(item.assets) ? item.assets.filter((asset) => !isSupersededCalendarImage(asset.checksum)) : [],
         }) ?? resolveArticleFallbackShareImage(item, subjectImages, effectiveArticleSubjectCodes(item), titleBySlug),
     })),
   ];

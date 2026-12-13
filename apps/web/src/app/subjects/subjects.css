@@ -1,0 +1,34 @@
+.subject-reading ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: .8rem;
+}
+.subject-reading li > a {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  position: relative;
+  gap: .45rem;
+  padding: .9rem 1rem;
+  text-decoration: none;
+  color: #132f45;
+  border: 1px solid #cee3e8;
+  background: linear-gradient(135deg, #f3f7ff, #f2faf7);
+  border-radius: 1rem;
+}
+.subject-reading li span {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .89rem;
+  color: #07625a;
+  font-weight: 730;
+}
+.subject-reading svg { width: 1.3rem; height: 1.3rem; }
+.subject-reading li strong { font-size: .96rem; line-height: 1.95; }
+.subject-reading a > svg { position: absolute; top: 1rem; left: 1rem; color: #07625a; }
+.subject-reading li > a:is(:focus-visible,:hover) { border-color: #128276; background: #e5f7f3; }
+.subject-reading a:focus-visible { outline: 2px solid #08655b; outline-offset: 2px; }

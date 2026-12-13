@@ -13,8 +13,9 @@ import { SHARE_IMAGE, absoluteMediaUrl, absoluteUrl, pageMetadata, personReferen
 import { SYLLABUS } from "../../../lib/syllabus";
 import { CourseCover } from "../../../components/CourseCover";
 import { Glyph } from "../../../components/SubjectIcon";
-import { courseFormat, courseShortTitle, findDirectCourseProduct, type CatalogProduct, type CourseInstructor } from "../catalog";
+import { courseFormat, courseShortTitle, findDirectCourseProduct, type CatalogCourse, type CatalogProduct, type CourseInstructor } from "../catalog";
 import { coursePublishers, courseSubject, courseSubjectTitle, courseTone } from "../course-visual";
+import { companionCourse, courseMetadata } from "../discovery";
 import "../course.css";
 
 interface Lesson {
@@ -88,8 +89,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       }
     : undefined;
   return pageMetadata({
-    title: result.course.title,
-    description: result.course.description,
+    ...courseMetadata(result.course),
     path: `/courses/${result.course.slug}`,
     image: coverImage,
   });
@@ -121,9 +121,12 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
   }
   const course = courseResult.course;
   const accessMode = course.accessMode ?? "ENTITLEMENT";
-  const productResult = accessMode === "ENTITLEMENT"
-    ? await loadCourseProduct(course.slug)
-    : { product: null, unavailable: false };
+  const [productResult, catalog] = await Promise.all([
+    accessMode === "ENTITLEMENT" ? loadCourseProduct(course.slug) : { product: null, unavailable: false },
+    apiGetPublic<CatalogCourse[]>("/courses", cached).catch(() => null),
+  ]);
+  const companion = companionCourse(course, catalog ?? []);
+  const meta = courseMetadata(course);
   const product = productResult.product;
   const path = `/courses/${course.slug}`;
   const lessons = course.modules.flatMap((module) => module.lessons);
@@ -168,8 +171,8 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       "@type": "WebPage",
       "@id": `${absoluteUrl(path)}#webpage`,
       url: absoluteUrl(path),
-      name: course.title,
-      description: course.description,
+      name: meta.title,
+      description: meta.description,
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: courseImage,
@@ -246,7 +249,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
               {subjectTitle ? ` · ${subjectTitle}` : ""}
               {accessMode !== "ENTITLEMENT" ? ` · ${ACCESS_LABEL[accessMode]}` : ""}
             </p>
-            <h1>{course.title}</h1>
+            <h1>{meta.title}</h1>
             <p className="cr-lede">{course.description}</p>
             <ul className="cr-facts">
               {course.durationMinutes ? <li><Glyph name="pace" />{formatDuration(course.durationMinutes)}</li> : null}
@@ -309,7 +312,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
         )}
         {/* ----------------------------------------------------- curriculum */}
         <section className="cr-main" aria-labelledby="cr-outline-title">
-          <h2 id="cr-outline-title">سرفصل‌ها</h2>
+          <h2 id="cr-outline-title">سرفصل‌های {courseShortTitle(course.title)}</h2>
           {course.modules.length === 0 ? (
             <p className="cr-empty">سرفصل‌ها به‌محض انتشار درس‌ها همین‌جا نمایش داده می‌شوند.</p>
           ) : (
@@ -374,7 +377,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
           {subject && (
             <section className="cr-handouts" aria-labelledby="cr-subject-links-title">
               <h2 id="cr-subject-links-title">سرفصل ۱۴۰۶ و بانک تست {subjectTitle ?? courseShortTitle(course.title)}</h2>
-              <p className="cr-handouts-note">در کنار ویدیوهای دوره، نقشهٔ سرفصل و تست‌های کنکور همین درس را هم روی سایت دنبال کن.</p>
+              <p className="cr-handouts-note">برای مرور مباحث یا تمرین بیشتر از این منابع همان درس استفاده کن.</p>
               <ul>
                 <li>
                   <Link href={`/subjects/${subject}`} className="cr-handout">
@@ -387,6 +390,19 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                     </span>
                   </Link>
                 </li>
+                {companion && (
+                  <li>
+                    <Link href={`/courses/${companion.slug}`} className="cr-handout" prefetch={false}>
+                      <span className="cr-handout-icon" aria-hidden="true"><Glyph name="play" /></span>
+                      <span className="cr-handout-text">
+                        <strong>دورهٔ {courseFormat(companion)} {subjectTitle ?? courseShortTitle(companion.title)}</strong>
+                        <small>{courseFormat(companion) === "حل تست"
+                          ? "بعد از هر فصل، حل سؤال‌های کنکور را تمرین کن."
+                          : "پیش از حل تست، مفاهیم هر فصل را مرور کن."}</small>
+                      </span>
+                    </Link>
+                  </li>
+                )}
                 {SYLLABUS[subject] && (
                   <li>
                     <Link href={`/questions/subjects/${subject}`} className="cr-handout">

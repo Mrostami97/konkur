@@ -7,9 +7,9 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { BudgetExplorer, type BudgetData } from "./BudgetExplorer";
 import "./budget.css";
 
-const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶؛ تعداد تست و درصد رتبه";
+const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر | تعداد سؤالات هر درس تا ۱۴۰۵";
 const BUDGET_PAGE_DESCRIPTION =
-  "جدول کامل بودجه‌بندی کنکور ارشد کامپیوتر، IT و علوم کامپیوتر (۱۳۸۹ تا ۱۴۰۵) منطبق با تغییرات ۱۴۰۶ + تعداد تست خالص و درصد لازم برای هر بازهٔ رتبه.";
+  "تعداد سؤالات هر درس ارشد کامپیوتر را در دفترچه‌های ۱۳۸۹ تا ۱۴۰۵ مقایسه کن. درس‌های حذف و اضافه‌شدهٔ ۱۴۰۶ و میانهٔ درصدها در هر بازهٔ رتبه را ببین.";
 
 export const metadata: Metadata = pageMetadata({
   title: BUDGET_PAGE_TITLE,
@@ -32,9 +32,9 @@ function insights() {
   const mid = r.bands[2].cells;
   const step = r.sections.map((name, i) => ({ name, d: mid[i].net - lo[i].net })).sort((a, b) => b.d - a.d)[0];
   return [
-    `داده‌ساختارها و الگوریتم‌ها در ۱۴۰۵، ${fa(dsa.counts[last])} تست داشت و از ۱۳۸۹ روی هم ${fa(dsa.total)} تست؛ بیش از هر درس تخصصی دیگری که در ۱۴۰۶ مانده است.`,
-    `${fa(dropped)} تست از ${fa(ce.totals![last])} تست دفترچهٔ ۱۴۰۵ مهندسی کامپیوتر از درس‌هایی بود که در ۱۴۰۶ نیستند؛ ${fa(kept.length)} درس مانده‌اند و دو درس تازه آمده‌اند.`,
-    `در ۱۴۰۴، فاصلهٔ رتبه‌های ۱۰۰۱ تا ۳۰۰۰ با ۱۰۱ تا ۳۰۰ بیش از همه در «${step.name}» بود: حدود ${fa(Math.round(step.d * 10) / 10)} تست خالص.`,
+    `داده‌ساختارها و الگوریتم‌ها در ۱۴۰۵، ${fa(dsa.counts[last])} تست داشت و از ۱۳۸۹ روی هم ${fa(dsa.total)} تست، بیش از هر درس تخصصی دیگری که در ۱۴۰۶ مانده است.`,
+    `${fa(dropped)} تست از ${fa(ce.totals![last])} تست دفترچهٔ ۱۴۰۵ مهندسی کامپیوتر از درس‌هایی بود که در ۱۴۰۶ نیستند. در فهرست امسال ${fa(kept.length)} درس مشترک و دو درس تازه می‌بینی.`,
+    `در ۱۴۰۴، فاصلهٔ رتبه‌های ۱۰۰۱ تا ۳۰۰۰ با ۱۰۱ تا ۳۰۰ در «${step.name}» به حدود ${fa(Math.round(step.d * 10) / 10)} تست خالص رسید که بیشترین اختلاف بین بخش‌ها بود.`,
   ];
 }
 
@@ -81,15 +81,18 @@ export default function BudgetPage() {
         <div className="bd-wrap">
           <nav className="bd-crumbs" aria-label="مسیر صفحه"><Link href="/">خانه</Link><span aria-hidden>/</span><span>بودجه‌بندی</span></nav>
           <p className="bd-kicker">از دفترچه‌ها و کارنامه‌های واقعی</p>
-          <h1>بودجه‌بندی هوشمند کنکور ارشد کامپیوتر</h1>
-          <p className="bd-hero-lede">اینجا فقط نمی‌بینی هر درس چند تست دارد؛ می‌بینی کدام درس‌ها در ۱۴۰۶ مانده‌اند، برای هر رتبه در هر بخش چند تست خالص لازم بوده و برای رفتن از رتبهٔ فعلی به رتبهٔ هدف، کدام بخش بیشترین فاصله را دارد.</p>
+          <h1>بودجه‌بندی کنکور ارشد کامپیوتر برای برنامه‌ریزی ۱۴۰۶</h1>
+          <p className="bd-hero-lede">
+            در دفترچهٔ مهندسی کامپیوتر ۱۴۰۵، {fa(data.tracks.ce.totals!.at(-1)!)} سؤال مطرح شد.
+            جدول زیر تعداد سؤال‌های هر درس را تا سال ۱۴۰۵ نشان می‌دهد. برای برنامه‌ریزی ۱۴۰۶، تغییرات فهرست درس‌ها را هم در نظر بگیر.
+          </p>
           <ul className="bd-facts">{facts.map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
       </header>
       <div className="bd-wrap">
         <BudgetExplorer data={data} />
         <section className="bd-card bd-links" aria-labelledby="bd-next-title">
-          <h2 id="bd-next-title">قدم بعدی</h2>
+          <h2 id="bd-next-title">منابع بودجه‌بندی و تحلیل سؤال‌ها</h2>
           <ul>
             <li><Link href="/guides/master-computer-engineering-1406">راهنمای جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس و ضرایب)</Link></li>
             <li><Link href="/articles/exam-1405-analysis">تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ و درصد هر رتبه</Link></li>

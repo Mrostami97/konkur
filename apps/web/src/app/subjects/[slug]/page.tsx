@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  PublicBreadcrumbs,
   RelatedContentGrid,
   accessModeLabel,
   contentTypeLabel,
@@ -17,12 +16,15 @@ import { ReadingProgress } from "../../../components/reading/ReadingProgress";
 import { StructuredData } from "../../../components/StructuredData";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { articles, findSubject, guides, type SubjectPage as EditorialSubject } from "../../../content/editorial";
-import { withoutMergedArticles } from "../../../lib/merged-pages";
+import { canonicalHref, withoutMergedArticles, withoutMergedGuides } from "../../../lib/merged-pages";
 import {
   phase11SubjectContent,
   type Phase11SubjectContent,
   type Phase11SubjectSlug,
 } from "../../../content/phase11";
+import type { CatalogCourse } from "../../courses/catalog";
+import { subjectCourse, subjectSearch, subjectStudyLinks, type StudyLink } from "../discovery";
+import "../subjects.css";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadSamples, SubjectSamples, type SampleQuestion } from "../../../components/samples/SubjectSamples";
 import { toPersianDigits } from "../../../lib/format";
@@ -88,36 +90,30 @@ interface FreeLecture {
   sources?: { source?: { publisher?: string } }[];
 }
 
-interface CatalogueCourse {
-  slug: string;
-  title: string;
-  description: string;
-  subject?: { slug: string } | null;
-}
-
 interface SubjectLearning {
   slug: string;
   video: FreeLecture | null;
-  course: CatalogueCourse | null;
+  course: CatalogCourse | null;
+  links: StudyLink[];
   /** Past konkur questions with worked solutions, flagged as this subject's public samples. */
   samples: SampleQuestion[];
 }
 
-/** The free lecture and the paid course for a subject, for the "learn this"
- * block. Either lookup failing just leaves that card out. */
 async function loadLearning(slug: string): Promise<SubjectLearning> {
-  const editorial = findSubject(slug);
-  const [videos, courses, samples] = await Promise.all([
-    apiGetPublic<FreeLecture[]>(`/resources?kind=VIDEO&subject=${encodeURIComponent(slug)}`, { revalidate: PUBLIC_PAGE_REVALIDATE }).catch(() => null),
-    apiGetPublic<CatalogueCourse[]>("/courses", { revalidate: PUBLIC_PAGE_REVALIDATE }).catch(() => null),
+  const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
+  const [videos, courses, samples, catalog] = await Promise.all([
+    apiGetPublic<FreeLecture[]>(`/resources?kind=VIDEO&subject=${encodeURIComponent(slug)}`, cached).catch(() => null),
+    apiGetPublic<CatalogCourse[]>("/courses", cached).catch(() => null),
     loadSamples(slug),
+    apiGetPublic<PublicArticleRecord[]>("/articles?view=summary", cached).catch(() => null),
   ]);
-  const titles = editorial ? [editorial.shortTitle, editorial.title] : [];
-  const course =
-    (courses ?? []).find((item) => item.subject?.slug === slug) ??
-    (courses ?? []).find((item) => titles.some((title) => item.title.includes(title))) ??
-    null;
-  return { slug, video: (videos ?? []).find((item) => item.externalUrl) ?? null, course, samples };
+  return {
+    slug,
+    video: (videos ?? []).find((item) => item.externalUrl) ?? null,
+    course: subjectCourse(slug, courses ?? []),
+    samples,
+    links: subjectStudyLinks(slug, catalog ?? []),
+  };
 }
 
 function lectureInstructor(title: string) {
@@ -152,6 +148,28 @@ function SubjectFaqSection({ items }: { items: SubjectFaqItem[] }) {
   );
 }
 
+function SubjectReading({ title, links }: { title: string; links: StudyLink[] }) {
+  if (!links.length) return null;
+  return (
+    <section className="rd-block subject-reading" id="subject-study" aria-labelledby="subject-study-title">
+      <div className="rd-block-head">
+        <h2 id="subject-study-title">مطالعه و مرور {title}</h2>
+      </div>
+      <ul>
+        {links.map(({ href, title: label, kind }) => (
+          <li key={href}>
+            <Link href={href} prefetch={false}>
+              <span><Glyph name={kind === "بودجه‌بندی" ? "curve" : kind === "درس‌نامه" ? "book" : "target"} />{kind}</span>
+              <strong>{label}</strong>
+              <Glyph name="arrowLeft" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** Start here: the free lecture, the full course and a consultant, side by side. */
 function LearnBlock({ title, learning }: { title: string; learning: SubjectLearning }) {
   const publisher = learning.video?.sources?.[0]?.source?.publisher;
@@ -162,7 +180,6 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
       <div className="rd-block-head">
         <span className="eyebrow">یادگیری در کنکور کامپیوتر</span>
         <h2 id="learn-title">{title} را از همین‌جا یاد بگیر</h2>
-        <p>از کلاس رایگان برای ساختن پایه، تا دورهٔ کنکوری و برنامهٔ هفتگی با مشاور.</p>
       </div>
       <div className="rd-learn">
         {learning.video?.externalUrl && (
@@ -213,7 +230,7 @@ function SubjectAside({ learning, hasTopics = false }: { learning: SubjectLearni
       </div>
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
-        <p>اولین جلسهٔ این درس را ببین؛ بعد با تست و دوره جلو برو.</p>
+        {learning.links.length > 0 && <a href="#subject-study">مطالعه و مرور این درس</a>}
         {hasBank && <Link href={`/questions/subjects/${learning.slug}`}>بانک تست فصل‌به‌فصل این درس</Link>}
         {learning.video?.externalUrl ? (
           <a href={learning.video.externalUrl} target="_blank" rel="noopener noreferrer">ویدیوی رایگان این درس ↗</a>
@@ -266,6 +283,12 @@ function HeroActions({ learning }: { learning: SubjectLearning }) {
           <Glyph name="target" />
           بانک تست فصل‌به‌فصل
         </Link>
+      )}
+      {learning.links.length > 0 && (
+        <a className="rd-btn rd-btn-glass" href="#subject-study">
+          <Glyph name="book" />
+          مطالعه و مرور
+        </a>
       )}
       <a className="rd-btn rd-btn-glass" href="#syllabus">
         <Glyph name="list" />
@@ -363,54 +386,24 @@ function getPhase11Content(slug: string): Phase11SubjectContent | null {
     : null;
 }
 
-/**
- * The search snippet of a subject page. A subject's own description is one
- * short line (about 55 characters), which left most of the snippet to chance;
- * this adds what the page actually holds.
- */
-/**
- * The meta description: the subject's own lead, then what the page offers. A
- * search result shows about 160 characters, and 15 of the 17 subject pages ran
- * past it (up to 205, measured 2026-11-14), so a long lead gets the short tail
- * and a lead that cannot fit gives way to the tail alone.
- */
-const SNIPPET_MAX = 160;
-function subjectSnippet(title: string, description?: string | null) {
-  const lead = description?.trim().replace(/[.؛،\s]+$/, "");
-  const tail = `سرفصل ۱۴۰۶، ضریب و جایگاه ${title} در کنکور ارشد و دکتری کامپیوتر، همراه با منابع و تست‌های پاسخ‌تشریحی.`;
-  if (!lead) return tail;
-  for (const candidate of [`${lead}. ${tail}`, `${lead}. تست‌های کنکور ${title} با پاسخ تشریحی و سرفصل ۱۴۰۶.`]) {
-    if (candidate.length <= SNIPPET_MAX) return candidate;
-  }
-  return tail;
-}
-
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const [result, shareImages] = await Promise.all([loadSubject(params.slug), loadSubjectShareImages()]);
-  if (result.subject) {
-    return pageMetadata({
-      title: `${result.subject.title} برای کنکور کامپیوتر`,
-      description: subjectSnippet(result.subject.title, result.subject.description),
-      path: `/subjects/${result.subject.slug}`,
-      image: subjectShareImageFor(shareImages, result.subject.slug, result.subject.title),
-    });
-  }
-  const legacy = findSubject(params.slug);
-  if (legacy) {
-    return pageMetadata({
-      title: `${legacy.title} برای کنکور کامپیوتر`,
-      description: subjectSnippet(legacy.title, legacy.description),
-      path: `/subjects/${legacy.slug}`,
-      image: subjectShareImageFor(shareImages, legacy.slug, legacy.title),
-    });
-  }
-  return {};
+  const subject = result.subject ?? findSubject(params.slug);
+  if (!subject) return {};
+  return pageMetadata({
+    ...subjectSearch(subject.slug, subject.title, subject.description),
+    path: `/subjects/${subject.slug}`,
+    image: subjectShareImageFor(shareImages, subject.slug, subject.title),
+  });
 }
 
-function toRelatedItems(subject: PublicSubjectDetail): RelatedPublicItem[] {
+function toRelatedItems(subject: PublicSubjectDetail, links: StudyLink[]): RelatedPublicItem[] {
+  const featured = new Set(links.map((item) => item.href));
   return [
-    ...subject.relatedContent.articles.map((item) => ({ href: item.href, title: item.title, summary: item.summary, label: contentTypeLabel(item.contentType) })),
+    ...subject.relatedContent.articles
+      .filter((item) => !featured.has(item.href) && canonicalHref(item.href) === item.href)
+      .map((item) => ({ href: item.href, title: item.title, summary: item.summary, label: contentTypeLabel(item.contentType) })),
     ...subject.relatedContent.resources.map((item) => ({ href: item.href, title: item.title, summary: item.summary, label: `${resourceKindLabel(item.kind)} · ${accessModeLabel(item.accessMode)}` })),
     ...subject.relatedContent.courses.map((item) => ({ href: item.href, title: item.title, summary: item.description, label: `دوره · ${accessModeLabel(item.accessMode)}` })),
   ];
@@ -435,6 +428,7 @@ function CanonicalSubjectPage({
   syllabusTopics: IndexedSyllabusTopic[];
 }) {
   const path = `/subjects/${subject.slug}`;
+  const search = subjectSearch(subject.slug, subject.title, subject.description);
   const legacy = findSubject(subject.slug);
   const phase11 = getPhase11Content(subject.slug);
   const breadcrumbs = [{ name: "خانه", href: "/" }, { name: "درس‌ها", href: "/subjects" }, { name: subject.title }];
@@ -454,8 +448,8 @@ function CanonicalSubjectPage({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${absoluteUrl(path)}#webpage`,
-      name: `${subject.title} برای کنکور کامپیوتر`,
-      description: subject.description ?? phase11?.quickAnswer ?? `${subject.title} در کنکور ارشد و دکتری کامپیوتر: سرفصل ۱۴۰۶، ضرایب، منابع و نمونه تست‌ها.`,
+      name: search.title,
+      description: search.description,
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -519,7 +513,7 @@ function CanonicalSubjectPage({
       <RelatedContentGrid
         title="آموزش و محتوای مرتبط"
         description="دوره‌ها، مقاله‌ها و منابعی که برای همین درس آماده کرده‌ایم."
-        items={toRelatedItems(subject)}
+        items={toRelatedItems(subject, learning.links)}
       />
       <SubjectFaqSection items={faq} />
     </>
@@ -551,6 +545,7 @@ function CanonicalSubjectPage({
             </nav>
           )}
 
+          <SubjectReading title={subject.title} links={learning.links} />
           {legacy && phase11 ? (
             <Phase11SubjectEditorial subject={legacy} content={phase11} beforeSources={extras} />
           ) : (
@@ -581,8 +576,11 @@ function LegacySubjectPage({
   const phase11 = getPhase11Content(slug);
   if (!phase11) notFound();
   const prerequisites = subject.prerequisites.map(findSubject).filter(Boolean);
-  const related = [...guides, ...withoutMergedArticles(articles)].filter((page) => page.relatedSubjects?.includes(subject.slug)).slice(0, 4);
+  const related = [...withoutMergedGuides(guides), ...withoutMergedArticles(articles)]
+    .filter((page) => page.relatedSubjects?.includes(subject.slug) && !learning.links.some((item) => item.href === "/articles/" + page.slug))
+    .slice(0, 4);
   const path = `/subjects/${subject.slug}`;
+  const search = subjectSearch(subject.slug, subject.title, subject.description);
   const breadcrumbs = [
     { name: "خانه", item: absoluteUrl("/") },
     { name: "درس‌ها", item: absoluteUrl("/subjects") },
@@ -602,8 +600,8 @@ function LegacySubjectPage({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${absoluteUrl(path)}#webpage`,
-      name: `${subject.title} برای کنکور کامپیوتر`,
-      description: subject.description ?? phase11?.quickAnswer ?? `${subject.title} در کنکور ارشد و دکتری کامپیوتر: سرفصل ۱۴۰۶، ضرایب، منابع و نمونه تست‌ها.`,
+      name: search.title,
+      description: search.description,
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -672,6 +670,7 @@ function LegacySubjectPage({
         <div className="rd-main">
           {apiUnavailable && <aside className="official-disclaimer"><strong>نسخهٔ پایدار</strong><p>اتصال زندهٔ نقشهٔ دانش برقرار نیست؛ محتوای منبع‌دار و آخرین نسخهٔ ثابت این درس همچنان در دسترس است.</p></aside>}
           {prerequisites.length > 0 && <nav className="prerequisite-strip" aria-label="پیش‌نیازها"><strong>پیش‌نیازهای پیشنهادی</strong>{prerequisites.map((item) => item && <Link href={`/subjects/${item.slug}`} key={item.slug}>{item.shortTitle} ←</Link>)}</nav>}
+          <SubjectReading title={subject.title} links={learning.links} />
           <Phase11SubjectEditorial
             subject={subject}
             content={phase11}

@@ -49,7 +49,9 @@
 .cl-lede { max-width: 44rem; margin: 1rem 0 0; color: var(--on-ink-soft); font-size: var(--text-read); line-height: 2; }
 .cl-lede b { color: #fff; }
 .cl-count { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
-.cl-count span { padding: 0.3rem 0.85rem; border: 1px solid var(--line-ink); border-radius: var(--radius-pill); color: #fff; background: rgba(255, 255, 255, 0.06); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.cl-count a { text-decoration: underline; text-underline-offset: .25em; }
+.cl-count a:hover, .cl-count a:focus-visible { color: #abffed; background: #153c51; }
+.cl-count span, .cl-count a { padding: 0.3rem 0.85rem; border: 1px solid var(--line-ink); border-radius: var(--radius-pill); color: #fff; background: rgba(255, 255, 255, 0.06); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 
 .cl-sec { padding-block: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 3rem); }
 .cl-filters, .cl-goals { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }

@@ -25,6 +25,14 @@ for (const rule of robots.rules) {
   assert.ok(rule.disallow.includes("/account"));
   assert.ok(rule.disallow.includes("/admin"));
   assert.ok(rule.disallow.includes("/instructor"));
+  // Our rules are literal prefixes. The most specific matching rule wins.
+  const crawlable = (path) => {
+    const longest = (paths) => Math.max(0, ...[paths].flat().filter((p) => path.startsWith(p)).map((p) => p.length));
+    return longest(rule.allow) >= longest(rule.disallow);
+  };
+  assert.ok(crawlable("/instructors"), "the public instructor directory in pages.xml must be crawlable");
+  assert.ok(!crawlable("/instructor"));
+  assert.ok(!crawlable("/instructor/students/example"));
   assert.ok(rule.disallow.includes("/attempts"));
   assert.ok(!rule.disallow.includes("/login"), "the public login form must be crawlable so its noindex can be read");
 }
@@ -133,12 +141,22 @@ const stubTopicHub = {
   indexableSubjectTopics: () => [],
   effectiveArticleSubjectCodes: (article) => article.subjectCodes ?? [],
 };
+const registration = loadTs("../src/lib/registration-notice.ts");
+const obsoleteChart = "71e74abbf1bf44b6096553858e38831853f68a47a865912d40ca56cdb7a1ab4a";
+const currentChart = "b".repeat(64);
+const calendar = {
+  slug: "registration-calendar-1406", title: "تقویم", summary: "ثبت‌نام", contentType: "GUIDE",
+  contentBlocks: [{ type: "image", media_key: "chart-registration-calendar-1406" }],
+  assets: [{ media_key: "chart-registration-calendar-1406", checksum: "sha256:" + obsoleteChart, width: 1200, height: 675 }],
+};
+const calendarApi = { apiGetPublic: async () => [calendar] };
 const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
+  "./registration-notice": registration,
   "../content/editorial": { articles: [], editorialDateIso: () => "", guides: [], subjects: [] },
   "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
   "../content/phase12": { phase12EditorialPages: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
-  "./api": { apiGetPublic: async () => [] },
+  "./api": calendarApi,
   "./seo": seo,
   "./subject-share-image": subjectShareImage,
   "./lesson-notes": { isLessonNote: () => false, LESSON_NOTES_PATH: "/lesson-notes" },
@@ -146,6 +164,28 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "./topic-hub": stubTopicHub,
   "./booklet-archive-routes": { BOOKLET_ARCHIVE_PATH: "/guides/booklets-and-answer-keys", indexableBookletArchiveSubpages: () => [], isBookletArchiveResource: () => false },
 });
+const rss = loadTs("../src/app/rss.xml/route.ts", {
+  "../../lib/registration-notice": registration,
+  "../../content/editorial": { articles: [], guides: [], subjects: [] },
+  "../../content/phase12": { phase12EditorialPages: [] },
+  "../../lib/merged-pages": { isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
+  "../../lib/api": calendarApi,
+  "../../lib/seo": seo,
+  "../../lib/subject-share-image": subjectShareImage,
+  "../../lib/topic-hub": stubTopicHub,
+  "../../components/PublicContent": {
+    articleShareImage: ({ assets }) => assets.length ? { url: seo.absoluteUrl("/api/media/" + assets[0].checksum.replace("sha256:", "")) } : undefined,
+  },
+});
+for (const checksum of [obsoleteChart, currentChart]) {
+  calendar.assets[0].checksum = "sha256:" + checksum;
+  const guideXml = publicSitemaps.sitemapXml((await publicSitemaps.guideSitemapEntries()).entries);
+  for (const xml of [guideXml, await (await rss.GET()).text()]) {
+    assert.ok(xml.includes("/guides/registration-calendar-1406"), "keep the guide itself discoverable");
+    assert.ok(!xml.includes(obsoleteChart), "do not promote the superseded timetable in feeds");
+    assert.equal(xml.includes("/api/media/" + currentChart), checksum === currentChart, "allow replacement charts using the same media key");
+  }
+}
 const plainXml = publicSitemaps.sitemapXml([{ loc: "https://kunkurcomputer.ir/articles/plain", lastmod: "2026-11-24T00:00:00.000Z" }]);
 assert.doesNotMatch(plainXml, /xmlns:image/, "plain sitemaps without images must omit the image namespace");
 const imageXml = publicSitemaps.sitemapXml([
@@ -187,6 +227,7 @@ assert.equal(
 
 // Hub lastmod derivation in articleSitemapEntries uses genuine max timestamps from child entries.
 const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
+  "./registration-notice": registration,
   "../content/editorial": {
     articles: [],
     editorialDateIso: () => "2026-11-10",

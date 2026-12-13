@@ -13,12 +13,10 @@ import { CourseFilters } from "./CourseFilters";
 import "./course.css";
 import {
   buildCourseCatalog,
-  courseFormat,
   type CatalogCourse,
   type CatalogProduct,
-  type CourseCatalogItem,
 } from "./catalog";
-import { courseSubject, courseSubjectTitle } from "./course-visual";
+import { catalogDescription, previewTotal, shelvesOf } from "./discovery";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -44,12 +42,9 @@ const loadCatalog = cache(async () => {
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadCatalog();
-  // The subjects that have a course today, read from the course titles («حل تست X: …», «X: …»).
-  const names = [...new Set((result.courses ?? []).map((course) => course.title.split(":")[0].replace(/^حل تست\s+/, "").trim()).filter(Boolean))];
-  const listed = names.length > 1 ? `${names.slice(0, -1).join("، ")} و ${names[names.length - 1]}` : names[0];
   return pageMetadata({
     title: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-    description: `دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر${listed ? `: ${listed}` : ""}؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس.`,
+    description: catalogDescription(result.courses ?? []),
     path: "/courses",
     // A catalog with nothing in it yet is a "coming soon" page, not one to rank.
     noIndex: result.unavailable || result.courses?.length === 0,
@@ -64,34 +59,13 @@ const FLOW: { icon: Icon3DName; title: string; text: string }[] = [
   { icon: "trophy", title: "آزمون و کارنامه", text: "بسنج و رتبه‌ات را تخمین بزن" },
 ];
 
-/** What every paid course comes with, as the course page lists it. */
+/** What to compare before choosing a course. */
 const INCLUDED: { icon: Icon3DName; title: string; text: string }[] = [
-  { icon: "play", title: "درس‌به‌درس، با ویدیو", text: "از مفهوم پایه تا تست کنکور، به ترتیب فصل." },
-  { icon: "gift", title: "نمونهٔ رایگان", text: "با فیلتر نمونهٔ رایگان، دوره‌های دارای پیش‌نمایش را پیدا کن." },
-  { icon: "book", title: "جزوه‌های همراه", text: "جزوه‌های هر دوره را در صفحهٔ همان دوره ببین." },
+  { icon: "play", title: "سرفصل‌های دوره", text: "از مفهوم پایه تا تست کنکور، به ترتیب فصل." },
+  { icon: "gift", title: "نمونهٔ رایگان", text: "با فیلتر «دارای نمونهٔ رایگان» دوره‌هایی را که پیش‌نمایش دارند پیدا کن." },
+  { icon: "book", title: "جزوه‌های همراه", text: "اگر دوره جزوه داشته باشد، فهرست آن در همان صفحه آمده است." },
   { icon: "bookmark", title: "ادامه از همان‌جا", text: "پیشرفتت ذخیره می‌شود و از آخرین درس ادامه می‌دهی." },
 ];
-
-interface Shelf {
-  key: string;
-  title: string | null;
-  items: CourseCatalogItem[];
-}
-
-/** Courses of one subject side by side: the lesson course first, then its test course. */
-function shelvesOf(items: CourseCatalogItem[]): Shelf[] {
-  const shelves = new Map<string, Shelf>();
-  for (const item of items) {
-    const key = courseSubject(item.course) ?? item.course.slug;
-    const shelf = shelves.get(key) ?? { key, title: courseSubjectTitle(item.course), items: [] };
-    shelf.items.push(item);
-    shelves.set(key, shelf);
-  }
-  for (const shelf of shelves.values()) {
-    shelf.items.sort((a, b) => Number(courseFormat(a.course) === "حل تست") - Number(courseFormat(b.course) === "حل تست"));
-  }
-  return [...shelves.values()];
-}
 
 export default async function CoursesPage() {
   const result = await loadCatalog();
@@ -99,22 +73,24 @@ export default async function CoursesPage() {
     ? buildCourseCatalog(result.courses, result.products, result.productCatalogUnavailable)
     : null;
   const shelves = catalog ? shelvesOf(catalog) : [];
+  const ordered = shelves.flatMap((shelf) => shelf.items);
+  const previewCount = previewTotal(result.courses ?? []);
   const structured = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/courses")}#webpage`,
       name: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-      description: "دوره‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر؛ فصل‌به‌فصل مطابق سرفصل ۱۴۰۶، با فیلم کلاس و جزوه‌های همراه.",
+      description: catalogDescription(result.courses ?? []),
       url: absoluteUrl("/courses"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
-      ...(catalog && catalog.length > 0
+      ...(ordered.length > 0
         ? {
             mainEntity: {
               "@type": "ItemList",
-              numberOfItems: catalog.length,
-              itemListElement: catalog.map((item, index) => ({
+              numberOfItems: ordered.length,
+              itemListElement: ordered.map((item, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
                 name: item.course.title,
@@ -141,7 +117,7 @@ export default async function CoursesPage() {
         <div className="cl-wrap cl-hero-inner">
           <div>
             <p className="cl-kicker">ارشد و دکتری کامپیوتر</p>
-            <h1>دوره‌های کنکور کامپیوتر</h1>
+            <h1>دوره‌های کنکور ارشد و دکتری کامپیوتر</h1>
             <p className="cl-lede">
               برای یادگیری از پایه <b>درس‌نامه</b> را انتخاب کن. اگر مفاهیم را بلدی، با <b>حل تست</b> تمرین کن.
             </p>
@@ -149,6 +125,7 @@ export default async function CoursesPage() {
               <p className="cl-count">
                 <span>{toPersianDigits(catalog.length)} دوره</span>
                 <span>{toPersianDigits(shelves.length)} درس</span>
+                {previewCount > 0 && <Link href="/free-videos#course-samples">{toPersianDigits(previewCount)} جلسهٔ رایگان ←</Link>}
               </p>
             )}
           </div>

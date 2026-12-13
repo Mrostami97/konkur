@@ -8,6 +8,9 @@ import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
 
+const title = "دروس کنکور ارشد کامپیوتر و IT ۱۴۰۶ | سرفصل و ضرایب";
+const description = "درس‌های کنکور ارشد مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر ۱۴۰۶ را مقایسه کن. ضریب هر بسته، سرفصل و پیش‌نیاز هر درس را ببین و تست‌های فصل را تمرین کن.";
+
 interface PublicSubjectSummary {
   code: string;
   slug: string;
@@ -19,8 +22,8 @@ interface PublicSubjectSummary {
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "درس‌های کنکور کامپیوتر و IT ۱۴۰۶",
-    description: "نقشهٔ جامع درس‌های کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶: سرفصل رسمی، پیش‌نیازها، ضرایب، بودجه‌بندی، درس‌نامه و بانک تست.",
+    title,
+    description,
     path: "/subjects",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -47,8 +50,8 @@ export default async function SubjectsPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/subjects")}#webpage`,
-      name: "درس‌های کنکور کامپیوتر و IT ۱۴۰۶",
-      description: "نقشهٔ کامل درس‌های کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر؛ سرفصل ۱۴۰۶، ضرایب، پیش‌نیازها، منابع و نمونه تست‌ها.",
+      name: title,
+      description,
       url: absoluteUrl("/subjects"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -79,9 +82,9 @@ export default async function SubjectsPage() {
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">نقشهٔ دانش</p>
-          <h1>درس‌ها را جدا نخوان؛ مسیرشان را ببین</h1>
-          <p className="pg-lede">سرفصل مرجع، جایگاه رسمی در سه مجموعهٔ ارشد ۱۴۰۶، پیش‌نیاز و ترتیب شروع هر درس را در یک صفحه ببین.</p>
-          <Link className="button button-primary pg-hero-action" href="/guides">دیدن مسیرهای آزمون ←</Link>
+          <h1>دروس کنکور ارشد کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶</h1>
+          <p className="pg-lede">ابتدا مجموعهٔ امتحانی‌ات را انتخاب کن. بعد روی هر درس بزن تا ضریب، سرفصل و ترتیب مطالعهٔ آن را ببینی.</p>
+          <Link className="button button-primary pg-hero-action" href="#master-tracks-title">مقایسهٔ مجموعه‌ها ←</Link>
         </div>
       </div>
 
@@ -97,7 +100,7 @@ export default async function SubjectsPage() {
         <div className="pg-head">
           <div>
             <h2 id="master-tracks-title">ابتدا مجموعه‌ات را انتخاب کن</h2>
-            <p>مواد ۱۴۰۶ برای مجموعه‌های ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹ یکسان نیستند؛ صفحهٔ هر مسیر جدول دقیق خودش را دارد.</p>
+            <p>برای مقایسهٔ ضرایب، راهنمای مجموعهٔ مورد نظرت را باز کن. برای تعداد سؤال‌های سال‌های قبل، <Link className="text-link" href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر</Link> را ببین.</p>
           </div>
         </div>
         <div className="pg-grid pg-grid-wide">

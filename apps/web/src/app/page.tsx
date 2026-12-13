@@ -4,14 +4,14 @@ import Link from "next/link";
 import { CourseCard } from "../components/CourseCard";
 import { contentTypeLabel, formatPublicDate, publicArticlePath, type PublicArticleRecord } from "../lib/public-content-meta";
 import { Icon3D, type Icon3DName } from "../components/Icon3D";
-import { Glyph, SUBJECT_TONE, SubjectGlyph, type GlyphName } from "../components/SubjectIcon";
+import { Glyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
-import { absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_DESCRIPTION } from "../lib/seo";
+import { absoluteUrl, pageMetadata, SHARE_IMAGE } from "../lib/seo";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
@@ -21,6 +21,7 @@ import { searchDestinations } from "../lib/site-nav";
 import { RecentActivity } from "./RecentActivity";
 import { DailyStart } from "./DailyStart";
 import { HomeHeroArt } from "./HomeHeroArt";
+import { HomeBank } from "./HomeBank";
 import { HomePractice } from "./HomePractice";
 import { practiceCards, type PublicSample } from "./home-practice";
 import "./home.css";
@@ -31,9 +32,9 @@ import "./start.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ بانک تست، منابع رایگان و راهنمای ارشد ۱۴۰۶";
+const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ منابع ارشد و دکتری ۱۴۰۶، تست و تخمین رتبه";
 const HOME_PAGE_DESCRIPTION =
-  "مرجع تخصصی کنکور کامپیوتر (ارشد و دکتری ۱۴۰۶): بانک تست فصل‌به‌فصل با پاسخ تشریحی، درس‌نامه و ویدیوی رایگان، بودجه‌بندی، تخمین رتبه، کارنامه‌ها و دوره‌ها.";
+  "برای کنکور ارشد کامپیوتر و دکتری ۱۴۰۶ از دروس و ضرایب شروع کن، سؤال‌های سال‌های قبل را با پاسخ تشریحی بخوان و رتبه‌ات را با کارنامه‌های قبولی مقایسه کن.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_PAGE_TITLE,
@@ -50,26 +51,29 @@ async function safe<T>(path: string): Promise<T | null> {
 }
 
 /** The whole path, in the order a candidate walks it. */
-const STEPS: { title: string; body: string; href: string; link: string; icon: Icon3DName }[] = [
+const STEPS: { title: string; body: string; href: string; link: string; reference: { href: string; title: string }; icon: Icon3DName }[] = [
   {
-    title: "مسیرت را بشناس",
-    body: "رشته، درس‌ها، ضرایب و تقویم رسمی ۱۴۰۶ را ببین تا بدانی دقیقاً برای چه می‌خوانی.",
+    title: "دروس، ضرایب و منابع",
+    body: "اول تغییرات امسال را ببین. بعد برای هر درس یک منبع مناسب انتخاب کن.",
     href: "/guides/master-computer-engineering-1406",
     link: "راهنمای کنکور ارشد کامپیوتر ۱۴۰۶",
+    reference: { href: "/articles/master-computer-references-1406", title: "کتاب‌های مرجع هر درس" },
     icon: "compass",
   },
   {
-    title: "درس‌به‌درس یاد بگیر",
-    body: "پیش‌نیازهای هر درس را روی نقشه ببین و با ویدیوهای رایگان و درس‌نامه‌ها شروع کن.",
+    title: "انتخاب درس با توجه به هدفت",
+    body: "رتبه‌های قبولی گرایش دلخواهت را مقایسه کن و پیش‌نیازهای هر درس را روی نقشه ببین.",
     href: "/subjects",
     link: "نقشهٔ درس‌ها",
+    reference: { href: "/articles/master-computer-admitted-ranks-full-table", title: "جدول رتبهٔ قبولی دانشگاه‌ها" },
     icon: "book",
   },
   {
-    title: "خودت را بسنج",
-    body: "با تست‌های کنکور و آزمون زمان‌دار تمرین کن، بعد با درصدهایت رتبه‌ات را تخمین بزن.",
+    title: "تمرین با سؤال‌های سال‌های قبل",
+    body: "تست‌های هر فصل را حل کن و درصدهایت را کنار نتایج کنکور قبلی بگذار.",
     href: "/questions/subjects",
-    link: "بانک سؤال",
+    link: "بانک تست فصل‌به‌فصل",
+    reference: { href: "/articles/exam-1405-analysis", title: "تحلیل کنکور ارشد ۱۴۰۵" },
     icon: "target",
   },
 ];
@@ -80,7 +84,7 @@ const TOOLS: HeroEntry[] = [
   { title: "فهرست همهٔ محصولات (جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست)", href: "/products", kind: "محصولات" },
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
-  { title: "ویدیوی رایگان هر درس", href: "/free-videos", kind: "ویدیو" },
+  { title: "جلسه‌های رایگان دوره‌ها", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
@@ -164,6 +168,7 @@ export default async function HomePage() {
     const page = findPhase12EditorialPage(slug);
     return page ? [{ href: canonicalHref(`/guides/${slug}`), kind: page.category, title: page.title, summary: page.description, date: null }] : [];
   });
+  const available = new Set(fromPublished.map((item) => item.href));
   const seen = new Set<string>();
   const reading = [...fromPublished, ...fromGuides].filter((row) => !seen.has(row.href) && seen.add(row.href)).slice(0, 3);
 
@@ -239,10 +244,21 @@ export default async function HomePage() {
             <h1>
               کنکور کامپیوتر
               <br />
-              <span className="hx-h1-accent">با یک تست شروع کن</span>
+              <span className="hx-h1-accent">از اینجا تا <span className="hx-sharif">شریف<svg aria-hidden="true" viewBox="0 0 138 14" preserveAspectRatio="none">
+                <path d="M3 10 Q51 -3 135 6 Q66 4 3 13Z" fill="currentColor" />
+              </svg></span></span>
             </h1>
+            <div className="hx-mentor">
+              <Link href="/about" prefetch={false} className="hx-profile">
+                <span className="hx-portrait">
+                  <Image src="/brand/mohammad-rostami-avatar.webp" width={72} height={72} alt="" unoptimized priority />
+                </span>
+                <span><strong>محمد رستمی</strong><small>دانش‌آموختهٔ ارشد دانشگاه صنعتی شریف</small></span>
+              </Link>
+              <Link href="/evidence" className="hx-outcomes" prefetch={false}>نتایج شاگردانم <Glyph name="arrowLeft" /></Link>
+            </div>
             <p className="hx-lede">
-              تست واقعی با پاسخ تشریحی، بدون ثبت‌نام.<span> هر روز چند سؤال حل کن و ببین کدام درس به تمرین بیشتری نیاز دارد.</span>
+              خودم این مسیر را رفته‌ام. اگر هدفت قبولی در شریف است، کمکت می‌کنم بدانی چه بخوانی، چطور تمرین کنی و کجا بیشتر وقت بگذاری.
             </p>
             <div className="hx-actions">
               <DailyStart />
@@ -305,15 +321,7 @@ export default async function HomePage() {
                 <Link href="/questions?sample=1" className="hx-btn hx-btn-ghost">تست‌های رایگان</Link>
               </div>
             </div>
-            <div className="hb-grid">
-              {bankSubjects.slice(0, 8).map((subject) => (
-                <Link href={`/questions/subjects/${subject.slug}`} className="hb-tile" data-tone={SUBJECT_TONE[subject.slug] ?? "teal"} key={subject.slug}>
-                  <span className="hb-tile-icon" aria-hidden="true"><SubjectGlyph slug={subject.slug} /></span>
-                  <strong>{subject.title}</strong>
-                  <small className="tnum">{toPersianDigits(subject.count.toLocaleString("en-US")).replace(/,/g, "٬")} تست</small>
-                </Link>
-              ))}
-            </div>
+            <HomeBank subjects={bankSubjects} />
           </div>
         </section>
       )}
@@ -323,7 +331,7 @@ export default async function HomePage() {
         <div className="h-wrap">
           <header className="hc-head">
             <p className="hc-eyebrow">مسیر کنکور</p>
-            <h2 id="hc-steps-title">سه قدم تا روز آزمون</h2>
+            <h2 id="hc-steps-title">برای کنکور ارشد کامپیوتر ۱۴۰۶ از کجا شروع کنم؟</h2>
           </header>
           <ol className="hx-steps">
             {STEPS.map((step, index) => (
@@ -334,7 +342,12 @@ export default async function HomePage() {
                 </span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
-                <Link href={step.href} className="hc-step-link">{step.link} ←</Link>
+                <div className="hx-step-links">
+                  <Link href={step.href} className="hc-step-link">{step.link} ←</Link>
+                  {available.has(step.reference.href) && (
+                    <Link href={step.reference.href} className="hc-step-link" prefetch={false}>{step.reference.title} ←</Link>
+                  )}
+                </div>
               </li>
             ))}
           </ol>

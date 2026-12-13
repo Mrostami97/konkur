@@ -18,7 +18,9 @@ export default function robots(): MetadataRoute.Robots {
   // fetch that directive; disallowing the form can leave its bare URL indexed.
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: privatePaths },
+      // Prefix matching would otherwise hide the public /instructors directory
+      // behind the shorter /instructor rule for the private teaching panel.
+      { userAgent: "*", allow: ["/", "/instructors"], disallow: privatePaths },
       {
         userAgent: ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "Google-Extended", "ClaudeBot", "PerplexityBot"],
         allow: [
@@ -30,6 +32,7 @@ export default function robots(): MetadataRoute.Robots {
           "/questions/subjects/",
           "/budget",
           "/courses/",
+          "/instructors",
           "/exams",
           "/free-videos",
           "/resources/",
