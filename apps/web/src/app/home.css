@@ -471,7 +471,8 @@ a.hx-art-node:hover small, a.hx-art-node:focus-visible small { color: var(--ink-
 .hb-scale { stroke: #9db2c4; stroke-width: 1.45; }
 .hb-slice { cursor: pointer; -webkit-tap-highlight-color: transparent; stroke-width: 16; transition: stroke-width .18s ease; }
 .hb-slice[data-active="true"], .hb-slice:focus-visible { stroke-width: 19; }
-.hb-slice:focus-visible { outline: none; filter: drop-shadow(0 0 .7px #001020); }
+.hb-slice:focus { outline: none; }
+.hb-slice:focus-visible { filter: drop-shadow(0 0 .75px #001020) brightness(.75); }
 .hb-symbol { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; color: white; width: 6.6%; pointer-events: none; }
 .hb-symbol svg { width: 100%; height: auto; }
 .hb-core { position: absolute; inset: 22%; display: grid; justify-items: center; align-content: center; padding: 1.5%; color: var(--ink); text-decoration: none; border-radius: 50%; background: white; box-shadow: 0 6px 28px #1b455316, 0 0 0 1px #e6eef1; line-height: 1.5; }
