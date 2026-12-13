@@ -6,7 +6,7 @@ import { Glyph } from "../SubjectIcon";
 export function RegistrationNotice({ calendar }: { calendar: boolean }) {
   return (
     <aside className="rd-schedule" id="registration-update" aria-labelledby="registration-update-title">
-      <strong id="registration-update-title"><Glyph name="calendar" /> زمان ثبت‌نام ارشد ۱۴۰۶ تغییر کرد</strong>
+      <strong id="registration-update-title"><Glyph name="calendar" /> {calendar ? "پاسخ سریع دربارهٔ ثبت‌نام ارشد ۱۴۰۶" : "زمان ثبت‌نام ارشد ۱۴۰۶ تغییر کرد"}</strong>
       <p>
         طبق <a href={REGISTRATION_NOTICE.source} target="_blank" rel="noopener noreferrer">اطلاعیهٔ ۱۵ آذر سازمان سنجش</a>،
         بازهٔ ثبت‌نام <b>{REGISTRATION_NOTICE.period}</b> است. دفترچهٔ راهنما هم‌زمان با شروع ثبت‌نام منتشر می‌شود.
@@ -18,8 +18,8 @@ export function RegistrationNotice({ calendar }: { calendar: boolean }) {
         </dl>
       )}
       <small>
-        تاریخ ثبت‌نام در تقویم اولیه تغییر کرده است. پیش از اقدام،
-        {" "}<a href="https://www.sanjesh.org/" target="_blank" rel="noopener noreferrer">آخرین اطلاعیه‌های سنجش</a> را ببین.
+        تاریخ ثبت‌نام در تقویم اولیه تغییر کرده است. ملاک نهایی،{" "}
+        <a href="https://www.sanjesh.org/" target="_blank" rel="noopener noreferrer">آخرین اطلاعیه‌های سنجش</a> است.
         {calendar && <> همچنین <a href={REGISTRATION_NOTICE.phdExtension}>مهلت ثبت‌نام دکتری تمدید شد</a>.</>}
       </small>
     </aside>
