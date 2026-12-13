@@ -49,9 +49,21 @@ const cached = { revalidate: PUBLIC_PAGE_REVALIDATE };
 const examAnalysisLinks: RelatedPublicItem[] = [
   {
     href: "/guides/master-computer-engineering-1406",
-    title: "راهنمای کنکور ارشد کامپیوتر ۱۴۰۶",
-    label: "دروس و ضرایب",
-    summary: "ببین دروس و ضرایب ارشد مهندسی کامپیوتر نسبت به آزمون ۱۴۰۵ چه تغییری کرده‌اند.",
+    title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای جامع دروس، ضرایب و منابع",
+    label: "راهنمای مرجع ۱۴۰۶",
+    summary: "ببین دروس، ضرایب و ساختار مجموعهٔ ۱۲۷۷ در سال ۱۴۰۶ نسبت به ادوار گذشته چه تغییری کرده‌اند.",
+  },
+  {
+    href: "/budget",
+    title: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۳۸۹ تا ۱۴۰۵)",
+    label: "بودجه‌بندی",
+    summary: "مقایسهٔ تعداد تست هر درس در دفترچه‌های سال‌های گذشته و میانهٔ درصدها در هر بازهٔ رتبه.",
+  },
+  {
+    href: "/questions/subjects",
+    title: "بانک تست فصل‌به‌فصل کنکور کامپیوتر با پاسخ تشریحی",
+    label: "بانک سؤال",
+    summary: "تست‌های کنکور سال‌های گذشته را به تفکیک درس و فصل‌های ۱۴۰۶ تمرین کن.",
   },
   {
     href: "/guides/booklets-and-answer-keys",
@@ -60,6 +72,16 @@ const examAnalysisLinks: RelatedPublicItem[] = [
     summary: "دفترچهٔ سؤال و کلید هر سال را با کد مجموعهٔ امتحانی پیدا کن.",
   },
 ];
+
+const MASTER_PILLAR_ARTICLE_SLUGS = new Set([
+  "exam-1400-analysis",
+  "exam-1401-analysis",
+  "exam-1402-analysis",
+  "exam-1403-analysis",
+  "exam-1404-analysis",
+  "exam-1405-analysis",
+  "master-computer-orientations",
+]);
 
 const loadArticle = cache(async (slug: string) => {
   try {
@@ -83,6 +105,30 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: 
   "exam-1405-analysis": {
     seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ | تعداد سؤالات، کلید و درصدها",
     seoDescription: "از هر درس کنکور ارشد کامپیوتر ۱۴۰۵ چند سؤال آمد؟ کلید و سطح دشواری درس‌ها را با ۱۴۰۴ مقایسه کن و درصدهای رتبه‌های زیر ۱۰۰ و ۵۰۰ را ببین.",
+  },
+  "exam-1404-analysis": {
+    seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۴ | کلید، بودجه و درصدها",
+    seoDescription: "تحلیل کامل آزمون ارشد مهندسی کامپیوتر ۱۴۰۴: کلید رسمی، تعداد سؤالات هر درس، سطح دشواری و درصد لازم برای رتبه‌های برتر از روی کارنامه‌ها.",
+  },
+  "exam-1403-analysis": {
+    seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۳ | کلید، بودجه و درصدها",
+    seoDescription: "تحلیل کامل آزمون ارشد مهندسی کامپیوتر ۱۴۰۳: کلید رسمی، تعداد سؤالات هر درس، سطح دشواری و درصد لازم برای رتبه‌های برتر از روی کارنامه‌ها.",
+  },
+  "exam-1402-analysis": {
+    seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۲ | کلید، بودجه و درصدها",
+    seoDescription: "تحلیل کامل آزمون ارشد مهندسی کامپیوتر ۱۴۰۲ بر پایهٔ ۱۷۸ کارنامه: کلید رسمی، تعداد سؤالات هر درس و درصد لازم برای هر بازهٔ رتبه.",
+  },
+  "exam-1401-analysis": {
+    seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۱ | کلید، بودجه و درصدها",
+    seoDescription: "تحلیل کامل آزمون ارشد مهندسی کامپیوتر ۱۴۰۱ بر پایهٔ ۲۰۷ کارنامه: کلید رسمی، تعداد سؤالات هر درس و درصد لازم برای هر بازهٔ رتبه.",
+  },
+  "exam-1400-analysis": {
+    seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۰ | کلید، بودجه و درصدها",
+    seoDescription: "تحلیل کامل آزمون ارشد مهندسی کامپیوتر ۱۴۰۰ بر پایهٔ ۱۹۳ کارنامه: کلید رسمی، تعداد سؤالات هر درس و درصد لازم برای هر بازهٔ رتبه.",
+  },
+  "master-computer-orientations": {
+    seoTitle: "گرایش‌های ارشد کامپیوتر؛ معرفی، ظرفیت و رتبهٔ قبولی",
+    seoDescription: "معرفی گرایش‌های ارشد مهندسی کامپیوتر از هوش مصنوعی و نرم‌افزار تا شبکه و امنیت، مقایسه با IT و علوم کامپیوتر و رتبهٔ قبولی هر گرایش.",
   },
 };
 
@@ -172,7 +218,7 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
   // next.config.mjs answers these first; this keeps the merge if that layer is bypassed.
   if (isMergedArticle(params.slug)) permanentRedirect(canonicalHref(`/articles/${params.slug}`));
   const result = await loadArticle(params.slug);
-  const editorialLinks = params.slug === "exam-1405-analysis" ? examAnalysisLinks : [];
+  const editorialLinks = MASTER_PILLAR_ARTICLE_SLUGS.has(params.slug) ? examAnalysisLinks : [];
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.

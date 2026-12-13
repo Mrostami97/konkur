@@ -111,7 +111,7 @@ export function ResourceAccess({ initial }: { initial: ResourceAccessState }) {
         ) : resource.canAccess && resource.hostingMode !== "METADATA_ONLY" ? (
           <a className="button button-primary" href={contentHref}>مشاهدهٔ محتوا در سایت ←</a>
         ) : resource.accessMode === "ACCOUNT" ? (
-          <Link className="button button-primary" href={loginHref}>ورود برای دانلود این جزوه ←</Link>
+          <Link className="button button-primary" href={loginHref} rel="nofollow">ورود برای دانلود این جزوه ←</Link>
         ) : resource.accessMode === "ENTITLEMENT" && offer ? (
           <>
             <p>

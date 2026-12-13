@@ -32,7 +32,7 @@ import { absoluteUrl, pageMetadata, type PageShareImage } from "../../../lib/seo
 import { buildSubjectFaq, type SubjectFaqItem } from "../../../lib/subject-faq";
 import { loadSubjectShareImages, subjectShareImageFor } from "../../../lib/subject-share-image";
 import { SYLLABUS } from "../../../lib/syllabus";
-import { indexableSubjectTopics, type SubjectChapterStats } from "../../../lib/topic-hub";
+import { indexableSubjectTopics, withEffectiveArticleTaxonomy, type SubjectChapterStats } from "../../../lib/topic-hub";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
@@ -112,7 +112,7 @@ async function loadLearning(slug: string): Promise<SubjectLearning> {
     video: (videos ?? []).find((item) => item.externalUrl) ?? null,
     course: subjectCourse(slug, courses ?? []),
     samples,
-    links: subjectStudyLinks(slug, catalog ?? []),
+    links: subjectStudyLinks(slug, (catalog ?? []).map((item) => withEffectiveArticleTaxonomy(item))),
   };
 }
 

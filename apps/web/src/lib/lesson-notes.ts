@@ -10,7 +10,7 @@ export const LESSON_NOTES_PATH = "/lesson-notes";
 export const LESSON_NOTES_LABEL = "درس‌نامه‌ها";
 
 /** An article tagged with one of these is a lesson note. */
-export const LESSON_NOTE_TAGS = ["درس‌نامه", "حل تست"];
+export const LESSON_NOTE_TAGS = ["درس‌نامه", "حل تست", "تمرین تشریحی"];
 
 export function isLessonNote(article: { taxonomyTags?: string[]; contentType?: string | null }): boolean {
   if (article.contentType === "GUIDE") return false;

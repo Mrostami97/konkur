@@ -15,8 +15,8 @@ export const REGISTRATION_NOTICE = {
   source: "https://www.sanjesh.org/fa-IR/sanjesh/4936/news/view/14591/14016/Staging",
   phdExtension: "https://www.sanjesh.org/fa-IR/sanjesh/4936/news/view/14591/13957/Staging",
   period: "۳۰ آذر تا ۶ دی ۱۴۰۵",
-  title: "زمان ثبت‌نام کنکور ارشد ۱۴۰۶ و تاریخ آزمون ارشد و دکتری",
-  description: "طبق اطلاعیهٔ ۱۵ آذر سازمان سنجش، ثبت‌نام ارشد ۱۴۰۶ از ۳۰ آذر تا ۶ دی ۱۴۰۵ است. تاریخ برگزاری آزمون، لینک اطلاعیه و چک‌لیست مدارک را ببین.",
+  title: "تاریخ ثبت‌نام کنکور ارشد ۱۴۰۶ (۳۰ آذر تا ۶ دی) و زمان آزمون",
+  description: "ثبت‌نام کنکور ارشد ۱۴۰۶ از ۳۰ آذر تا ۶ دی ۱۴۰۵ و آزمون ۱۶ و ۱۷ اردیبهشت ۱۴۰۶ است. تاریخ دکتری (۱۶ بهمن)، اطلاعیهٔ رسمی سنجش و چک‌لیست مدارک را ببین.",
 };
 
 const affected = [REGISTRATION_SLUG, "questions-and-coefficients", "master-computer-1406-preparation-guide"];

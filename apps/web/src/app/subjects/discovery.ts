@@ -64,5 +64,5 @@ export function subjectStudyLinks(subject: string, articles: StudyArticle[]): St
     seen.add(slug);
   }
   annual.sort((a, b) => b.href.localeCompare(a.href));
-  return [...budget, ...annual.slice(0, 2), ...notes].slice(0, 8);
+  return [...budget, ...annual.slice(0, 2), ...notes].slice(0, 14);
 }
