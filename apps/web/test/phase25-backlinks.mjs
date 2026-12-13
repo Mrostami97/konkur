@@ -18,6 +18,9 @@ for (const uri of [
   "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
   "https://huggingface.co/datasets/error1997/konkur-computer-1406-budget",
   "https://huggingface.co/spaces/error1997/konkur-computer-1406-calculator",
+  "https://dev.to/mrostami97",
+  "https://hashnode.com/@mrostami97",
+  "https://kunkurcomputer.hashnode.dev/",
   "https://virgool.ir/@stackexchangn1997",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
