@@ -3,6 +3,7 @@ import { phase11DateIso, phase11SubjectContent, type Phase11SubjectSlug } from "
 import { phase12EditorialPages } from "../content/phase12";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
+import { isSupersededCalendarImage } from "./registration-notice";
 import type { Availability } from "./availability";
 import { absoluteMediaUrl, absoluteUrl, articleModifiedTime } from "./seo";
 import {
@@ -142,7 +143,7 @@ function articleSitemapImages(article: PublicArticle): SitemapImage[] {
   for (const block of blocks) {
     if ((block.type !== "image" && block.type !== "chart") || typeof block.media_key !== "string") continue;
     const asset = assets.find((item) => item.media_key === block.media_key);
-    if (!asset?.checksum) continue;
+    if (!asset?.checksum || isSupersededCalendarImage(asset.checksum)) continue;
     const loc = absoluteUrl(`/api/media/${asset.checksum.replace("sha256:", "")}`);
     if (seen.has(loc)) continue;
     seen.add(loc);

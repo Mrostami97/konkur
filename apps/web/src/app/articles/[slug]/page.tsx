@@ -12,8 +12,7 @@ import {
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { articles as allArticles, editorialDateIso, findEditorialPage, subjects as editorialSubjects } from "../../../content/editorial";
 import { canonicalHref, isMergedArticle, withoutMergedArticles } from "../../../lib/merged-pages";
-
-const articles = withoutMergedArticles(allArticles);
+import { readingSeries } from "../../../lib/reading-series";
 import { pageMetadata } from "../../../lib/seo";
 import { relatedArticleItems, type RelatedArticleCandidate } from "../../../lib/related-articles";
 import { relatedTaxonomyItems } from "../../../lib/related-taxonomy";
@@ -29,6 +28,8 @@ import {
   withEffectiveArticleTaxonomy,
   type SubjectChapterStats,
 } from "../../../lib/topic-hub";
+
+const articles = withoutMergedArticles(allArticles);
 
 interface TaxonomyEntry {
   code: string;
@@ -71,10 +72,17 @@ const loadArticle = cache(async (slug: string) => {
 const subjectTitleBySlug = new Map(editorialSubjects.map((item) => [item.slug, item.title]));
 
 const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: string }> = {
+  "master-computer-admitted-ranks-full-table": {
+    seoTitle: "رتبه قبولی ارشد کامپیوتر به تفکیک دانشگاه و گرایش | جدول",
+    seoDescription: "میانهٔ رتبه‌های قبولی روزانهٔ ارشد کامپیوتر را به تفکیک دانشگاه و گرایش مقایسه کن. جدول بر اساس کارنامه‌های ۱۴۰۰ تا ۱۴۰۴ تهیه شده و حد نصاب قطعی نیست.",
+  },
+  "small-orientations-bioinformatics-algorithms-data-science": {
+    seoTitle: "رتبه قبولی بیوانفورماتیک، الگوریتم و علم داده ارشد کامپیوتر",
+    seoDescription: "برای قبولی ارشد بیوانفورماتیک چه رتبه‌ای ثبت شده؟ رتبه، درصد و معدل پذیرفته‌شدگان سه گرایش را در نمونهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۴ مقایسه کن.",
+  },
   "exam-1405-analysis": {
-    seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵؛ کلید، سطح دشواری و درصدها",
-    seoDescription:
-      "تحلیل کامل کنکور ارشد مهندسی کامپیوتر ۱۴۰۵ در مقایسه با ۱۴۰۴: کلید و تعداد تست هر درس، سطح دشواری، درصد لازم برای رتبه زیر ۱۰۰ و ۵۰۰، و نقش ریاضی و زبان.",
+    seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ | تعداد سؤالات، کلید و درصدها",
+    seoDescription: "از هر درس کنکور ارشد کامپیوتر ۱۴۰۵ چند سؤال آمد؟ کلید و سطح دشواری درس‌ها را با ۱۴۰۴ مقایسه کن و درصدهای رتبه‌های زیر ۱۰۰ و ۵۰۰ را ببین.",
   },
 };
 
@@ -127,7 +135,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   return {};
 }
 
-async function relatedContent(article: PublicArticleRecord, editorialLinks: RelatedPublicItem[]): Promise<RelatedPublicItem[]> {
+async function relatedContent(article: PublicArticleRecord, editorialLinks: RelatedPublicItem[]) {
   const syllabusSubjects = syllabusSubjectsForArticle(article);
   const [subjects, topics, catalog, statsEntries] = await Promise.all([
     apiGetPublic<TaxonomyEntry[]>("/subjects", cached).catch(() => []),
@@ -153,7 +161,10 @@ async function relatedContent(article: PublicArticleRecord, editorialLinks: Rela
     ...relatedArticleItems(enrichedArticle, enrichedCatalog, 4),
   ];
   const seen = new Set<string>();
-  return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
+  return {
+    related: combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href))),
+    series: readingSeries(article.slug, withoutMergedArticles(catalog ?? [])),
+  };
 }
 
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
@@ -166,7 +177,7 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
     const article = withArticleSeoOverride(result.article);
-    const [related, fallbackShareImage] = await Promise.all([
+    const [{ related, series }, fallbackShareImage] = await Promise.all([
       relatedContent(article, editorialLinks),
       loadArticleFallbackImage(article),
     ]);
@@ -174,6 +185,7 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
       <PublicArticleView
         article={article}
         related={related}
+        series={series}
         fallbackShareImage={fallbackShareImage}
         inferredSubjectCodes={effectiveArticleSubjectCodes(article)}
       />

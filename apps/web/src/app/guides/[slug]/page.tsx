@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { needsScheduleNotice, priorSchedule, REGISTRATION_NOTICE, REGISTRATION_SLUG } from "../../../lib/registration-notice";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EditorialPageView } from "../../../components/EditorialPageView";
@@ -66,12 +67,12 @@ const STATIC_GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: s
   "master-computer-engineering-1406": {
     title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب، منابع و بودجه‌بندی",
     description:
-      "راهنمای کامل کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷): جدول رسمی دروس و ضرایب جدید، درس‌های حذف و اضافه‌شده، منابع هر درس، ظرفیت دانشگاه‌ها و برنامهٔ مطالعه.",
+      "در کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷) ضریب زبان ۱، ریاضیات ۲ و تخصصی ۴ است. جدول دروس، تغییرات نسبت به ۱۴۰۵، منابع و ظرفیت گرایش‌ها را ببین.",
   },
   "master-exam-changes-1406": {
     title: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶؛ دروس حذف و اضافه‌شده",
     description:
-      "جدول رسمی تغییرات کنکور ارشد کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶: اضافه شدن جبر خطی و برنامه‌سازی، درس‌های حذف‌شده مثل شبکه و پایگاه داده، و ضرایب جدید.",
+      "جبر خطی و مبانی برنامه‌سازی به ۱۲۷۷ اضافه شدند. تغییر درس‌ها و ضرایب ۱۴۰۶ را با ۱۴۰۵ مقایسه کن و تفاوت مهندسی کامپیوتر با IT و علوم کامپیوتر را ببین.",
   },
 };
 
@@ -93,21 +94,23 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const params = await pendingParams;
   const result = await loadGuide(params.slug);
   if (result.article) {
-    const fallbackImage = await loadGuideFallbackImage(result.article);
+    const update = result.article.slug === REGISTRATION_SLUG && needsScheduleNotice(result.article);
+    const fallbackImage = update ? undefined : await loadGuideFallbackImage(result.article);
     return pageMetadata({
-      title: result.article.seoTitle ?? result.article.title,
-      description: result.article.seoDescription ?? result.article.summary,
+      title: update ? REGISTRATION_NOTICE.title : result.article.seoTitle ?? result.article.title,
+      description: update ? REGISTRATION_NOTICE.description : result.article.seoDescription ?? result.article.summary,
       path: publicArticlePath(result.article),
       type: "article",
       publishedTime: result.article.publishedAt,
       modifiedTime: result.article.reviewedAt,
-      image: articleShareImage(result.article) ?? fallbackImage,
+      image: update ? undefined : articleShareImage(result.article) ?? fallbackImage,
     });
   }
   const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
   if (staticGuide && [...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
-    const seoOverride = STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
+    const seoOverride = staticGuide.slug === REGISTRATION_SLUG && priorSchedule(staticGuide.slug, staticGuide.quickAnswer ?? "")
+      ? REGISTRATION_NOTICE : STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
       title: seoOverride?.title ?? staticGuide.title,
       description: seoOverride?.description ?? staticGuide.description,

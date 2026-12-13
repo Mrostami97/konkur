@@ -591,3 +591,25 @@
   .rd-size span[role="status"] { min-width: 4.25rem; font-size: .73rem; }
 }
 @media print { .rd-tools { display: none; } }
+
+.rd-schedule { padding: clamp(1rem, 3vw, 1.5rem); background: #eaf8f5; color: #17364b; border: 1px solid #bdded9; border-radius: 1.15rem; line-height: 2; scroll-margin-top: 8rem; }
+.rd-schedule > strong { display: flex; align-items: center; gap: .55rem; font-size: 1.14rem; color: #075d56; }
+.rd-schedule > strong svg { flex: none; width: 1.5rem; height: 1.5rem; }
+.rd-schedule p { margin: .55rem 0; }
+.rd-schedule dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap: .6rem; margin-block: .9rem; }
+.rd-schedule dl div { background: white; border-radius: .9rem; padding: .68rem 1rem; }
+.rd-schedule dt, .rd-schedule small { font-size: .86rem; color: #38536a; }
+.rd-schedule dd { margin: 0; font-weight: 780; }
+.rd-schedule a, .rd-previous a { color: #06594d; text-decoration: underline; text-underline-offset: .25em; }
+.rd-previous details { border: 1px solid var(--rd-line); border-radius: .8rem; background: #f7fafb; padding: .5rem 1rem; }
+.rd-previous summary { color: #415573; cursor: pointer; font-size: .92rem; line-height: 2; padding-block: .35rem; }
+
+.rd-series { background: linear-gradient(130deg,#f3f6ff,#eaf8f5); border: 1px solid #d6e7e7; border-radius: 1.15rem; padding: clamp(.85rem,2vw,1.35rem); }
+.rd-series h2 { font-size: 1.05rem; line-height: 1.9; margin: 0; color: #10233f; }
+.rd-series p { margin: .25rem 0 .75rem; line-height: 1.9; font-size: .9rem; color: #3a526a; }
+.rd-series ul { display: flex; flex-wrap: wrap; list-style: none; gap: .45rem; margin: 0; padding: 0; }
+.rd-series li { display: flex; }
+.rd-series li > * { display: inline-flex; gap: .4rem; align-items: center; padding: .5rem .85rem; min-height: 44px; font-size: .9rem; font-weight: 650; color: #075d56; border: 1px solid #c8dfdc; background: #fff; text-decoration: none; border-radius: .85rem; }
+.rd-series li > span { background: #10233f; border-color: #10233f; color: #fff; }
+.rd-series a:is(:hover,:focus-visible) { background: #dcf4ee; border-color: #118072; }
+@media print { .rd-series { display: none; } }

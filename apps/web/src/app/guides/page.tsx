@@ -13,7 +13,7 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "راهنمای برنامه‌ریزی و کنکور ۱۴۰۶ کامپیوتر",
+    title: "راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ و برنامه‌ریزی درسی",
     description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
     path: "/guides",
     noIndex: Object.keys(searchParams).length > 0,
@@ -44,7 +44,7 @@ export default async function GuidesPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/guides")}#webpage`,
-      name: "راهنمای برنامه‌ریزی و کنکور ۱۴۰۶ کامپیوتر",
+      name: "راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ و برنامه‌ریزی درسی",
       description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
       url: absoluteUrl("/guides"),
       inLanguage: "fa-IR",
@@ -81,7 +81,7 @@ export default async function GuidesPage() {
       <div className="pg-hero-wrap">
         <div className="pg-shell pg-hero">
           <p className="pg-eyebrow">راهنماها</p>
-          <h1>از انتخاب مسیر تا برنامهٔ هفته و روز آزمون</h1>
+          <h1>راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</h1>
           <p className="pg-lede">از برنامهٔ مطالعه و مرور تا دروس، ضرایب و تقویم کنکور ۱۴۰۶؛ هر راهنما اول جواب کوتاه را می‌دهد، بعد جزئیات را.</p>
         </div>
       </div>

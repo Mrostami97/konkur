@@ -1,3 +1,4 @@
+import type { ReadingSeries } from "../lib/reading-series";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ContentBlocks, RichText } from "./ContentBlocks";
@@ -6,6 +7,8 @@ import { EmptyState } from "./ui";
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
+import { RegistrationNotice, PreviousCalendar } from "./reading/RegistrationNotice";
+import { needsScheduleNotice, oldCalendarBlock, REGISTRATION_NOTICE, REGISTRATION_SLUG } from "../lib/registration-notice";
 import { ReadingTools } from "./reading/ReadingTools";
 import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
@@ -277,15 +280,20 @@ function hasFigureBlock(blocks: PublicContentBlock[]) {
 export function PublicArticleView({
   article,
   related = [],
+  series,
   fallbackShareImage,
   inferredSubjectCodes,
 }: {
   article: PublicArticleRecord;
   related?: RelatedPublicItem[];
+  series?: ReadingSeries | null;
   fallbackShareImage?: PageShareImage;
   inferredSubjectCodes?: string[];
 }) {
   const path = publicArticlePath(article);
+  const updated = needsScheduleNotice(article);
+  const calendar = updated && article.slug === REGISTRATION_SLUG;
+  const description = calendar ? REGISTRATION_NOTICE.description : article.seoDescription ?? article.summary;
   const lessonNote = isLessonNote(article);
   const collectionName = article.contentType === "GUIDE" ? "راهنماها" : lessonNote ? LESSON_NOTES_LABEL : "مقاله‌ها";
   const collectionPath = article.contentType === "GUIDE" ? "/guides" : lessonNote ? LESSON_NOTES_PATH : "/articles";
@@ -317,7 +325,7 @@ export function PublicArticleView({
     "@id": `${absoluteUrl(path)}#article`,
     url: absoluteUrl(path),
     headline: article.title,
-    description: article.seoDescription ?? article.summary,
+    description,
     inLanguage: "fa-IR",
     isAccessibleForFree: true,
     articleSection: collectionName,
@@ -338,20 +346,20 @@ export function PublicArticleView({
   };
   // Google's Article guidelines recommend an image: the article's own first figure,
   // or its mapped bespoke 1200x675 editorial chart when imported without inline figures.
-  const ownImages = articleImages(article);
+  const ownImages = calendar ? [] : articleImages(article);
   if (ownImages.length > 0) {
     articleSchema.image = ownImages;
-  } else if (fallbackShareImage) {
+  } else if (!calendar && fallbackShareImage) {
     articleSchema.image = [fallbackShareImage.url];
   }
-  const primaryShare = articleShareImage(article) ?? fallbackShareImage;
+  const primaryShare = calendar ? undefined : articleShareImage(article) ?? fallbackShareImage;
   const webPageSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     name: article.title,
-    description: article.seoDescription ?? article.summary,
+    description,
     mainEntity: { "@id": `${absoluteUrl(path)}#article` },
     isPartOf: { "@id": absoluteUrl("/#website") },
     breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` },
@@ -397,7 +405,23 @@ export function PublicArticleView({
     })),
   };
 
-  const faqSchema = faqPageSchema(Array.isArray(article.contentBlocks) ? article.contentBlocks : [], absoluteUrl(path));
+  // Don't surface old answers about deadlines as current facts in search.
+  const faqSchema = updated ? null : faqPageSchema(Array.isArray(article.contentBlocks) ? article.contentBlocks : [], absoluteUrl(path));
+
+  function renderBlocks(blocks: PublicArticleRecord["contentBlocks"], eagerFirstFigure = false) {
+    if (!updated || !blocks.some(oldCalendarBlock)) {
+      return <ContentBlocks blocks={blocks} assets={article.assets ?? []} eagerFirstFigure={eagerFirstFigure} />;
+    }
+    return blocks.map((block, index) => {
+      const rendered = <ContentBlocks key={index} blocks={[block]} assets={article.assets ?? []} />;
+      if (!oldCalendarBlock(block)) return rendered;
+      return (
+        <PreviousCalendar key={index} slug={article.slug} text={block.type === "text" && typeof block.text === "string" ? block.text : undefined}>
+          {rendered}
+        </PreviousCalendar>
+      );
+    });
+  }
 
   const leadSubject = effectiveSubjectCodes.map((code) => findSubject(code)).find(Boolean);
   const tone = leadSubject ? SUBJECT_TONE[leadSubject.slug] ?? "blue" : article.contentType === "GUIDE" ? "teal" : "blue";
@@ -421,7 +445,7 @@ export function PublicArticleView({
           ...(article.validForYear ? [`ویژهٔ ${toPersianDigits(article.validForYear)}`] : []),
         ]}
         title={article.title}
-        deck={article.summary}
+        deck={calendar ? description : article.summary}
         meta={[
           ...(reviewedAt ? [<span key="reviewed"><Glyph name="shield" />آخرین بررسی <b>{reviewedAt}</b></span>] : []),
           ...(publishedAt ? [<span key="published"><Glyph name="calendar" />انتشار <b>{publishedAt}</b></span>] : []),
@@ -433,36 +457,51 @@ export function PublicArticleView({
       <div className="rd-wrap rd-layout">
         <article className="rd-main">
           <ReadingTools key={path} path={path} title={article.title}>{contents}</ReadingTools>
-          {article.quickAnswer && (
+          {updated && <RegistrationNotice calendar={calendar} />}
+          {article.quickAnswer && !calendar && (
             <aside className="answer-first" aria-labelledby="quick-answer-title">
               <strong id="quick-answer-title">پاسخ سریع</strong>
               <p><RichText text={article.quickAnswer} /></p>
             </aside>
           )}
 
-          {reviewDueAt && (
+          {reviewDueAt && !updated && (
             <aside className="official-disclaimer">
               <strong>تاریخ‌ها را با اطلاعیهٔ سنجش تطبیق بده</strong>
               <p>دفترچه و اطلاعیه‌های تازهٔ سازمان سنجش ملاک نهایی است؛ این صفحه را هم با هر اطلاعیه به‌روز می‌کنیم.</p>
             </aside>
           )}
 
+          {series && (
+            <nav className="rd-series" aria-label={series.title}>
+              <h2>{series.title}</h2>
+              <p>{series.hint}</p>
+              <ul>
+                {series.links.map(({ href, label, current }) => (
+                  <li key={href}>
+                    {current ? <span aria-current="page">{label}</span> : <Link href={href} prefetch={false}>{label}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           {article.contentBlocks.length > 0 ? (
             <div className="editorial-body">
-              {intro.length > 0 && <ContentBlocks blocks={intro} assets={article.assets ?? []} eagerFirstFigure={introHasFigure} />}
+              {intro.length > 0 && renderBlocks(intro, introHasFigure)}
               {sections.map((section) => section.faq && section.faq.length > 0 ? (
                 // id="faq" matches the FAQPage data's @id (#faq); each answer has its own anchor.
                 <section id={anchorOf(section)} key={section.id} className="editorial-faq" style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
-                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} eagerFirstFigure={section.id === firstFigureSectionId} />
+                  {renderBlocks(section.blocks, section.id === firstFigureSectionId)}
                   {section.faq.map((item, index) => (
                     <div key={item.id} id={`${anchorOf(section)}-${index + 1}`}>
-                      <ContentBlocks blocks={item.blocks} assets={article.assets ?? []} />
+                      {renderBlocks(item.blocks)}
                     </div>
                   ))}
                 </section>
               ) : (
                 <section id={section.id} key={section.id} style={sectionNumberStyle(mainSectionNumbers.get(section.id))}>
-                  <ContentBlocks blocks={section.blocks} assets={article.assets ?? []} eagerFirstFigure={section.id === firstFigureSectionId} />
+                  {renderBlocks(section.blocks, section.id === firstFigureSectionId)}
                 </section>
               ))}
             </div>

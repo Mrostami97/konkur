@@ -77,7 +77,7 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
     <div className="bd-body">
       <section className="bd-card" aria-labelledby="bd-heat-title">
         <header className="bd-card-head">
-          <h2 id="bd-heat-title">هر درس در هر سال چند تست داشت؟</h2>
+          <h2 id="bd-heat-title">تعداد سؤالات هر درس در کنکور ارشد {track.name}</h2>
           <div className="bd-tabs" role="group" aria-label="مجموعهٔ امتحانی">
             {(["ce", "it", "cs"] as const).map((key) => (
               <button type="button" key={key} aria-pressed={trackKey === key} onClick={() => setTrackKey(key)}>
@@ -87,16 +87,17 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
           </div>
         </header>
         <p className="bd-lede">
-          رنگ تیره‌تر یعنی تست بیشتر. درس‌هایی که در ۱۴۰۶ نیستند کم‌رنگ آمده‌اند؛ تست‌هایشان برای ۱۴۰۶ به کار نمی‌آید.
+          رنگ تیره‌تر یعنی سؤال بیشتر. ردیف‌های کم‌رنگ مربوط به درس‌هایی‌اند که از فهرست ۱۴۰۶ حذف شده‌اند. عددهای جدول مربوط به دفترچه‌های گذشته‌اند.
           {track.note ? ` ${track.note}` : ""}
         </p>
         <div className="bd-heat-wrap">
           <table className="bd-heat">
+            <caption className="sr-only">بودجه‌بندی {track.name} از {fa(shown[0])} تا {fa(shown[shown.length - 1])} به تفکیک درس و سال</caption>
             <thead>
               <tr>
                 <th scope="col">درس</th>
                 {shown.map((y) => <th scope="col" key={y}>{fa(y)}</th>)}
-                <th scope="col">تست تمرینی در بانک</th>
+                <th scope="col">جمع سؤال‌ها از {fa(track.years[0])}</th>
               </tr>
             </thead>
             <tbody>

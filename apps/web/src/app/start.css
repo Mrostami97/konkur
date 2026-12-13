@@ -154,7 +154,6 @@
 }
 @media (max-width: 560px) {
   .hx-hero { padding-block: 1.15rem 4.95rem; }
-  .hx-hero .hx-lede span { display: none; }
   .hx-hero .hx-lede { margin-top: .3rem; font-size: .94rem; }
   .hx-hero .hx-actions, .hx-hero .hs { margin-top: .78rem; }
   .hx-hero h1 { margin-top: .36rem; }
@@ -197,3 +196,42 @@
 @media (forced-colors: active) {
   .hx-h1-accent { background: none; color: CanvasText; }
 }
+
+.hx-step-links { display: flex; gap: .25rem 1rem; flex-wrap: wrap; margin-top: .4rem; }
+.hx-step-links .hc-step-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; color: #06594d; font-size: .91rem; }
+.hx-has-map .hx-step-links { grid-column: 2; }
+
+/* The teacher's byline stays visible beside the first invitation to practise. */
+.hx-sharif { position: relative; display: inline-block; color: #ffdc97; }
+.hx-sharif svg { position: absolute; width: 106%; right: -3%; bottom: -.05em; height: .23em; }
+.hx-mentor, .hx-profile, .hx-outcomes { display: flex; align-items: center; }
+.hx-mentor { margin-top: 1.55rem; gap: .55rem 1.5rem; flex-wrap: wrap; }
+.hx-profile { text-decoration: none; color: white; gap: .85rem; }
+.hx-portrait { display: block; flex: none; width: 4.5rem; border-radius: 50%; padding: 2px; background: linear-gradient(135deg,#fff7d9,#fbc86d 45%,#65edcc); box-shadow: 0 0 0 5px #ffffff0a; }
+.hx-portrait img { display: block; width: 100%; height: auto; border-radius: 50%; border: 2px solid #12263c; }
+.hx-profile strong, .hx-profile small { display: block; }
+.hx-profile strong { font-weight: 830; font-size: 1.16rem; color: #fff; }
+.hx-profile small { margin-top: .15rem; font-size: .91rem; color: #ffe0a6; line-height: 1.7; }
+.hx-outcomes { color: #96f9df; text-decoration: none; min-height: 44px; gap: .4rem; font-size: .91rem; font-weight: 740; }
+.hx-outcomes svg { width: 1.15rem; height: 1.15rem; }
+.hx-outcomes:hover, .hx-profile:hover strong { color: white; text-decoration: underline; text-underline-offset: .35em; }
+.hx-mentor a:focus-visible { outline: 3px solid #fff1bb; outline-offset: .3rem; border-radius: .6rem; }
+@media (max-width: 1100px) {
+  .hx-mentor { gap: .3rem .9rem; }
+  .hx-profile small { font-size: .84rem; }
+  .hx-portrait { width: 3.9rem; }
+}
+@media (max-width: 560px), (min-width: 861px) and (max-width: 980px) {
+  .hx-mentor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; margin-block: 1.05rem .55rem; position: relative; }
+  .hx-profile { grid-column: 1 / -1; grid-row: 1; gap: .6rem; }
+  .hx-portrait { width: 3.4rem; }
+  .hx-profile strong { font-size: 1rem; width: fit-content; }
+  .hx-profile small { font-size: .79rem; }
+  .hx-outcomes { grid-column: 2; grid-row: 1; position: relative; font-size: .8rem; margin-top: -.56rem; gap: .25rem; }
+  .hx-hero .hx-lede { line-height: 1.88; }
+}
+@media (max-width: 358px) {
+  .hx-profile small { font-size: .73rem; }
+  .hx-outcomes { font-size: .74rem; }
+}
+@media (forced-colors: active) { .hx-sharif { color: CanvasText; } }

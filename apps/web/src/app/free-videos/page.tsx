@@ -9,6 +9,9 @@ import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { FREE_VIDEO_TITLE, freeVideoDescription, previewTotal } from "../courses/discovery";
+import { courseSubject } from "../courses/course-visual";
+import type { CatalogCourse } from "../courses/catalog";
 import "../home.css";
 import "../landing.css";
 
@@ -17,13 +20,7 @@ import "../landing.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-interface Course {
-  slug: string;
-  title: string;
-  subject?: { slug?: string; code?: string } | null;
-  previewCount?: number;
-  hasVideo?: boolean;
-}
+type Course = Pick<CatalogCourse, "slug" | "title" | "subject" | "previewCount" | "hasVideo">;
 
 type LinkedVideo = FreeVideo & { externalUrl: string };
 
@@ -37,7 +34,7 @@ async function load<T>(path: string): Promise<T | null> {
 
 const loadVideos = cache(async (): Promise<LinkedVideo[] | null> => {
   const rows = await load<FreeVideo[]>("/resources?kind=VIDEO");
-  return rows ? rows.filter((row): row is LinkedVideo => Boolean(row.externalUrl)) : null;
+  return rows ? rows.filter((row): row is LinkedVideo => Boolean(row.externalUrl) && subjects.some((subject) => row.subjectCodes.includes(subject.slug))) : null;
 });
 
 const loadCourses = cache(async (): Promise<Course[] | null> => load<Course[]>("/courses"));
@@ -47,20 +44,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const hasVideos = Boolean(videos && videos.length > 0);
   const hasSamples = Boolean(courses && courses.some((course) => (course.previewCount ?? 0) > 0));
   return pageMetadata({
-    title: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
-    description:
-      "نمونه‌های ویدیویی دوره‌های کنکور کامپیوتر را بدون خرید ببین، سبک تدریس را مقایسه کن و با تست‌های واقعی کنکور تمرین کن.",
+    title: FREE_VIDEO_TITLE,
+    description: freeVideoDescription(courses ?? [], videos?.length ?? 0),
     path: "/free-videos",
-    noIndex: (videos === null && courses === null) || (!hasVideos && !hasSamples),
+    noIndex: !hasVideos && !hasSamples,
   });
-}
-
-/** The course that teaches a subject: its linked subject first, then its title. */
-function courseFor(courses: Course[], slug: string, titles: string[]) {
-  return (
-    courses.find((course) => (course.subject?.code ?? course.subject?.slug) === slug) ??
-    courses.find((course) => titles.some((title) => course.title.includes(title)))
-  );
 }
 
 export default async function FreeVideosPage() {
@@ -77,12 +65,12 @@ export default async function FreeVideosPage() {
     .map((subject) => ({
       subject,
       videos: list.filter((video) => home.get(video.slug) === subject.slug),
-      course: courseFor(catalogue, subject.slug, [subject.shortTitle, subject.title]),
+      course: catalogue.find((course) => courseSubject(course) === subject.slug),
     }))
     .filter((group) => group.videos.length > 0);
   // Our own free lessons: the free samples of each published course.
   const samples = catalogue.filter((course) => (course.previewCount ?? 0) > 0);
-  const sampleCount = samples.reduce((sum, course) => sum + (course.previewCount ?? 0), 0);
+  const sampleCount = previewTotal(samples);
   const covered = new Set(list.flatMap((video) => video.subjectCodes));
   const uncovered = subjects.filter((subject) => !covered.has(subject.slug));
 
@@ -91,10 +79,10 @@ export default async function FreeVideosPage() {
       name: `${course.title} (${toPersianDigits(course.previewCount ?? 0)} جلسهٔ رایگان)`,
       url: absoluteUrl(`/courses/${course.slug}`),
     })),
-    ...list.map((video) => ({
+    ...groups.flatMap((group) => group.videos.map((video) => ({
       name: video.title,
-      url: absoluteUrl(`/resources/${video.slug}`),
-    })),
+      url: video.externalUrl,
+    }))),
   ];
 
   const structured: Record<string, unknown>[] = [
@@ -102,8 +90,8 @@ export default async function FreeVideosPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/free-videos")}#webpage`,
-      name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
-      description: "جلسه‌های رایگان دوره‌های کنکور کامپیوتر و کلاس‌های ضبط‌شدهٔ دانشگاهی برای ارشد کامپیوتر و IT؛ بدون ثبت‌نام ببین و از پایهٔ درست شروع کن.",
+      name: FREE_VIDEO_TITLE,
+      description: freeVideoDescription(samples, list.length),
       url: absoluteUrl("/free-videos"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -111,7 +99,7 @@ export default async function FreeVideosPage() {
         ? {
             mainEntity: {
               "@type": "ItemList",
-              name: "ویدیوی رایگان دروس کنکور ارشد کامپیوتر",
+              name: FREE_VIDEO_TITLE,
               numberOfItems: itemListEntries.length,
               itemListElement: itemListEntries.map((item, index) => ({
                 "@type": "ListItem",
@@ -147,13 +135,13 @@ export default async function FreeVideosPage() {
           <p className="h-kicker h-kicker-light">
             <span className="h-free-badge">رایگان</span> برای شروع مطالعه
           </p>
-          <h1>ویدیوی رایگان دروس کنکور کامپیوتر</h1>
+          <h1>{FREE_VIDEO_TITLE}</h1>
           <p className="lp-lede">
             {sampleCount > 0
               ? "قبل از خرید، یک جلسهٔ نمونه ببین تا با روش تدریس آشنا شوی. بعد با چند تست از همان درس خودت را بسنج."
               : "یک درس انتخاب کن و از ویدیوهای آموزشی آن شروع کن."}
           </p>
-          {list.length === 0 && sampleCount > 0 && (
+          {sampleCount > 0 && (
             <div className="lp-facts">
               <span><b>{toPersianDigits(sampleCount)}</b> جلسهٔ رایگان</span>
               <span><b>{toPersianDigits(samples.length)}</b> دوره با نمونهٔ رایگان</span>
@@ -161,9 +149,8 @@ export default async function FreeVideosPage() {
           )}
           {list.length > 0 && (
             <div className="lp-facts">
-              <span><b>{toPersianDigits(list.length)}</b> دورهٔ کامل رایگان</span>
+              <span><b>{toPersianDigits(list.length)}</b> مجموعهٔ ویدیویی از ناشر اصلی</span>
               <span><b>{toPersianDigits(groups.length)}</b> درس کنکور</span>
-              <span><b>۱۰۰٪</b> رایگان، بدون ثبت‌نام</span>
             </div>
           )}
         </div>
@@ -285,8 +272,8 @@ export default async function FreeVideosPage() {
 
             {uncovered.length > 0 && (
               <section className="lp-group lp-uncovered">
-                <h2>درس‌هایی که هنوز ویدیوی رایگان معتبرشان را ثبت نکرده‌ایم</h2>
-                <p>فقط کلاسی را اینجا می‌گذاریم که کامل، رایگان و از منبع قابل استناد باشد؛ برای این درس‌ها از صفحهٔ خود درس شروع کن.</p>
+                <h2>درس‌های بدون مجموعهٔ ویدیویی از ناشر بیرونی</h2>
+                <p>برای این درس‌ها از سرفصل‌ها و منابع هر درس شروع کن.</p>
                 <div className="lp-chips">
                   {uncovered.map((subject) => (
                     <Link href={`/subjects/${subject.slug}`} key={subject.slug} className="h-chip-soft">
@@ -300,7 +287,7 @@ export default async function FreeVideosPage() {
             <aside className="lp-note">
               <strong>دربارهٔ حق نشر</strong>
               <p>
-                ویدیوها متعلق به ناشر اصلی‌شان هستند و روی این سایت کپی، بازنشر یا پخش نمی‌شوند؛ هر کارت فقط تو را
+                ویدیوهای بیرونی متعلق به ناشر اصلی‌شان هستند. هر کارت تو را
                 به صفحهٔ اصلی درس در سایت ناشر می‌برد. <Link href="/source-policy">سیاست منبع و حق نشر</Link>
               </p>
             </aside>

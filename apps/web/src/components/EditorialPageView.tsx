@@ -7,6 +7,8 @@ import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
+import { RegistrationNotice, PreviousCalendar } from "./reading/RegistrationNotice";
+import { priorSchedule, REGISTRATION_SLUG } from "../lib/registration-notice";
 import { ReadingTools } from "./reading/ReadingTools";
 import { OWNER_NAME, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
@@ -41,6 +43,7 @@ export function EditorialPageView({
   shareImage?: PageShareImage;
 }) {
   const path = `${basePath}/${page.slug}`;
+  const calendar = page.slug === REGISTRATION_SLUG && priorSchedule(page.slug, page.quickAnswer ?? "");
   const resolvedImage = shareImage
     ? {
         "@type": "ImageObject",
@@ -179,14 +182,21 @@ export function EditorialPageView({
             </aside>
           )}
 
-          <div className="answer-first">
+          {calendar ? <RegistrationNotice calendar /> : <div className="answer-first">
             <strong>پاسخ سریع</strong>
             <p><RichText text={quickAnswer(page)} /></p>
-          </div>
+          </div>}
 
           <div className="editorial-body">
             {page.sections.map((section, index) => (
-              <section id={`section-${index + 1}`} key={section.title} style={sectionNumberStyle(index + 1)}>
+              calendar && section.table ? (
+                <section id={`section-${index + 1}`} key={section.title}>
+                  <h2>{section.title}</h2>
+                  <PreviousCalendar>
+                    {section.table.rows.map((row) => <p key={row[0]}>{row.join(" · ")}</p>)}
+                  </PreviousCalendar>
+                </section>
+              ) : <section id={`section-${index + 1}`} key={section.title} style={sectionNumberStyle(index + 1)}>
                 <h2><RichText text={section.title} /></h2>
                 {section.paragraphs?.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}><RichText text={bullet} /></li>)}</ul>}
