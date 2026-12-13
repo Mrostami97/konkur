@@ -1,11 +1,11 @@
 import { Module } from "@nestjs/common";
 import { IdentityModule } from "../identity/identity.module";
-import { AnalyticsAdminController, RankEstimateController } from "./analytics.controller";
+import { AnalyticsAdminController, RankEstimateController, TelemetryPublicController } from "./analytics.controller";
 import { AnalyticsService } from "./analytics.service";
 
 @Module({
   imports: [IdentityModule],
-  controllers: [RankEstimateController, AnalyticsAdminController],
+  controllers: [RankEstimateController, AnalyticsAdminController, TelemetryPublicController],
   providers: [AnalyticsService],
   exports: [AnalyticsService],
 })

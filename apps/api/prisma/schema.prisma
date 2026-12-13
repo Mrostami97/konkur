@@ -2152,3 +2152,35 @@ model BankTrialSettings {
 
   @@map("bank_trial_settings")
 }
+
+/// Anonymous on-site search query log (zero PII: no userId, IP, or session).
+/// Surfaces high-demand topics and zero-result queries to guide content creation.
+model SiteSearchLog {
+  id          String   @id @default(uuid())
+  query       String
+  resultCount Int
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([query])
+  @@index([resultCount, createdAt])
+  @@map("site_search_logs")
+}
+
+/// Anonymous Real User Monitoring (RUM) Core Web Vitals sample (zero PII).
+/// Tracks LCP, INP, CLS, FCP, and TTFB grouped by normalized route template
+/// and device class while CrUX / Search Console still lack field volume.
+model WebVitalSample {
+  id         String   @id @default(uuid())
+  metric     String
+  value      Float
+  rating     String
+  routeGroup String
+  device     String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([metric, createdAt])
+  @@index([routeGroup, metric, createdAt])
+  @@map("web_vital_samples")
+}

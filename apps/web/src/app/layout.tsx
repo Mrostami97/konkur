@@ -7,6 +7,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { TelegramBridge } from "../components/TelegramBridge";
 import { ServiceWorkerRegistration } from "../components/ServiceWorkerRegistration";
 import { StructuredData } from "../components/StructuredData";
+import { WebVitalsReporter } from "../components/WebVitalsReporter";
 import { subjects } from "../content/editorial";
 import { absoluteUrl, INDEXABLE_ROBOTS, OWNER_PERSON_ID, SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
 import "./globals.css";
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <MobileNav />
         </PublicChrome>
         <ServiceWorkerRegistration />
+        <WebVitalsReporter />
         <TelegramBridge />
       </body>
     </html>

@@ -2,6 +2,14 @@ import { BadRequestException, Injectable, NotFoundException } from "@nestjs/comm
 import { Degree } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import { EstimateRankDto } from "./dto/estimate-rank.dto";
+import { RecordWebVitalDto } from "./dto/web-vital.dto";
+import {
+  aggregateSearchLogs,
+  aggregateWebVitals,
+  normalizeRouteGroup,
+  rateWebVital,
+  sanitizeWebVitalValue,
+} from "./seo-telemetry";
 
 export const ESTIMATOR_VERSION = "rank-estimator.v1";
 const K_NEIGHBORS = 15;
@@ -291,5 +299,60 @@ export class AnalyticsService {
 
   async listBacktests() {
     return this.prisma.backtestReport.findMany({ orderBy: { computedAt: "desc" } });
+  }
+
+  /**
+   * Records a single anonymous Real User Monitoring Core Web Vital sample.
+   * Zero PII: raw paths are collapsed to low-cardinality route templates and
+   * no user ID, IP, or session identifier is persisted.
+   */
+  async recordWebVital(dto: RecordWebVitalDto) {
+    const value = sanitizeWebVitalValue(dto.metric, dto.value);
+    if (value === null) {
+      throw new BadRequestException("web vital value out of plausible bounds");
+    }
+    const routeGroup = normalizeRouteGroup(dto.route);
+    const rating = rateWebVital(dto.metric, value);
+    await this.prisma.webVitalSample.create({
+      data: {
+        metric: dto.metric,
+        value,
+        rating,
+        routeGroup,
+        device: dto.device,
+      },
+    });
+    return { accepted: true, routeGroup, rating };
+  }
+
+  /**
+   * Admin SEO & UX telemetry overview: summarizes anonymous on-site search logs
+   * (especially zero-result queries) and real-user Core Web Vitals (p75 per
+   * metric/device and slowest route groups) over the requested window.
+   */
+  async getSeoTelemetry(rawDays = 30) {
+    const windowDays = Math.min(90, Math.max(1, Number.isFinite(rawDays) ? Math.floor(rawDays) : 30));
+    const since = new Date(Date.now() - windowDays * 86_400_000);
+    const [searchRows, vitalRows] = await Promise.all([
+      this.prisma.siteSearchLog.findMany({
+        where: { createdAt: { gte: since } },
+        orderBy: { createdAt: "desc" },
+        take: 10_000,
+        select: { query: true, resultCount: true, createdAt: true },
+      }),
+      this.prisma.webVitalSample.findMany({
+        where: { createdAt: { gte: since } },
+        orderBy: { createdAt: "desc" },
+        take: 25_000,
+        select: { metric: true, value: true, rating: true, routeGroup: true, device: true },
+      }),
+    ]);
+
+    return {
+      windowDays,
+      since: since.toISOString(),
+      searches: aggregateSearchLogs(searchRows),
+      webVitals: aggregateWebVitals(vitalRows),
+    };
   }
 }

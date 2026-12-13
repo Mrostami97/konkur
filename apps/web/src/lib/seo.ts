@@ -32,6 +32,22 @@ export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+export const DATASET_LICENSE_PATH = "/source-policy";
+
+/**
+ * Plain `Organization` creator object for Schema.org `Dataset` JSON-LD.
+ * Google's Dataset validator flags `EducationalOrganization` (referenced via
+ * `/#organization`) as "Invalid object type for field creator"; an inline
+ * `Organization` avoids graph-merging with the root `EducationalOrganization`.
+ */
+export function datasetCreator() {
+  return {
+    "@type": "Organization" as const,
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+  };
+}
+
 /**
  * Turns an API-relative media path (`/media/<sha256>`) into the public
  * `/api/media/<sha256>` path that nginx proxies to the API. Absolute HTTP(S)

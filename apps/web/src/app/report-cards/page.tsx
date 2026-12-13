@@ -8,7 +8,7 @@ import { ComingSoon } from "../../components/ComingSoon";
 import { EmptyState, PageHeader, StatCard } from "../../components/ui";
 import { apiGetPublic } from "../../lib/api";
 import { formatPersianNumber, toEnglishDigits, toPersianDigits } from "../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 
 type SearchValue = string | string[] | undefined;
 
@@ -268,7 +268,8 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
       url: absoluteUrl(path),
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
-      creator: { "@id": absoluteUrl("/#organization") },
+      license: absoluteUrl("/source-policy"),
+      creator: datasetCreator(),
       includedInDataCatalog: { "@type": "DataCatalog", name: "مستندات کنکور کامپیوتر", url: absoluteUrl(path) },
       variableMeasured: ["سال آزمون", "مقطع", "رشته", "سهمیه", "درصد درس‌ها", "رتبه", "نتیجهٔ پذیرش"],
     },
