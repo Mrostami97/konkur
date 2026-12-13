@@ -7,20 +7,27 @@ const budgetSrc = readFileSync(new URL("../src/app/budget/page.tsx", import.meta
 const rankCalcSrc = readFileSync(new URL("../src/app/rank-calculator/master-computer-engineering/page.tsx", import.meta.url), "utf8");
 const bookletsSrc = readFileSync(new URL("../src/app/guides/booklets-and-answer-keys/[[...selection]]/page.tsx", import.meta.url), "utf8");
 
-// 1. Organization sameAs carries verified GitHub brand & dataset entities alongside Telegram.
+// 1. Organization sameAs carries verified brand, dataset, and academic entities alongside Telegram.
 for (const uri of [
   "https://t.me/kunkurcomputer",
+  "https://www.linkedin.com/company/kunkurcomputer/",
   "https://github.com/Mrostami97",
   "https://github.com/Mrostami97/konkur-computer-1406",
   "https://mrostami97.github.io/konkur-computer-1406/",
+  "https://zenodo.org/records/25152419",
+  "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
+  "https://huggingface.co/datasets/error1997/konkur-computer-1406-budget",
+  "https://huggingface.co/spaces/error1997/konkur-computer-1406-calculator",
+  "https://virgool.ir/@stackexchangn1997",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
 }
 
-// 2. CiteDataBox provides 1-click URL, Markdown, and HTML copy plus CC BY 4.0 attribution.
+// 2. CiteDataBox provides 1-click URL, Markdown, and HTML copy plus CC BY 4.0 & DOI attribution.
 assert.ok(citeBoxSrc.includes("navigator.clipboard.writeText"), "CiteDataBox must copy citations cleanly");
 assert.ok(citeBoxSrc.includes("کپی کد HTML") && citeBoxSrc.includes("کپی لینک Markdown"), "CiteDataBox must offer HTML & Markdown snippets");
 assert.ok(citeBoxSrc.includes("/source-policy"), "CiteDataBox must link to /source-policy");
+assert.ok(citeBoxSrc.includes("https://zenodo.org/records/25152419"), "CiteDataBox must link to Zenodo DOI record");
 
 // 3. Flagship data/tool pages mount CiteDataBox.
 for (const [name, src] of [
