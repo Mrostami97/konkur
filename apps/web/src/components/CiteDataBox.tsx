@@ -105,7 +105,15 @@ export function CiteDataBox({
         <p style={{ margin: 0, lineHeight: 1.8 }}>
           فایل‌های CSV دیتای باز در{" "}
           <a href={datasetRepoUrl} target="_blank" rel="noopener noreferrer">
-            مخزن متن‌باز گیت‌هاب کنکور کامپیوتر
+            گیت‌هاب کنکور کامپیوتر
+          </a>
+          ،{" "}
+          <a href="https://zenodo.org/records/25152419" target="_blank" rel="noopener noreferrer">
+            آرشیو علمی Zenodo (DOI)
+          </a>{" "}
+          و{" "}
+          <a href="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405" target="_blank" rel="noopener noreferrer">
+            Kaggle
           </a>{" "}
           و شرایط انتشار در <Link href="/source-policy">سیاست منبع و حق نشر</Link> در دسترس است.
         </p>

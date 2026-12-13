@@ -88,9 +88,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             sameAs: [
               "https://t.me/kunkurcomputer",
               "https://t.me/kunkurcomputerbot",
+              "https://www.linkedin.com/company/kunkurcomputer/",
               "https://github.com/Mrostami97",
               "https://github.com/Mrostami97/konkur-computer-1406",
               "https://mrostami97.github.io/konkur-computer-1406/",
+              "https://zenodo.org/records/25152419",
+              "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
+              "https://huggingface.co/datasets/error1997/konkur-computer-1406-budget",
+              "https://huggingface.co/spaces/error1997/konkur-computer-1406-calculator",
+              "https://virgool.ir/@stackexchangn1997",
             ],
           },
           {
