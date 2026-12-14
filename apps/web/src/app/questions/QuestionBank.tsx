@@ -47,7 +47,7 @@ const COLLECTIONS = [
 
 const ORIGINS = [
   { value: "konkur", label: "کنکور سراسری" },
-  { value: "university", label: "بانک دانشگاهی" },
+  { value: "authored", label: "تألیفی · نزدیک به کنکور" },
 ];
 
 /** `set`: "today" is the day's practice set instead of the filtered bank; `sample`: only the free samples. */
@@ -358,8 +358,8 @@ export function QuestionBank({
               {bankTotal !== null ? (
                 <>
                   <strong className="tnum">{formatPersianNumber(bankTotal)}</strong>{" "}
-                  {filters.origin === "university"
-                    ? "تست از بانک سؤالات دانشگاهی"
+                  {filters.origin === "authored"
+                    ? "تست تألیفی هم‌سطح طراحان کنکور"
                     : `تست از کنکورهای ${heroDegreeLabel} سال‌های قبل`}
                   {bankSolved ? (
                     <>
@@ -374,6 +374,7 @@ export function QuestionBank({
             </p>
           </div>
           <nav className="qb-hero-links" aria-label="راه‌های دیگر تمرین">
+            <Link className="ds-btn ds-btn-secondary ds-btn-sm" href="/questions/authored">تست‌های تألیفی</Link>
             <Link className="ds-btn ds-btn-secondary ds-btn-sm" href="/questions/subjects">فصل‌به‌فصل</Link>
             <Link className="ds-btn ds-btn-primary ds-btn-sm" href="/questions/build">آزمون شخصی</Link>
           </nav>
@@ -460,7 +461,7 @@ export function QuestionBank({
                 value={filters.examYear}
                 onChange={(event) => {
                   const nextYear = event.target.value;
-                  set({ examYear: nextYear, ...(nextYear && filters.origin === "university" ? { origin: "" } : {}) });
+                  set({ examYear: nextYear, ...(nextYear && filters.origin === "authored" ? { origin: "" } : {}) });
                 }}
               >
                 <option value="">همهٔ سال‌ها</option>
@@ -476,7 +477,7 @@ export function QuestionBank({
                 value={filters.origin}
                 onChange={(event) => {
                   const nextOrigin = event.target.value;
-                  set({ origin: nextOrigin, ...(nextOrigin === "university" ? { examYear: "" } : {}) });
+                  set({ origin: nextOrigin, ...(nextOrigin === "authored" ? { examYear: "" } : {}) });
                 }}
               >
                 <option value="">همهٔ منابع</option>

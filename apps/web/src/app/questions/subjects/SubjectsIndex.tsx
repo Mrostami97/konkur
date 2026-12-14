@@ -52,6 +52,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
             </p>
             <div className="qb-top-actions">
               <Link className="ds-btn ds-btn-primary" href="/questions?sample=1"><Glyph name="bolt" />شروع با تست‌های رایگان</Link>
+              <Link className="ds-btn ds-btn-secondary" href="/questions/authored"><Glyph name="book" />تست‌های تألیفی نزدیک به کنکور</Link>
               <Link className="ds-btn ds-btn-secondary" href="/questions/build"><Glyph name="target" />ساختن آزمون شخصی</Link>
             </div>
           </div>

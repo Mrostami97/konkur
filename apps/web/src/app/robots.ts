@@ -30,6 +30,7 @@ export default function robots(): MetadataRoute.Robots {
           "/articles/",
           "/lesson-notes",
           "/questions/subjects/",
+          "/questions/authored",
           "/budget",
           "/courses/",
           "/instructors",

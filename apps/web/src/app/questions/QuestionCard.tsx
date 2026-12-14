@@ -305,7 +305,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
           {place ? place.topic.title : subjectTitle}
         </Link>
         <span className="qc-badges">
-          {isUniversityQuestion(question) && <span className="qc-badge">بانک دانشگاهی</span>}
+          {isUniversityQuestion(question) && <span className="qc-badge">تألیفی · نزدیک به کنکور</span>}
           {question.isSample && <span className="qc-badge" data-tone="free">نمونهٔ رایگان</span>}
           {history && history.seen > 0 && (
             <span className="qc-history" title={historySentence(history)}>
@@ -447,7 +447,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
                     data-tone={isUniversityQuestion(question) ? "free" : question.keySource === "authored" ? "warn" : "free"}
                   >
                     {isUniversityQuestion(question)
-                      ? "تألیف از بانک دانشگاهی"
+                      ? "سؤال تألیفی (هم‌سطح طراحان کنکور)"
                       : question.keySource === "official"
                         ? "کلید رسمی سنجش"
                         : "پاسخ کنکور کامپیوتر"}

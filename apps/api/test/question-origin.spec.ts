@@ -1,4 +1,5 @@
 import {
+  AUTHORED_SECTION_PREFIX,
   UNIVERSITY_QUESTION_ID_PREFIX,
   UNIVERSITY_SECTION_PREFIX,
   isUniversityQuestionRow,
@@ -7,24 +8,32 @@ import {
 } from "../src/modules/question-bank/question-origin";
 
 describe("question-origin helpers", () => {
-  it("normalizes origin query values strictly", () => {
+  it("normalizes origin query values including authored alias", () => {
     expect(normalizeQuestionOrigin("university")).toBe("university");
+    expect(normalizeQuestionOrigin("authored")).toBe("university");
+    expect(normalizeQuestionOrigin("  AUTHORED ")).toBe("university");
     expect(normalizeQuestionOrigin("  KONKUR ")).toBe("konkur");
     expect(normalizeQuestionOrigin("")).toBeUndefined();
     expect(normalizeQuestionOrigin("other")).toBeUndefined();
     expect(normalizeQuestionOrigin(undefined)).toBeUndefined();
   });
 
-  it("identifies university rows without catching Konkur rows whose key is authored", () => {
+  it("identifies authored/university rows without catching official Konkur rows whose key is authored", () => {
     expect(
       isUniversityQuestionRow({
         externalId: `${UNIVERSITY_QUESTION_ID_PREFIX}mit-algo-001`,
-        sectionTitle: `${UNIVERSITY_SECTION_PREFIX} · دانشگاه MIT`,
+        sectionTitle: `${AUTHORED_SECTION_PREFIX} · الهام‌گرفته از MIT`,
       }),
     ).toBe(true);
     expect(
       isUniversityQuestionRow({
-        externalId: "custom-uni-id",
+        externalId: "custom-authored-id",
+        sectionTitle: `${AUTHORED_SECTION_PREFIX} · دانشگاه شریف`,
+      }),
+    ).toBe(true);
+    expect(
+      isUniversityQuestionRow({
+        externalId: "legacy-uni-id",
         sectionTitle: `${UNIVERSITY_SECTION_PREFIX} · دانشگاه شریف`,
       }),
     ).toBe(true);
@@ -42,12 +51,13 @@ describe("question-origin helpers", () => {
     ).toBe(false);
   });
 
-  it("builds Prisma origin filters for both university and konkur modes", () => {
+  it("builds Prisma origin filters for both authored/university and konkur modes", () => {
     expect(questionOriginWhere(undefined)).toBeUndefined();
     const uniWhere = questionOriginWhere("university");
     expect(uniWhere).toEqual({
       OR: [
         { externalId: { startsWith: UNIVERSITY_QUESTION_ID_PREFIX } },
+        { sectionTitle: { startsWith: AUTHORED_SECTION_PREFIX } },
         { sectionTitle: { startsWith: UNIVERSITY_SECTION_PREFIX } },
       ],
     });

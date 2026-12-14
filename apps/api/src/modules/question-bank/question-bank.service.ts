@@ -774,12 +774,22 @@ export class QuestionBankService {
     return { day, goal: GOAL, answeredToday: today.size, streak, review: review.length, items };
   }
 
-  async samples(subjectCode: string, limit = 6): Promise<AnsweredQuestion[]> {
+  async samples(subjectCode?: string, limit = 6, origin?: QuestionOrigin): Promise<AnsweredQuestion[]> {
+    const originWhere = questionOriginWhere(origin);
+    const maxLimit = origin === "university" && !subjectCode ? 24 : 12;
     const rows = await this.prisma.question.findMany({
-      where: { ...STUDENT_VISIBLE, isSample: true, subjectCode },
+      where: {
+        ...STUDENT_VISIBLE,
+        isSample: true,
+        ...(subjectCode ? { subjectCode } : {}),
+        ...(originWhere ? { AND: [originWhere] } : {}),
+      },
       select: ANSWERED_QUESTION_SELECT,
-      orderBy: [{ examYear: "desc" }, { examCode: "asc" }, { questionNumber: "asc" }],
-      take: Math.min(Math.max(limit, 1), 12),
+      orderBy:
+        origin === "university" && !subjectCode
+          ? [{ questionNumber: "asc" }, { subjectCode: "asc" }, { id: "asc" }]
+          : [{ examYear: "desc" }, { examCode: "asc" }, { questionNumber: "asc" }],
+      take: Math.min(Math.max(limit, 1), maxLimit),
     });
     return this.enrichAssetDimensions(rows.map(answeredView));
   }
