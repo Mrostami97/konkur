@@ -112,11 +112,169 @@ const DB_GUIDE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription:
     seoDescription:
       "راهنمای کامل دکتری مهندسی و علم کامپیوتر ۱۴۰۶ (کد ۲۳۵۴): تاریخ آزمون ۱۶ بهمن ۱۴۰۵، مواد و ضرایب رسمی، رشته‌های کارشناسی ارشد مجاز و منابع.",
   },
+  "phd-information-technology-1406": {
+    seoTitle: "کنکور دکتری فناوری اطلاعات ۱۴۰۶؛ آزمون ۱۶ بهمن و منابع",
+    seoDescription:
+      "راهنمای کامل دکتری مهندسی فناوری اطلاعات ۱۴۰۶ (کد ۲۳۵۵): تاریخ آزمون ۱۶ بهمن ۱۴۰۵، مواد و ضرایب رسمی، رشته‌های کارشناسی ارشد مجاز، پذیرش و منابع.",
+  },
+  "phd-computer-science-1406": {
+    seoTitle: "کنکور دکتری علوم کامپیوتر ۱۴۰۶؛ آزمون ۱۶ بهمن و منابع",
+    seoDescription:
+      "راهنمای کامل دکتری علوم کامپیوتر ۱۴۰۶ (مجموعه ۲۲۰۱): تاریخ آزمون ۱۶ بهمن ۱۴۰۵، مواد و ضرایب رسمی، رشته‌های ارشد مجاز، پذیرش ۵۰-۵۰ و منابع.",
+  },
 };
+
+const PHD_1406_GUIDE_SLUGS = new Set([
+  "phd-computer-engineering-1406",
+  "phd-information-technology-1406",
+  "phd-computer-science-1406",
+]);
+
+const PHD_1406_COMPANION_LINKS: RelatedPublicItem[] = [
+  {
+    href: "/guides/booklets-and-answer-keys",
+    title: "آرشیو رایگان دفترچه‌ها و کلیدهای رسمی دکتری کامپیوتر (۱۳۹۱ تا ۱۴۰۵)",
+    label: "دفترچه و کلید دکتری",
+    summary: "دانلود مستقیم PDF دفترچهٔ سؤالات و کلیدهای رسمی دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
+  },
+  {
+    href: "/questions/subjects",
+    title: "بانک تست فصل‌به‌فصل ارشد و دکتری کامپیوتر با پاسخ تشریحی",
+    label: "بانک تست دکتری",
+    summary: "تمرین سؤالات کنکور دکتری و ارشد در ساختمان داده، الگوریتم، نظریهٔ زبان‌ها، معماری و سیستم‌عامل.",
+  },
+  {
+    href: "/free-videos",
+    title: "ویدیوهای آموزشی رایگان کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
+    label: "ویدیوی رایگان",
+    summary: "جلسات نمونهٔ رایگان دوره‌های ساختمان داده و الگوریتم و نظریهٔ زبان‌ها و ماشین‌ها برای ۱۴۰۶.",
+  },
+  {
+    href: "/guides/phd-computer-engineering-1406",
+    title: "کنکور دکتری مهندسی و علم کامپیوتر ۱۴۰۶ (مجموعه ۲۳۵۴)",
+    label: "دکتری کامپیوتر ۲۳۵۴",
+    summary: "مواد آزمون، رشته‌های کارشناسی ارشد مجاز، تاریخ ۱۶ بهمن و ساختار پذیرش ۵۰-۵۰.",
+  },
+  {
+    href: "/guides/phd-information-technology-1406",
+    title: "کنکور دکتری مهندسی فناوری اطلاعات ۱۴۰۶ (مجموعه ۲۳۵۵)",
+    label: "دکتری IT ۲۳۵۵",
+    summary: "جدول رسمی مواد آزمون، رشته‌های مجاز و گرایش‌های دکتری فناوری اطلاعات ۱۴۰۶.",
+  },
+  {
+    href: "/guides/phd-computer-science-1406",
+    title: "کنکور دکتری علوم کامپیوتر ۱۴۰۶ (مجموعه ۲۲۰۱)",
+    label: "دکتری علوم کامپیوتر ۲۲۰۱",
+    summary: "مواد امتحانی، رشته‌های مجاز و مسیر مطالعهٔ دکتری علوم کامپیوتر و بیوانفورماتیک.",
+  },
+];
+
+function insertGuideBeforeFaqAndAppendFaqs(
+  blocks: PublicArticleRecord["contentBlocks"],
+  beforeFaqBlocks: PublicArticleRecord["contentBlocks"],
+  extraFaqBlocks: PublicArticleRecord["contentBlocks"],
+): PublicArticleRecord["contentBlocks"] {
+  const list = Array.isArray(blocks) ? [...blocks] : [];
+  const faqHeadingIdx = list.findIndex(
+    (b) => b.type === "heading" && Number(b.level ?? 2) === 2 && /^(پرسش|سؤال|سوال)/.test(String(b.text ?? "").trim()),
+  );
+  if (faqHeadingIdx === -1) {
+    return [...list, ...beforeFaqBlocks, ...extraFaqBlocks];
+  }
+  const nextH2AfterFaq = list.findIndex(
+    (b, idx) => idx > faqHeadingIdx && b.type === "heading" && Number(b.level ?? 2) === 2,
+  );
+  const faqInsertIdx = nextH2AfterFaq === -1 ? list.length : nextH2AfterFaq;
+  return [
+    ...list.slice(0, faqHeadingIdx),
+    ...beforeFaqBlocks,
+    ...list.slice(faqHeadingIdx, faqInsertIdx),
+    ...extraFaqBlocks,
+    ...list.slice(faqInsertIdx),
+  ];
+}
+
+const PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 2,
+    text: "زمان آزمون دکتری ۱۴۰۶، ساختار پذیرش ۵۰-۵۰ و مسیر انتخاب رشته",
+  },
+  {
+    type: "text",
+    text: "آزمون ورودی مقطع دکتری نیمه‌متمرکز ۱۴۰۶ روز پنجشنبه ۱۶ بهمن ۱۴۰۵ توسط سازمان سنجش آموزش کشور برگزار می‌شود. پذیرش نهایی در دانشگاه‌های دولتی در دو مرحلهٔ آزمون متمرکز و ارزیابی تخصصی (مصاحبه و سوابق علمی) انجام می‌گیرد.",
+  },
+  {
+    type: "table",
+    headers: ["مرحلهٔ پذیرش دکتری ۱۴۰۶", "سهم در نمرهٔ نهایی", "جزئیات رسمی و اقدام عملی داوطلب"],
+    rows: [
+      ["مرحلهٔ اول: آزمون متمرکز سازمان سنجش (۱۶ بهمن ۱۴۰۵)", "۵۰٪ (دورهٔ آموزشی-پژوهشی) / ۳۰٪ (پژوهش‌محور)", "سنجش زبان انگلیسی، استعداد تحصیلی و دروس تخصصی مجموعه؛ معیار دعوت به مصاحبه در دانشگاه‌ها"],
+      ["مرحلهٔ دوم: ارزیابی تخصصی و مصاحبهٔ دانشگاه‌ها", "۵۰٪ (دورهٔ آموزشی-پژوهشی) / ۷۰٪ (پژوهش‌محور)", "بررسی سوابق آموزشی (معدل کارشناسی و ارشد)، سوابق پژوهشی (مقاله، پایان‌نامه، کتاب) و مصاحبهٔ علمی"],
+      ["انتخاب رشته و کد رشته‌محل‌های دکتری", "پس از اعلام نتایج اولیهٔ آزمون", "کد رشته‌محل‌ها و ظرفیت دقیق هر دانشگاه در دفترچهٔ رسمی انتخاب رشتهٔ دکتری ۱۴۰۶ منتشر می‌شود"],
+    ],
+  },
+  {
+    type: "text",
+    text: "تا زمان انتشار دفترچهٔ انتخاب رشتهٔ دکتری ۱۴۰۶ و فعال‌شدن کاتالوگ کد رشته‌محل‌های رسمی، بهترین راه بالا بردن نمرهٔ کتبی ۱۶ بهمن، حل زمان‌دار دفترچه‌های رسمی دکتری ۱۳۹۱ تا ۱۴۰۵ (موجود در آرشیو رایگان سایت) و تمرکز روی درس‌های مشترک ساختمان داده، الگوریتم، نظریهٔ زبان‌ها، معماری و سیستم‌عامل است.",
+  },
+  {
+    type: "link_group",
+    items: [
+      { label: "دانلود رایگان دفترچه‌ها و کلیدهای رسمی دکتری ۱۳۹۱ تا ۱۴۰۵", href: "/guides/booklets-and-answer-keys" },
+      { label: "بانک تست فصل‌به‌فصل ارشد و دکتری با پاسخ تشریحی", href: "/questions/subjects" },
+      { label: "ویدیوهای رایگان ساختمان داده، الگوریتم و نظریهٔ زبان‌ها", href: "/free-videos" },
+      { label: "دورهٔ جامع ساختمان داده و الگوریتم (ارشد و دکتری ۱۴۰۶)", href: "/courses/data-structures-algorithms" },
+      { label: "دورهٔ جامع نظریهٔ زبان‌ها و ماشین‌ها (ارشد و دکتری ۱۴۰۶)", href: "/courses/theory-of-automata-and-computation" },
+    ],
+  },
+];
+
+const PHD_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 3,
+    text: "آزمون دکتری کامپیوتر ۱۴۰۶ چه تاریخی برگزار می‌شود؟",
+  },
+  {
+    type: "text",
+    text: "بر اساس تقویم رسمی سازمان سنجش، آزمون دکتری نیمه‌متمرکز ۱۴۰۶ در روز پنجشنبه ۱۶ بهمن ۱۴۰۵ برگزار می‌شود و نتایج اولیه و دفترچهٔ انتخاب رشته پس از آزمون منتشر خواهند شد.",
+  },
+  {
+    type: "heading",
+    level: 3,
+    text: "سهم آزمون کتبی و مصاحبه در پذیرش دکتری کامپیوتر ۱۴۰۶ چقدر است؟",
+  },
+  {
+    type: "text",
+    text: "در شیوهٔ آموزشی-پژوهشی (رایج‌ترین دوره در دانشگاه‌های دولتی)، ۵۰ درصد نمرهٔ کل مربوط به آزمون متمرکز سازمان سنجش و ۵۰ درصد مربوط به ارزیابی تخصصی دانشگاه‌ها (سوابق آموزشی، پژوهشی و مصاحبهٔ علمی) است؛ در دوره‌های پژوهش‌محور سهم آزمون ۳۰ درصد و ارزیابی تخصصی ۷۰ درصد است.",
+  },
+  {
+    type: "heading",
+    level: 3,
+    text: "دفترچهٔ سؤالات و کلیدهای رسمی دکتری کامپیوتر سال‌های قبل را از کجا دانلود کنیم؟",
+  },
+  {
+    type: "text",
+    text: "آرشیو رایگان دفترچه‌های رسمی و کلیدهای سازمان سنجش برای دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر از سال ۱۳۹۱ تا ۱۴۰۵ در صفحهٔ «دفترچه و کلید کنکور کامپیوتر» (/guides/booklets-and-answer-keys) قابل دانلود مستقیم است.",
+  },
+];
 
 function withGuideSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
   const override = DB_GUIDE_SEO_OVERRIDES[article.slug];
-  return override ? { ...article, ...override } : article;
+  const withSeo = override ? { ...article, ...override } : article;
+  if (!PHD_1406_GUIDE_SLUGS.has(withSeo.slug)) return withSeo;
+  const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
+    (b) => b.type === "heading" && String(b.text ?? "").includes("ساختار پذیرش ۵۰-۵۰"),
+  );
+  if (alreadyEnriched) return withSeo;
+  return {
+    ...withSeo,
+    contentBlocks: insertGuideBeforeFaqAndAppendFaqs(
+      withSeo.contentBlocks,
+      PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS,
+      PHD_1406_EXTRA_FAQS,
+    ),
+  };
 }
 
 const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
@@ -223,7 +381,11 @@ async function relatedContent(article: PublicArticleRecord): Promise<RelatedPubl
   const enrichedArticle = withEffectiveArticleTaxonomy(article);
   const enrichedCatalog = (catalog ?? []).map((item) => withEffectiveArticleTaxonomy(item));
   const topicHubs = relatedTopicItemsForArticle(enrichedArticle, new Map(statsEntries), 3);
-  const pillarLinks = MASTER_CE_SIBLING_GUIDES.has(article.slug) ? MASTER_PILLAR_UPWARD_LINKS : [];
+  const pillarLinks = MASTER_CE_SIBLING_GUIDES.has(article.slug)
+    ? MASTER_PILLAR_UPWARD_LINKS
+    : PHD_1406_GUIDE_SLUGS.has(article.slug)
+      ? PHD_1406_COMPANION_LINKS.filter((item) => item.href !== `/guides/${article.slug}`)
+      : [];
   const combined: RelatedPublicItem[] = [
     ...pillarLinks,
     ...relatedTaxonomyItems(enrichedArticle, subjects ?? [], topics ?? []),
@@ -436,6 +598,7 @@ const MASTER_1406_SUBJECTS_SECTION: EditorialPage["sections"][number] = {
     { label: "بانک تست فصل‌به‌فصل کنکور کامپیوتر", href: "/questions/subjects" },
     { label: "درس‌نامه‌ها و تمرین‌های حل‌شده", href: "/lesson-notes" },
     { label: "تخمین رتبه با ضرایب جدید ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
+    { label: "منابع کنکور ارشد کامپیوتر ۱۴۰۶ (مقایسهٔ مرجع و جزوه)", href: "/articles/master-computer-references-1406" },
     { label: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶", href: "/budget" },
     { label: "راهنمای انتخاب رشته و کارنامه‌ها", href: "/admissions" },
     { label: "دوره‌های ویدیویی و جزوه‌های تخصصی", href: "/products" },
