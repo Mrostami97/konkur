@@ -21,6 +21,9 @@ for (const uri of [
   "https://dev.to/mrostami97",
   "https://hashnode.com/@mrostami97",
   "https://kunkurcomputer.hashnode.dev/",
+  "https://konkur-computer-1406.readthedocs.io/en/latest/",
+  "https://www.npmjs.com/package/konkur-computer-rank-1406",
+  "https://observablehq.com/@mrostami97",
   "https://virgool.ir/@stackexchangn1997",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
