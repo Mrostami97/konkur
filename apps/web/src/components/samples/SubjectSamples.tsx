@@ -3,9 +3,9 @@ import { ContentBlocks, InlineBlocks } from "../ContentBlocks";
 import { FigureZoomBox } from "../FigureZoomBox";
 import { StructuredData } from "../StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
-import { examSetTitle } from "../../lib/admissions";
 import { toPersianDigits } from "../../lib/format";
 import { plainMathText } from "../../lib/faq-schema";
+import { formatSampleSourceLine } from "../../lib/question-origin";
 import { optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { absoluteUrl } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
@@ -18,9 +18,11 @@ type Asset = { media_key: string; checksum: string; width?: number; height?: num
 /** A public sample question as GET /questions/samples returns it: answer and solution included. */
 export interface SampleQuestion {
   id: string;
+  externalId?: string;
   examYear: number;
   examCode: string | null;
   questionNumber: number | null;
+  sectionTitle?: string | null;
   passage: { blocks: Block[] } | null;
   stemBlocks: Block[];
   options: { number: number; blocks: Block[] }[];
@@ -60,8 +62,7 @@ function accepted(question: SampleQuestion) {
 }
 
 function source(question: SampleQuestion) {
-  const set = examSetTitle(question.examCode);
-  return `کنکور ارشد ${set || "کامپیوتر"} ${toPersianDigits(question.examYear)}${question.questionNumber ? `، سؤال ${toPersianDigits(question.questionNumber)}` : ""}`;
+  return formatSampleSourceLine(question);
 }
 
 /**

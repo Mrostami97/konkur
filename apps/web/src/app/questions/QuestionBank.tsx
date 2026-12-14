@@ -45,9 +45,14 @@ const COLLECTIONS = [
   { value: "noted", label: "یادداشت‌دارها" },
 ];
 
+const ORIGINS = [
+  { value: "konkur", label: "کنکور سراسری" },
+  { value: "university", label: "بانک دانشگاهی" },
+];
+
 /** `set`: "today" is the day's practice set instead of the filtered bank; `sample`: only the free samples. */
-export interface Filters { subjectCode: string; chapter: string; topic: string; examYear: string; examDegree: string; examMajor: string; collection: string; solved: string; sample: string; set: string }
-const EMPTY: Filters = { subjectCode: "", chapter: "", topic: "", examYear: "", examDegree: "", examMajor: "", collection: "", solved: "", sample: "", set: "" };
+export interface Filters { subjectCode: string; chapter: string; topic: string; examYear: string; examDegree: string; examMajor: string; origin: string; collection: string; solved: string; sample: string; set: string }
+const EMPTY: Filters = { subjectCode: "", chapter: "", topic: "", examYear: "", examDegree: "", examMajor: "", origin: "", collection: "", solved: "", sample: "", set: "" };
 
 const KEYS: [string, string][] = [
   ["۱ تا ۴", "انتخاب گزینه"],
@@ -124,9 +129,10 @@ export function QuestionBank({
     const params = new URLSearchParams();
     if (filters.subjectCode) params.set("subjectCode", filters.subjectCode);
     if (filters.examDegree) params.set("examDegree", filters.examDegree);
+    if (filters.origin) params.set("origin", filters.origin);
     const query = params.size ? `?${params}` : "";
     apiFetch<Counts>(`/questions/counts${query}`).then(setCounts).catch(() => setCounts(null));
-  }, [filters.subjectCode, filters.examDegree]);
+  }, [filters.subjectCode, filters.examDegree, filters.origin]);
 
   const titles = useMemo(() => {
     const map = new Map<string, string>(Object.entries(OUTSIDE_1406_SUBJECTS));
@@ -157,6 +163,7 @@ export function QuestionBank({
       if (filters.examYear) params.set("examYear", filters.examYear);
       if (filters.examDegree) params.set("examDegree", filters.examDegree);
       if (filters.examMajor) params.set("examMajor", filters.examMajor);
+      if (filters.origin) params.set("origin", filters.origin);
       if (filters.collection) params.set("collection", filters.collection);
       if (filters.solved) params.set("solved", "true");
       if (filters.sample) params.set("sample", "true");
@@ -189,6 +196,7 @@ export function QuestionBank({
     if (filters.examYear) params.set("year", filters.examYear);
     if (filters.examDegree) params.set("degree", filters.examDegree);
     if (filters.examMajor) params.set("track", filters.examMajor);
+    if (filters.origin) params.set("origin", filters.origin);
     if (filters.collection) params.set("collection", filters.collection);
     if (filters.solved) params.set("solved", "1");
     if (filters.sample) params.set("sample", "1");
@@ -226,7 +234,7 @@ export function QuestionBank({
   const tree = filters.subjectCode ? SYLLABUS[filters.subjectCode] ?? [] : [];
   const topicCount = (code: string) => counts?.topics[code] ?? 0;
   const chapter = tree.find((item) => item.code === filters.chapter);
-  const activeFilters = [filters.subjectCode, filters.examYear, filters.examDegree, filters.examMajor, filters.collection, filters.solved, filters.sample].filter(Boolean).length;
+  const activeFilters = [filters.subjectCode, filters.examYear, filters.examDegree, filters.examMajor, filters.origin, filters.collection, filters.solved, filters.sample].filter(Boolean).length;
   const todayMode = filters.set === "today";
   const bankTotal = counts ? Object.values(counts.subjects).reduce((sum, n) => sum + n, 0) : null;
   const bankSolved = counts?.solved ? Object.values(counts.solved).reduce((sum, n) => sum + n, 0) : null;
@@ -333,6 +341,7 @@ export function QuestionBank({
     filters.examDegree && `کنکور ${DEGREES.find((degree) => degree.value === filters.examDegree)?.label ?? filters.examDegree}`,
     filters.examYear && `کنکور ${toPersianDigits(filters.examYear)}`,
     filters.examMajor && TRACKS.find((track) => track.value === filters.examMajor)?.label,
+    filters.origin && ORIGINS.find((item) => item.value === filters.origin)?.label,
     filters.collection && COLLECTIONS.find((item) => item.value === filters.collection)?.label,
     filters.solved && "با حل تشریحی",
     filters.sample && "تست‌های رایگان",
@@ -348,7 +357,10 @@ export function QuestionBank({
             <p className="qb-stats">
               {bankTotal !== null ? (
                 <>
-                  <strong className="tnum">{formatPersianNumber(bankTotal)}</strong> تست از کنکورهای {heroDegreeLabel} سال‌های قبل
+                  <strong className="tnum">{formatPersianNumber(bankTotal)}</strong>{" "}
+                  {filters.origin === "university"
+                    ? "تست از بانک سؤالات دانشگاهی"
+                    : `تست از کنکورهای ${heroDegreeLabel} سال‌های قبل`}
                   {bankSolved ? (
                     <>
                       ؛ <strong className="tnum">{formatPersianNumber(bankSolved)}</strong> تست با حل تشریحی
@@ -443,10 +455,33 @@ export function QuestionBank({
             </label>
             <label>
               <span className="sr-only">سال کنکور</span>
-              <select data-size="s" value={filters.examYear} onChange={(event) => set({ examYear: event.target.value })}>
+              <select
+                data-size="s"
+                value={filters.examYear}
+                onChange={(event) => {
+                  const nextYear = event.target.value;
+                  set({ examYear: nextYear, ...(nextYear && filters.origin === "university" ? { origin: "" } : {}) });
+                }}
+              >
                 <option value="">همهٔ سال‌ها</option>
                 {YEARS.map((year) => (
                   <option key={year} value={year}>{toPersianDigits(year)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">منبع سؤال</span>
+              <select
+                data-size="s"
+                value={filters.origin}
+                onChange={(event) => {
+                  const nextOrigin = event.target.value;
+                  set({ origin: nextOrigin, ...(nextOrigin === "university" ? { examYear: "" } : {}) });
+                }}
+              >
+                <option value="">همهٔ منابع</option>
+                {ORIGINS.map((item) => (
+                  <option key={item.value} value={item.value}>{item.label}</option>
                 ))}
               </select>
             </label>

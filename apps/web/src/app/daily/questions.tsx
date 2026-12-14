@@ -1,10 +1,10 @@
 import { ContentBlocks, InlineBlocks } from "../../components/ContentBlocks";
 import type { SampleQuestion } from "../../components/samples/SubjectSamples";
 import { subjects } from "../../content/editorial";
-import { examSetTitle } from "../../lib/admissions";
 import { apiGetPublic } from "../../lib/api";
 import { DAILY_COUNT, dayNumber, fitsDailyCard, pickDaily } from "../../lib/daily-quiz";
 import { toPersianDigits } from "../../lib/format";
+import { formatSampleSourceLine } from "../../lib/question-origin";
 import { optionBlocks, tidyQuestionBlocks } from "../../lib/question-text";
 import type { DailyQuestion } from "../tg/DailyQuiz";
 
@@ -22,8 +22,7 @@ const DAILY_SUBJECTS = [
 ];
 
 function sourceOf(question: SampleQuestion) {
-  const set = examSetTitle(question.examCode);
-  return `کنکور ارشد ${set || "کامپیوتر"} ${toPersianDigits(question.examYear)}${question.questionNumber ? `، سؤال ${toPersianDigits(question.questionNumber)}` : ""}`;
+  return formatSampleSourceLine(question);
 }
 
 /** The day's quiz: free sample questions of the bank that read well on a phone, rendered here with their formulas. */
