@@ -159,11 +159,20 @@ export class QuestionsPublicController {
     return this.questionBank.chapterStats(subjectCode);
   }
 
-  /** A subject's public samples with their answers; declared before `:id` so it is not read as an id. */
+  /** Public samples with their answers; declared before `:id` so it is not read as an id. */
   @Get("samples")
-  samples(@Query("subjectCode") subjectCode: string, @Query("limit") limit?: string) {
-    if (!subjectCode) throw new BadRequestException("subjectCode is required");
-    return this.questionBank.samples(subjectCode, limit ? Number(limit) || 6 : 6);
+  samples(
+    @Query("subjectCode") subjectCode?: string,
+    @Query("origin") origin?: string,
+    @Query("limit") limit?: string,
+  ) {
+    const normalizedOrigin = normalizeQuestionOrigin(origin);
+    if (!subjectCode && !normalizedOrigin) throw new BadRequestException("subjectCode or origin is required");
+    return this.questionBank.samples(
+      subjectCode || undefined,
+      limit ? Number(limit) || 6 : 6,
+      normalizedOrigin,
+    );
   }
 
   @Get(":id")

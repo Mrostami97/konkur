@@ -2,9 +2,10 @@ import { examSetTitle } from "./admissions";
 import { toPersianDigits } from "./format";
 
 export const UNIVERSITY_QUESTION_ID_PREFIX = "kunkurcomputer-q-uni-";
+export const AUTHORED_SECTION_PREFIX = "تألیفی · نزدیک به کنکور";
 export const UNIVERSITY_SECTION_PREFIX = "بانک سؤالات دانشگاهی";
 
-export type QuestionOrigin = "konkur" | "university";
+export type QuestionOrigin = "konkur" | "authored";
 
 export interface QuestionOriginFields {
   externalId?: string | null;
@@ -17,7 +18,9 @@ export interface QuestionOriginFields {
 
 export function resolveOriginParam(raw: string): "" | QuestionOrigin {
   const key = raw.trim().toLowerCase();
-  return key === "konkur" || key === "university" ? key : "";
+  if (key === "konkur") return "konkur";
+  if (key === "authored" || key === "university") return "authored";
+  return "";
 }
 
 export function isUniversityQuestion(question: {
@@ -26,22 +29,25 @@ export function isUniversityQuestion(question: {
 }): boolean {
   return (
     Boolean(question.externalId?.startsWith(UNIVERSITY_QUESTION_ID_PREFIX)) ||
+    Boolean(question.sectionTitle?.startsWith(AUTHORED_SECTION_PREFIX)) ||
     Boolean(question.sectionTitle?.startsWith(UNIVERSITY_SECTION_PREFIX))
   );
 }
 
 /**
- * Strips the standard «بانک سؤالات دانشگاهی · » prefix so the card header reads
- * cleanly: «بانک دانشگاهی · دانشگاه MIT (دروس ۶.۰۰۶ و ۶.۰۴۶J)».
+ * Strips the standard authored/university section prefix so the card header
+ * reads concisely: «تألیفی · نزدیک به کنکور (دانشگاه شریف) · سؤال ۱».
  */
 export function universitySourceName(sectionTitle?: string | null): string {
   const raw = (sectionTitle ?? "").trim();
   if (!raw) return "";
-  if (raw.startsWith(UNIVERSITY_SECTION_PREFIX)) {
-    return raw
-      .slice(UNIVERSITY_SECTION_PREFIX.length)
-      .replace(/^[\s·:\-–—]+/, "")
-      .trim();
+  for (const prefix of [AUTHORED_SECTION_PREFIX, UNIVERSITY_SECTION_PREFIX]) {
+    if (raw.startsWith(prefix)) {
+      return raw
+        .slice(prefix.length)
+        .replace(/^[\s·:\-–—]+/, "")
+        .trim();
+    }
   }
   return raw;
 }
@@ -51,17 +57,17 @@ export function formatQuestionExamLine(question: QuestionOriginFields): string {
   const num = question.questionNumber ? ` · سؤال ${toPersianDigits(question.questionNumber)}` : "";
   if (isUniversityQuestion(question)) {
     const sourceName = universitySourceName(question.sectionTitle);
-    return sourceName ? `بانک دانشگاهی · ${sourceName}${num}` : `بانک دانشگاهی${num}`;
+    return sourceName ? `تألیفی · نزدیک به کنکور (${sourceName})${num}` : `تألیفی · نزدیک به کنکور${num}`;
   }
   return `کنکور ${question.examDegree === "PHD" ? "دکتری " : ""}${toPersianDigits(question.examYear)}${num}`;
 }
 
-/** Source line on public sample lists (/subjects/[subject] and /daily). */
+/** Source line on public sample lists (/subjects/[subject], /questions/authored, and /daily). */
 export function formatSampleSourceLine(question: QuestionOriginFields): string {
   const num = question.questionNumber ? `، سؤال ${toPersianDigits(question.questionNumber)}` : "";
   if (isUniversityQuestion(question)) {
     const sourceName = universitySourceName(question.sectionTitle);
-    return sourceName ? `بانک دانشگاهی · ${sourceName}${num}` : `بانک دانشگاهی${num}`;
+    return sourceName ? `تألیفی · نزدیک به کنکور (${sourceName})${num}` : `تألیفی · نزدیک به کنکور${num}`;
   }
   const set = examSetTitle(question.examCode ?? null);
   return `کنکور ارشد ${set || "کامپیوتر"} ${toPersianDigits(question.examYear)}${num}`;
