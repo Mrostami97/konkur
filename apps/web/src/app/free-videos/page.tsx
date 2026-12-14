@@ -5,10 +5,20 @@ import { ComingSoon } from "../../components/ComingSoon";
 import { FreeVideoCard, type FreeVideo } from "../../components/FreeVideoCard";
 import { StructuredData } from "../../components/StructuredData";
 import { Glyph, SubjectGlyph, SUBJECT_TONE } from "../../components/SubjectIcon";
+import {
+  CHANNEL_VIDEO_PLAYLISTS,
+  OFFICIAL_APARAT_CHANNEL_URL,
+  OFFICIAL_CHANNEL_VIDEOS,
+  OFFICIAL_YOUTUBE_CHANNEL_URL,
+  aparatEmbedUrl,
+  aparatWatchUrl,
+  isoDurationFromSeconds,
+  youtubeWatchUrl,
+} from "../../content/channel-videos";
 import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
-import { toPersianDigits } from "../../lib/format";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { formatDuration, toPersianDigits } from "../../lib/format";
+import { OWNER_PERSON_ID, SHARE_IMAGE, absoluteUrl, pageMetadata } from "../../lib/seo";
 import { FREE_VIDEO_TITLE, freeVideoDescription, previewTotal } from "../courses/discovery";
 import { courseSubject } from "../courses/course-visual";
 import type { CatalogCourse } from "../courses/catalog";
@@ -41,11 +51,11 @@ const loadCourses = cache(async (): Promise<Course[] | null> => load<Course[]>("
 
 export async function generateMetadata(): Promise<Metadata> {
   const [videos, courses] = await Promise.all([loadVideos(), loadCourses()]);
-  const hasVideos = Boolean(videos && videos.length > 0);
+  const hasVideos = Boolean(videos && videos.length > 0) || OFFICIAL_CHANNEL_VIDEOS.length > 0;
   const hasSamples = Boolean(courses && courses.some((course) => (course.previewCount ?? 0) > 0));
   return pageMetadata({
     title: FREE_VIDEO_TITLE,
-    description: freeVideoDescription(courses ?? [], videos?.length ?? 0),
+    description: freeVideoDescription(courses ?? [], (videos?.length ?? 0) + OFFICIAL_CHANNEL_VIDEOS.length),
     path: "/free-videos",
     noIndex: !hasVideos && !hasSamples,
   });
@@ -74,10 +84,41 @@ export default async function FreeVideosPage() {
   const covered = new Set(list.flatMap((video) => video.subjectCodes));
   const uncovered = subjects.filter((subject) => !covered.has(subject.slug));
 
+  const channelHours = Math.round(
+    OFFICIAL_CHANNEL_VIDEOS.reduce((sum, video) => sum + video.durationSeconds, 0) / 3600,
+  );
+  const videoObjects = OFFICIAL_CHANNEL_VIDEOS.map((video) => {
+    const watchUrl = aparatWatchUrl(video.aparatUid);
+    const thumbnailUrl = video.youtubeId
+      ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`
+      : absoluteUrl(SHARE_IMAGE.url);
+    return {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "@id": `${absoluteUrl("/free-videos")}#video-${video.id}`,
+      name: video.title,
+      description: video.description,
+      thumbnailUrl: [thumbnailUrl],
+      uploadDate: video.uploadDate,
+      duration: isoDurationFromSeconds(video.durationSeconds),
+      contentUrl: watchUrl,
+      embedUrl: aparatEmbedUrl(video.aparatUid),
+      ...(video.youtubeId ? { sameAs: youtubeWatchUrl(video.youtubeId) } : {}),
+      inLanguage: "fa-IR",
+      isAccessibleForFree: true,
+      author: { "@id": OWNER_PERSON_ID },
+      publisher: { "@id": absoluteUrl("/#organization") },
+    };
+  });
+
   const itemListEntries = [
     ...samples.map((course) => ({
       name: `${course.title} (${toPersianDigits(course.previewCount ?? 0)} جلسهٔ رایگان)`,
       url: absoluteUrl(`/courses/${course.slug}`),
+    })),
+    ...OFFICIAL_CHANNEL_VIDEOS.map((video) => ({
+      name: video.title,
+      url: aparatWatchUrl(video.aparatUid),
     })),
     ...groups.flatMap((group) => group.videos.map((video) => ({
       name: video.title,
@@ -91,7 +132,7 @@ export default async function FreeVideosPage() {
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/free-videos")}#webpage`,
       name: FREE_VIDEO_TITLE,
-      description: freeVideoDescription(samples, list.length),
+      description: freeVideoDescription(samples, list.length + OFFICIAL_CHANNEL_VIDEOS.length),
       url: absoluteUrl("/free-videos"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -119,6 +160,7 @@ export default async function FreeVideosPage() {
         { "@type": "ListItem", position: 2, name: "ویدیوی رایگان", item: absoluteUrl("/free-videos") },
       ],
     },
+    ...videoObjects,
   ];
 
   return (
@@ -141,18 +183,19 @@ export default async function FreeVideosPage() {
               ? "قبل از خرید، یک جلسهٔ نمونه ببین تا با روش تدریس آشنا شوی. بعد با چند تست از همان درس خودت را بسنج."
               : "یک درس انتخاب کن و از ویدیوهای آموزشی آن شروع کن."}
           </p>
-          {sampleCount > 0 && (
-            <div className="lp-facts">
-              <span><b>{toPersianDigits(sampleCount)}</b> جلسهٔ رایگان</span>
-              <span><b>{toPersianDigits(samples.length)}</b> دوره با نمونهٔ رایگان</span>
-            </div>
-          )}
-          {list.length > 0 && (
-            <div className="lp-facts">
-              <span><b>{toPersianDigits(list.length)}</b> مجموعهٔ ویدیویی از ناشر اصلی</span>
-              <span><b>{toPersianDigits(groups.length)}</b> درس کنکور</span>
-            </div>
-          )}
+          <div className="lp-facts">
+            {sampleCount > 0 && (
+              <>
+                <span><b>{toPersianDigits(sampleCount)}</b> جلسهٔ نمونه در سایت</span>
+                <span><b>{toPersianDigits(samples.length)}</b> دوره با نمونهٔ رایگان</span>
+              </>
+            )}
+            <span><b>{toPersianDigits(OFFICIAL_CHANNEL_VIDEOS.length)}</b> فیلم آموزشی در آپارات و یوتیوب</span>
+            <span><b>{toPersianDigits(channelHours)}+</b> ساعت آموزش رایگان</span>
+            {list.length > 0 && (
+              <span><b>{toPersianDigits(list.length)}</b> مجموعهٔ دانشگاهی</span>
+            )}
+          </div>
         </div>
       </section>
 
@@ -180,6 +223,80 @@ export default async function FreeVideosPage() {
             </div>
           </section>
         )}
+
+        <section className="lp-group" id="official-channel-videos" aria-labelledby="official-channel-videos-title">
+          <header className="lp-group-head">
+            <span className="lp-group-icon h-t-teal"><Glyph name="play" /></span>
+            <div>
+              <h2 id="official-channel-videos-title">آرشیو {toPersianDigits(OFFICIAL_CHANNEL_VIDEOS.length)} ویدیوی آموزشی رایگان در کانال رسمی آپارات و یوتیوب</h2>
+              <p>تمام جلسه‌های نمونهٔ رایگان ۱۴۰۶ و درس‌نامه‌های پیش‌نیاز ساختمان داده، طراحی الگوریتم و نظریه زبان‌ها با تدریس محمد رستمی به‌صورت عمومی و بدون ثبت‌نام منتشر شده‌اند.</p>
+            </div>
+          </header>
+          <div className="lp-channel-bar">
+            <a href={OFFICIAL_APARAT_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="lp-jump-chip">
+              کانال رسمی آپارات کنکور کامپیوتر ({toPersianDigits(OFFICIAL_CHANNEL_VIDEOS.length)} ویدیو) ↗
+            </a>
+            <a href={OFFICIAL_YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="lp-jump-chip">
+              کانال رسمی یوتیوب (@kunkurcomputer) ↗
+            </a>
+            <Link href="/subjects/automata-theory" className="lp-jump-chip">
+              صفحهٔ درس نظریه زبان‌ها و ماشین‌ها ←
+            </Link>
+            <Link href="/subjects/data-structures-algorithms" className="lp-jump-chip">
+              صفحهٔ درس ساختمان داده و الگوریتم ←
+            </Link>
+          </div>
+          {CHANNEL_VIDEO_PLAYLISTS.map((playlist) => {
+            const items = OFFICIAL_CHANNEL_VIDEOS.filter((video) => video.playlist === playlist.id);
+            return (
+              <div key={playlist.id} className="lp-playlist">
+                <div className="lp-playlist-head">
+                  <div>
+                    <h3>{playlist.title}</h3>
+                    <p>{playlist.summary}</p>
+                  </div>
+                  <Link href={`/courses/${playlist.courseSlug}`} className="h-link">
+                    {playlist.courseLabel}
+                  </Link>
+                </div>
+                <div className="lp-channel-grid">
+                  {items.map((video) => (
+                    <article key={video.id} className="lp-channel-card">
+                      <span className="lp-channel-meta">
+                        مدت: {formatDuration(Math.max(1, Math.round(video.durationSeconds / 60)))}
+                      </span>
+                      <h4>{video.title}</h4>
+                      <p>{video.description}</p>
+                      <div className="lp-channel-actions">
+                        <a
+                          href={aparatWatchUrl(video.aparatUid)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="lp-channel-btn lp-channel-btn-primary"
+                        >
+                          تماشا در آپارات ↗
+                        </a>
+                        {video.youtubeId && (
+                          <a
+                            href={youtubeWatchUrl(video.youtubeId)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="lp-channel-btn"
+                          >
+                            تماشا در یوتیوب ↗
+                          </a>
+                        )}
+                        <Link href={`/courses/${video.courseSlug}`} className="lp-channel-link">
+                          سرفصل دوره ←
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </section>
         {(samples.length > 0 || groups.length > 0) && (
           <section className="lp-group" aria-labelledby="free-videos-guide-title">
             <header className="lp-group-head">
@@ -223,7 +340,7 @@ export default async function FreeVideosPage() {
             <p>چند دقیقهٔ دیگر دوباره سر بزن، یا تا آن زمان از صفحهٔ درس‌ها شروع کن.</p>
             <Link href="/subjects" className="h-btn h-btn-primary">دیدن درس‌ها</Link>
           </div>
-        ) : groups.length === 0 ? (samples.length > 0 ? null : (
+        ) : groups.length === 0 ? ((samples.length > 0 || OFFICIAL_CHANNEL_VIDEOS.length > 0) ? null : (
           <ComingSoon
             icon="spark"
             title="فهرست ویدیوهای رایگان به‌زودی"

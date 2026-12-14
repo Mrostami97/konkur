@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CiteDataBox } from "../../../components/CiteDataBox";
 import { PublicBreadcrumbs } from "../../../components/PublicContent";
 import { StructuredData } from "../../../components/StructuredData";
+import budgetJson from "../../../content/budget-data.json";
 import modelJson from "../../../content/rank-model-1277.json";
 import { formatPersianNumber, toPersianDigits } from "../../../lib/format";
 import { BOXES, CODE_LABELS, CODES, type RankModel } from "../../../lib/rank-model";
@@ -11,6 +12,15 @@ import { Calculator } from "./Calculator";
 import "./rank-calculator.css";
 
 const model = modelJson as unknown as RankModel;
+const rankMap1404 = budgetJson.rankMap["1404"];
+const rankMap1404TotalCards = rankMap1404.bands.reduce((sum, band) => sum + band.n, 0);
+const BAND_LABELS: Record<string, string> = {
+  "1-30": "رتبهٔ ۱ تا ۳۰",
+  "31-100": "رتبهٔ ۳۱ تا ۱۰۰",
+  "101-300": "رتبهٔ ۱۰۱ تا ۳۰۰",
+  "301-1000": "رتبهٔ ۳۰۱ تا ۱۰۰۰",
+  "1001-3000": "رتبهٔ ۱۰۰۱ تا ۳۰۰۰",
+};
 const PATH = "/rank-calculator/master-computer-engineering";
 const fa = (value: number, digits = 0) => formatPersianNumber(value, { maximumFractionDigits: digits });
 
@@ -113,6 +123,44 @@ export default function RankCalculatorPage() {
         <Calculator />
 
         <article className="rc-article">
+          <section aria-labelledby="rc-medians">
+            <h2 id="rc-medians">برای هر رتبه در ارشد کامپیوتر چه درصدی لازم است؟ (میانهٔ {fa(rankMap1404TotalCards)} کارنامهٔ ۱۴۰۴)</h2>
+            <p>
+              قبل از وارد کردن درصدهای آزمایشی در محاسبه‌گر بالا، جدول زیر میانهٔ درصد واقعی داوطلبان سهمیهٔ آزاد در آزمون ۱۴۰۴ را در پنج بازهٔ رتبه‌ای نشان می‌دهد تا دقیق ببینی فاصلهٔ میان رتبهٔ ۱۰۰۰ و زیر ۳۰۰ یا زیر ۱۰۰ در کدام دروس ساخته می‌شود.
+            </p>
+            <div className="rc-table-wrap">
+              <table className="rc-table">
+                <caption>میانهٔ درصد هر درس در کارنامه‌های واقعی کنکور ارشد مهندسی کامپیوتر ۱۴۰۴ (به تفکیک بازهٔ رتبه)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">بازهٔ رتبه (تعداد کارنامه)</th>
+                    {rankMap1404.sections.map((section) => (
+                      <th scope="col" key={section}>{section}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rankMap1404.bands.map((band) => (
+                    <tr key={band.band}>
+                      <th scope="row">
+                        {BAND_LABELS[band.band] ?? toPersianDigits(band.band)}{" "}
+                        <small>({toPersianDigits(band.n)} کارنامه)</small>
+                      </th>
+                      {band.cells.map((cell, index) => (
+                        <td key={index} className="tnum">
+                          {fa(cell.med, 1)}٪
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              در کنکور ۱۴۰۶ (کد ۱۲۷۷) وزن بستهٔ تخصصی به ضریب ۴ رسیده است؛ یعنی همین شکاف درصد در درس‌های تخصصی هسته‌ای (ساختمان داده و الگوریتم، مدار منطقی، معماری، سیستم‌عامل، نظریه زبان‌ها، هوش مصنوعی و مبانی برنامه‌سازی) بیش از ۵۷ درصد نمرهٔ کل را تعیین می‌کند. برای مشاهدهٔ تعداد سؤال هر درس در ۱۷ سال اخیر و چارک‌های درصد هر بازه، <Link href="/budget">صفحهٔ بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶</Link> را ببین.
+            </p>
+          </section>
+
           <section aria-labelledby="rc-how">
             <h2 id="rc-how">رتبهٔ مقایسه‌ای چطور حساب می‌شود؟</h2>
             <p>
@@ -168,9 +216,11 @@ export default function RankCalculatorPage() {
           <section aria-labelledby="rc-next">
             <h2 id="rc-next">قدم بعدی</h2>
             <ul className="rc-next">
+              <li><Link href="/budget">بودجه‌بندی ۱۷ ساله و میانهٔ درصد رتبه‌های کنکور ارشد ۱۴۰۶</Link></li>
               <li><Link href="/articles/admitted-ranks-by-university">با چه رتبه‌ای کجا قبول شدند؟ رتبهٔ قبولی در ۲۶ رشته‌محل</Link></li>
               <li><Link href="/articles/read-exam-report-card">کارنامهٔ کنکور ارشد را چطور بخوانیم؟</Link></li>
               <li><Link href="/guides/master-computer-engineering-1406">راهنمای ارشد مهندسی کامپیوتر ۱۴۰۶</Link></li>
+              <li><Link href="/consultations">رزرو مشاورهٔ تک‌جلسه‌ای کنکور ارشد و دکتری کامپیوتر</Link></li>
               <li><Link href="/admissions">مسیر انتخاب رشته</Link></li>
             </ul>
             <CiteDataBox

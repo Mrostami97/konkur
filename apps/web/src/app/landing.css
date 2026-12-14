@@ -201,3 +201,38 @@
 .lp-rank-top .lp-result-photo:has(.lp-result-initial) .lp-result-rank { background: none; color: var(--warning-ink); }
 .lp-result:has(.lp-result-initial) .lp-result-body { padding: 1rem 1.1rem; }
 .lp-result-meta { font-size: 0.85rem; line-height: 1.85; }
+
+/* Official Aparat & YouTube free video archive (/free-videos) */
+.lp-channel-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.lp-playlist { margin-top: 1.75rem; }
+.lp-playlist:first-of-type { margin-top: 0; }
+.lp-playlist-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+.lp-playlist-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--h-ink); }
+.lp-playlist-head p { margin: 0.2rem 0 0; color: var(--h-muted); font-size: 0.85rem; line-height: 1.8; }
+.lp-channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.9rem; }
+.lp-channel-card {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--h-line);
+}
+.lp-channel-meta { color: var(--h-teal-d); font-size: 0.78rem; font-weight: 700; }
+.lp-channel-card h4 { margin: 0; font-size: 0.96rem; font-weight: 800; line-height: 1.65; color: var(--h-ink); }
+.lp-channel-card p { margin: 0; color: var(--h-muted); font-size: 0.83rem; line-height: 1.85; flex: 1; }
+.lp-channel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+.lp-channel-btn {
+  display: inline-flex; align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--h-line);
+  background: var(--h-soft);
+  color: var(--h-ink);
+  font-size: 0.8rem; font-weight: 700;
+  text-decoration: none;
+}
+.lp-channel-btn:hover { border-color: var(--accent-line); color: var(--accent-hover); }
+.lp-channel-btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lp-channel-btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.lp-channel-link { margin-inline-start: auto; color: var(--accent); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+.lp-channel-link:hover { text-decoration: underline; }

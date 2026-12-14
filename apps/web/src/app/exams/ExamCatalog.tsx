@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { apiFetch } from "../../lib/api";
+import { getPublicSession } from "../../lib/session";
 import { konkurPercent, toPersianDigits } from "../../lib/format";
 import { StartExamButton } from "../../components/StartExamButton";
 
@@ -54,13 +55,17 @@ export function ExamCatalog({ exams }: { exams: CatalogExam[] }) {
   const [mine, setMine] = useState<Map<string, MyAttempt[]>>(new Map());
 
   useEffect(() => {
-    apiFetch<MyAttempt[]>("/me/attempts")
+    let active = true;
+    getPublicSession()
+      .then((user) => (user && active ? apiFetch<MyAttempt[]>("/me/attempts") : null))
       .then((attempts) => {
+        if (!attempts || !active) return;
         const byExam = new Map<string, MyAttempt[]>();
         for (const attempt of attempts) byExam.set(attempt.exam.id, [...(byExam.get(attempt.exam.id) ?? []), attempt]);
         setMine(byExam);
       })
       .catch(() => undefined);
+    return () => { active = false; };
   }, []);
 
   const shown = filter === "all" ? groups : groups.filter((group) => group.track.code === filter);

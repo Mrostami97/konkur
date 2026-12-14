@@ -104,6 +104,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               "https://pypi.org/project/konkur-computer-rank-1406/",
               "https://observablehq.com/@mrostami97",
               "https://hackmd.io/@mrostami97/konkur-computer-1406",
+              "https://www.youtube.com/@kunkurcomputer",
               "https://www.aparat.com/kunkurcomputer",
               "https://virgool.ir/@stackexchangn1997",
             ],

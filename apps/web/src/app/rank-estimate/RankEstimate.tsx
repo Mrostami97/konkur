@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { apiFetch, ApiError } from "../../lib/api";
+import { getPublicSession } from "../../lib/session";
 import { useAvailability } from "../../lib/availability";
 import { toEnglishDigits, toPersianDigits } from "../../lib/format";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
@@ -66,9 +67,18 @@ export function RankEstimate({ subjects }: { subjects: SubjectOption[] }) {
   }, [subjects]);
 
   useEffect(() => {
-    // A first-time visitor has no previous estimate, so a failure here is
-    // the ordinary case rather than an error worth showing.
-    apiFetch<Estimate>("/me/rank-estimates/latest").then(setEstimate).catch(() => setEstimate(null));
+    let active = true;
+    // Check /auth/session (200 for guests) first so anonymous visitors and
+    // search crawlers never trigger a 401 on /me/rank-estimates/latest.
+    getPublicSession()
+      .then((user) => (user && active ? apiFetch<Estimate>("/me/rank-estimates/latest") : null))
+      .then((latest) => {
+        if (active) setEstimate(latest);
+      })
+      .catch(() => {
+        if (active) setEstimate(null);
+      });
+    return () => { active = false; };
   }, []);
 
   function updateScore(index: number, key: keyof SubjectScore, value: string) {

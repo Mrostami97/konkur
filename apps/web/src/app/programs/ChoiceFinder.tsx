@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ApiError, apiFetch } from "../../lib/api";
+import { getPublicSession } from "../../lib/session";
 import { EXAM_SETS, GENDER_LABEL, MAX_CHOICES, PERIODS, groupLabel, isKeyNote, noteItems, periodLabel, type ProgramGender, type StudyPeriod } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
 
@@ -70,9 +71,23 @@ export function ChoiceFinder({ rows, year, initial }: { rows: CatalogRow[]; year
   const deferredQuery = useDeferredValue(query);
 
   useEffect(() => {
-    apiFetch<{ programId: string }[]>("/me/choices")
-      .then((items) => setChoices({ status: "ready", ids: new Set(items.map((item) => item.programId)) }))
-      .catch(() => setChoices({ status: "anonymous" }));
+    let active = true;
+    getPublicSession()
+      .then((user) => {
+        if (!active) return null;
+        if (!user) {
+          setChoices({ status: "anonymous" });
+          return null;
+        }
+        return apiFetch<{ programId: string }[]>("/me/choices");
+      })
+      .then((items) => {
+        if (items && active) setChoices({ status: "ready", ids: new Set(items.map((item) => item.programId)) });
+      })
+      .catch(() => {
+        if (active) setChoices({ status: "anonymous" });
+      });
+    return () => { active = false; };
   }, []);
 
   // A filtered view is shareable: the address keeps the filters.
