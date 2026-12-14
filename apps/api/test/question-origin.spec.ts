@@ -62,6 +62,21 @@ describe("question-origin helpers", () => {
       ],
     });
     const konkurWhere = questionOriginWhere("konkur");
-    expect(konkurWhere).toEqual({ NOT: uniWhere });
+    expect(konkurWhere).toEqual({
+      AND: [
+        { NOT: { externalId: { startsWith: UNIVERSITY_QUESTION_ID_PREFIX } } },
+        {
+          OR: [
+            { sectionTitle: null },
+            {
+              AND: [
+                { NOT: { sectionTitle: { startsWith: AUTHORED_SECTION_PREFIX } } },
+                { NOT: { sectionTitle: { startsWith: UNIVERSITY_SECTION_PREFIX } } },
+              ],
+            },
+          ],
+        },
+      ],
+    });
   });
 });

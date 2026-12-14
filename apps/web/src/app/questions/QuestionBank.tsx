@@ -473,7 +473,6 @@ export function QuestionBank({
             <label>
               <span className="sr-only">منبع سؤال</span>
               <select
-                data-size="s"
                 value={filters.origin}
                 onChange={(event) => {
                   const nextOrigin = event.target.value;

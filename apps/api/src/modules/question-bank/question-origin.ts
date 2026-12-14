@@ -44,7 +44,26 @@ export function universityQuestionWhere(): Prisma.QuestionWhereInput {
 
 export function questionOriginWhere(origin?: QuestionOrigin): Prisma.QuestionWhereInput | undefined {
   if (origin === "university") return universityQuestionWhere();
-  if (origin === "konkur") return { NOT: universityQuestionWhere() };
+  if (origin === "konkur") {
+    // Explicit `sectionTitle: null` branch avoids SQL three-valued NULL filtering out
+    // official Konkur rows that have no printed sectionTitle.
+    return {
+      AND: [
+        { NOT: { externalId: { startsWith: UNIVERSITY_QUESTION_ID_PREFIX } } },
+        {
+          OR: [
+            { sectionTitle: null },
+            {
+              AND: [
+                { NOT: { sectionTitle: { startsWith: AUTHORED_SECTION_PREFIX } } },
+                { NOT: { sectionTitle: { startsWith: UNIVERSITY_SECTION_PREFIX } } },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+  }
   return undefined;
 }
 
