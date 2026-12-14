@@ -81,6 +81,7 @@ const MASTER_PILLAR_ARTICLE_SLUGS = new Set([
   "exam-1404-analysis",
   "exam-1405-analysis",
   "master-computer-orientations",
+  "master-computer-references-1406",
 ]);
 
 const loadArticle = cache(async (slug: string) => {
@@ -130,11 +131,114 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: 
     seoTitle: "گرایش‌های ارشد کامپیوتر؛ معرفی، ظرفیت و رتبهٔ قبولی",
     seoDescription: "معرفی گرایش‌های ارشد مهندسی کامپیوتر از هوش مصنوعی و نرم‌افزار تا شبکه و امنیت، مقایسه با IT و علوم کامپیوتر و رتبهٔ قبولی هر گرایش.",
   },
+  "master-computer-references-1406": {
+    seoTitle: "منابع کنکور ارشد کامپیوتر ۱۴۰۶ | کتاب مرجع و جزوه هر درس",
+    seoDescription: "جدول کامل منابع کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷) و IT به تفکیک سه بستهٔ ضریب ۱، ۲ و ۴؛ مقایسهٔ کتاب مرجع دانشگاهی در برابر جزوه و تست هر درس.",
+  },
 };
+
+function insertBeforeFaqAndAppendFaqs(
+  blocks: PublicArticleRecord["contentBlocks"],
+  beforeFaqBlocks: PublicArticleRecord["contentBlocks"],
+  extraFaqBlocks: PublicArticleRecord["contentBlocks"],
+): PublicArticleRecord["contentBlocks"] {
+  const list = Array.isArray(blocks) ? [...blocks] : [];
+  const faqHeadingIdx = list.findIndex(
+    (b) => b.type === "heading" && Number(b.level ?? 2) === 2 && /^(پرسش|سؤال|سوال)/.test(String(b.text ?? "").trim()),
+  );
+  if (faqHeadingIdx === -1) {
+    return [...list, ...beforeFaqBlocks, ...extraFaqBlocks];
+  }
+  const nextH2AfterFaq = list.findIndex(
+    (b, idx) => idx > faqHeadingIdx && b.type === "heading" && Number(b.level ?? 2) === 2,
+  );
+  const faqInsertIdx = nextH2AfterFaq === -1 ? list.length : nextH2AfterFaq;
+  return [
+    ...list.slice(0, faqHeadingIdx),
+    ...beforeFaqBlocks,
+    ...list.slice(faqHeadingIdx, faqInsertIdx),
+    ...extraFaqBlocks,
+    ...list.slice(faqInsertIdx),
+  ];
+}
+
+const REFERENCES_1406_MATRIX_BLOCKS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 2,
+    text: "ماتریس انتخاب منبع کنکور ارشد کامپیوتر ۱۴۰۶ (مرجع در برابر جزوه و تست برای هر ۱۱ درس)",
+  },
+  {
+    type: "text",
+    text: "در جدول زیر همهٔ ۱۱ درس رسمی مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر ۱۴۰۶) به تفکیک سه بستهٔ ضریب‌دار کنار هم آمده‌اند تا سریع تشخیص دهی در هر درس دقیقاً کدام فصل‌ها را از کتاب مرجع بخوانی و در کدام بخش‌ها جزوهٔ کنکوری به‌همراه بانک تست فصل‌به‌فصل بازده بیشتری دارد.",
+  },
+  {
+    type: "table",
+    headers: ["درس رسمی ۱۴۰۶", "بسته و ضریب", "کتاب مرجع دانشگاهی", "مقایسهٔ عملی مرجع در برابر جزوه و تست"],
+    rows: [
+      ["زبان عمومی و تخصصی انگلیسی", "زبان (ضریب ۱)", "منبع مرجع واحدی ندارد", "به‌جای کتاب حجیم، مرور روزانهٔ واژگان و درک مطلب تست‌های کنکور ۱۳۹۵ تا ۱۴۰۵ بهترین بازده را دارد"],
+      ["ریاضیات گسسته", "ریاضیات (ضریب ۲)", "Discrete Mathematics، کنت روزن", "تمرین‌های شمارش، گراف و روابط بازگشتیِ روزن عالی‌اند؛ برای سرعت تست‌زنی کنار جزوهٔ کنکوری کار کن"],
+      ["آمار و احتمال مهندسی", "ریاضیات (ضریب ۲)", "A First Course in Probability، شلدون راس", "فصل‌های احتمال پایه، متغیر تصادفی و توزیع‌ها از مرجع + تمرین تست‌های سال‌های قبل"],
+      ["جبر خطی (جدید ۱۴۰۶)", "ریاضیات (ضریب ۲)", "Linear Algebra، گیلبرت استرنگ یا دیوید لی", "فصل‌های ماتریس، فضای برداری، تبدیل خطی و مقادیر ویژه را عمیق از مرجع یا جزوهٔ استاندارد کار کن"],
+      ["مبانی کامپیوتر و برنامه‌سازی (جدید ۱۴۰۶)", "تخصصی (ضریب ۴)", "C How to Program، دایتل (یا کرنیگان و ریچی)", "اشاره‌گرها، آرایه‌ها، توابع بازگشتی و ردگیری کد را عملی با مثال‌های C/C++ و تست کنکوری تمرین کن"],
+      ["مدارهای منطقی", "تخصصی (ضریب ۴)", "Digital Design، موریس مانو", "جزوهٔ منظم + حل تمرینی جدول کارنو، مدارهای ترکیبی و فلیپ‌فلاپ‌ها سریع‌تر از خواندن خط‌به‌خط مرجع است"],
+      ["معماری کامپیوتر", "تخصصی (ضریب ۴)", "مانو + پترسون و هنسی", "فصل‌های پایپ‌لاین و حافظهٔ نهان از پترسون و هنسی + تست‌های محاسباتی کنکور ارشد و دکتری"],
+      ["داده‌ساختارها و الگوریتم‌ها", "تخصصی (ضریب ۴)", "Introduction to Algorithms (CLRS)، کورمن", "ستون اصلی بستهٔ ضریب ۴؛ تحلیل مجانبی، درخت‌ها، گراف، حریصانه و DP را عمیق با جزوه و تست‌های ۱۳۸۶–۱۴۰۵ ببند"],
+      ["نظریهٔ زبان‌ها و ماشین‌ها", "تخصصی (ضریب ۴)", "پیتر لینز یا مایکل سیپسر", "سرفصل جمع‌وجور و پربازده؛ جزوهٔ خلاصه + تمرین DFA/NFA، لم تزریق، CFG و ماشین تورینگ کافی است"],
+      ["سیستم‌های عامل", "تخصصی (ضریب ۴)", "Operating System Concepts، سیلبرشاتز (ویرایش ۱۰)", "فصل‌های زمان‌بندی CPU، همگام‌سازی، بن‌بست و حافظهٔ مجازی را دقیق از مرجع یا جزوهٔ منطبق با آن + تست بخوان"],
+      ["هوش مصنوعی", "تخصصی (ضریب ۴)", "AI: A Modern Approach، راسل و نورویگ", "جست‌وجوی آگاهانه، CSP، بازی‌ها، منطق و مبانی یادگیری ماشین از مرجع + حل تست‌های کنکور اخیر"],
+    ],
+  },
+  {
+    type: "link_group",
+    items: [
+      { label: "صفحهٔ جبر خطی ۱۴۰۶ (سرفصل و مسیر مطالعه)", href: "/subjects/linear-algebra" },
+      { label: "صفحهٔ مبانی برنامه‌سازی ۱۴۰۶", href: "/subjects/programming-fundamentals" },
+      { label: "بانک تست فصل‌به‌فصل هر ۱۱ درس", href: "/questions/subjects" },
+      { label: "بودجه‌بندی ۱۷ سالهٔ کنکور ارشد کامپیوتر ۱۴۰۶", href: "/budget" },
+      { label: "تخمین رتبه با ضرایب جدید ۱-۲-۴ ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
+      { label: "ویدیوهای نمونهٔ رایگان دوره‌های ۱۴۰۶", href: "/free-videos" },
+    ],
+  },
+];
+
+const REFERENCES_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 3,
+    text: "بهترین منابع دروس جدید کنکور ارشد کامپیوتر ۱۴۰۶ (جبر خطی و مبانی برنامه‌سازی) چیست؟",
+  },
+  {
+    type: "text",
+    text: "برای جبر خطی (در بستهٔ ریاضیات با ضریب ۲) کتاب‌های گیلبرت استرنگ یا دیوید لی و تمرین فصل‌های ماتریس، دترمینان، فضاهای برداری، تبدیل خطی و مقادیر ویژه مرجع استاندارد هستند. برای مبانی کامپیوتر و برنامه‌سازی (در بستهٔ تخصصی با ضریب ۴) تسلط روی کتاب‌های پایهٔ C/C++ مانند دایتل یا کرنیگان و ریچی همراه با حل تست‌های ردگیری کد، اشاره‌گر و بازگشت بهترین مسیر است.",
+  },
+  {
+    type: "heading",
+    level: 3,
+    text: "تفاوت منابع مجموعهٔ ۱۲۷۷ مهندسی کامپیوتر با مجموعهٔ ۱۲۷۶ فناوری اطلاعات در ۱۴۰۶ چیست؟",
+  },
+  {
+    type: "text",
+    text: "در مجموعهٔ ۱۲۷۷ (مهندسی کامپیوتر) درس‌های جبر خطی، مدار منطقی، معماری کامپیوتر و نظریهٔ زبان‌ها حضور دارند و شبکه‌های کامپیوتری و پایگاه داده حذف شده‌اند؛ اما در مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) منابع شبکه (کوروس و راس) و پایگاه داده (سیلبرشاتز یا الماسری) جزو بستهٔ تخصصی با ضریب ۴ باقی مانده‌اند و جبر خطی و معماری در آزمون نیستند.",
+  },
+];
 
 function withArticleSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
   const override = ARTICLE_SEO_OVERRIDES[article.slug];
-  return override ? { ...article, ...override } : article;
+  const withSeo = override ? { ...article, ...override } : article;
+  if (withSeo.slug !== "master-computer-references-1406") return withSeo;
+  const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
+    (b) => b.type === "heading" && String(b.text ?? "").includes("ماتریس انتخاب منبع کنکور ارشد کامپیوتر ۱۴۰۶"),
+  );
+  if (alreadyEnriched) return withSeo;
+  return {
+    ...withSeo,
+    contentBlocks: insertBeforeFaqAndAppendFaqs(
+      withSeo.contentBlocks,
+      REFERENCES_1406_MATRIX_BLOCKS,
+      REFERENCES_1406_EXTRA_FAQS,
+    ),
+  };
 }
 
 async function loadArticleFallbackImage(article: PublicArticleRecord) {

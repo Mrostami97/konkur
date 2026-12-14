@@ -26,7 +26,7 @@ for (const uri of [
   "https://pypi.org/project/konkur-computer-rank-1406/",
   "https://observablehq.com/@mrostami97",
   "https://hackmd.io/@mrostami97/konkur-computer-1406",
-  "https://www.aparat.com/KonkurComputer",
+  "https://www.aparat.com/kunkurcomputer",
   "https://virgool.ir/@stackexchangn1997",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
