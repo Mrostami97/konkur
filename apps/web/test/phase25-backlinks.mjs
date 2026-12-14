@@ -23,7 +23,10 @@ for (const uri of [
   "https://kunkurcomputer.hashnode.dev/",
   "https://konkur-computer-1406.readthedocs.io/en/latest/",
   "https://www.npmjs.com/package/konkur-computer-rank-1406",
+  "https://pypi.org/project/konkur-computer-rank-1406/",
   "https://observablehq.com/@mrostami97",
+  "https://hackmd.io/@mrostami97/konkur-computer-1406",
+  "https://www.aparat.com/KonkurComputer",
   "https://virgool.ir/@stackexchangn1997",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
