@@ -8,6 +8,7 @@ import { ContentBlocks } from "../../components/ContentBlocks";
 import { Glyph } from "../../components/SubjectIcon";
 import { isLatinBlocks, optionBlocks, optionLayout, tidyQuestionBlocks } from "../../lib/question-text";
 import { fieldLabel } from "../account/profile-options";
+import { formatQuestionExamLine, isUniversityQuestion } from "../../lib/question-origin";
 import { topicPlace } from "../../lib/syllabus";
 import type { ReadingLink } from "../../content/article-topics";
 import { CONFIDENCE, HistoryMarks, REASONS, historySentence, type Confidence, type History, type Outcome } from "./practice";
@@ -31,11 +32,14 @@ export interface QuestionOption {
  */
 export interface BankQuestion {
   id: string;
+  externalId?: string;
   subjectCode: string;
   examDegree?: string;
   examMajor: string;
   examYear: number;
+  examCode?: string | null;
   questionNumber?: number | null;
+  sectionTitle?: string | null;
   topicCodes?: string[];
   isSample: boolean;
   version?: number;
@@ -61,11 +65,9 @@ export interface BankQuestion {
 
 export const isOpen = (question: BankQuestion) => Boolean(question.stemBlocks && question.options);
 
-/** «کنکور ۱۳۹۶ · سؤال ۱۶۵» */
+/** «کنکور ۱۳۹۶ · سؤال ۱۶۵» or «بانک دانشگاهی · دانشگاه MIT … · سؤال ۱» */
 export function examLine(question: BankQuestion) {
-  return `کنکور ${question.examDegree === "PHD" ? "دکتری " : ""}${toPersianDigits(question.examYear)}${
-    question.questionNumber ? ` · سؤال ${toPersianDigits(question.questionNumber)}` : ""
-  }`;
+  return formatQuestionExamLine(question);
 }
 
 export { optionLayout };
@@ -303,6 +305,7 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
           {place ? place.topic.title : subjectTitle}
         </Link>
         <span className="qc-badges">
+          {isUniversityQuestion(question) && <span className="qc-badge">بانک دانشگاهی</span>}
           {question.isSample && <span className="qc-badge" data-tone="free">نمونهٔ رایگان</span>}
           {history && history.seen > 0 && (
             <span className="qc-history" title={historySentence(history)}>
@@ -439,8 +442,15 @@ export const QuestionCard = forwardRef<CardHandle, CardProps>(function QuestionC
               </p>
               <span className="qc-bar-end">
                 {!deleted && question.keySource && (
-                  <span className="qc-badge" data-tone={question.keySource === "authored" ? "warn" : "free"}>
-                    {question.keySource === "official" ? "کلید رسمی سنجش" : "پاسخ کنکور کامپیوتر"}
+                  <span
+                    className="qc-badge"
+                    data-tone={isUniversityQuestion(question) ? "free" : question.keySource === "authored" ? "warn" : "free"}
+                  >
+                    {isUniversityQuestion(question)
+                      ? "تألیف از بانک دانشگاهی"
+                      : question.keySource === "official"
+                        ? "کلید رسمی سنجش"
+                        : "پاسخ کنکور کامپیوتر"}
                   </span>
                 )}
                 <button type="button" className="qc-ghost" onClick={retry}>

@@ -14,6 +14,7 @@ import { COLLECTIONS, PracticeService, type Collection } from "./practice.servic
 import { PersonalExamDto, PracticeSelectionDto } from "./dto/personal-exam.dto";
 import { PersonalExamService } from "./personal-exam.service";
 import { UpdateBankTrialSettingsDto } from "./dto/bank-trial-settings.dto";
+import { normalizeQuestionOrigin } from "./question-origin";
 
 function normalizeExamDegree(value?: string): "master" | "phd" | undefined {
   const normalized = value?.trim().toLowerCase();
@@ -39,6 +40,7 @@ export class QuestionsPublicController {
     @Query("examDegree") examDegree?: string,
     @Query("examMajor") examMajor?: string,
     @Query("examYear") examYear?: string,
+    @Query("origin") origin?: string,
     @Query("q") q?: string,
     @Query("solved") solved?: string,
     @Query("sample") sample?: string,
@@ -55,6 +57,7 @@ export class QuestionsPublicController {
         examDegree: normalizeExamDegree(examDegree),
         examMajor,
         examYear: examYear ? Number(examYear) : undefined,
+        origin: normalizeQuestionOrigin(origin),
         q,
         solved: solved === "true",
         sample: sample === "true",
@@ -137,8 +140,16 @@ export class QuestionsPublicController {
 
   /** Question counts per subject and, for one subject, per syllabus topic; declared before `:id`. */
   @Get("counts")
-  counts(@Query("subjectCode") subjectCode?: string, @Query("examDegree") examDegree?: string) {
-    return this.questionBank.counts(subjectCode || undefined, normalizeExamDegree(examDegree));
+  counts(
+    @Query("subjectCode") subjectCode?: string,
+    @Query("examDegree") examDegree?: string,
+    @Query("origin") origin?: string,
+  ) {
+    return this.questionBank.counts(
+      subjectCode || undefined,
+      normalizeExamDegree(examDegree),
+      normalizeQuestionOrigin(origin),
+    );
   }
 
   /** For one subject, per syllabus topic: questions, worked solutions and questions per exam year; declared before `:id`. */

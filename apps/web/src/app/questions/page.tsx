@@ -1,6 +1,7 @@
 import { subjects } from "../../content/editorial";
 import { readingByChapter, type ListedArticle, type ReadingLink } from "../../content/article-topics";
 import { apiGetPublic } from "../../lib/api";
+import { resolveOriginParam } from "../../lib/question-origin";
 import { OUTSIDE_1406_SUBJECTS, SYLLABUS } from "../../lib/syllabus";
 import { QuestionBank } from "./QuestionBank";
 import "./questions.css";
@@ -64,6 +65,7 @@ export default async function QuestionBankPage({ searchParams: pendingSearchPara
         examYear: one(searchParams.year),
         examDegree: resolveDegreeParam(one(searchParams.degree)),
         examMajor: one(searchParams.track),
+        origin: resolveOriginParam(one(searchParams.origin)),
         collection: one(searchParams.collection),
         solved: one(searchParams.solved) ? "1" : "",
         sample: one(searchParams.sample) ? "1" : "",

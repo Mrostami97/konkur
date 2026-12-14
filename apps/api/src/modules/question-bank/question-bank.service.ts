@@ -11,6 +11,7 @@ import { AuditService } from "../audit/audit.service";
 import { PracticeService, type Collection } from "./practice.service";
 import { CreateQuestionDto } from "./dto/create-question.dto";
 import { UpdateBankTrialSettingsDto } from "./dto/bank-trial-settings.dto";
+import { originSqlClause, questionOriginWhere, universitySqlCondition, type QuestionOrigin } from "./question-origin";
 import type { SessionUser } from "../identity/identity.service";
 
 export interface QuestionFilters {
@@ -23,6 +24,8 @@ export interface QuestionFilters {
   examDegree?: "master" | "phd";
   examMajor?: string;
   examYear?: number;
+  /** Filter by question origin: official Konkur exams vs university-sourced authored bank. */
+  origin?: QuestionOrigin;
   q?: string;
   page?: number;
   pageSize?: number;
@@ -85,6 +88,7 @@ const LOCKED_QUESTION_SELECT = {
   topicCodes: true,
   examCode: true,
   questionNumber: true,
+  sectionTitle: true,
   qualityTier: true,
   isSample: true,
   version: true,
@@ -344,11 +348,16 @@ export class QuestionBankService {
       ];
     }
 
+    const andFilters: Prisma.QuestionWhereInput[] = [];
+    const originFilter = questionOriginWhere(filters.origin);
+    if (originFilter) andFilters.push(originFilter);
+
     // A smart collection is the requester's own; without one there is nothing in it.
     if (filters.collection) {
       if (!requester) return { items: [], total: 0, page, pageSize };
-      where.AND = [await this.practice.collectionFilter(requester.id, filters.collection)];
+      andFilters.push(await this.practice.collectionFilter(requester.id, filters.collection));
     }
+    if (andFilters.length > 0) where.AND = andFilters;
 
     const [page_, total] = await this.prisma.$transaction([
       this.prisma.question.findMany({
@@ -576,27 +585,35 @@ export class QuestionBankService {
    * subject -- each topic of the syllabus tree: the counts beside the bank's
    * filters. Counts only; nothing of a question's content.
    */
-  async counts(subjectCode?: string, examDegree?: "master" | "phd") {
+  async counts(subjectCode?: string, examDegree?: "master" | "phd", origin?: QuestionOrigin) {
     const weekAgo = new Date(Date.now() - 7 * 86400000);
     const degree = examDegree === "master" || examDegree === "phd" ? (examDegree.toUpperCase() as Degree) : null;
     const degreeWhere = degree ? { examDegree: degree } : {};
+    const originWhere = questionOriginWhere(origin);
+    const filterWhere: Prisma.QuestionWhereInput = {
+      ...STUDENT_VISIBLE,
+      ...degreeWhere,
+      ...(originWhere ? { AND: [originWhere] } : {}),
+    };
     const degreeSql = degree ? Prisma.sql`AND "examDegree" = ${degree}::"Degree"` : Prisma.empty;
     const qDegreeSql = degree ? Prisma.sql`AND q."examDegree" = ${degree}::"Degree"` : Prisma.empty;
+    const originSql = originSqlClause(origin);
+    const qOriginSql = originSqlClause(origin, "q");
     const [subjects, topics, addedThisWeek, samples] = await Promise.all([
       this.prisma.$queryRaw<{ code: string; n: number; solved: number }[]>`
         SELECT "subjectCode" AS code, count(*)::int AS n,
                count(*) FILTER (WHERE jsonb_typeof("solutionBlocks") = 'array' AND jsonb_array_length("solutionBlocks") > 0)::int AS solved
         FROM "questions"
-        WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT' ${degreeSql}
+        WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT' ${degreeSql} ${originSql}
         GROUP BY "subjectCode"`,
       subjectCode
         ? this.prisma.$queryRaw<{ code: string; n: number }[]>`
             SELECT t.code AS code, count(*)::int AS n FROM "questions" q, unnest(q."topicCodes") AS t(code)
-            WHERE q."subjectCode" = ${subjectCode} AND q."retiredAt" IS NULL AND q."qualityTier" <> 'DRAFT' ${qDegreeSql}
+            WHERE q."subjectCode" = ${subjectCode} AND q."retiredAt" IS NULL AND q."qualityTier" <> 'DRAFT' ${qDegreeSql} ${qOriginSql}
             GROUP BY t.code`
         : Promise.resolve([] as { code: string; n: number }[]),
-      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, ...degreeWhere, createdAt: { gte: weekAgo } } }),
-      this.prisma.question.count({ where: { ...STUDENT_VISIBLE, ...degreeWhere, isSample: true } }),
+      this.prisma.question.count({ where: { ...filterWhere, createdAt: { gte: weekAgo } } }),
+      this.prisma.question.count({ where: { ...filterWhere, isSample: true } }),
     ]);
     return {
       /** Questions that joined the bank in the last seven days, and the free samples. */
@@ -613,26 +630,34 @@ export class QuestionBankService {
    * A subject's bank by syllabus topic: how many questions, how many carry a
    * worked solution, and how many came in each exam year (all tracks
    * together). Counts only -- no question content -- so it is public.
+   * University-sourced questions count toward topic totals and worked-solution
+   * totals, but are kept out of per-year Konkur frequency counts (`byYear`).
    */
   async chapterStats(subjectCode: string) {
-    const rows = await this.prisma.$queryRaw<{ code: string; year: number; n: number; solved: number }[]>`
-      SELECT t.code AS code, q."examYear" AS year, count(*)::int AS n,
+    const qIsUniSql = universitySqlCondition("q");
+    const notUniSql = originSqlClause("konkur");
+    const rows = await this.prisma.$queryRaw<{ code: string; year: number; isUniversity: boolean; n: number; solved: number }[]>`
+      SELECT t.code AS code, q."examYear" AS year,
+             ${qIsUniSql} AS "isUniversity",
+             count(*)::int AS n,
              count(*) FILTER (WHERE jsonb_typeof(q."solutionBlocks") = 'array' AND jsonb_array_length(q."solutionBlocks") > 0)::int AS solved
       FROM "questions" q, unnest(q."topicCodes") AS t(code)
       WHERE q."subjectCode" = ${subjectCode} AND q."retiredAt" IS NULL AND q."qualityTier" <> 'DRAFT'
-      GROUP BY t.code, q."examYear"`;
+      GROUP BY t.code, q."examYear", "isUniversity"`;
     const topics: Record<string, { n: number; solved: number; byYear: Record<number, number> }> = {};
     const years = new Set<number>();
     for (const row of rows) {
       const topic = (topics[row.code] ??= { n: 0, solved: 0, byYear: {} });
       topic.n += row.n;
       topic.solved += row.solved;
-      topic.byYear[row.year] = row.n;
-      years.add(row.year);
+      if (!row.isUniversity) {
+        topic.byYear[row.year] = (topic.byYear[row.year] ?? 0) + row.n;
+        years.add(row.year);
+      }
     }
     // The latest konkur in the bank (any subject), so "recent" means the same years on every page.
     const [{ latest }] = await this.prisma.$queryRaw<{ latest: number | null }[]>`
-      SELECT max("examYear")::int AS latest FROM "questions" WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT'`;
+      SELECT max("examYear")::int AS latest FROM "questions" WHERE "retiredAt" IS NULL AND "qualityTier" <> 'DRAFT' ${notUniSql}`;
     return { years: [...years].sort((a, b) => a - b), latestYear: latest ?? null, topics };
   }
 
