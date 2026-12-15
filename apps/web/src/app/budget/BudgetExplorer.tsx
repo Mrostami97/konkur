@@ -54,8 +54,9 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
   const [trackKey, setTrackKey] = useState<"ce" | "it" | "cs">("ce");
   const [allYears, setAllYears] = useState(false);
   const track = data.tracks[trackKey];
-  const shown = allYears ? track.years : track.years.slice(-8);
-  const offset = track.years.length - shown.length;
+  // Keep the newest year next to the sticky subject column on narrow RTL screens.
+  const columns = track.years.map((year, index) => ({ year, index })).reverse();
+  const shown = allYears ? columns : columns.slice(0, 8);
   const max = Math.max(...track.subjects.flatMap((s) => s.counts));
 
   const rank = data.rankMap["1404"];
@@ -87,16 +88,16 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
           </div>
         </header>
         <p className="bd-lede">
-          رنگ تیره‌تر یعنی سؤال بیشتر. ردیف‌های کم‌رنگ مربوط به درس‌هایی‌اند که از فهرست ۱۴۰۶ حذف شده‌اند. عددهای جدول مربوط به دفترچه‌های گذشته‌اند.
+          جدول از جدیدترین سال شروع می‌شود. رنگ تیره‌تر یعنی سؤال بیشتر. ردیف‌های خاکستری درس‌هایی را نشان می‌دهند که در فهرست ۱۴۰۶ نیستند.
           {track.note ? ` ${track.note}` : ""}
         </p>
-        <div className="bd-heat-wrap">
+        <div className="bd-heat-wrap" tabIndex={0} role="region" aria-labelledby="bd-heat-title">
           <table className="bd-heat">
-            <caption className="sr-only">بودجه‌بندی {track.name} از {fa(shown[0])} تا {fa(shown[shown.length - 1])} به تفکیک درس و سال</caption>
+            <caption className="sr-only">بودجه‌بندی {track.name} از {fa(shown[shown.length - 1].year)} تا {fa(shown[0].year)} به تفکیک درس و سال</caption>
             <thead>
               <tr>
                 <th scope="col">درس</th>
-                {shown.map((y) => <th scope="col" key={y}>{fa(y)}</th>)}
+                {shown.map(({ year }) => <th scope="col" key={year}>{fa(year)}</th>)}
                 <th scope="col">جمع سؤال‌ها از {fa(track.years[0])}</th>
               </tr>
             </thead>
@@ -107,9 +108,11 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
                     {s.article ? <Link href={s.article}>{s.name}</Link> : s.name}
                     {!s.in1406 && <span className="bd-chip bd-chip-out">در ۱۴۰۶ نیست</span>}
                   </th>
-                  {s.counts.slice(offset).map((c, i) => (
-                    <td key={i} style={{ "--a": c ? 0.12 + (0.88 * c) / max : 0 } as React.CSSProperties}>{c ? fa(c) : "–"}</td>
-                  ))}
+                  {shown.map(({ year, index }) => {
+                    const count = s.counts[index];
+                    const intensity = count ? 0.1 + (0.4 * count) / max : 0;
+                    return <td key={year} style={{ "--a": intensity } as React.CSSProperties}>{count ? fa(count) : "–"}</td>;
+                  })}
                   <td className="bd-total">{fa(s.total)}</td>
                 </tr>
               ))}
@@ -122,14 +125,14 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
               {track.totals && (
                 <tr className="bd-sum">
                   <th scope="row">کل دفترچه</th>
-                  {track.totals.slice(offset).map((t, i) => <td key={i}>{fa(t)}</td>)}
+                  {shown.map(({ year, index }) => <td key={year}>{fa(track.totals![index])}</td>)}
                   <td />
                 </tr>
               )}
             </tbody>
           </table>
         </div>
-        <button type="button" className="bd-more" onClick={() => setAllYears(!allYears)}>
+        <button type="button" className="bd-more" aria-expanded={allYears} onClick={() => setAllYears(!allYears)}>
           {allYears ? "فقط هشت سال اخیر" : `همهٔ سال‌ها از ${fa(track.years[0])}`}
         </button>
       </section>
@@ -190,7 +193,7 @@ export function BudgetExplorer({ data }: { data: BudgetData }) {
         <p className="bd-lede">
           میانهٔ درصد پذیرفته‌شدگان {bandLabel(rank.bands[target].band)} در ۱۴۰۴ ({fa(rank.bands[target].n)} کارنامه) و بازهٔ نیمهٔ میانی آن‌ها. «صفر یا منفی» یعنی چند درصد از همین رتبه‌ها آن بخش را صفر یا منفی زده بودند.
         </p>
-        <div className="bd-heat-wrap">
+        <div className="bd-heat-wrap" tabIndex={0} role="region" aria-labelledby="bd-target-title">
           <table className="bd-table">
             <thead>
               <tr><th scope="col">بخش دفترچهٔ ۱۴۰۴</th><th scope="col">میانهٔ درصد</th><th scope="col">نیمهٔ میانی</th><th scope="col">تست خالص</th><th scope="col">صفر یا منفی</th></tr>

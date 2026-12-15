@@ -38,6 +38,24 @@ assert.ok(budgetSrc.includes('license: absoluteUrl("/source-policy")'), "/budget
 assert.ok(budgetSrc.includes('href="/guides/master-computer-engineering-1406"'), "/budget must link to Master 1406 pillar guide");
 assert.ok(budgetSrc.includes('href="/articles/exam-1405-analysis"'), "/budget must link to exam-1405-analysis");
 
+// Keep the dated summary in the snippet tied to the published exam series.
+const { tracks: { ce } } = JSON.parse(readFileSync(new URL("../src/content/budget-data.json", import.meta.url), "utf8"));
+const faDigits = (value) => String(value).replace(/[0-9]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+const reference = ce.years.indexOf(1405);
+assert.ok(reference >= 0);
+const common = ce.subjects.filter((subject) => subject.in1406);
+const sharedCount = common.reduce((sum, subject) => sum + subject.counts[reference], 0);
+assert.ok(budgetTitle.includes(`${faDigits(ce.years.length)} سال`));
+assert.ok(budgetDesc.includes(`از ${faDigits(ce.totals[reference])} سؤال مهندسی کامپیوتر، ${faDigits(sharedCount)} سؤال`));
+assert.match(budgetSrc, /"@type": "DataDownload"/);
+assert.ok(budgetSrc.includes("budget-ce-1277-1389-1405.csv"));
+assert.deepEqual(
+  common.map((s) => s.article?.match(/^\/articles\/([a-z-]+)-questions-per-year$/)?.[1]).sort(),
+  ["artificial-intelligence", "automata", "computer-architecture", "data-structures-algorithms",
+    "digital-logic", "discrete-math", "english", "operating-systems", "statistics"],
+  "Recheck published 1405 solutions when the shared subjects or slugs change",
+);
+
 // 2. Homepage / exact-match lead keyword + bounded SERP title/description + direct Master 1406 pillar link.
 const homeSrc = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
 const homeTitle = extractConstString(homeSrc, "HOME_PAGE_TITLE");
