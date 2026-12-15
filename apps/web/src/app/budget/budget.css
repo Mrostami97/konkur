@@ -1,4 +1,4 @@
-/* The budget page (/budget): a hero with three computed facts, then cards for
+/* The budget page (/budget): a summary of the latest paper, then cards for
    the heatmap, the step between two rank bands and the target-rank table.
    Mobile first: it is opened from the Telegram mini app as often as from search. */
 
@@ -31,9 +31,9 @@
 
 .bd-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .bd-tabs button, .bd-more { min-height: 2.4rem; padding: 0 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-700); background: var(--surface); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer; }
-.bd-tabs button span { color: var(--ink-400); font-size: var(--text-2xs); }
+.bd-tabs button span { color: var(--ink-700); font-size: var(--text-2xs); }
 .bd-tabs button[aria-pressed="true"] { border-color: var(--accent); color: #fff; background: var(--accent); }
-.bd-tabs button[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.8); }
+.bd-tabs button[aria-pressed="true"] span { color: inherit; }
 .bd-more { margin-top: 0.75rem; }
 
 /* Tables scroll inside their card, never the page. */
@@ -44,7 +44,6 @@
 .bd-heat tbody th, .bd-table tbody th { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 9rem; background: var(--surface); color: var(--ink); text-align: start; font-weight: var(--weight-semibold); }
 .bd-heat tbody th a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
 .bd-heat tbody td { border-radius: 6px; color: var(--ink); background: color-mix(in srgb, var(--accent) calc(var(--a, 0) * 100%), transparent); font-variant-numeric: tabular-nums; }
-.bd-heat tbody tr[data-out] th, .bd-heat tbody tr[data-out] td { opacity: 0.45; }
 .bd-heat tbody tr[data-new] td { color: var(--ink-500); background: var(--surface-sunken); white-space: normal; text-align: start; }
 .bd-heat .bd-total { background: var(--surface-sunken); font-weight: var(--weight-bold); }
 .bd-heat .bd-sum td, .bd-heat .bd-sum th { color: var(--ink-500); background: transparent; font-weight: var(--weight-semibold); }
@@ -74,4 +73,42 @@
 @media (max-width: 560px) {
   .bd-steps li { grid-template-columns: 1fr auto; grid-template-areas: "name val" "bar bar" "sub sub"; }
   .bd-heat tbody th, .bd-table tbody th { min-width: 7.5rem; white-space: normal; }
+}
+
+.bd-jump { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+.bd-jump a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  min-height: 44px; padding: .55rem 1rem; border-radius: var(--radius-pill);
+  color: var(--accent-hover); background: var(--surface);
+  border: 1px solid var(--line-strong); font-size: var(--text-sm); font-weight: var(--weight-bold); text-decoration: none;
+}
+.bd-jump a:first-child { background: var(--accent); border-color: var(--accent); color: white; }
+.bd-jump a:last-child { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: .28em; }
+.bd-jump a:hover, .bd-last li a:hover { border-color: var(--accent); }
+.bd-hero :focus-visible, .bd-heat-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.bd-last { margin-top: 1.35rem; }
+.bd-last h2 { margin: 0; font-size: clamp(1.04rem, 2.5vw, 1.24rem); color: var(--ink); line-height: 1.65; }
+.bd-last p { margin: .25rem 0 .6rem; color: var(--ink-700); font-size: var(--text-sm); }
+.bd-last ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .5rem; }
+.bd-last li > * {
+  display: flex; justify-content: space-between; align-items: center; gap: .4rem; height: 100%; min-height: 46px;
+  padding: .5rem .8rem; background: var(--surface); color: var(--ink); text-decoration: none;
+  font-size: var(--text-sm); font-weight: var(--weight-semibold); border: 1px solid var(--line); border-radius: var(--radius-md);
+}
+.bd-last b {
+  white-space: nowrap; border-radius: var(--radius-pill); font-size: var(--text-xs); padding: .16rem .55rem;
+  color: var(--accent-hover); background: color-mix(in srgb,var(--accent) 9%,var(--surface));
+}
+.bd-last li a:hover { color: var(--accent-hover); }
+.bd-analysis { margin-top: 1rem; color: var(--ink-700); font-size: var(--text-sm); }
+.bd-analysis summary { cursor: pointer; font-weight: var(--weight-semibold); padding-block: .4rem; }
+#bd-heat-title { scroll-margin-block-start: 9rem; }
+.bd-heat tbody tr[data-out] th, .bd-heat tbody tr[data-out] td { color: var(--ink-700); }
+.bd-heat tbody tr[data-out] td { background: var(--surface-sunken); }
+
+@media (max-width: 560px) {
+  .bd-jump { gap: .3rem; }
+  .bd-jump a { flex: 1 0 100%; }
+  .bd-heat tbody th, .bd-table tbody th { max-width: 8rem; width: 8rem; overflow-wrap: anywhere; }
+  .bd-heat .bd-chip { margin: 0; }
 }

@@ -8,9 +8,10 @@ import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import { BudgetExplorer, type BudgetData } from "./BudgetExplorer";
 import "./budget.css";
 
-const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ | تعداد سؤالات تا ۱۴۰۵";
+const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ | جدول هر درس در ۱۷ سال";
 const BUDGET_PAGE_DESCRIPTION =
-  "تعداد سؤالات هر درس و مباحث پرتکرار کنکور ارشد کامپیوتر ۱۴۰۶ را در دفترچه‌های ۱۳۸۹ تا ۱۴۰۵ مقایسه کن و تغییرات دروس و میانهٔ درصد رتبه‌ها را ببین.";
+  "در دفترچهٔ ۱۴۰۵، از ۱۱۵ سؤال مهندسی کامپیوتر، ۸۴ سؤال از درس‌های مشترک با ۱۴۰۶ بود. تعداد سؤال هر درس از ۱۳۸۹ تا ۱۴۰۵، پاسخ تشریحی و فایل CSV را ببین.";
+const CE_CSV = "https://mrostami97.github.io/konkur-computer-1406/data/budget-ce-1277-1389-1405.csv";
 
 export const metadata: Metadata = pageMetadata({
   title: BUDGET_PAGE_TITLE,
@@ -40,7 +41,11 @@ function insights() {
 }
 
 export default function BudgetPage() {
-  const facts = insights();
+  const ce = data.tracks.ce;
+  const yearIndex = ce.years.indexOf(1405);
+  const shared = ce.subjects.filter((subject) => subject.in1406);
+  const commonCount = shared.reduce((sum, subject) => sum + subject.counts[yearIndex], 0);
+  const total = ce.totals![yearIndex];
   return (
     <main className="bd">
       <StructuredData
@@ -67,6 +72,13 @@ export default function BudgetPage() {
             isAccessibleForFree: true,
             license: absoluteUrl("/source-policy"),
             creator: datasetCreator(),
+            distribution: {
+              "@type": "DataDownload",
+              name: "تعداد سؤال هر درس مهندسی کامپیوتر ۱۲۷۷ از ۱۳۸۹ تا ۱۴۰۵",
+              contentUrl: CE_CSV,
+              encodingFormat: "text/csv",
+              license: "https://creativecommons.org/licenses/by/4.0/",
+            },
           },
           {
             "@context": "https://schema.org",
@@ -81,13 +93,42 @@ export default function BudgetPage() {
       <header className="bd-hero">
         <div className="bd-wrap">
           <nav className="bd-crumbs" aria-label="مسیر صفحه"><Link href="/">خانه</Link><span aria-hidden>/</span><span>بودجه‌بندی</span></nav>
-          <p className="bd-kicker">از دفترچه‌ها و کارنامه‌های واقعی</p>
-          <h1>بودجه‌بندی کنکور ارشد کامپیوتر برای برنامه‌ریزی ۱۴۰۶</h1>
+          <p className="bd-kicker">مهندسی کامپیوتر · مجموعهٔ {fa(ce.code)} · دفترچه‌های {fa(ce.years[0])} تا ۱۴۰۵</p>
+          <h1>بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶</h1>
           <p className="bd-hero-lede">
-            در دفترچهٔ مهندسی کامپیوتر ۱۴۰۵، {fa(data.tracks.ce.totals!.at(-1)!)} سؤال مطرح شد.
-            جدول زیر تعداد سؤال‌های هر درس را تا سال ۱۴۰۵ نشان می‌دهد. برای برنامه‌ریزی ۱۴۰۶، تغییرات فهرست درس‌ها را هم در نظر بگیر.
+            در دفترچهٔ ۱۴۰۵، <strong>{fa(commonCount)} سؤال از {fa(total)} سؤال</strong> به {fa(shared.length)} درس مشترک با فهرست ۱۴۰۶ مربوط بود.
+            برای {ce.new1406.join(" و ")} در این جدول آمار جداگانه‌ای نداریم. تعداد سؤال‌های ۱۴۰۶ هنوز مشخص نیست.
           </p>
-          <ul className="bd-facts">{facts.map((f) => <li key={f}>{f}</li>)}</ul>
+          <nav className="bd-jump" aria-label="دسترسی سریع به بودجه‌بندی">
+            <a href="#bd-heat-title">جدول {fa(ce.years.length)} سالهٔ درس‌ها <span aria-hidden="true">↓</span></a>
+            <a href={CE_CSV}>دانلود جدول مهندسی کامپیوتر (CSV)</a>
+            <Link href="/guides/master-exam-changes-1406">تغییرات دروس و ضرایب</Link>
+          </nav>
+          <section className="bd-last" aria-labelledby="bd-last-title">
+            <h2 id="bd-last-title">از هر درس مشترک در ۱۴۰۵ چند سؤال آمد؟</h2>
+            <p>برای دیدن پاسخ تشریحی، نام درس را انتخاب کن.</p>
+            <ul>
+              {shared.map((subject) => {
+                const slug = subject.article?.match(/^\/articles\/([a-z-]+)-questions-per-year$/)?.[1];
+                const label = <>{subject.name}<b>{fa(subject.counts[yearIndex])} سؤال</b></>;
+                return (
+                  <li key={subject.name}>
+                    {slug ? (
+                      <Link
+                        prefetch={false}
+                        href={`/articles/konkur-1405-${slug}-solutions`}
+                        aria-label={`پاسخ تشریحی ${subject.name} ۱۴۰۵، ${fa(subject.counts[yearIndex])} سؤال`}
+                      >{label}</Link>
+                    ) : <span>{label}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <details className="bd-analysis">
+            <summary>سه نکته برای برنامه‌ریزی با داده‌های دفترچه و کارنامه</summary>
+            <ul className="bd-facts">{insights().map((f) => <li key={f}>{f}</li>)}</ul>
+          </details>
         </div>
       </header>
       <div className="bd-wrap">
@@ -95,9 +136,9 @@ export default function BudgetPage() {
         <section className="bd-card" aria-labelledby="bd-chapters-title" style={{ marginBottom: "1.25rem" }}>
           <h2 id="bd-chapters-title">مباحث پرتکرار هر درس در بودجه‌بندی کنکور ارشد ۱۴۰۶</h2>
           <p className="bd-lede">
-            در کنار تعداد کل سؤالات هر درس، شناخت فصل‌های پرتکرار هر بسته (ریاضیات با ضریب ۲ و تخصصی با ضریب ۴) بیشترین بازده را در برنامه‌ریزی ۱۴۰۶ دارد:
+            برای تمرین ریاضیات با ضریب ۲ و دروس تخصصی با ضریب ۴، از فهرست زیر به بانک تست هر درس برو. مباحث دو درس تازه، پیشنهاد مطالعه‌اند و آمار تکرار در مجموعهٔ ۱۲۷۷ ندارند.
           </p>
-          <div className="bd-heat-wrap">
+          <div className="bd-heat-wrap" tabIndex={0} role="region" aria-labelledby="bd-chapters-title">
             <table className="bd-table">
               <thead>
                 <tr>
