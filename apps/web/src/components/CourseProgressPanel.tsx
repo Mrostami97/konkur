@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "../lib/api";
 import { toPersianDigits } from "../lib/format";
+import { getPublicSession } from "../lib/session";
 import { ProgressBar } from "./ui";
 
 interface CourseProgressItem {
@@ -42,6 +43,12 @@ export function CourseProgressPanel({ courseSlug, firstLessonId }: { courseSlug:
     let active = true;
     (async () => {
       try {
+        const user = await getPublicSession();
+        if (!active) return;
+        if (!user) {
+          setState("guest");
+          return;
+        }
         const response = await apiFetch<unknown>("/me/learning-progress");
         if (!active) return;
         setItem(itemsFromResponse(response).find((candidate) => itemSlug(candidate) === courseSlug) ?? null);

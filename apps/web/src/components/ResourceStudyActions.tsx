@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "../lib/api";
+import { getPublicSession } from "../lib/session";
 
 interface SavedResourceItem {
   resourceSlug?: string;
@@ -32,6 +33,12 @@ export function ResourceStudyActions({ slug }: { slug: string }) {
     let active = true;
     (async () => {
       try {
+        const user = await getPublicSession();
+        if (!active) return;
+        if (!user) {
+          setAuthState("guest");
+          return;
+        }
         const response = await apiFetch<unknown>("/me/resources/saved");
         if (!active) return;
         setSaved(savedItems(response).some((item) => matchesSlug(item, slug)));
