@@ -27,7 +27,9 @@
       "handlebars@4": "4.7.10",
       "fast-xml-parser@5": "5.12.1",
       "cross-spawn@7": "7.1.2",
-      "terser@5": "5.51.3"
+      "terser@5": "5.51.3",
+      "semver@6": "6.3.2",
+      "semver@7": "7.8.6"
     },
     "patchedDependencies": {
       "braces@3.0.3": "patches/braces@3.0.3.patch",
