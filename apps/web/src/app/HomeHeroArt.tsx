@@ -27,7 +27,7 @@ const W = 600;
 const H = 520;
 const CYCLE = `M${NODES.map((node) => `${node.x} ${node.y}`).join(" L")} Z`;
 
-export function HomeHeroArt() {
+export function HomeHeroArt({ priority = false }: { priority?: boolean }) {
   return (
     <div className="hx-art">
       <nav className="hx-art-board" aria-label="امکانات کنکور کامپیوتر">
@@ -64,7 +64,7 @@ export function HomeHeroArt() {
           </Link>
         ))}
         <span className="hx-art-core" aria-hidden="true">
-          <Image src="/brand/logo-320.webp" alt="لوگوی کنکور کامپیوتر" width={320} height={320} priority unoptimized />
+          <Image src="/brand/logo-320.webp" alt="لوگوی کنکور کامپیوتر" width={320} height={320} priority={priority} unoptimized />
         </span>
       </nav>
     </div>

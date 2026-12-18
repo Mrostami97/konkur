@@ -1076,6 +1076,19 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
       const listByView = await request(app.getHttpServer()).get("/articles").query({ view }).expect(200);
       expect(listByView.body.find((item: { slug: string }) => item.slug === slug)).toEqual(listedArticle);
     }
+    const homeList = await request(app.getHttpServer()).get("/articles").query({ view: "home" }).expect(200);
+    const homeArticle = homeList.body.find((item: { slug: string }) => item.slug === slug);
+    expect(homeArticle).toMatchObject({
+      id: created.body.id,
+      slug,
+      title: "Original title",
+      summary: "Versioned article summary",
+      contentType: "ARTICLE",
+      taxonomyTags: ["phase9"],
+      publishedAt: firstPublishedAt,
+    });
+    expect(homeArticle).not.toHaveProperty("contentBlocks");
+    expect(homeArticle).not.toHaveProperty("assets");
     const olderIndex = listed.body.findIndex((item: { slug: string }) => item.slug === slug);
     const newerIndex = listed.body.findIndex((item: { slug: string }) => item.slug === newerSlug);
     expect(newerIndex).toBeGreaterThanOrEqual(0);

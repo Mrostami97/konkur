@@ -55,6 +55,18 @@ const nextConfig = {
       },
     ];
   },
+  async headers() {
+    // These files are static and change only when the web build changes. A
+    // week of browser/CDN freshness removes repeat downloads on the public
+    // reading journey while stale-while-revalidate keeps a new deployment
+    // from waiting on every visitor's first request.
+    const staticCache = "public, max-age=604800, stale-while-revalidate=2592000";
+    return [
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
+      { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
+      { source: "/icons/3d/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
+    ];
+  },
 };
 
 export default nextConfig;
