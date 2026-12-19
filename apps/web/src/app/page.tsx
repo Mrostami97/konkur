@@ -42,9 +42,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+// Home data is invalidated immediately by the public-content tag after an
+// editorial or catalogue change. A five-minute data cache keeps repeated home
+// renders from re-reading the same public lists while retaining instant edits.
+const HOME_DATA_REVALIDATE = 300;
+
 async function safe<T>(path: string): Promise<T | null> {
   try {
-    return await apiGetPublic<T>(path, { revalidate: PUBLIC_PAGE_REVALIDATE });
+    return await apiGetPublic<T>(path, { revalidate: HOME_DATA_REVALIDATE });
   } catch {
     return null;
   }
@@ -138,7 +143,7 @@ interface Reading {
 
 export default async function HomePage() {
   const [published, courses, products, bank, samples] = await Promise.all([
-    safe<PublicArticleRecord[]>("/articles?view=summary"),
+    safe<Pick<PublicArticleRecord, "slug" | "title" | "summary" | "contentType" | "taxonomyTags" | "publishedAt">[]>("/articles?view=home"),
     safe<CatalogCourse[]>("/courses"),
     safe<CatalogProduct[]>("/products"),
     safe<BankCounts>("/questions/counts"),
@@ -266,7 +271,7 @@ export default async function HomePage() {
             </div>
             <HeroSearch entries={searchEntries} />
           </div>
-          {cards.length > 0 ? <HomePractice cards={cards} /> : <HomeHeroArt />}
+          {cards.length > 0 ? <HomePractice cards={cards} /> : <HomeHeroArt priority />}
         </div>
       </section>
 

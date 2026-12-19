@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { randomBytes } from "crypto";
 import { EntitlementGrantSource, OrderStatus, PaymentStatus, Prisma, ProductKind } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
@@ -11,6 +11,7 @@ import { SubmitReceiptDto } from "./dto/submit-receipt.dto";
 import { DiscountCodesService } from "./discount-codes.service";
 import { CartCheckoutDto, CartQuoteDto, MAX_ORDER_AMOUNT_RIAL } from "./dto/checkout.dto";
 import { BANK_SUBJECT_TITLES, bankSubjectCodeVariants, bankSubjectTitle, canonicalBankSubjectCode } from "../access/bank-subjects";
+import { TelegramNotificationsService } from "./telegram-notifications.service";
 
 /** Recorded on Payment.provider so the card flow's rows stay distinguishable
  * from anything a future online gateway writes. */
@@ -26,6 +27,7 @@ export class CommerceService {
     private readonly audit: AuditService,
     private readonly learning: LearningService,
     private readonly discounts: DiscountCodesService,
+    @Optional() private readonly telegramNotifications?: TelegramNotificationsService,
   ) {}
 
   // --- Admin catalog management ---------------------------------------------
@@ -225,7 +227,7 @@ export class CommerceService {
   }
 
   private async openOrder(userId: string, input: CartQuoteDto, checkout?: Pick<CartCheckoutDto, "checkoutKey" | "expectedTotalRial">) {
-    const orderId = await this.prisma.$transaction(async (tx) => {
+    const { orderId, created } = await this.prisma.$transaction(async (tx) => {
       if (checkout) {
         const { checkoutKey, expectedTotalRial } = checkout;
         // Check for a committed retry before revalidating prices or a one-use code.
@@ -248,7 +250,7 @@ export class CommerceService {
               message: "این شناسهٔ ثبت قبلاً برای سفارش دیگری استفاده شده است. سبد خرید را دوباره بررسی کن.",
             });
           }
-          return existing.id;
+          return { orderId: existing.id, created: false };
         }
       }
 
@@ -293,13 +295,15 @@ export class CommerceService {
           referenceCode,
         },
       }, tx);
-      return order.id;
+      return { orderId: order.id, created: true };
     }, { timeout: 20_000 });
 
-    return this.prisma.order.findUniqueOrThrow({
+    const order = await this.prisma.order.findUniqueOrThrow({
       where: { id: orderId },
       include: { items: true, payments: { include: { bankAccount: true } } },
     });
+    if (created) void this.telegramNotifications?.notifyOrderOpened(order.id);
+    return order;
   }
 
   private async priceOrder(db: PrismaService | Prisma.TransactionClient, userId: string, input: CartQuoteDto, lock = false) {
@@ -497,6 +501,7 @@ export class CommerceService {
       targetId: payment.id,
       metadata: { orderId, trackingCode: dto.trackingCode },
     });
+    void this.telegramNotifications?.notifyReceiptSubmitted(orderId);
     return updated;
   }
 
@@ -575,10 +580,12 @@ export class CommerceService {
       }, tx);
     }, { timeout: 20_000 });
 
-    return this.prisma.payment.findUniqueOrThrow({
+    const updated = await this.prisma.payment.findUniqueOrThrow({
       where: { id: paymentId },
       include: { order: { include: { items: true } } },
     });
+    void this.telegramNotifications?.notifyPaymentConfirmed(updated.orderId);
+    return updated;
   }
 
   private async grantOrderPurchases(

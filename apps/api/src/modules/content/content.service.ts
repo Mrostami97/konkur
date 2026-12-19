@@ -47,6 +47,16 @@ const publicArticleSummaryInclude = {
   reviewerProfile: { select: { slug: true, displayName: true, roleTitle: true, isPublished: true } },
 } satisfies Prisma.ArticleInclude;
 type PublicArticleSummaryRecord = Prisma.ArticleGetPayload<{ include: typeof publicArticleSummaryInclude }>;
+const publicArticleHomeSelect = {
+  id: true,
+  slug: true,
+  title: true,
+  summary: true,
+  contentType: true,
+  taxonomyTags: true,
+  publishedAt: true,
+} satisfies Prisma.ArticleSelect;
+type PublicArticleHomeRecord = Prisma.ArticleGetPayload<{ select: typeof publicArticleHomeSelect }>;
 
 const HEADER_SNIFF_BYTES = 65536;
 const MAX_DIMENSION_CACHE_ENTRIES = 2000;
@@ -418,6 +428,31 @@ export class ContentService {
     ]);
     return newestPublicationFirst(
       articles.map((article) => this.toPublicArticleSummary(article, firstArticlePublishedAt(article.publishedAt, history.get(article.id)))),
+    );
+  }
+
+  /**
+   * Small homepage projection. The home reading shelf and search index only
+   * need these fields, so avoid sending article blocks, assets and editorial
+   * metadata that the full catalog projection keeps for other pages.
+   */
+  async listPublishedHome() {
+    const rawArticles = await this.prisma.article.findMany({
+      where: { reviewStatus: ReviewStatus.PUBLISHED },
+      orderBy: { publishedAt: "desc" },
+      select: publicArticleHomeSelect,
+    });
+    const history = await publishedArticleHistoryDates(this.prisma, rawArticles.map((article) => article.id));
+    return newestPublicationFirst(
+      rawArticles.map((article: PublicArticleHomeRecord) => ({
+        id: article.id,
+        slug: article.slug,
+        title: article.title,
+        summary: article.summary,
+        contentType: article.contentType,
+        taxonomyTags: article.taxonomyTags,
+        publishedAt: firstArticlePublishedAt(article.publishedAt, history.get(article.id)),
+      })),
     );
   }
 

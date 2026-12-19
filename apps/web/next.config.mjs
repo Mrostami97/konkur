@@ -26,22 +26,6 @@ const nextConfig = {
     // content can change under the same path are served unoptimized.
     minimumCacheTTL: 60 * 60 * 24 * 7,
   },
-  async headers() {
-    return [
-      {
-        source: "/icons/solar-sprite.v1.svg",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/icons/3d/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
-      },
-      {
-        source: "/brand/subjects/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
-      },
-    ];
-  },
   async redirects() {
     // 301 rather than Next's default 308: the classic permanent redirect every crawler handles.
     return mergedPages.redirects.map(({ from, to }) => ({ source: from, destination: to, statusCode: 301 }));
@@ -53,6 +37,19 @@ const nextConfig = {
         source: "/api/:path*",
         destination: `${apiOrigin}/:path*`,
       },
+    ];
+  },
+  async headers() {
+    // These files are static and change only when the web build changes. A
+    // month of browser/CDN freshness removes repeat downloads on the public
+    // reading journey while stale-while-revalidate keeps a new deployment
+    // from waiting on every visitor's first request.
+    const staticCache = "public, max-age=2592000, stale-while-revalidate=2592000";
+    return [
+      { source: "/icons/solar-sprite.v1.svg", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
+      { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
+      { source: "/icons/3d/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
     ];
   },
 };
