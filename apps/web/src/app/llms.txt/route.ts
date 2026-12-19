@@ -1,3 +1,4 @@
+import { OFFICIAL_APARAT_CHANNEL_URL, OFFICIAL_CHANNEL_VIDEOS, OFFICIAL_YOUTUBE_CHANNEL_URL } from "../../content/channel-videos";
 import { articles as allArticles, guides, subjects } from "../../content/editorial";
 import { withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pages";
 
@@ -116,7 +117,11 @@ export async function GET() {
     `- [محصولات آموزشی کنکور کامپیوتر](${absoluteUrl("/products")}): دوره‌های ویدیویی درس‌نامه و حل تست، جزوه‌ها و بانک تست کامل`,
     `- [بودجه‌بندی هوشمند کنکور ارشد کامپیوتر](${absoluteUrl("/budget")}): تعداد تست هر درس در هر سال و تست خالص لازم برای هر رتبه`,
     `- [تخمین رتبهٔ ارشد مهندسی کامپیوتر](${absoluteUrl("/rank-calculator/master-computer-engineering")}): میانگین وزنی ۱۴۰۶ با ضرایب ۱ برای زبان، ۲ برای ریاضیات و ۴ برای دروس تخصصی، همراه با تخمین رتبه بر پایهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۵`,
-    `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): تست‌های کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
+    `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): بیش از ۸٬۱۰۰ تست کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
+    `- [بانک سؤالات تألیفی کنکور کامپیوتر](${absoluteUrl("/questions/authored")}): تست‌های تألیفی و مفهومی با پاسخ تشریحی`,
+    `- [کارنامه‌های واقعی کنکور ارشد کامپیوتر (۱۴۰۰ تا ۱۴۰۵)](${absoluteUrl("/report-cards")}): تحلیل تجمیعی ۱٬۹۸۲ کارنامهٔ واقعی شامل درصد رتبه‌های برتر ۱۴۰۴ و ۱۴۰۵ و رتبهٔ قبولی ۲۸ رشته‌محل`,
+    `- [ویدیوهای آموزشی رایگان دروس](${absoluteUrl("/free-videos")}): ${toPersianDigits(OFFICIAL_CHANNEL_VIDEOS.length)} جلسهٔ رایگان در آپارات و یوتیوب به‌همراه جلسه‌های نمونهٔ دوره‌ها`,
+    `- [مشاورهٔ تک‌جلسه‌ای و برنامه‌ریزی کنکور کامپیوتر](${absoluteUrl("/consultations")}): رزرو آنلاین جلسهٔ مشاوره و تدوین نقشهٔ مطالعه`,
     `- [درس‌نامه‌های کنکور ارشد کامپیوتر](${absoluteUrl(LESSON_NOTES_PATH)}): آموزش مفهومی مبحث‌به‌مبحث همراه با تست کنکور`,
     "",
     "## درس‌ها",
@@ -148,8 +153,9 @@ export async function GET() {
     `- [دربارهٔ محمد رستمی و تحریریه](${absoluteUrl("/about")})`,
     `- [مستندات آموزشی و نتایج](${absoluteUrl("/evidence")})`,
     ...(resultsCount > 0 ? [`- [نتایج و رتبه‌های شاگردان](${absoluteUrl("/results")}): نتیجه‌های منتشرشده با رضایت خود شاگرد`] : []),
-    ...(hasFreeVideos ? [`- [ویدیوی رایگان دروس](${absoluteUrl("/free-videos")}): پیوند به کلاس‌های ضبط‌شدهٔ رایگان دانشگاهی`] : []),
-    ...(reportCardsCount > 0 ? [`- [کارنامه‌های دارای رضایت انتشار](${absoluteUrl("/report-cards")})`] : []),
+    ...(hasFreeVideos || OFFICIAL_CHANNEL_VIDEOS.length > 0 ? [`- [کانال رسمی آپارات کنکور کامپیوتر](${OFFICIAL_APARAT_CHANNEL_URL})`] : []),
+    `- [کانال رسمی یوتیوب کنکور کامپیوتر](${OFFICIAL_YOUTUBE_CHANNEL_URL})`,
+    ...(reportCardsCount > 0 ? [`- [کارنامه‌های تک‌نفرهٔ دارای رضایت انتشار](${absoluteUrl("/report-cards")})`] : []),
     `- [RSS](${absoluteUrl("/rss.xml")})`,
     `- [نقشهٔ سایت](${absoluteUrl("/sitemap.xml")})`,
     "",

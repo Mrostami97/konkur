@@ -215,6 +215,7 @@ export default function BudgetPage() {
             <li><Link href="/guides/booklets-and-answer-keys">آرشیو دفترچه و کلید کنکور کامپیوتر</Link></li>
             <li><Link href="/guides/master-exam-changes-1406">تغییرات کنکور ۱۴۰۶</Link></li>
             <li><Link href="/lesson-notes">درس‌نامه‌ها</Link></li>
+            <li><Link href="/report-cards">کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)</Link></li>
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه از درصدها</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>

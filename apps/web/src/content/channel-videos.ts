@@ -95,6 +95,7 @@ export const OFFICIAL_CHANNEL_VIDEOS: ChannelVideo[] = [
   {
     id: "automata-turing-machine",
     aparatUid: "imuyz02",
+    youtubeId: "HwcVDyNVjK0",
     title: "ماشین تورینگ (Turing Machine) — نظریه زبان‌ها و ماشین‌ها کنکور ارشد و دکتری ۱۴۰۶",
     description: "آموزش تعریف رسمی، ساختار و تحلیل ماشین تورینگ و زبان‌های بازگشتی و شمارش‌پذیر ویژهٔ کنکور ارشد و دکتری کامپیوتر ۱۴۰۶.",
     playlist: "automata-1406",
@@ -106,6 +107,7 @@ export const OFFICIAL_CHANNEL_VIDEOS: ChannelVideo[] = [
   {
     id: "automata-test-session-1",
     aparatUid: "hxqem3s",
+    youtubeId: "FXZdSsFeEN4",
     title: "حل تست کنکوری نظریه زبان‌ها و ماشین‌ها (جلسه اول) — کنکور ارشد و دکتری ۱۴۰۶",
     description: "جلسهٔ اول نمونهٔ رایگان از دورهٔ حل تست نظریه زبان‌ها و ماشین‌ها ۱۴۰۶؛ تحلیل قدم‌به‌قدم و نکات تستی سؤالات پرتکرار سال‌های اخیر.",
     playlist: "automata-1406",
@@ -117,6 +119,7 @@ export const OFFICIAL_CHANNEL_VIDEOS: ChannelVideo[] = [
   {
     id: "dsa-course-intro",
     aparatUid: "lzh52w7",
+    youtubeId: "SDQS6j7GjRY",
     title: "معرفی سرفصل کامل دوره ساختمان داده و الگوریتم کنکور ارشد و دکتری ۱۴۰۶",
     description: "معرفی کامل سرفصل‌ها، نقشهٔ راه مطالعه و ساختار دورهٔ جدید ۵۶ ساعتهٔ ساختمان داده‌ها و طراحی الگوریتم ویژهٔ کنکور ۱۴۰۶.",
     playlist: "dsa-lectures",
@@ -128,6 +131,7 @@ export const OFFICIAL_CHANNEL_VIDEOS: ChannelVideo[] = [
   {
     id: "dsa-basic-math-part-1",
     aparatUid: "dsa216j",
+    youtubeId: "28Vz-4sILRU",
     title: "ریاضی پایه برای تحلیل الگوریتم (بخش اول) — دوره جدید ساختمان داده و الگوریتم ۱۴۰۶",
     description: "آموزش مجموع‌ها، لگاریتم‌ها، دنباله‌ها و تخمین‌های مجانبی موردنیاز برای تحلیل دقیق پیچیدگی زمانی الگوریتم‌ها در کنکور کامپیوتر ۱۴۰۶.",
     playlist: "dsa-lectures",

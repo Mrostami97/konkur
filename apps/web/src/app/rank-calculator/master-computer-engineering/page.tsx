@@ -216,6 +216,7 @@ export default function RankCalculatorPage() {
           <section aria-labelledby="rc-next">
             <h2 id="rc-next">قدم بعدی</h2>
             <ul className="rc-next">
+              <li><Link href="/report-cards">کارنامه‌های کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)</Link></li>
               <li><Link href="/budget">بودجه‌بندی ۱۷ ساله و میانهٔ درصد رتبه‌های کنکور ارشد ۱۴۰۶</Link></li>
               <li><Link href="/articles/admitted-ranks-by-university">با چه رتبه‌ای کجا قبول شدند؟ رتبهٔ قبولی در ۲۶ رشته‌محل</Link></li>
               <li><Link href="/articles/read-exam-report-card">کارنامهٔ کنکور ارشد را چطور بخوانیم؟</Link></li>

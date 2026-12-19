@@ -33,9 +33,9 @@ import "./start.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ منابع ارشد و دکتری ۱۴۰۶، تست و تخمین رتبه";
+const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ ارشد و دکتری ۱۴۰۶، بانک تست و تخمین رتبه";
 const HOME_PAGE_DESCRIPTION =
-  "منابع و ضرایب کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر ۱۴۰۶ را ببینید. با تست‌های فصل‌به‌فصل تمرین کنید و رتبه‌تان را تخمین بزنید.";
+  "مرجع کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: بیش از ۸٬۱۰۰ تست تشریحی، کارنامه و تخمین رتبه با ۱٬۹۸۲ کارنامهٔ واقعی، بودجه‌بندی، جزوه و دوره‌های رتبه‌های برتر.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_PAGE_TITLE,
@@ -89,9 +89,12 @@ const TOOLS: HeroEntry[] = [
   { title: "راهنمای جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس، ضرایب و منابع)", href: "/guides/master-computer-engineering-1406", kind: "راهنما" },
   { title: "فهرست همهٔ محصولات (جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست)", href: "/products", kind: "محصولات" },
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
-  { title: "بانک سؤال کنکور با پاسخ تشریحی", href: "/questions/subjects", kind: "ابزار" },
-  { title: "جلسه‌های رایگان دوره‌ها", href: "/free-videos", kind: "ویدیو" },
+  { title: "بانک سؤال کنکور با پاسخ تشریحی (۸٬۱۰۰+ تست)", href: "/questions/subjects", kind: "ابزار" },
+  { title: "بانک سؤالات تألیفی سطح دانشگاه‌های برتر", href: "/questions/authored", kind: "تألیفی" },
+  { title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", href: "/report-cards", kind: "کارنامه" },
+  { title: "جلسه‌های رایگان دوره‌ها در آپارات و یوتیوب", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
+  { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
 

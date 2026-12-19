@@ -437,17 +437,13 @@ export async function resourceSitemapEntries(): Promise<SitemapCollection> {
     complete: loaded !== null,
     entries: uniqueEntries([
       { loc: absoluteUrl("/resources"), lastmod: maxIso(resourceItems.map((item) => item.lastmod)) },
-      ...(freeVideos.length > 0 || previewCourses.length > 0
-        ? [
-            {
-              loc: absoluteUrl("/free-videos"),
-              lastmod: maxIso([
-                ...freeVideos.map((v) => v.reviewedAt ?? v.publishedAt),
-                ...previewCourses.map((c) => c.updatedAt),
-              ]),
-            },
-          ]
-        : []),
+      {
+        loc: absoluteUrl("/free-videos"),
+        lastmod: maxIso([
+          ...freeVideos.map((v) => v.reviewedAt ?? v.publishedAt),
+          ...previewCourses.map((c) => c.updatedAt),
+        ]),
+      },
       ...resourceItems,
     ]),
   };
@@ -479,7 +475,6 @@ const LISTING_COUNTS: Record<string, keyof Availability> = {
   "/courses": "courses",
   "/exams": "exams",
   "/instructors": "instructors",
-  "/report-cards": "reportCards",
 };
 
 async function loadAvailability(): Promise<Availability | null> {
@@ -547,8 +542,9 @@ export async function withoutEmptyListings(paths: readonly string[]): Promise<st
 }
 
 export async function reportCardSitemapEntries(): Promise<SitemapEntry[]> {
-  const paths = await withoutEmptyListings(["/report-cards"]);
-  return paths.map((path) => ({ loc: absoluteUrl(path) }));
+  // /report-cards always renders the verified 1,982-scorecard (1400-1405) aggregate dataset
+  // and 28 university-program admission rank tables even before individual opt-in cards exist.
+  return [{ loc: absoluteUrl("/report-cards") }];
 }
 
 const ADMISSIONS_GUIDE_SLUGS = new Set([

@@ -1,20 +1,35 @@
 import type { ReactNode } from "react";
 import { REGISTRATION_NOTICE } from "../../lib/registration-notice";
-import { EXAM_DATES } from "../../lib/exam-dates";
+import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
+import { toPersianDigits } from "../../lib/format";
 import { Glyph } from "../SubjectIcon";
 
 export function RegistrationNotice({ calendar }: { calendar: boolean }) {
+  const masterDays = calendar ? daysUntil(EXAM_DATES.master1406.iso) : 0;
+  const phdDays = calendar ? daysUntil(EXAM_DATES.phd1406.iso) : 0;
   return (
     <aside className="rd-schedule" id="registration-update" aria-labelledby="registration-update-title">
-      <strong id="registration-update-title"><Glyph name="calendar" /> {calendar ? "پاسخ سریع دربارهٔ ثبت‌نام ارشد ۱۴۰۶" : "زمان ثبت‌نام ارشد ۱۴۰۶ تغییر کرد"}</strong>
+      <strong id="registration-update-title"><Glyph name="calendar" /> {calendar ? "پاسخ سریع و روزشمار کنکور ارشد و دکتری ۱۴۰۶" : "زمان ثبت‌نام ارشد ۱۴۰۶ تغییر کرد"}</strong>
       <p>
         طبق <a href={REGISTRATION_NOTICE.source} target="_blank" rel="noopener noreferrer">اطلاعیهٔ ۱۵ آذر سازمان سنجش</a>،
         بازهٔ ثبت‌نام <b>{REGISTRATION_NOTICE.period}</b> است. دفترچهٔ راهنما هم‌زمان با شروع ثبت‌نام منتشر می‌شود.
       </p>
       {calendar && (
         <dl>
-          <div><dt>برگزاری آزمون ارشد</dt><dd>{EXAM_DATES.master1406.dateLabel}</dd></div>
-          <div><dt>برگزاری آزمون دکتری</dt><dd>{EXAM_DATES.phd1406.dateLabel}</dd></div>
+          <div>
+            <dt>برگزاری آزمون ارشد (روزشمار)</dt>
+            <dd>
+              {EXAM_DATES.master1406.dateLabel}
+              {masterDays > 0 ? ` · ${toPersianDigits(masterDays)} روز مانده` : " · روز آزمون"}
+            </dd>
+          </div>
+          <div>
+            <dt>برگزاری آزمون دکتری (روزشمار)</dt>
+            <dd>
+              {EXAM_DATES.phd1406.dateLabel}
+              {phdDays > 0 ? ` · ${toPersianDigits(phdDays)} روز مانده` : " · روز آزمون"}
+            </dd>
+          </div>
         </dl>
       )}
       <small>

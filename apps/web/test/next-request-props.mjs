@@ -206,9 +206,9 @@ try {
   assert.equal(index.response.status, 200);
   assert.match(index.body, /<sitemapindex/);
   const locations = [...index.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  assert.equal(locations.length, 7, "the fixture has no published topics or report cards");
+  assert.equal(locations.length, 8, "the fixture has no published topics, while /report-cards always serves its 1,982-scorecard aggregate dataset");
   assert.ok(!locations.includes("/sitemaps/topics.xml"));
-  assert.ok(!locations.includes("/sitemaps/report-cards.xml"));
+  assert.ok(locations.includes("/sitemaps/report-cards.xml"));
   for (const route of locations) {
     const sitemap = await read(route);
     assert.equal(sitemap.response.status, 200, route);
@@ -226,7 +226,7 @@ try {
   assert.match(populatedIndex.body, /\/sitemaps\/report-cards.xml/);
   topics = [];
   reportCards = 0;
-  assert.equal([...(await read("/sitemap.xml")).body.matchAll(/<loc>/g)].length, 7);
+  assert.equal([...(await read("/sitemap.xml")).body.matchAll(/<loc>/g)].length, 8);
   for (const source of ["topics", "availability"]) {
     topicsAvailable = source !== "topics";
     availabilityAvailable = source !== "availability";
