@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
 import { apiFetch } from "../../../../lib/api";
+import { ORDER_SUPPORT_URL, ORDER_SUPPORT_USERNAME } from "../../../../lib/telegram-links";
 import { formatPersianNumber, formatRial } from "../../../../lib/format";
 import { AccountShell } from "../../AccountShell";
 import {
@@ -217,6 +218,37 @@ export default function OrderPaymentPage({ params: pendingParams }: { params: Pr
                   اصلاح کنی و دوباره ثبت کنی.
                 </span>
               </Alert>
+            )}
+
+            {order.status !== "CANCELED" && (
+              <Card>
+                <div className="ds-row-between" style={{ flexWrap: "wrap", gap: "var(--sp-3)" }}>
+                  <div>
+                    <h2 className="ds-title" style={{ fontSize: "var(--text-lg)" }}>پیگیری سفارش با محمد رستمی</h2>
+                    <p className="ds-subtitle" style={{ marginTop: "var(--sp-1)" }}>
+                      برای پیگیری خریدت در تلگرام به <bdi dir="ltr">@{ORDER_SUPPORT_USERNAME}</bdi> پیام بده.
+                      {canSubmit && " بعد از واریز، رسید را همین‌جا در سایت ثبت کن."}
+                    </p>
+                  </div>
+                  <a
+                    className="ds-btn ds-btn-secondary"
+                    href={ORDER_SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => {
+                      const app = window.Telegram?.WebApp;
+                      if (app?.openTelegramLink) {
+                        try {
+                          app.openTelegramLink(ORDER_SUPPORT_URL);
+                          event.preventDefault();
+                        } catch { /* Older clients can still follow the regular link. */ }
+                      }
+                    }}
+                  >
+                    پیام به محمد رستمی
+                  </a>
+                </div>
+              </Card>
             )}
 
             {canSubmit && payment.bankAccount && (

@@ -9,7 +9,6 @@ import {
 } from "./commerce.controller";
 import { CommerceService } from "./commerce.service";
 import { DiscountCodesService } from "./discount-codes.service";
-import { TelegramNotificationsService } from "./telegram-notifications.service";
 
 /* The sandbox PaymentProvider that auto-succeeded every charge was deleted
  * with this change rather than left unused. Payment is card-to-card: money
@@ -20,7 +19,7 @@ import { TelegramNotificationsService } from "./telegram-notifications.service";
 @Module({
   imports: [AuditModule, IdentityModule, LearningModule],
   controllers: [ProductsPublicController, CommerceStudentController, CommerceAdminController],
-  providers: [CommerceService, DiscountCodesService, TelegramNotificationsService],
+  providers: [CommerceService, DiscountCodesService],
   exports: [CommerceService],
 })
 export class CommerceModule {}

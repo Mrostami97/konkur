@@ -10,6 +10,10 @@
  * Kept import-free so the web tests can load it directly.
  */
 
+// Direct purchase contact listed by the channel. Keep the link free of order data.
+export const ORDER_SUPPORT_USERNAME = "mrostami1997";
+export const ORDER_SUPPORT_URL = `https://t.me/${ORDER_SUPPORT_USERNAME}`;
+
 export const START_PARAM_PAGES: Record<string, string> = {
   budget: "/budget",
   solutions1405: "/articles/konkur-1405-computer-engineering-solutions",
@@ -26,6 +30,7 @@ export const START_PARAM_PAGES: Record<string, string> = {
   guides: "/guides",
   articles: "/articles",
   account: "/account",
+  orders: "/account/orders",
 };
 
 const SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
@@ -35,7 +40,7 @@ export function startParamPath(param: string | null | undefined): string | null 
   if (!param) return null;
   const value = param.trim().toLowerCase();
   if (!value || value.length > 512) return null;
-  const named = START_PARAM_PAGES[value];
+  const named = Object.hasOwn(START_PARAM_PAGES, value) ? START_PARAM_PAGES[value] : null;
   if (named) return named;
   const segments = value.split("--");
   // A single word that is not a short name above is not a page.

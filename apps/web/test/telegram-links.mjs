@@ -9,6 +9,11 @@ const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind
 const lib = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
 
 assert.equal(lib.startParamPath("budget"), "/budget");
+assert.equal(lib.startParamPath("orders"), "/account/orders");
+assert.equal(lib.pathStartParam("/account/orders"), "orders");
+assert.equal(lib.startParamPath("constructor"), null);
+assert.equal(lib.ORDER_SUPPORT_URL, "https://t.me/mrostami1997");
+assert.equal(new URL(lib.ORDER_SUPPORT_URL).search, "");
 assert.equal(lib.startParamPath("Keys"), "/articles/master-computer-answer-keys");
 assert.equal(lib.startParamPath("articles--konkur-1405-computer-engineering-solutions"), "/articles/konkur-1405-computer-engineering-solutions");
 assert.equal(lib.startParamPath("questions--1277"), "/questions/1277");

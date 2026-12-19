@@ -6,6 +6,7 @@ import { Icon3D, type Icon3DName } from "../../components/Icon3D";
 import { Glyph, SUBJECT_TONE, SubjectGlyph, type GlyphName } from "../../components/SubjectIcon";
 import { loadWebApp } from "../../components/TelegramBridge";
 import { apiFetch } from "../../lib/api";
+import { ORDER_SUPPORT_URL } from "../../lib/telegram-links";
 import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
 import { toPersianDigits } from "../../lib/format";
 import type { MyAttempt } from "../account/data";
@@ -331,11 +332,12 @@ export function TelegramHome({
   }, [open, close]);
 
   const openTelegram = (url: string) => (event: MouseEvent) => {
-    event.preventDefault();
-    void loadWebApp().then((webApp) => {
-      if (webApp?.openTelegramLink) webApp.openTelegramLink(url);
-      else window.open(url, "_blank", "noopener");
-    });
+    const app = window.Telegram?.WebApp;
+    if (!app?.openTelegramLink) return;
+    try {
+      app.openTelegramLink(url);
+      event.preventDefault();
+    } catch { /* Let the browser follow the anchor on older clients. */ }
   };
 
   const left = days ? days[exam] : null;
@@ -515,6 +517,22 @@ export function TelegramHome({
         </Link>
       )}
 
+      <section className="tg-block" aria-labelledby="tg-orders-title">
+        <div className="tg-section-head">
+          <h2 id="tg-orders-title">خرید و پشتیبانی</h2>
+        </div>
+        <div className="tg-foot-actions">
+          <Link className="tg-foot-btn" href="/account/orders" prefetch={false}>
+            <Glyph name="list" />
+            سفارش‌های من
+          </Link>
+          <a className="tg-foot-btn" href={ORDER_SUPPORT_URL} rel="noopener noreferrer" target="_blank" onClick={openTelegram(ORDER_SUPPORT_URL)}>
+            <Glyph name="chat" />
+            پیام به محمد رستمی
+          </a>
+        </div>
+      </section>
+
       {fresh.length > 0 && (
         <section className="tg-block" aria-labelledby="tg-fresh-title">
           <div className="tg-section-head">
@@ -535,11 +553,11 @@ export function TelegramHome({
 
       <section className="tg-foot">
         <div className="tg-foot-actions">
-          <a href={CHANNEL} className="tg-foot-btn" onClick={openTelegram(CHANNEL)}>
+          <a href={CHANNEL} className="tg-foot-btn" target="_blank" rel="noopener noreferrer" onClick={openTelegram(CHANNEL)}>
             <Glyph name="chat" />
             کانال کنکور کامپیوتر
           </a>
-          <a href={SHARE} className="tg-foot-btn" onClick={openTelegram(SHARE)}>
+          <a href={SHARE} className="tg-foot-btn" target="_blank" rel="noopener noreferrer" onClick={openTelegram(SHARE)}>
             <Glyph name="spark" />
             معرفی به دوست
           </a>
