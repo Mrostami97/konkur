@@ -1,4 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
+import { Role } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 
 /** Best-effort private owner notifications for commerce events. */
@@ -10,7 +11,7 @@ export class TelegramNotificationsService {
 
   private get botToken() { return process.env.TELEGRAM_BOT_TOKEN?.trim() ?? ""; }
   private get adminChatId() { return process.env.TELEGRAM_ADMIN_CHAT_ID?.trim() ?? ""; }
-  private get configured() { return Boolean(this.botToken && this.adminChatId); }
+  private get configured() { return Boolean(this.botToken); }
 
   async notifyOrderOpened(orderId: string) { await this.notifyOrder(orderId, "new"); }
   async notifyReceiptSubmitted(orderId: string) { await this.notifyOrder(orderId, "receipt"); }
@@ -19,7 +20,8 @@ export class TelegramNotificationsService {
   private async notifyOrder(orderId: string, event: "new" | "receipt" | "confirmed") {
     if (!this.configured) return;
     try {
-      const order = await this.prisma.order.findUnique({
+      const [order, recipients] = await Promise.all([
+        this.prisma.order.findUnique({
         where: { id: orderId },
         select: {
           id: true,
@@ -40,8 +42,22 @@ export class TelegramNotificationsService {
             take: 1,
           },
         },
-      });
+        }),
+        this.prisma.user.findMany({
+          where: {
+            roles: { some: { role: { in: [Role.ADMIN, Role.FINANCE] } } },
+            telegramAccount: { isNot: null },
+          },
+          select: { telegramAccount: { select: { telegramId: true } } },
+        }),
+      ]);
       if (!order) return;
+
+      const chatIds = new Set<string>(this.adminChatId ? [this.adminChatId] : []);
+      for (const recipient of recipients) {
+        if (recipient.telegramAccount?.telegramId) chatIds.add(recipient.telegramAccount.telegramId);
+      }
+      if (chatIds.size === 0) return;
 
       const buyerName = order.user.profile?.displayName ||
         [order.user.profile?.firstName, order.user.profile?.lastName].filter(Boolean).join(" ") ||
@@ -64,17 +80,20 @@ export class TelegramNotificationsService {
         payment?.receiptTrackingCode ? `کد رهگیری واریز: <code>${this.escape(payment.receiptTrackingCode)}</code>` : "",
         `زمان: ${order.createdAt.toLocaleString("fa-IR")}`,
       ].filter(Boolean);
-      await this.sendMessage(lines.join("\n"));
+      const message = lines.join("\n");
+      const results = await Promise.allSettled([...chatIds].map((chatId) => this.sendMessage(chatId, message)));
+      const failed = results.filter((result) => result.status === "rejected");
+      if (failed.length === results.length) throw new Error("Telegram API rejected every recipient");
     } catch (error) {
       this.logger.warn(`Telegram commerce notification failed for order ${orderId}: ${this.errorMessage(error)}`);
     }
   }
 
-  private async sendMessage(text: string) {
+  private async sendMessage(chatId: string, text: string) {
     const response = await fetch(`https://api.telegram.org/bot${encodeURIComponent(this.botToken)}/sendMessage`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: this.adminChatId, text, parse_mode: "HTML", disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true }),
       signal: AbortSignal.timeout(8_000),
     });
     if (!response.ok) throw new Error(`Telegram API returned HTTP ${response.status}`);
