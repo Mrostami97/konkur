@@ -76,6 +76,7 @@ export const GUIDES_MENU: NavMenu = {
         { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷", glyph: "chip" },
         { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶", glyph: "hub" },
         { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹", glyph: "matrix" },
+        { href: "/guides#phd", label: "راهنمای دکتری ۱۴۰۶", hint: "دروس، برنامهٔ مطالعه و مصاحبه", glyph: "doc" },
         { href: "/guides/registration-calendar-1406", label: "تقویم ثبت‌نام و آزمون", hint: "تاریخ‌های رسمی سنجش", glyph: "calendar" },
       ],
     },

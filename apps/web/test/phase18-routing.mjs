@@ -163,6 +163,8 @@ const api = createServer((request, response) => {
         assets: [{ media_key: "chart-automata", checksum: `sha256:${subjectChartChecksum}`, width: 1200, height: 675 }],
       },
       { ...article("mock-guide", "GUIDE"), reviewedAt: "2026-09-15T00:00:00.000Z" },
+      article("phd-written-exam-study-plan", "GUIDE"),
+      article("phd-written-exam-study-plan", "GUIDE"),
     ]));
     return;
   }
@@ -258,7 +260,16 @@ try {
     "the same-origin /api gateway must return the upstream payload",
   );
 
-  const guideIndexHtml = visibleMarkup(await (await fetch(`${baseUrl}/guides`)).text());
+  const guideIndexRaw = await (await fetch(`${baseUrl}/guides`)).text();
+  const guideIndexHtml = visibleMarkup(guideIndexRaw);
+  const guideMain = guideIndexHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const guideUrls = [...guideMain.matchAll(/<a\b[^>]*href="(\/guides\/[^"]+)"/g)].map((match) => canonicalOrigin + match[1]);
+  const guideSchema = [...guideIndexRaw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1])).find((schema) => schema["@type"] === "CollectionPage");
+  assert.ok(guideMain.includes('id="master"') && guideMain.includes('id="phd"'));
+  assert.equal(guideUrls.filter((url) => url.endsWith("/phd-written-exam-study-plan")).length, 1);
+  assert.ok(!guideUrls.some((url) => url.endsWith("/phd-interview-preparation")), "omit unpublished guides");
+  assert.deepEqual(guideSchema.mainEntity.itemListElement.map((item) => item.url), guideUrls, "guide schema must follow the visible reading order");
   const bookletsPath = "/guides/booklets-and-answer-keys";
   const bookletArchive = await fetch(baseUrl + bookletsPath);
   const bookletRawHtml = await bookletArchive.text();
@@ -406,6 +417,7 @@ try {
   );
 
   const homeHtml = await (await fetch(`${baseUrl}/`)).text();
+  assert.match(visibleMarkup(homeHtml), /<h1[^>]*>[\s\S]*?ارشد و دکتری[\s\S]*?<\/h1>/);
   const homeSchemas = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
   assert.ok(

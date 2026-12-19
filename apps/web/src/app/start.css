@@ -201,6 +201,17 @@
 .hx-step-links .hc-step-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; color: #06594d; font-size: .91rem; }
 .hx-has-map .hx-step-links { grid-column: 2; }
 
+.hx-doctoral { grid-column: 1 / -1; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+.hx-doctoral h2 { margin: 0 0 .75rem; font-size: clamp(1.15rem, 2vw, 1.55rem); }
+.hx-doctoral > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem 1.5rem; }
+.hx-doctoral a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding-block: .4rem; border-bottom: 1px solid var(--line-soft); color: #06594d; font-weight: 650; font-size: .94rem; }
+.hx-doctoral svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.hx-doctoral a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 56rem) {
+  .hx-doctoral { margin-top: 0; }
+  .hx-doctoral > div { grid-template-columns: 1fr; }
+}
+
 /* The teacher's byline stays visible beside the first invitation to practise. */
 .hx-sharif { position: relative; display: inline-block; color: #ffdc97; }
 .hx-sharif svg { position: absolute; width: 106%; right: -3%; bottom: -.05em; height: .23em; }

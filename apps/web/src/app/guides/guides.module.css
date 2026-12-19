@@ -1,0 +1,41 @@
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--sp-4);
+}
+
+.paths section {
+  scroll-margin-top: 6rem;
+}
+
+.paths ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paths li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.paths a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  min-height: 2.75rem;
+  padding-block: var(--sp-2);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.paths a > span:first-child {
+  font-weight: var(--weight-semibold);
+}
+
+.paths a:is(:hover, :focus-visible) > span:first-child {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

@@ -11,6 +11,7 @@ import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phas
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
+import { guidePaths } from "../lib/guide-paths";
 import { absoluteUrl, pageMetadata, SHARE_IMAGE } from "../lib/seo";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
@@ -34,7 +35,7 @@ export const revalidate = 60;
 
 const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ منابع ارشد و دکتری ۱۴۰۶، تست و تخمین رتبه";
 const HOME_PAGE_DESCRIPTION =
-  "مرجع تخصصی ارشد و دکتری کامپیوتر ۱۴۰۶: بیش از ۶٬۶۰۰ تست کنکور با پاسخ تشریحی، تخمین رتبه با ۱٬۹۲۸ کارنامهٔ واقعی، بودجه‌بندی، جزوه و دوره‌های رتبه‌های برتر.";
+  "منابع و ضرایب کنکور ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر ۱۴۰۶ را ببینید. با تست‌های فصل‌به‌فصل تمرین کنید و رتبه‌تان را تخمین بزنید.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_PAGE_TITLE,
@@ -185,7 +186,11 @@ export default async function HomePage() {
     : [];
 
   // The search box answers from these pages as the student types.
-  const guideList = withoutMergedGuides([...phase12EditorialPages, ...guides]);
+  const publishedGuides = withoutMergedGuides((published ?? []).filter((item) => item.contentType === "GUIDE"));
+  const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
+  const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
+    .filter(([slug]) => publishedGuideSlugs.has(slug));
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,
@@ -244,12 +249,12 @@ export default async function HomePage() {
           <div className="hx-hero-text">
             <p className="hx-pill">
               <span className="hx-pill-dot" aria-hidden="true" />
-              ویژهٔ ارشد و دکتری ۱۴۰۶
+              از اینجا تا شریف
             </p>
             <h1>
-              کنکور کامپیوتر
+              کنکور کامپیوتر{" "}
               <br />
-              <span className="hx-h1-accent">از اینجا تا <span className="hx-sharif">شریف<svg aria-hidden="true" viewBox="0 0 138 14" preserveAspectRatio="none">
+              <span className="hx-h1-accent">ارشد و دکتری <span className="hx-sharif">۱۴۰۶<svg aria-hidden="true" viewBox="0 0 138 14" preserveAspectRatio="none">
                 <path d="M3 10 Q51 -3 135 6 Q66 4 3 13Z" fill="currentColor" />
               </svg></span></span>
             </h1>
@@ -357,6 +362,18 @@ export default async function HomePage() {
             ))}
           </ol>
           {cards.length > 0 && <HomeHeroArt />}
+          {doctoralLinks.length > 0 && (
+            <nav className="hx-doctoral" aria-labelledby="hx-doctoral-title">
+              <h2 id="hx-doctoral-title">راهنمای کنکور دکتری کامپیوتر ۱۴۰۶</h2>
+              <div>
+                {doctoralLinks.map(([slug, label]) => (
+                  <Link key={slug} href={`/guides/${slug}`} prefetch={false}>
+                    {label}<Glyph name="arrowLeft" />
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
         </div>
       </section>
 
