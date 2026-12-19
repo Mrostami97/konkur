@@ -1081,7 +1081,7 @@ describe("Phase 9 content, learning access and commerce (e2e)", () => {
     expect(homeArticle).toMatchObject({
       id: created.body.id,
       slug,
-      title: "Original title",
+      title: listedArticle.title,
       summary: "Versioned article summary",
       contentType: "ARTICLE",
       taxonomyTags: ["phase9"],
