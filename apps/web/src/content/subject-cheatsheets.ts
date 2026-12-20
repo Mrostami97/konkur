@@ -1,4 +1,4 @@
-export type QuickReviewTag = "فرمول کلیدی" | "قضیه و قاعده" | "دام تستی";
+export type QuickReviewTag = "فرمول کلیدی" | "قضیه و قاعده" | "اشتباه رایج";
 
 export interface QuickReviewCard {
   readonly id: string;
@@ -54,7 +54,7 @@ const OPERATING_SYSTEMS_CARDS: readonly QuickReviewCard[] = [
       "EAT = (1 − p) × t_mem + p × t_pf. الگوریتم‌های پشته‌ای (دارای خاصیت شمول) مانند LRU و Optimal (OPT) هرگز دچار ناهنجاری بلادی نمی‌شوند، اما FIFO می‌تواند با افزایش فریم، خطای صفحهٔ بیشتری بدهد.",
     examTrap:
       "بسیاری از داوطلبان تصور می‌کنند الگوریتم Second-Chance (Clock) چون تقریبی از LRU است ناهنجاری بلادی ندارد؛ در حالی که Clock نیز خاصیت پشته‌ای ندارد و می‌تواند دچار ناهنجاری بلادی شود.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "os-sync",
@@ -64,7 +64,7 @@ const OPERATING_SYSTEMS_CARDS: readonly QuickReviewCard[] = [
       "در بافر محدود، تولیدکننده باید ابتدا wait(empty) و سپس wait(mutex) را صدا بزند و مصرف‌کننده ابتدا wait(full) و سپس wait(mutex). راه‌حل پترسون هر سه شرط انحصار متقابل، پیشرفت و انتظار محدود را برقرار می‌کند.",
     examTrap:
       "جابه‌جایی ترتیب wait(mutex) و wait(empty) (یا wait(full)) منجر به بن‌بست قطعی می‌شود؛ در مقابل، جابه‌جایی ترتیب دو signal در پایان ناحیهٔ بحرانی بن‌بست ایجاد نمی‌کند.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "os-disk",
@@ -84,7 +84,7 @@ const OPERATING_SYSTEMS_CARDS: readonly QuickReviewCard[] = [
       "اجرای n بار متوالی fork() بدون شرط، جمعاً 2ⁿ فرایند (شامل 2ⁿ − 1 فرایند فرزند جدید) می‌سازد. فراخوانی fork() در فرزند مقدار 0 و در والد PID فرزند (> 0) را برمی‌گرداند.",
     examTrap:
       "در ترکیب‌هایی مانند fork() && fork() || fork()، ارزیابی اتصال کوتاه (Short-Circuit) را خط‌به‌خط دنبال کن: در فرزند چون خروجی 0 (false) است، سمت راست && اجرا نمی‌شود ولی سمت راست || اجرا می‌شود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -107,7 +107,7 @@ const DATA_STRUCTURES_CARDS: readonly QuickReviewCard[] = [
       "ساخت هیپ از آرایهٔ نامرتب با الگوریتم Floyd (از پایین به بالا) زمان Θ(n) دارد (نه O(n log n)). در آرایهٔ ۱-مبنایی، فرزندان گره i در 2i و 2i + 1 و برگ‌ها در بازهٔ ⌊n/2⌋ + 1 تا n هستند.",
     examTrap:
       "یافتن کوچک‌ترین عنصر در یک Max-Heap زمان O(log n) نیست؛ کمینه می‌تواند در هر یک از ⌈n/2⌉ برگ باشد، پس یافتن آن در بدترین حالت Θ(n) مقایسه می‌خواهد.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ds-traversals",
@@ -137,7 +137,7 @@ const DATA_STRUCTURES_CARDS: readonly QuickReviewCard[] = [
       "در درخت B از مرتبهٔ m (حداکثر m فرزند)، هر گره غیرریشه حداقل ⌈m/2⌉ فرزند و حداقل ⌈m/2⌉ − 1 کلید (و حداکثر m − 1 کلید) دارد؛ ریشه غیربرگ حداقل ۲ فرزند دارد و همهٔ برگ‌ها هم‌عمق‌اند.",
     examTrap:
       "در مرجع CLRS درخت B با «حداقل درجه t» تعریف می‌شود (حداقل t − 1 و حداکثر 2t − 1 کلید، یعنی m = 2t)؛ پیش از حل تست‌های عددی حتماً چک کن صورت سؤال m داده یا t!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ds-graph-rep",
@@ -157,7 +157,7 @@ const DATA_STRUCTURES_CARDS: readonly QuickReviewCard[] = [
       "تعداد جایگشت‌های خروجی ممکن از یک پشته روی ورودی 1..n برابر عدد کاتالان Cₙ است. یک جایگشت با پشته شدنی است ⇔ هیچ سه‌تایی (b, c, a) با c < a < b به همین ترتیب ظاهر نشود (الگوی ۲-۳-۱ ممنوع).",
     examTrap:
       "در تبدیل عبارت میانوندی به پسوندی (Postfix)، عملگر توان (^) راست‌شرکت‌پذیر است (a^b^c = a^(b^c))؛ پس وقتی ^ روی پشته است و ^ جدید می‌رسد، قبلی Pop نمی‌شود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -190,7 +190,7 @@ const ALGORITHMS_CARDS: readonly QuickReviewCard[] = [
       "QuickSelect میانگین Θ(n) و بدترین حالت Θ(n²) دارد. الگوریتم BFPRT (گروه‌های ۵تایی) رابطهٔ T(n) ≤ T(n/5) + T(7n/10) + O(n) را می‌دهد و چون 1/5 + 7/10 = 9/10 < 1، در بدترین حالت هم Θ(n) است.",
     examTrap:
       "اگر اندازهٔ گروه‌ها در BFPRT برابر ۳ انتخاب شود، مجموع ضرایب (1/3 + 2/3 = 1) دیگر کمتر از ۱ نیست و زمان بدترین حالت از Θ(n) به Θ(n log n) افت می‌کند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "alg-dp",
@@ -200,7 +200,7 @@ const ALGORITHMS_CARDS: readonly QuickReviewCard[] = [
       "کولهٔ کسری: حریصانه O(n log n). کولهٔ ۰/۱: برنامه‌ریزی پویا O(nW). ضرب زنجیره‌ای ماتریس‌ها (MCM) و درخت جست‌وجوی بهینه (OBST): Θ(n³). بلندترین زیردنبالهٔ مشترک (LCS): Θ(mn).",
     examTrap:
       "زمان O(nW) برای کولهٔ ۰/۱ چندجمله‌ای محسوب نمی‌شود؛ چون طول ورودی W برابر log₂W بیت است و W نسبت به طول ورودی نمایی است (الگوریتم شبه‌چندجمله‌ای / Pseudo-polynomial).",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "alg-shortest-mst",
@@ -210,7 +210,7 @@ const ALGORITHMS_CARDS: readonly QuickReviewCard[] = [
       "دیکسترا (Binary Heap): O((V + E) log V) و با Fibonacci Heap: O(E + V log V) [وزن منفی ممنوع]. بلمن-فورد: O(VE). فلوید-وارشال: Θ(V³). کروسکال: O(E log V). پریم در گراف چگال با آرایه: O(V²).",
     examTrap:
       "افزودن عدد ثابت +c به وزن همهٔ یال‌های گراف، درخت پوشای کمینه (MST) را تغییر نمی‌دهد (چون هر درخت پوشا دقیقاً V − 1 یال دارد)، اما می‌تواند کوتاه‌ترین مسیر بین دو رأس را کاملاً عوض کند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "alg-maxflow",
@@ -229,8 +229,8 @@ const ALGORITHMS_CARDS: readonly QuickReviewCard[] = [
     formulaOrRule:
       "مسئلهٔ B ان‌پی‌کامل است ⇔ (۱) B ∈ NP و (۲) یک مسئلهٔ NP-Complete شناخته‌شده (مثل 3-SAT) به B کاهش چندجمله‌ای یابد (A ≤_p B). مسائل 2-SAT و MST و Max-Flow در P هستند اما 3-SAT و CLIQUE و TSP ان‌پی‌کامل‌اند.",
     examTrap:
-      "بزرگ‌ترین دام تست‌های پیچیدگی برعکس کردن جهت کاهش است: کاهش از «مسئلهٔ سخت شناخته‌شده به مسئلهٔ جدید» سختی مسئلهٔ جدید را ثابت می‌کند؛ عکس آن هیچ چیز دربارهٔ سختی مسئلهٔ جدید ثابت نمی‌کند!",
-    tag: "دام تستی",
+      "رایج‌ترین اشتباه در تست‌های پیچیدگی برعکس کردن جهت کاهش است: کاهش از «مسئلهٔ سخت شناخته‌شده به مسئلهٔ جدید» سختی مسئلهٔ جدید را ثابت می‌کند؛ عکس آن هیچ چیز دربارهٔ سختی مسئلهٔ جدید ثابت نمی‌کند!",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -263,7 +263,7 @@ const DIGITAL_LOGIC_CARDS: readonly QuickReviewCard[] = [
       "یک مالتی‌پلکسر 2^(n−1) به 1 (با n − 1 خط انتخاب) می‌تواند هر تابع بولی دلخواه n-متغیره را فقط با یک گیت NOT روی متغیر باقی‌مانده پیاده‌سازی کند (و بدون NOT هر تابع (n − 1)-متغیره را).",
     examTrap:
       "اگر دیکدر خروجی Active-Low (مثل 74138) داشته باشد، هر خروجی متمم مینترم (mᵢ') است؛ بنابراین برای ساخت جمع مینترم‌ها Σm باید از گیت NAND (و برای ΠM از AND) استفاده کنی، نه OR!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "dl-ff-char",
@@ -293,7 +293,7 @@ const DIGITAL_LOGIC_CARDS: readonly QuickReviewCard[] = [
       "با n فلیپ‌فلاپ: شمارندهٔ دودویی 2ⁿ حالت، شمارندهٔ جانسون (Twisted Ring) دقیقاً 2n حالت و شمارندهٔ حلقه‌ای (Ring) دقیقاً n حالت معتبر دارد. تاخیر شمارندهٔ ریپل (آسنکرون) برابر n × t_pd است.",
     examTrap:
       "در شمارندهٔ جانسون ۴بیتی، ۸ حالت معتبر و ۸ حالت نامعتبر (غیرقابل استفاده) وجود دارد؛ در تست‌های خودتصحیح‌شونده (Self-Correcting) باید بررسی کنی آیا حالات نامعتبر پس از چند کلاک به چرخهٔ اصلی برمی‌گردند یا قفل می‌شوند.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -316,7 +316,7 @@ const COMPUTER_ARCHITECTURE_CARDS: readonly QuickReviewCard[] = [
       "زمان اجرای N دستور روی خط لولهٔ k-مرحله‌ای بدون توقف برابر (k + N − 1) × T_stage است. در خط لولهٔ ۵مرحله‌ای MIPS با Forwarding، همهٔ وابستگی‌های ALU-ALU بدون توقف حل می‌شوند، ولی Load-Use دقیقاً ۱ چرخه توقف (Stall) دارد.",
     examTrap:
       "در MIPS کلاسیک (بدون Forwarding) با فرض نوشتن در نیمهٔ اول کلاک و خواندن در نیمهٔ دوم، فاصلهٔ بین نوشتن (WB) و خواندن (ID) برای دستور بلافاصله بعدی ۲ حباب (نه ۳ حباب) ایجاد می‌کند — فرض Register File را چک کن!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ca-cache",
@@ -336,7 +336,7 @@ const COMPUTER_ARCHITECTURE_CARDS: readonly QuickReviewCard[] = [
       "Compulsory Miss با بزرگ‌تر کردن اندازهٔ بلوک (تا حد معقول)، Capacity Miss با افزایش حجم کش و Conflict Miss با افزایش Associativity کاهش می‌یابد (در Fully Associative تعارضی صفر است).",
     examTrap:
       "در کش Write-Back، اگر هنگام Miss بلوک قربانی Dirty باشد (با احتمال d)، جریمهٔ واقعی Miss برابر (1 + d) × T_transfer است چون ابتدا باید بلوک کثیف به حافظهٔ پایین‌تر بازنویسی شود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ca-ieee754",
@@ -369,7 +369,7 @@ const AUTOMATA_CARDS: readonly QuickReviewCard[] = [
       "نوع ۳ (منظم) ↔ DFA/NFA | نوع ۲ (مستقل از متن - CFL) ↔ NPDA | نوع ۱ (حساس به متن - CSL) ↔ LBA (نوار خطی محدود) | نوع ۰ (بازگشتی‌شمارش‌پذیر - RE) ↔ ماشین تورینگ (TM).",
     examTrap:
       "برخلاف DFA و NFA که قدرت یکسان دارند، DPDA اکیداً ضعیف‌تر از NPDA است! برای نمونه، زبان پالیندروم‌های طول زوج {wwᴿ} مستقل از متن (CFL) است اما با هیچ DPDA پذیرفته نمی‌شود.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "au-pumping",
@@ -389,7 +389,7 @@ const AUTOMATA_CARDS: readonly QuickReviewCard[] = [
       "منظم: بسته تحت همه. CFL: بسته تحت اجتماع، الحاق، ستاره، معکوس و اشتراک با منظم، ولی نابسته تحت اشتراک دو CFL و مکمل. DCFL: بسته تحت مکمل و اشتراک با منظم، نابسته تحت اجتماع و اشتراک. RE: نابسته تحت مکمل.",
     examTrap:
       "اشتراک یک زبان مستقل از متن با یک زبان «منظم» همیشه مستقل از متن است (CFL ∩ Reg ∈ CFL)؛ از همین خاصیت برای اثبات CFL نبودن بسیاری از زبان‌ها (با تقاطع گرفتن و رسیدن به {aⁿbⁿcⁿ}) استفاده می‌شود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "au-myhill",
@@ -409,7 +409,7 @@ const AUTOMATA_CARDS: readonly QuickReviewCard[] = [
       "برای DFA: عضویت، تهی بودن، متناهی بودن و هم‌ارزی (EQ_DFA) همگی تصمیم‌پذیرند. برای CFG: عضویت (CYK در O(n³))، تهی بودن و متناهی بودن تصمیم‌پذیر، اما هم‌ارزی، همگانی بودن (L = Σ*) و ابهام گرامر تصمیم‌ناپذیرند.",
     examTrap:
       "قضیهٔ رایس فقط دربارهٔ ویژگی‌های معنایی «زبان» L(M) حرف می‌زند (مثل منظم بودن یا تهی بودن L(M))؛ ویژگی‌های نحوی خود ماشین (مثل «آیا TM بیش از ۱۰ حالت دارد؟») تصمیم‌پذیرند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "au-re-rec",
@@ -442,7 +442,7 @@ const AI_CARDS: readonly QuickReviewCard[] = [
       "f(n) = g(n) + h(n). مجاز: h(n) ≤ h*(n) (بهینه در Tree-Search). سازگار: h(n) ≤ c(n, n') + h(n') (بهینه در Graph-Search و تضمین یکنواختی f). اگر h₂ ≥ h₁ (هر دو مجاز)، h₂ غالب است.",
     examTrap:
       "هر هیوریستیک سازگار با h(goal) = 0 مجاز است، اما عکس آن برقرار نیست! در جست‌وجوی گرافی (با لیست گره‌های دیده‌شده)، مجاز بودن به‌تنهایی برای بهینگی A* کافی نیست و سازگاری لازم است.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ai-minimax",
@@ -462,7 +462,7 @@ const AI_CARDS: readonly QuickReviewCard[] = [
       "MRV (کمترین مقادیر مجاز) و Degree برای انتخاب «متغیر» بعدی (اصل Fail-First)، و LCV (کم‌محدودکننده‌ترین مقدار) برای انتخاب «مقدار» متغیر (Fail-Last). پیچیدگی AC-3 برای سازگاری کمان برابر O(e·d³) است.",
     examTrap:
       "تست‌های کنکور بارها نقش MRV و LCV را جابه‌جا می‌کنند: MRV متغیرِ سخت‌تر را اول برمی‌گزیند تا شکست سریع کشف شود، ولی LCV مقداری را برمی‌گزیند که کمترین گزینه‌ها را از همسایه‌ها حذف کند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "ai-logic",
@@ -482,7 +482,7 @@ const AI_CARDS: readonly QuickReviewCard[] = [
       "P(X₁..Xₙ) = Π P(Xᵢ | Parents(Xᵢ)). هر گره به شرط پوش مارکفش (والدین + فرزندان + والدینِ دیگرِ فرزندان) از تمام گره‌های دیگر شبکه مستقل شرطی است.",
     examTrap:
       "در ساختار V-Shape یا برخوردگر (A → C ← B)، وقتی C (و هیچ‌یک از فرزندانش) مشاهده نشود مسیر بسته است (A و B مستقل‌اند)، اما به محض مشاهدهٔ C یا فرزندش مسیر باز شده و وابستگی ایجاد می‌شود (پدیدهٔ Explaining Away)!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -525,7 +525,7 @@ const DISCRETE_MATH_CARDS: readonly QuickReviewCard[] = [
       "ریشهٔ r با تکرار m در جواب همگن جملهٔ (c₀ + c₁n + … + c_{m−1}n^(m−1))rⁿ می‌دهد. تابع مولد کلیدی: 1 / (1 − x)^k = Σ C(n + k − 1, k − 1) xⁿ.",
     examTrap:
       "در حل معادلهٔ بازگشتی ناهمگن با جملهٔ f(n) = P(n)sⁿ، اگر s خودش ریشهٔ معادلهٔ مشخصه با مرتبهٔ تکرار m باشد، حدس جواب خصوصی حتماً باید در n^m ضرب شود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "dm-graphs",
@@ -545,7 +545,7 @@ const DISCRETE_MATH_CARDS: readonly QuickReviewCard[] = [
       "اگر gcd(a, n) = 1 ⇒ a^φ(n) ≡ 1 (mod n) و φ(n) = n Π(1 − 1/p). همنهشتی ax ≡ b (mod m) جواب دارد ⇔ d = gcd(a, m) بر b بخش‌پذیر باشد، و در این صورت دقیقاً d جواب ناهم‌نهشت به پیمانهٔ m دارد.",
     examTrap:
       "در قضیهٔ باقیماندهٔ چینی (CRT)، پیمانه‌ها حتماً باید دوبه‌دو نسبت به هم اول باشند؛ همچنین در قضیهٔ اویلر پیش از کاهش توان به پیمانهٔ φ(n)، حتماً چک کن gcd(a, n) = 1 باشد!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -558,7 +558,7 @@ const STATISTICS_CARDS: readonly QuickReviewCard[] = [
       "P(A | B) = P(B | A)P(A) / Σ P(B | Aᵢ)P(Aᵢ). دو پیشامد A و B مستقل‌اند ⇔ P(A ∩ B) = P(A)P(B).",
     examTrap:
       "دو پیشامد ناسازگار (با احتمال غیرصفر) هرگز مستقل نیستند چون P(A ∩ B) = 0 ≠ P(A)P(B)! همچنین استقلال دوبه‌دوی سه پیشامد، استقلال متقابل (سه به سه) را نتیجه نمی‌دهد.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "st-discrete-dist",
@@ -588,7 +588,7 @@ const STATISTICS_CARDS: readonly QuickReviewCard[] = [
       "E[aX + bY] = aE[X] + bE[Y] (همیشه، حتی با وابستگی!). Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X, Y) که Cov(X, Y) = E[XY] − E[X]E[Y].",
     examTrap:
       "صفر بودن کوواریانس (Cov(X, Y) = 0) فقط نبودِ همبستگی خطی را نشان می‌دهد و الزاماً استقلال X و Y را ثابت نمی‌کند (مثال نقض: X متقارن حول صفر و Y = X²)؛ مگر آنکه زوج (X, Y) نرمال دومتغیره باشد!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "st-cond-exp",
@@ -631,7 +631,7 @@ const LINEAR_ALGEBRA_CARDS: readonly QuickReviewCard[] = [
       "det(AB) = det(A)det(B)، det(Aᵀ) = det(A)، det(A⁻¹) = 1/det(A) و برای ماتریس n×n داریم: det(kA) = kⁿ det(A).",
     examTrap:
       "در تست‌های جبر خطی، خارج کردن اسکالر بدون توان n (مثلاً نوشتن det(−A) = −det(A) برای n زوج) یا فرض غلط det(A + B) = det(A) + det(B) رایج‌ترین اشتباهات است!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "la-eigen",
@@ -651,7 +651,7 @@ const LINEAR_ALGEBRA_CARDS: readonly QuickReviewCard[] = [
       "هر ماتریس متقارن حقیقی (A = Aᵀ) مقادیر ویژهٔ حقیقی دارد و به‌صورت متعامد قطری‌پذیر است (A = QΛQᵀ). متقارن A معین مثبت است ⇔ همهٔ λᵢ > 0 ⇔ همهٔ دترمینان‌های کهادهای اصلی پیشرو > 0 ⇔ همهٔ لولاها (Pivots) > 0.",
     examTrap:
       "دترمینان مثبت (det(A) > 0) به‌تنهایی معین مثبت بودن را ثابت نمی‌کند (مثلاً diag(−2, −3) دترمینان ۶ دارد ولی معین منفی است)؛ باید «همه» کهادهای اصلی پیشرو اکیداً مثبت باشند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "la-projection",
@@ -684,7 +684,7 @@ const PROGRAMMING_CARDS: readonly QuickReviewCard[] = [
       "در C عبارت a[i] دقیقاً معادل *(a + i) و حتی i[a] است. افزایش p + k آدرس را به اندازهٔ k × sizeof(*p) بایت جابه‌جا می‌کند.",
     examTrap:
       "برای آرایهٔ int a[3][4]، عبارت a + 1 به سطر بعدی (۱۶ بایت جلوتر) اشاره می‌کند، اما &a + 1 کل آرایه (۴۸ بایت) را رد می‌کند؛ این تمایز در تست‌های خروجی C بسیار پرتکرار است!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "pf-storage-scope",
@@ -694,7 +694,7 @@ const PROGRAMMING_CARDS: readonly QuickReviewCard[] = [
       "متغیر محلی static فقط یک‌بار (پیش‌فرض ۰) مقداردهی می‌شود و طول عمرش تا پایان برنامه ادامه دارد؛ مقدارش در تمام فراخوانی‌های بعدی مشترک و ماندگار است.",
     examTrap:
       "هنگام بازگشت از پشتهٔ فراخوانی بازگشتی (Unwinding)، مقدار یک متغیر static به مقدار قبلی برنمی‌گردد بلکه آخرین مقدار ثبت‌شده را نگه می‌دارد؛ برخلاف پارامترها و متغیرهای auto!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "pf-eval-order",
@@ -709,12 +709,12 @@ const PROGRAMMING_CARDS: readonly QuickReviewCard[] = [
   {
     id: "pf-bitwise",
     chapter: "عملگرهای بیتی",
-    title: "ترفندهای بیتی و دام اولویت عملگرها",
+    title: "ترفندهای بیتی و اشتباه رایج در اولویت عملگرها",
     formulaOrRule:
       "x & (x − 1) کم‌ارزش‌ترین بیت 1 را صفر می‌کند (آزمون توان ۲ برای x > 0: (x & (x − 1)) == 0). با XOR داریم x ^ x == 0 و x ^ 0 == x.",
     examTrap:
       "اولویت عملگرهای بیتی (&, ^, |) از عملگرهای مقایسه‌ای (==, !=) کمتر است! بنابراین شرط x & 1 == 0 در C به صورت x & (1 == 0) تفسیر شده و همیشه صفر می‌شود؛ پرانتز (x & 1) == 0 الزامی است!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "pf-struct-union",
@@ -757,7 +757,7 @@ const NETWORKS_CARDS: readonly QuickReviewCard[] = [
       "در Slow Start پنجرهٔ cwnd هر RTT دو برابر می‌شود تا به ssthresh برسد؛ سپس در Congestion Avoidance هر RTT یک MSS اضافه می‌شود. در Timeout: ssthresh = cwnd/2 و cwnd = 1 MSS.",
     examTrap:
       "هنگام دریافت ۳ ACK تکراری (Fast Retransmit)، در TCP Reno پنجره نصف می‌شود (cwnd = ssthresh = cwnd/2)، اما در TCP Tahoe دقیقاً مثل Timeout پنجره به 1 MSS سقوط می‌کند!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "cn-sliding-window",
@@ -777,7 +777,7 @@ const NETWORKS_CARDS: readonly QuickReviewCard[] = [
       "برای تشخیص قطعی برخورد پیش از پایان ارسال فریم باید T_trans ≥ 2·T_prop باشد؛ یعنی L_min ≥ 2 × (d / v) × R (در اترنت 10Mbps کلاسیک ۵۱۲ بیت = ۶۴ بایت).",
     examTrap:
       "در شبکه‌های بی‌سیم Wi-Fi (802.11) به دلیل مشکل ایستگاه پنهان (Hidden Terminal) و ناتوانی در شنود هم‌زمان با ارسال، از CSMA/CD استفاده نمی‌شود و پروتکل CSMA/CA (همراه با ACK و RTS/CTS) به کار می‌رود!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "cn-routing",
@@ -810,7 +810,7 @@ const DATABASES_CARDS: readonly QuickReviewCard[] = [
       "برای هر وابستگی تابعی غیربدیهی X → Y: در BCNF باید X ابرکلید باشد؛ در 3NF کافی است X ابرکلید باشد یا هر صفت در Y صفت کلیدی (عضو یکی از کلیدهای کاندید) باشد.",
     examTrap:
       "تجزیهٔ بدون اتلاف (Lossless) به BCNF همیشه ممکن است، اما ممکن است «حافظ وابستگی» (Dependency Preserving) نباشد! در مقابل، برای 3NF همیشه تجزیه‌ای وجود دارد که هم بدون اتلاف و هم حافظ وابستگی است.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "db-lossless-keys",
@@ -830,7 +830,7 @@ const DATABASES_CARDS: readonly QuickReviewCard[] = [
       "در SQL هر مقایسه با NULL (حتی NULL = NULL) نتیجهٔ UNKNOWN می‌دهد و فقط در WHERE/HAVING سطرهای TRUE نگه داشته می‌شوند. COUNT(*) همهٔ سطرها ولی COUNT(col) فقط مقادیر غیرNULL را می‌شمارد.",
     examTrap:
       "عبارت NOT IN (زیرپرس‌وجو) اگر زیرپرس‌وجو حتی یک مقدار NULL برگرداند، نتیجهٔ کل پرس‌وجو «تهی» می‌شود! در جبر رابطه‌ای نیز عملگر تقسیم (÷) معادل پرس‌وجوهای «همهٔ ...» (For All) است.",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "db-serializability",
@@ -850,7 +850,7 @@ const DATABASES_CARDS: readonly QuickReviewCard[] = [
       "2PL پایه تعارض-سریال‌پذیری را تضمین می‌کند ولی جلوی بن‌بست و بازگشت آبشاری را نمی‌گیرد. Strict 2PL (نگهداری قفل‌های انحصاری X تا Commit/Abort) علاوه بر سریال‌پذیری، زمان‌بندی Strict (بدون بازگشت آبشاری) می‌سازد.",
     examTrap:
       "هیچ نوعی از 2PL (حتی Strict 2PL) به‌تنهایی مانع بن‌بست نمی‌شود (به‌جز Conservative 2PL که همهٔ قفل‌ها را در شروع یکجا می‌گیرد)!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "db-indexing",
@@ -873,7 +873,7 @@ const ENGLISH_CARDS: readonly QuickReviewCard[] = [
       "تضاد با جملهٔ کامل: although, even though, whereas, while | تضاد با گروه اسمی/V-ing: despite, in spite of | قیدهای ربط: however, nonetheless, nevertheless | نتیجه: hence, thus, consequently, thereby (+ V-ing).",
     examTrap:
       "بعد از albeit یک صفت، قید یا عبارت کوتاه می‌آید (نه فاعل و فعل کامل)، و بعد از despite هرگز of نمی‌آید (despite = in spite of)!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "en-pos-suffixes",
@@ -893,7 +893,7 @@ const ENGLISH_CARDS: readonly QuickReviewCard[] = [
       "در جملات علمی انگلیسی، بند وصفی معلوم به V-ing (algorithms running in linear time) و بند وصفی مجهول به اسم مفعول V-ed/P.P. (packets transmitted over TCP) کوتاه می‌شود.",
     examTrap:
       "در کلوزتست، به جای حدس زدن از روی زمان جمله، رابطهٔ فاعلی یا مفعولی اسمِ قبل از جای خالی را چک کن: اگر آن اسم «انجام‌دهنده» باشد V-ing و اگر «مفعول عمل» باشد P.P. درست است!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "en-cs-false-friends",
@@ -923,7 +923,7 @@ const ENGLISH_CARDS: readonly QuickReviewCard[] = [
       "نفی: un-, dis-, non-, anti-, im-/ir- | مکان و رابطه: sub- (زیر)، inter- (بین)، intra- (درون)، co-/con- (با هم)، trans- (انتقال)، omni- (همه)، pseudo- (شبه)، poly- (چند).",
     examTrap:
       "پیشوند in- همیشه منفی‌ساز نیست! واژگان کنکوری مانند invaluable (بسیار ارزشمند/گران‌بها) و inherent (ذاتی) معنای مثبت یا درونی دارند، نه منفی!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -946,7 +946,7 @@ const SOFTWARE_ENGINEERING_CARDS: readonly QuickReviewCard[] = [
       "هدف طراحی: چسبندگی بالا و وابستگی پایین. چسبندگی (بهترین→بدترین): Functional > Sequential > Communicational > Procedural > Temporal > Logical > Coincidental. وابستگی (بهترین→بدترین): Data > Stamp > Control > External > Common > Content.",
     examTrap:
       "بیشترین خطا در تست‌ها جابه‌جا کردن Stamp Coupling (ارسال کل ساختار/رکورد وقتی فقط یک فیلد لازم است) با Data Coupling (ارسال فقط داده‌های موردنیاز) است!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "se-cyclomatic",
@@ -966,7 +966,7 @@ const SOFTWARE_ENGINEERING_CARDS: readonly QuickReviewCard[] = [
       "جعبه‌سفید: Path Coverage ⊇ Branch/Condition Coverage ⊇ Branch (Decision) Coverage ⊇ Statement Coverage. جعبه‌سیاه: افراز هم‌ارزی (Equivalence Partitioning) و تحلیل مقادیر مرزی (BVA).",
     examTrap:
       "پوشش ۱۰۰٪ دستور (Statement Coverage) پوشش ۱۰۰٪ شاخه (Branch Coverage) را تضمین نمی‌کند (مثلاً یک if بدون else که فقط با شرط True تست شده باشد)!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "se-cocomo-fp",
@@ -986,7 +986,7 @@ const SOFTWARE_ENGINEERING_CARDS: readonly QuickReviewCard[] = [
       "ایستا (ساختاری): Class, Component, Deployment, Object | پویا (رفتاری): Use Case, Sequence, Activity, State Machine. Aggregation (لوزی توخالی): رابطهٔ کل-جزء مستقل؛ Composition (لوزی توپر): وابستگی کامل طول عمر جزء به کل.",
     examTrap:
       "در نمودار Use Case، جهت فلش «include» از موردِ پایه به موردِ اجباری است (Base ──«include»──▶ Included)، اما جهت فلش «extend» برعکس است (Extension ──«extend»──▶ Base)!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
 ];
 
@@ -999,7 +999,7 @@ const IT_MANAGEMENT_CARDS: readonly QuickReviewCard[] = [
       "COBIT چارچوب «حاکمیت و هم‌راستایی IT با کسب‌وکار» (تفکیک EDM از حوزه‌های مدیریت APO/BAI/DSS/MEA) و ITIL چارچوب «مدیریت خدمات IT» (ITSM) است.",
     examTrap:
       "در ITIL، هدف Incident Management بازگرداندن هرچه سریع‌تر خدمت (حتی با راه‌حل موقت/Workaround) است، اما Problem Management به دنبال کشف و حذف علت ریشه‌ای (Root Cause) رخدادهاست!",
-    tag: "دام تستی",
+    tag: "اشتباه رایج",
   },
   {
     id: "it-cia-risk",
@@ -1018,8 +1018,8 @@ const IT_MANAGEMENT_CARDS: readonly QuickReviewCard[] = [
     formulaOrRule:
       "محرمانگی نامتقارن: رمزگذاری با «کلید عمومی گیرنده» و رمزگشایی با «کلید خصوصی گیرنده». امضای دیجیتال: امضای چکیدهٔ پیام (Hash) با «کلید خصوصی فرستنده» و اعتبارسنجی با «کلید عمومی فرستنده».",
     examTrap:
-      "جابه‌جا کردن کلید فرستنده و گیرنده در امضای دیجیتال و رمزنگاری یکی از پرتکرارترین دام‌های کنکور IT (مجموعهٔ ۱۲۷۶) است؛ امضای دیجیتال احراز هویت، یکپارچگی و عدم انکار می‌دهد (نه محرمانگی)!",
-    tag: "دام تستی",
+      "جابه‌جا کردن کلید فرستنده و گیرنده در امضای دیجیتال و رمزنگاری یکی از پرتکرارترین اشتباهات کنکور IT (مجموعهٔ ۱۲۷۶) است؛ امضای دیجیتال احراز هویت، یکپارچگی و عدم انکار می‌دهد (نه محرمانگی)!",
+    tag: "اشتباه رایج",
   },
   {
     id: "it-bi-dw",
@@ -1068,17 +1068,17 @@ const DSA_COMBINED_CARDS: readonly QuickReviewCard[] = [
 export const SUBJECT_CHEAT_SHEETS: Readonly<Record<string, SubjectCheatSheet>> = {
   "operating-systems": {
     subjectSlug: "operating-systems",
-    summary: "۷ نکته، فرمول و دام تستی پرتکرار سیستم‌های عامل در کنکور ارشد و دکتری کامپیوتر (بن‌بست، زمان‌بندی، صفحه‌بندی، TLB، سمافور و fork).",
+    summary: "۷ نکته، فرمول و اشتباهات رایج پرتکرار سیستم‌های عامل در کنکور ارشد و دکتری کامپیوتر (بن‌بست، زمان‌بندی، صفحه‌بندی، TLB، سمافور و fork).",
     cards: OPERATING_SYSTEMS_CARDS,
   },
   "data-structures": {
     subjectSlug: "data-structures",
-    summary: "۷ فرمول و دام تستی حیاتی ساختمان داده‌ها: AVL، ساخت هیپ در زمان خطی، کاتالان، درهم‌سازی، درخت B و پیمایش گراف.",
+    summary: "۷ فرمول و اشتباهات رایج حیاتی ساختمان داده‌ها: AVL، ساخت هیپ در زمان خطی، کاتالان، درهم‌سازی، درخت B و پیمایش گراف.",
     cards: DATA_STRUCTURES_CARDS,
   },
   algorithms: {
     subjectSlug: "algorithms",
-    summary: "۷ قضیه و دام تستی طراحی الگوریتم‌ها: قضیهٔ اصلی، مرتب‌سازی‌های خطی، میانهٔ میانه‌ها، DP، گراف، جریان بیشینه و NP-کامل.",
+    summary: "۷ قضیه و اشتباهات رایج طراحی الگوریتم‌ها: قضیهٔ اصلی، مرتب‌سازی‌های خطی، میانهٔ میانه‌ها، DP، گراف، جریان بیشینه و NP-کامل.",
     cards: ALGORITHMS_CARDS,
   },
   "data-structures-algorithms": {
@@ -1088,57 +1088,57 @@ export const SUBJECT_CHEAT_SHEETS: Readonly<Record<string, SubjectCheatSheet>> =
   },
   "digital-logic": {
     subjectSlug: "digital-logic",
-    summary: "۶ فرمول و دام تستی مدارهای منطقی: سرریز مکمل ۲، کارنو و EPI، MUX/Decoder، زمان‌بندی فلیپ‌فلاپ، میلی/مور و شمارنده‌ها.",
+    summary: "۶ فرمول و اشتباهات رایج مدارهای منطقی: سرریز مکمل ۲، کارنو و EPI، MUX/Decoder، زمان‌بندی فلیپ‌فلاپ، میلی/مور و شمارنده‌ها.",
     cards: DIGITAL_LOGIC_CARDS,
   },
   "computer-architecture": {
     subjectSlug: "computer-architecture",
-    summary: "۶ فرمول و دام تستی معماری کامپیوتر: قانون آمدال، خط لوله و Forwarding، آدرس‌دهی کش و AMAT، IEEE-754 و DMA.",
+    summary: "۶ فرمول و اشتباهات رایج معماری کامپیوتر: قانون آمدال، خط لوله و Forwarding، آدرس‌دهی کش و AMAT، IEEE-754 و DMA.",
     cards: COMPUTER_ARCHITECTURE_CARDS,
   },
   automata: {
     subjectSlug: "automata",
-    summary: "۶ قضیه و دام تستی نظریهٔ زبان‌ها و ماشین‌ها: سلسله‌مراتب چامسکی، لم تزریق، جدول بستار، مایهیل-نرود، تصمیم‌پذیری و رایس.",
+    summary: "۶ قضیه و اشتباهات رایج نظریهٔ زبان‌ها و ماشین‌ها: سلسله‌مراتب چامسکی، لم تزریق، جدول بستار، مایهیل-نرود، تصمیم‌پذیری و رایس.",
     cards: AUTOMATA_CARDS,
   },
   "artificial-intelligence": {
     subjectSlug: "artificial-intelligence",
-    summary: "۶ قاعده و دام تستی هوش مصنوعی: مقایسهٔ جست‌وجوها، شرط سازگاری A*، هرس آلفا-بتا، CSP (MRV/LCV)، منطق و شبکه‌های بیزین.",
+    summary: "۶ قاعده و اشتباهات رایج هوش مصنوعی: مقایسهٔ جست‌وجوها، شرط سازگاری A*، هرس آلفا-بتا، CSP (MRV/LCV)، منطق و شبکه‌های بیزین.",
     cards: AI_CARDS,
   },
   "discrete-math": {
     subjectSlug: "discrete-math",
-    summary: "۶ فرمول و دام تستی ریاضیات گسسته: منطق و سورها، شمارش روابط، ترکیبیات و پریش، روابط بازگشتی، گراف و نظریهٔ اعداد.",
+    summary: "۶ فرمول و اشتباهات رایج ریاضیات گسسته: منطق و سورها، شمارش روابط، ترکیبیات و پریش، روابط بازگشتی، گراف و نظریهٔ اعداد.",
     cards: DISCRETE_MATH_CARDS,
   },
   statistics: {
     subjectSlug: "statistics",
-    summary: "۶ فرمول و دام تستی آمار و احتمال مهندسی: بیز و استقلال، توزیع‌های گسسته و پیوسته، واریانس مجموع تصادفی، مارکف و CLT.",
+    summary: "۶ فرمول و اشتباهات رایج آمار و احتمال مهندسی: بیز و استقلال، توزیع‌های گسسته و پیوسته، واریانس مجموع تصادفی، مارکف و CLT.",
     cards: STATISTICS_CARDS,
   },
   "linear-algebra": {
     subjectSlug: "linear-algebra",
-    summary: "۶ قضیه و دام تستی جبر خطی: رتبه-پوچی، دترمینان، مقادیر ویژه، ماتریس معین مثبت، تصویر متعامد و SVD.",
+    summary: "۶ قضیه و اشتباهات رایج جبر خطی: رتبه-پوچی، دترمینان، مقادیر ویژه، ماتریس معین مثبت، تصویر متعامد و SVD.",
     cards: LINEAR_ALGEBRA_CARDS,
   },
   "programming-fundamentals": {
     subjectSlug: "programming-fundamentals",
-    summary: "۶ قاعده و دام تستی مبانی برنامه‌سازی و C: حساب اشاره‌گرها، متغیر static در بازگشت، اتصال کوتاه، عملگرهای بیتی، Padding و انتقال پارامتر.",
+    summary: "۶ قاعده و اشتباهات رایج مبانی برنامه‌سازی و C: حساب اشاره‌گرها، متغیر static در بازگشت، اتصال کوتاه، عملگرهای بیتی، Padding و انتقال پارامتر.",
     cards: PROGRAMMING_CARDS,
   },
   "computer-networks": {
     subjectSlug: "computer-networks",
-    summary: "۶ فرمول و دام تستی شبکه‌های کامپیوتری: CIDR و طولانی‌ترین پیشوند، کنترل ازدحام TCP، پنجرهٔ لغزان GBN/SR، CSMA/CD و مسیریابی.",
+    summary: "۶ فرمول و اشتباهات رایج شبکه‌های کامپیوتری: CIDR و طولانی‌ترین پیشوند، کنترل ازدحام TCP، پنجرهٔ لغزان GBN/SR، CSMA/CD و مسیریابی.",
     cards: NETWORKS_CARDS,
   },
   databases: {
     subjectSlug: "databases",
-    summary: "۶ قاعده و دام تستی پایگاه داده‌ها: تفاوت 3NF و BCNF، تجزیهٔ بدون اتلاف، دام‌های NULL در SQL، سریال‌پذیری، 2PL و درخت B+.",
+    summary: "۶ قاعده و اشتباهات رایج پایگاه داده‌ها: تفاوت 3NF و BCNF، تجزیهٔ بدون اتلاف، اشتباهات NULL در SQL، سریال‌پذیری، 2PL و درخت B+.",
     cards: DATABASES_CARDS,
   },
   english: {
     subjectSlug: "english",
-    summary: "۶ تکنیک و دام تستی زبان عمومی و تخصصی کنکور ارشد: ربط‌دهنده‌های کلوز، نقش دستوری، جملات وصفی کوتاه‌شده، اصطلاحات فنی و ریدینگ.",
+    summary: "۶ تکنیک و اشتباهات رایج زبان عمومی و تخصصی کنکور ارشد: ربط‌دهنده‌های کلوز، نقش دستوری، جملات وصفی کوتاه‌شده، اصطلاحات فنی و ریدینگ.",
     cards: ENGLISH_CARDS,
   },
   "software-engineering": {
@@ -1148,7 +1148,7 @@ export const SUBJECT_CHEAT_SHEETS: Readonly<Record<string, SubjectCheatSheet>> =
   },
   "it-management": {
     subjectSlug: "it-management",
-    summary: "۶ قاعده و دام تستی اصول و خدمات فناوری اطلاعات: ITIL و COBIT، ارزیابی ریسک ALE، امضای دیجیتال، انبار داده/OLAP، ابر و ERP/SCM.",
+    summary: "۶ قاعده و اشتباهات رایج اصول و خدمات فناوری اطلاعات: ITIL و COBIT، ارزیابی ریسک ALE، امضای دیجیتال، انبار داده/OLAP، ابر و ERP/SCM.",
     cards: IT_MANAGEMENT_CARDS,
   },
 };

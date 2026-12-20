@@ -37,7 +37,7 @@ function writeStore(store: ReviewStore) {
 const TAG_TONE: Record<QuickReviewTag, string> = {
   "فرمول کلیدی": "sqr-tag-formula",
   "قضیه و قاعده": "sqr-tag-rule",
-  "دام تستی": "sqr-tag-trap",
+  "اشتباه رایج": "sqr-tag-trap",
 };
 
 export function SubjectQuickReview({
@@ -98,7 +98,7 @@ export function SubjectQuickReview({
     { id: "pending", label: `نیازمند مرور (${toPersianDigits(cards.length - masteredCount)})` },
     { id: "فرمول کلیدی", label: "فرمول‌ها" },
     { id: "قضیه و قاعده", label: "قضایا" },
-    { id: "دام تستی", label: "دام‌های تستی" },
+    { id: "اشتباه رایج", label: "اشتباهات رایج" },
   ];
 
   return (
@@ -106,7 +106,7 @@ export function SubjectQuickReview({
       <div className="rd-block-head sqr-head">
         <div>
           <span className="eyebrow">مرور سریع و جمع‌بندی ۱۴۰۶</span>
-          <h2 id="quick-review-title">فرمول‌ها، قضایا و دام‌های تستی {subjectTitle}</h2>
+          <h2 id="quick-review-title">فرمول‌ها، قضایا و اشتباهات رایج {subjectTitle}</h2>
           <p className="sqr-summary">{sheet.summary}</p>
         </div>
         <div className="sqr-progress" aria-live="polite">
@@ -185,7 +185,7 @@ export function SubjectQuickReview({
                 </div>
 
                 <div className="sqr-trap">
-                  <strong>دام تستی رایج:</strong>
+                  <strong>اشتباه رایج در تست:</strong>
                   <p>{card.examTrap}</p>
                 </div>
 

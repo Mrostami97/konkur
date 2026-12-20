@@ -241,7 +241,7 @@ function SubjectAside({
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
         {learning.slug === "english" && <Link href="/english-vocab">فلش‌کارت ۱۲۰ واژهٔ پرتکرار زبان</Link>}
-        {hasQuickReview && <a href="#quick-review">مرور سریع فرمول‌ها و دام‌ها</a>}
+        {hasQuickReview && <a href="#quick-review">مرور سریع فرمول‌ها و اشتباهات رایج</a>}
         {learning.links.length > 0 && <a href="#subject-study">مطالعه و مرور این درس</a>}
         {hasBank && <Link href={`/questions/subjects/${learning.slug}`}>بانک تست فصل‌به‌فصل این درس</Link>}
         {learning.video?.externalUrl ? (

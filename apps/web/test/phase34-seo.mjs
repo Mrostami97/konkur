@@ -102,7 +102,7 @@ for (const subject of editorial.subjects) {
     assert.ok(card.chapter && card.title, `Missing chapter/title in ${card.id}`);
     assert.ok(card.formulaOrRule.length >= 40, `formulaOrRule too short in ${card.id}`);
     assert.ok(card.examTrap.length >= 40, `examTrap too short in ${card.id}`);
-    assert.ok(["فرمول کلیدی", "قضیه و قاعده", "دام تستی"].includes(card.tag), `Invalid tag in ${card.id}: ${card.tag}`);
+    assert.ok(["فرمول کلیدی", "قضیه و قاعده", "اشتباه رایج"].includes(card.tag), `Invalid tag in ${card.id}: ${card.tag}`);
   }
 }
 
