@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
+import { CiteDataBox } from "../../components/CiteDataBox";
 import { ComingSoon } from "../../components/ComingSoon";
 import { PublicServiceError } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
@@ -179,6 +180,12 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                   inLanguage: "fa-IR",
                   isAccessibleForFree: true,
                   license: absoluteUrl("/source-policy"),
+                  identifier: "https://doi.org/10.5281/zenodo.25452641",
+                  sameAs: [
+                    "https://zenodo.org/records/25452641",
+                    "https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities",
+                    "https://github.com/Mrostami97/iran-cs-admissions-1405-open-data",
+                  ],
                   creator: datasetCreator(),
                   ...(catalog.source ? { citation: catalog.source.canonicalUrl } : {}),
                 },
@@ -283,6 +290,15 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             )}
           </>
         )}
+        <CiteDataBox
+          url={absoluteUrl("/programs")}
+          label="بانک ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت ارشد کامپیوتر ۱۴۰۵ — کنکور کامپیوتر"
+          datasetRepoUrl="https://github.com/Mrostami97/iran-cs-admissions-1405-open-data"
+          zenodoUrl="https://zenodo.org/records/25452641"
+          zenodoDoi="10.5281/zenodo.25452641"
+          huggingFaceUrl="https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities"
+          kaggleUrl={null}
+        />
         <AdmissionsJourney current="programs" />
       </div>
     </main>

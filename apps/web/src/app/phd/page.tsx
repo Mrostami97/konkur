@@ -213,6 +213,12 @@ export default function PhdHubPage() {
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
       license: absoluteUrl("/source-policy"),
+      identifier: "https://doi.org/10.5281/zenodo.25452645",
+      sameAs: [
+        "https://zenodo.org/records/25452645",
+        "https://github.com/Mrostami97/iran-cs-phd-1406-calculator",
+        "https://pypi.org/project/konkur-computer-rank-1406/",
+      ],
       creator: datasetCreator(),
       citation: "https://www.sanjesh.org/_sanjesh/documents/1406/regphd1406.pdf",
     },
@@ -380,6 +386,12 @@ export default function PhdHubPage() {
           <CiteDataBox
             url={url}
             label="مرجع کنکور دکتری کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶ — کنکور کامپیوتر"
+            datasetRepoUrl="https://github.com/Mrostami97/iran-cs-phd-1406-calculator"
+            zenodoUrl="https://zenodo.org/records/25452645"
+            zenodoDoi="10.5281/zenodo.25452645"
+            huggingFaceUrl={null}
+            kaggleUrl={null}
+            pypiUrl="https://pypi.org/project/konkur-computer-rank-1406/"
           />
         </section>
       </div>

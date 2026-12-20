@@ -228,6 +228,12 @@ export default function RankCalculatorPage() {
               url={url}
               label="تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ با درصد و معدل — کنکور کامپیوتر"
               datasetRepoUrl="https://github.com/Mrostami97/konkur-computer-rank-1406"
+              zenodoUrl="https://zenodo.org/records/25452041"
+              zenodoDoi="10.5281/zenodo.25452041"
+              huggingFaceUrl="https://huggingface.co/spaces/error1997/konkur-computer-1406-calculator"
+              huggingFaceLabel="Hugging Face Space"
+              kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405"
+              pypiUrl="https://pypi.org/project/konkur-computer-rank-1406/"
             />
           </section>
         </article>
