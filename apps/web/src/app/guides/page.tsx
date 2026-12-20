@@ -5,6 +5,7 @@ import { formatPublicDate, type PublicArticleRecord } from "../../components/Pub
 import { StructuredData } from "../../components/StructuredData";
 import { guides as legacyGuides } from "../../content/editorial";
 import { phase12EditorialPages } from "../../content/phase12";
+import { phase33Guides } from "../../content/phase33-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { loadGuideReviews, withReview } from "../../lib/guide-reviews";
 import { isMergedGuide, withoutMergedGuides } from "../../lib/merged-pages";
@@ -33,7 +34,7 @@ export default async function GuidesPage() {
   else published = articlesResult;
   const apiGuides = published.filter((item) => item.contentType === "GUIDE" && !isMergedGuide(item.slug));
   const publishedSlugs = new Set(published.map((guide) => guide.slug));
-  const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages])
+  const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages, ...phase33Guides])
     .filter((guide) => !publishedSlugs.has(guide.slug))
     .map((guide) => withReview(guide, reviews.get(guide.slug)));
 

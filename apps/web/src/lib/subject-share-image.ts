@@ -315,6 +315,19 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "final-month-review": "_guide_study_plan",
   "active-review": "_guide_study_plan",
   "error-log": "_guide_study_plan",
+  "master-exam-disqualification-1406": "_guide_master_1406_changes",
+  "master-floating-majors-1406": "_guide_master_1406_changes",
+  "master-computer-military-service": "_guide_study_plan",
+  "master-computer-non-cs-degree": "_guide_study_plan",
+  "master-computer-quota-25-percent": "_guide_master_1406_changes",
+  "master-computer-azad-university": "_guide_master_1406_changes",
+  "master-computer-payam-noor-nonprofit-virtual": "_guide_master_1406_changes",
+  "master-computer-second-bachelor-vs-master": "_guide_study_plan",
+  "master-computer-taraz-and-key-objection": "_guide_master_1406_changes",
+  "master-computer-provincial-state-universities": "data-structures-algorithms",
+  "master-computer-english-vocabulary-strategy-1406": "english",
+  "master-computer-careers-and-apply-by-specialization": "_guide_master_1406_changes",
+  "master-computer-exam-day-and-final-week-1406": "_guide_study_plan",
 };
 
 export function guideShareImage(

@@ -150,6 +150,10 @@ const RANK_BAND_ARTICLES = [
   { href: "/articles/night-and-parallel-admissions-report-cards", title: "کارنامهٔ قبولی شبانه و پردیس خودگردان" },
   { href: "/articles/quota-5-percent-report-cards-by-rank", title: "کارنامهٔ رتبه‌های سهمیهٔ ۵٪ ارشد کامپیوتر" },
   { href: "/articles/exam-1405-analysis", title: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ و درصد رتبه‌های برتر" },
+  { href: "/guides/master-computer-azad-university", title: "رتبه و تراز قبولی ارشد کامپیوتر دانشگاه آزاد ۱۴۰۶" },
+  { href: "/guides/master-computer-provincial-state-universities", title: "ظرفیت و قبولی ۱۶ دانشگاه دولتی استان‌ها در ارشد کامپیوتر" },
+  { href: "/guides/master-computer-payam-noor-nonprofit-virtual", title: "مقایسهٔ ارشد کامپیوتر پیام‌نور، غیرانتفاعی و مجازی" },
+  { href: "/guides/master-computer-quota-25-percent", title: "قانون سهمیهٔ ۲۵٪ و ۵٪ ایثارگران و حد نصاب ۷۰ درصد" },
 ] as const;
 
 const filterKeys = ["examYear", "degree", "field", "quota", "specialization", "university", "rankMin", "rankMax"] as const;

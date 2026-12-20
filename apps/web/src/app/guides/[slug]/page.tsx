@@ -18,6 +18,7 @@ import {
   phase12PlanningPages,
   type Phase12Page,
 } from "../../../content/phase12";
+import { findPhase33Guide, phase33Guides, phase33RelatedLinks } from "../../../content/phase33-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
@@ -344,13 +345,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
       image: update ? undefined : articleShareImage(article) ?? fallbackImage,
     });
   }
-  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
-  if (staticGuide && [...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
+  const phase33Guide = findPhase33Guide(params.slug);
+  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide;
+  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
     const seoOverride = staticGuide.slug === REGISTRATION_SLUG && priorSchedule(staticGuide.slug, staticGuide.quickAnswer ?? "")
       ? REGISTRATION_NOTICE : STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
-      title: seoOverride?.title ?? staticGuide.title,
+      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? staticGuide.title,
       description: seoOverride?.description ?? staticGuide.description,
       path: `/guides/${staticGuide.slug}`,
       type: "article",
@@ -656,19 +658,21 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
     );
     return phase12 ? <div data-phase12="verified-guide">{view}</div> : view;
   }
-  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug);
+  const phase33Guide = findPhase33Guide(params.slug);
+  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide;
   const staticGuide = baseGuide && withReview(baseGuide, (await loadGuideReviews(cached)).get(baseGuide.slug));
-  if (!staticGuide || ![...guides, ...phase12EditorialPages].some((item) => item.slug === params.slug)) {
+  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides].some((item) => item.slug === params.slug)) {
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
   const enrichedStaticGuide = withMaster1406PillarEnrichment(staticGuide);
   const shareImage = guideShareImage(enrichedStaticGuide.slug, await loadSubjectShareImages(), enrichedStaticGuide.title);
+  const relatedStatic = phase33Guide ? phase33RelatedLinks(phase33Guide.slug) : staticGuideRelated(enrichedStaticGuide.slug, phase12);
   const view = (
     <EditorialPageView
       page={enrichedStaticGuide}
       basePath="/guides"
-      related={staticGuideRelated(enrichedStaticGuide.slug, phase12)}
+      related={relatedStatic}
       showOfficialDisclaimer={!phase12 || phase12.kind === "OFFICIAL"}
       shareImage={shareImage}
     />
