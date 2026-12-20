@@ -414,6 +414,13 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
       temporalCoverage: "2021/2026",
       isAccessibleForFree: true,
       license: absoluteUrl("/source-policy"),
+      identifier: "https://doi.org/10.5281/zenodo.25452641",
+      sameAs: [
+        "https://zenodo.org/records/25452641",
+        "https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities",
+        "https://github.com/Mrostami97/iran-cs-admissions-1405-open-data",
+        "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
+      ],
       creator: datasetCreator(),
       includedInDataCatalog: { "@type": "DataCatalog", name: "مستندات کنکور کامپیوتر", url: absoluteUrl(path) },
       variableMeasured: ["سال آزمون", "سهمیه", "بازهٔ رتبه", "میانه و چارک درصد هر درس", "تست خالص", "رتبهٔ قبولی دانشگاه و گرایش"],
@@ -681,7 +688,11 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
       <CiteDataBox
         url={absoluteUrl(path)}
         label="کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی) — کنکور کامپیوتر"
-        datasetRepoUrl="https://github.com/Mrostami97/konkur-computer-rank-1406"
+        datasetRepoUrl="https://github.com/Mrostami97/iran-cs-admissions-1405-open-data"
+        zenodoUrl="https://zenodo.org/records/25452641"
+        zenodoDoi="10.5281/zenodo.25452641"
+        huggingFaceUrl="https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities"
+        kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405"
       />
       <AdmissionsJourney current="evidence" />
     </main>

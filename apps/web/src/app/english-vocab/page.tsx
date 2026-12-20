@@ -92,6 +92,12 @@ export default function EnglishVocabPage() {
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
       license: absoluteUrl("/source-policy"),
+      identifier: "https://doi.org/10.5281/zenodo.25452643",
+      sameAs: [
+        "https://zenodo.org/records/25452643",
+        "https://huggingface.co/datasets/error1997/konkur-computer-english-vocab-120",
+        "https://github.com/Mrostami97/konkur-computer-english-vocab-1406",
+      ],
       creator: datasetCreator(),
       variableMeasured: ["واژه انگلیسی", "نقش دستوری", "معنی فارسی کنکوری", "مترادف", "دسته موضوعی", "جمله نمونه تخصصی"],
     },
@@ -200,6 +206,11 @@ export default function EnglishVocabPage() {
           <CiteDataBox
             url={url}
             label="بانک واژگان پرتکرار زبان کنکور ارشد کامپیوتر — کنکور کامپیوتر"
+            datasetRepoUrl="https://github.com/Mrostami97/konkur-computer-english-vocab-1406"
+            zenodoUrl="https://zenodo.org/records/25452643"
+            zenodoDoi="10.5281/zenodo.25452643"
+            huggingFaceUrl="https://huggingface.co/datasets/error1997/konkur-computer-english-vocab-120"
+            kaggleUrl={null}
           />
         </section>
       </div>

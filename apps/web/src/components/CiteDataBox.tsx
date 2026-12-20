@@ -8,25 +8,52 @@ interface CiteDataBoxProps {
   url: string;
   /** Descriptive Persian anchor text for HTML/Markdown citation snippets. */
   label: string;
-  /** Optional open-source GitHub repository URL with raw CSV datasets. */
+  /** Optional open-source GitHub repository URL with raw CSV datasets or source code. */
   datasetRepoUrl?: string;
+  /** Permanent Zenodo (CERN) record URL for this page's dataset or software release. */
+  zenodoUrl?: string;
+  /** Optional DOI identifier string (e.g. "10.5281/zenodo.25452641"). */
+  zenodoDoi?: string;
+  /** Optional Hugging Face Dataset or Space mirror URL (pass null to omit). */
+  huggingFaceUrl?: string | null;
+  /** Optional Hugging Face link label (defaults to "Hugging Face"). */
+  huggingFaceLabel?: string;
+  /** Optional Kaggle dataset URL (pass null to omit). */
+  kaggleUrl?: string | null;
+  /** Optional PyPI package URL for open-source calculators. */
+  pypiUrl?: string;
 }
 
 type CopyKind = "url" | "html" | "md";
 
 /**
  * Compact citation & embed box on flagship data/tool pages (/budget,
- * /rank-calculator, /guides/booklets-and-answer-keys) so blogs, channels,
- * and students can cite and link back cleanly in one click.
+ * /rank-calculator, /programs, /report-cards, /english-vocab, /phd,
+ * /guides/booklets-and-answer-keys) so blogs, channels, and students
+ * can cite and link back cleanly in one click with verified CERN DOI
+ * and open-data mirror attribution.
  */
 export function CiteDataBox({
   url,
   label,
   datasetRepoUrl = "https://github.com/Mrostami97/konkur-computer-1406",
+  zenodoUrl = "https://zenodo.org/records/25152419",
+  zenodoDoi = "10.5281/zenodo.25152419",
+  huggingFaceUrl = "https://huggingface.co/datasets/error1997/konkur-computer-1406-budget",
+  huggingFaceLabel = "Hugging Face",
+  kaggleUrl = "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
+  pypiUrl,
 }: CiteDataBoxProps) {
   const [copied, setCopied] = useState<CopyKind | null>(null);
   const htmlSnippet = `<a href="${url}" rel="noopener">${label}</a>`;
   const mdSnippet = `[${label}](${url})`;
+  const archiveLinks: { href: string; text: string }[] = [
+    { href: datasetRepoUrl, text: "گیت‌هاب کنکور کامپیوتر" },
+    { href: zenodoUrl, text: `آرشیو علمی Zenodo (DOI: ${zenodoDoi})` },
+    ...(huggingFaceUrl ? [{ href: huggingFaceUrl, text: huggingFaceLabel }] : []),
+    ...(kaggleUrl ? [{ href: kaggleUrl, text: "Kaggle" }] : []),
+    ...(pypiUrl ? [{ href: pypiUrl, text: "پکیج PyPI" }] : []),
+  ];
 
   async function copy(kind: CopyKind, text: string) {
     try {
@@ -103,18 +130,15 @@ export function CiteDataBox({
           {htmlSnippet}
         </code>
         <p style={{ margin: 0, lineHeight: 1.8 }}>
-          فایل‌های CSV دیتای باز در{" "}
-          <a href={datasetRepoUrl} target="_blank" rel="noopener noreferrer">
-            گیت‌هاب کنکور کامپیوتر
-          </a>
-          ،{" "}
-          <a href="https://zenodo.org/records/25152419" target="_blank" rel="noopener noreferrer">
-            آرشیو علمی Zenodo (DOI)
-          </a>{" "}
-          و{" "}
-          <a href="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405" target="_blank" rel="noopener noreferrer">
-            Kaggle
-          </a>{" "}
+          فایل‌های دیتای باز در{" "}
+          {archiveLinks.map((item, index) => (
+            <span key={item.href}>
+              {index > 0 && (index === archiveLinks.length - 1 ? " و " : "، ")}
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.text}
+              </a>
+            </span>
+          ))}{" "}
           و شرایط انتشار در <Link href="/source-policy">سیاست منبع و حق نشر</Link> در دسترس است.
         </p>
       </div>
