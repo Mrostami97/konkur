@@ -5,6 +5,7 @@ import { phase33Guides } from "../content/phase33-guides";
 import { phase35PhdGuides } from "../content/phase35-phd-guides";
 import { phase36Guides } from "../content/phase36-guides";
 import { phase37UniversityGuides } from "../content/phase37-university-guides";
+import { phase38StrategicGuides } from "../content/phase38-strategic-guides";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
 import { isSupersededCalendarImage } from "./registration-notice";
@@ -182,7 +183,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides])
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides])
       .filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE")
       .map((guide) => {
         const share = guideShareImage(guide.slug, subjectImages, guide.title);

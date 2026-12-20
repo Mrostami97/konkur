@@ -120,6 +120,18 @@ const decisionGuides = [
     title: "پردیس خودگردان و کیش تهران، امیرکبیر و شریف ۱۴۰۶",
     description: "ظرفیت رسمی ۵۳ نفر پردیس البرز تهران، ۴۰ مجازی کیش امیرکبیر و ۱۱ روزانهٔ فارابی قم.",
   },
+  {
+    href: "/guides/master-computer-period-types-comparison-1406",
+    eyebrow: "مقایسهٔ ۶ دوره",
+    title: "تفاوت روزانه، شبانه، پردیس، آزاد، پیام‌نور و غیرانتفاعی",
+    description: "جدول واقعی ۶٬۸۹۰ ظرفیت رسمی، شهریه، خوابگاه، قانون محرومیت و اعتبار مدرک برای اپلای.",
+  },
+  {
+    href: "/guides/master-computer-top-nonprofit-universities-1406",
+    eyebrow: "غیرانتفاعی برتر",
+    title: "بهترین دانشگاه‌های غیرانتفاعی ارشد کامپیوتر (۲٬۹۶۹ ظرفیت)",
+    description: "جدول کد و ظرفیت علم و فرهنگ، خاتم، سجاد، امام رضا، مهرالبرز و مجازی ایرانیان.",
+  },
 ] as const;
 
 export const metadata: Metadata = pageMetadata({
