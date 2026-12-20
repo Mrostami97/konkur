@@ -108,6 +108,18 @@ const decisionGuides = [
     title: "جدول امتیازدهی مصاحبه دکتری و شانس قبولی با معدل متوسط",
     description: "تفکیک سهم ۵۰٪ آزمون کتبی، ۲۰٪ سوابق و ۳۰٪ مصاحبهٔ علمی و راهکار جبران معدل یا دانشگاه معمولی.",
   },
+  {
+    href: "/guides/master-computer-azad-science-and-research",
+    eyebrow: "آزاد علوم و تحقیقات",
+    title: "ارشد کامپیوتر دانشگاه آزاد علوم و تحقیقات تهران ۱۴۰۶",
+    description: "گرایش‌ها، سطح رقابت، مقایسه با نوبت دوم دولتی و راهنمای انتخاب رشته در سامانهٔ آزاد.",
+  },
+  {
+    href: "/guides/master-computer-pardis-sharif-tehran-amirkabir",
+    eyebrow: "پردیس خودگردان",
+    title: "پردیس خودگردان و کیش تهران، امیرکبیر و شریف ۱۴۰۶",
+    description: "ظرفیت رسمی ۵۳ نفر پردیس البرز تهران، ۴۰ مجازی کیش امیرکبیر و ۱۱ روزانهٔ فارابی قم.",
+  },
 ] as const;
 
 export const metadata: Metadata = pageMetadata({

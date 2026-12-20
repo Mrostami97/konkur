@@ -347,6 +347,22 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "computer-engineering-curriculum-chart-1406": "_guide_master_1406_changes",
   "master-computer-handouts-and-free-samples-1406": "operating-systems",
   "ai-in-computer-engineering-vs-computer-science-1406": "artificial-intelligence",
+  "master-computer-shahed-university": "data-structures-algorithms",
+  "master-computer-allameh-tabatabaee-university": "discrete-math",
+  "master-computer-srttu-university": "data-structures-algorithms",
+  "master-computer-guilan-university": "data-structures-algorithms",
+  "master-computer-noshirvani-babol-university": "artificial-intelligence",
+  "master-computer-semnan-university": "artificial-intelligence",
+  "master-computer-yazd-university": "computer-networks",
+  "master-computer-bu-ali-sina-hamedan-university": "data-structures-algorithms",
+  "master-computer-shahid-chamran-ahvaz-university": "computer-architecture",
+  "master-computer-shahid-bahonar-kerman-university": "computer-architecture",
+  "master-computer-shahrood-and-mazandaran-universities": "artificial-intelligence",
+  "master-computer-kashan-zanjan-razi-qazvin-universities": "data-structures-algorithms",
+  "master-computer-azad-science-and-research": "_guide_master_1406_changes",
+  "master-computer-azad-tehran-central-north-south": "_guide_master_1406_changes",
+  "master-computer-azad-karaj-mashhad-najafabad-qazvin": "_guide_master_1406_changes",
+  "master-computer-pardis-sharif-tehran-amirkabir": "_guide_master_1406_changes",
 };
 
 export function guideShareImage(
