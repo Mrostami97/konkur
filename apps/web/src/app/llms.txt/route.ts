@@ -9,6 +9,7 @@ import { phase35PhdGuides } from "../../content/phase35-phd-guides";
 import { phase36Guides } from "../../content/phase36-guides";
 import { phase37UniversityGuides } from "../../content/phase37-university-guides";
 import { phase38StrategicGuides } from "../../content/phase38-strategic-guides";
+import { phase41Guides } from "../../content/phase41-textbooks-and-blueprints";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -115,7 +116,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",

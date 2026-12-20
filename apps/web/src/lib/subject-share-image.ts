@@ -377,6 +377,18 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-east-west-south-state-universities-1406": "data-structures-algorithms",
   "dynamic-programming-and-dijkstra-konkur-guide": "data-structures-algorithms",
   "virtual-memory-paging-and-cache-konkur-guide": "operating-systems",
+  "clrs-algorithms-and-data-structures-konkur-roadmap": "data-structures-algorithms",
+  "silberschatz-operating-systems-konkur-roadmap": "operating-systems",
+  "mano-and-patterson-architecture-konkur-roadmap": "computer-architecture",
+  "russell-norvig-ai-and-linz-automata-konkur-roadmap": "artificial-intelligence",
+  "linear-algebra-and-c-programming-textbooks-1406": "linear-algebra",
+  "rosen-discrete-math-and-ross-probability-roadmap-1406": "discrete-math",
+  "automata-cfg-pda-turing-decidability-konkur-guide": "automata",
+  "cpu-scheduling-deadlock-synchronization-konkur-guide": "operating-systems",
+  "trees-heaps-hashing-and-recurrences-konkur-guide": "data-structures-algorithms",
+  "boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide": "digital-logic",
+  "master-computer-low-gpa-compensation-guide-1406": "_guide_master_1406_changes",
+  "master-computer-retake-and-rank-jump-1406": "_guide_study_plan",
 };
 
 export function guideShareImage(
