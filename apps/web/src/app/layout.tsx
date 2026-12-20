@@ -101,6 +101,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               "https://zenodo.org/records/25452643",
               "https://zenodo.org/records/25452645",
               "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
+              "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-1405-capacities-685-and-rank-medians",
+              "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-konkur-english-vocab-120-words-and-anki",
               "https://huggingface.co/datasets/error1997/konkur-computer-1406-budget",
               "https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities",
               "https://huggingface.co/datasets/error1997/konkur-computer-english-vocab-120",

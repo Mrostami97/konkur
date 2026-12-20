@@ -418,6 +418,7 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
       sameAs: [
         "https://zenodo.org/records/25452641",
         "https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities",
+        "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-1405-capacities-685-and-rank-medians",
         "https://github.com/Mrostami97/iran-cs-admissions-1405-open-data",
         "https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405",
       ],
@@ -692,7 +693,7 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
         zenodoUrl="https://zenodo.org/records/25452641"
         zenodoDoi="10.5281/zenodo.25452641"
         huggingFaceUrl="https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities"
-        kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405"
+        kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-cs-1405-capacities-685-and-rank-medians"
       />
       <AdmissionsJourney current="evidence" />
     </main>
