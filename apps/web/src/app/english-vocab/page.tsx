@@ -96,6 +96,7 @@ export default function EnglishVocabPage() {
       sameAs: [
         "https://zenodo.org/records/25452643",
         "https://huggingface.co/datasets/error1997/konkur-computer-english-vocab-120",
+        "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-konkur-english-vocab-120-words-and-anki",
         "https://github.com/Mrostami97/konkur-computer-english-vocab-1406",
       ],
       creator: datasetCreator(),
@@ -210,7 +211,7 @@ export default function EnglishVocabPage() {
             zenodoUrl="https://zenodo.org/records/25452643"
             zenodoDoi="10.5281/zenodo.25452643"
             huggingFaceUrl="https://huggingface.co/datasets/error1997/konkur-computer-english-vocab-120"
-            kaggleUrl={null}
+            kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-cs-konkur-english-vocab-120-words-and-anki"
           />
         </section>
       </div>

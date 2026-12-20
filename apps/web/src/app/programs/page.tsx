@@ -184,6 +184,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                   sameAs: [
                     "https://zenodo.org/records/25452641",
                     "https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities",
+                    "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-1405-capacities-685-and-rank-medians",
                     "https://github.com/Mrostami97/iran-cs-admissions-1405-open-data",
                   ],
                   creator: datasetCreator(),
@@ -297,7 +298,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
           zenodoUrl="https://zenodo.org/records/25452641"
           zenodoDoi="10.5281/zenodo.25452641"
           huggingFaceUrl="https://huggingface.co/datasets/error1997/iran-cs-admissions-1405-capacities"
-          kaggleUrl={null}
+          kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-cs-1405-capacities-685-and-rank-medians"
         />
         <AdmissionsJourney current="programs" />
       </div>
