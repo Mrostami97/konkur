@@ -57,6 +57,7 @@ export const LEARN_MENU: NavMenu = {
       title: "تمرین",
       links: [
         { href: "/daily", label: "تست امروز", hint: "تمرین روزانهٔ رایگان بدون ثبت‌نام", glyph: "bolt" },
+        { href: "/english-vocab", label: "واژگان و فلش‌کارت زبان", hint: "۱۲۰ لغت پرتکرار با مرور فاصله‌دار", glyph: "book" },
         { href: "/questions/subjects", label: "بانک تست", hint: "تست‌های کنکور به تفکیک درس و فصل", glyph: "list" },
         { href: "/exams", label: "آزمون‌ها", hint: "آزمون زمان‌دار با کارنامه", glyph: "target" },
       ],
@@ -191,6 +192,7 @@ const aliases: Record<string, string> = {
   "/exams": "شبیه ساز کنکور",
   "/programs": "ظرفیت پذیرش دانشگاه",
   "/report-cards": "نمونه کارنامه ارشد",
+  "/english-vocab": "لغت واژگان زبان انگلیسی فلش کارت لایتنر کلوزتست",
 };
 
 export const searchDestinations = [

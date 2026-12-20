@@ -1131,6 +1131,7 @@ export const phase33Guides: readonly Phase33Guide[] = [
           ],
         },
         links: [
+          { label: "بانک رایگان ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت مرور فاصله‌دار", href: "/english-vocab" },
           { label: "بانک تست فصل‌به‌فصل زبان کنکور کامپیوتر با پاسخ تشریحی", href: "/questions/subjects/english" },
           { label: "صفحهٔ درس زبان عمومی و تخصصی انگلیسی", href: "/subjects/english" },
         ],
@@ -1202,6 +1203,7 @@ export const phase33Guides: readonly Phase33Guide[] = [
     ],
     sources: [SANJESH_1406_SOURCE, KONKUR_DATA_SOURCE],
     relatedLinks: [
+      { href: "/english-vocab", title: "بانک رایگان ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت مرور فاصله‌دار", label: "فلش‌کارت رایگان" },
       { href: "/questions/subjects/english", title: "بانک تست زبان کنکور کامپیوتر با پاسخ تشریحی", label: "بانک تست" },
       { href: "/subjects/english", title: "صفحهٔ درس زبان عمومی و تخصصی انگلیسی", label: "صفحهٔ درس" },
       { href: "/articles/konkur-1405-english-solutions", title: "پاسخ تشریحی زبان کنکور ارشد ۱۴۰۵", label: "حل تست ۱۴۰۵" },

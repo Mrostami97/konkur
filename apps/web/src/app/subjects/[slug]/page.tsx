@@ -27,6 +27,8 @@ import { subjectCourse, subjectSearch, subjectStudyLinks, type StudyLink } from 
 import "../subjects.css";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadSamples, SubjectSamples, type SampleQuestion } from "../../../components/samples/SubjectSamples";
+import { SubjectQuickReview } from "../../../components/SubjectQuickReview";
+import { getSubjectCheatSheet } from "../../../content/subject-cheatsheets";
 import { toPersianDigits } from "../../../lib/format";
 import { absoluteUrl, pageMetadata, type PageShareImage } from "../../../lib/seo";
 import { buildSubjectFaq, type SubjectFaqItem } from "../../../lib/subject-faq";
@@ -213,15 +215,23 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
   );
 }
 
-function SubjectAside({ learning, hasTopics = false }: { learning: SubjectLearning; hasTopics?: boolean }) {
+function SubjectAside({
+  learning,
+  hasTopics = false,
+  hasQuickReview = false,
+}: {
+  learning: SubjectLearning;
+  hasTopics?: boolean;
+  hasQuickReview?: boolean;
+}) {
   const hasBank = Boolean(SYLLABUS[learning.slug]);
-  const tocItems = hasTopics
-    ? [
-        ...TOC.slice(0, 3),
-        { href: "#topics-title", label: "مباحث پرتکرار" },
-        ...TOC.slice(3),
-      ]
-    : TOC;
+  const tocItems = [
+    ...TOC.slice(0, 3),
+    ...(hasTopics ? [{ href: "#topics-title", label: "مباحث پرتکرار" }] : []),
+    TOC[3],
+    ...(hasQuickReview ? [{ href: "#quick-review", label: "مرور سریع و فرمول‌ها" }] : []),
+    ...TOC.slice(4),
+  ];
   return (
     <aside className="rd-aside" aria-label="راهنمای صفحه">
       <div className="rd-toc">
@@ -230,6 +240,8 @@ function SubjectAside({ learning, hasTopics = false }: { learning: SubjectLearni
       </div>
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
+        {learning.slug === "english" && <Link href="/english-vocab">فلش‌کارت ۱۲۰ واژهٔ پرتکرار زبان</Link>}
+        {hasQuickReview && <a href="#quick-review">مرور سریع فرمول‌ها و اشتباهات رایج</a>}
         {learning.links.length > 0 && <a href="#subject-study">مطالعه و مرور این درس</a>}
         {hasBank && <Link href={`/questions/subjects/${learning.slug}`}>بانک تست فصل‌به‌فصل این درس</Link>}
         {learning.video?.externalUrl ? (
@@ -506,9 +518,11 @@ function CanonicalSubjectPage({
   // Topics, the learn block, related content and FAQs sit above the sources, so
   // the page ends on its citations whichever renderer draws the rest.
   const hasTopics = subject.topics.length > 0 || syllabusTopics.length > 0;
+  const hasQuickReview = Boolean(getSubjectCheatSheet(subject.slug));
   const extras = (
     <>
       <SubjectTopicsSection subjectTitle={subject.title} dbTopics={subject.topics} syllabusTopics={syllabusTopics} />
+      <SubjectQuickReview subjectSlug={subject.slug} subjectTitle={subject.title} hasBank={Boolean(SYLLABUS[subject.slug])} />
       <LearnBlock title={subject.title} learning={learning} />
       <RelatedContentGrid
         title="آموزش و محتوای مرتبط"
@@ -552,7 +566,7 @@ function CanonicalSubjectPage({
             extras
           )}
         </div>
-        <SubjectAside learning={learning} hasTopics={hasTopics} />
+        <SubjectAside learning={learning} hasTopics={hasTopics} hasQuickReview={hasQuickReview} />
       </div>
     </main>
   );
@@ -677,6 +691,7 @@ function LegacySubjectPage({
             beforeSources={(
               <>
                 <SubjectTopicsSection subjectTitle={subject.title} syllabusTopics={syllabusTopics} />
+                <SubjectQuickReview subjectSlug={subject.slug} subjectTitle={subject.title} hasBank={Boolean(SYLLABUS[subject.slug])} />
                 <LearnBlock title={subject.title} learning={learning} />
                 <SubjectFaqSection items={faq} />
               </>
@@ -689,7 +704,7 @@ function LegacySubjectPage({
             </section>
           )}
         </div>
-        <SubjectAside learning={learning} hasTopics={syllabusTopics.length > 0} />
+        <SubjectAside learning={learning} hasTopics={syllabusTopics.length > 0} hasQuickReview={Boolean(getSubjectCheatSheet(subject.slug))} />
       </div>
     </main>
   );
