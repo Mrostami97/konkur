@@ -335,6 +335,18 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "phd-computer-interview-scoring-and-gpa": "_guide_study_plan",
   "phd-computer-final-month-and-exam-day-1406": "_guide_study_plan",
   "phd-computer-question-patterns-and-negative-marking-1406": "data-structures-algorithms",
+  "master-ai-references-and-guide-1406": "artificial-intelligence",
+  "master-software-references-and-guide-1406": "data-structures-algorithms",
+  "master-it-references-1406": "computer-networks",
+  "master-computer-science-references-1406": "discrete-math",
+  "master-computer-networks-orientation-1406": "computer-networks",
+  "master-computer-architecture-orientation-1406": "computer-architecture",
+  "master-secure-computing-and-forensics-1406": "operating-systems",
+  "master-data-science-and-data-mining-1406": "statistics",
+  "master-bioinformatics-orientation-1406": "artificial-intelligence",
+  "computer-engineering-curriculum-chart-1406": "_guide_master_1406_changes",
+  "master-computer-handouts-and-free-samples-1406": "operating-systems",
+  "ai-in-computer-engineering-vs-computer-science-1406": "artificial-intelligence",
 };
 
 export function guideShareImage(

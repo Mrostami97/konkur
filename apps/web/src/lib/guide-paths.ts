@@ -42,4 +42,21 @@ export const guidePaths = [
       ["master-computer-taraz-and-key-objection", "محاسبه درصد، تراز و اعتراض به کلید سنجش"],
     ],
   },
+  {
+    id: "orientations-and-references", title: "منابع، جزوه‌ها و معرفی اختصاصی گرایش‌های ۱۴۰۶",
+    links: [
+      ["master-ai-references-and-guide-1406", "منابع و معرفی ارشد هوش مصنوعی ۱۴۰۶ (۱٬۶۷۱ ظرفیت)"],
+      ["master-software-references-and-guide-1406", "منابع و معرفی ارشد نرم‌افزار ۱۴۰۶ (۱٬۸۸۵ ظرفیت)"],
+      ["master-it-references-1406", "منابع کنکور ارشد فناوری اطلاعات ۱۴۰۶ (کد ۱۲۷۶)"],
+      ["master-computer-science-references-1406", "منابع کنکور ارشد علوم کامپیوتر ۱۴۰۶ (کد ۱۲۰۹)"],
+      ["master-computer-networks-orientation-1406", "گرایش شبکه‌های کامپیوتری در ارشد ۱۴۰۶ (۶۸۶ ظرفیت)"],
+      ["master-computer-architecture-orientation-1406", "گرایش معماری سیستم‌های کامپیوتری (۴۰۱ ظرفیت)"],
+      ["master-secure-computing-and-forensics-1406", "گرایش رایانش امن و جرم‌یابی دیجیتال ۱۴۰۶"],
+      ["master-data-science-and-data-mining-1406", "ارشد علم داده و داده‌کاوی ۱۴۰۶ (۱۲۷۷ و ۱۲۰۹)"],
+      ["master-bioinformatics-orientation-1406", "گرایش بیوانفورماتیک ارشد کامپیوتر (شریف و امیرکبیر)"],
+      ["ai-in-computer-engineering-vs-computer-science-1406", "تفاوت هوش مصنوعی ۱۲۷۷ با علوم کامپیوتر ۱۲۰۹"],
+      ["computer-engineering-curriculum-chart-1406", "چارت درسی مهندسی کامپیوتر (کارشناسی و ارشد)"],
+      ["master-computer-handouts-and-free-samples-1406", "راهنمای جزوه‌های کنکور ارشد کامپیوتر + نمونهٔ رایگان"],
+    ],
+  },
 ] as const;
