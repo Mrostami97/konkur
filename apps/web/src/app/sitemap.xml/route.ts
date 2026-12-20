@@ -1,7 +1,7 @@
 import { absoluteUrl } from "../../lib/seo";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
-import { topicSitemapEntries } from "../../lib/public-sitemaps";
+import { staticSitemapIndexLastmod, topicSitemapEntries } from "../../lib/public-sitemaps";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +50,10 @@ export async function GET() {
       headers: { "Cache-Control": "no-store", "Retry-After": "300" },
     });
   }
-  const entries = paths.map((path) => `<sitemap><loc>${xml(absoluteUrl(path))}</loc></sitemap>`).join("");
+  const entries = paths.map((path) => {
+    const lastmod = typeof staticSitemapIndexLastmod === "function" ? staticSitemapIndexLastmod(path) : undefined;
+    return `<sitemap><loc>${xml(absoluteUrl(path))}</loc>${lastmod ? `<lastmod>${xml(lastmod)}</lastmod>` : ""}</sitemap>`;
+  }).join("");
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</sitemapindex>`,
     { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-store" } },

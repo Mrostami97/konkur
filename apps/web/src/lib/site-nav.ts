@@ -97,6 +97,8 @@ export const GUIDES_MENU: NavMenu = {
         { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶", glyph: "doc" },
         { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر", glyph: "curve" },
         { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید آزمون", glyph: "list" },
+        { href: "/articles/exam-1405-analysis", label: "تحلیل کنکور ارشد ۱۴۰۵", glyph: "target" },
+        { href: "/guides/master-computer-faq-1406", label: "سؤالات متداول ۱۴۰۶", glyph: "chat" },
       ],
     },
   ],

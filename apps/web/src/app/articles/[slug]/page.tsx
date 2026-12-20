@@ -104,8 +104,8 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: 
     seoDescription: "برای قبولی ارشد بیوانفورماتیک چه رتبه‌ای ثبت شده؟ رتبه، درصد و معدل پذیرفته‌شدگان سه گرایش را در نمونهٔ کارنامه‌های ۱۴۰۰ تا ۱۴۰۴ مقایسه کن.",
   },
   "exam-1405-analysis": {
-    seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ | تعداد سؤالات، کلید و درصدها",
-    seoDescription: "از هر درس کنکور ارشد کامپیوتر ۱۴۰۵ چند سؤال آمد؟ کلید و سطح دشواری درس‌ها را با ۱۴۰۴ مقایسه کن و درصدهای رتبه‌های زیر ۱۰۰ و ۵۰۰ را ببین.",
+    seoTitle: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ | کلید، دشواری و کارنامه‌ها",
+    seoDescription: "تحلیل کامل دفترچهٔ کنکور ارشد کامپیوتر ۱۴۰۵: مقایسهٔ سطح دشواری ۹ درس با ۱۴۰۴، کلید رسمی، درصد رتبه‌های برتر و کدام تست‌ها برای ۱۴۰۶ مفیدند.",
   },
   "exam-1404-analysis": {
     seoTitle: "تحلیل آزمون ارشد کامپیوتر ۱۴۰۴ | کلید، بودجه و درصدها",
@@ -144,8 +144,8 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: 
     seoDescription: "بررسی ۱۱۸ کارنامهٔ شبانه و ۲۸ کارنامهٔ پردیس ارشد کامپیوتر: با چه درصد و رتبه‌ای در دانشگاه تهران، بهشتی و خواجه‌نصیر قبول شدند و تفاوتش با روزانه چیست؟",
   },
   "master-ai-admission-ranks": {
-    seoTitle: "رتبه قبولی ارشد هوش مصنوعی | جدول دانشگاه‌ها از ۲۵۵ کارنامه",
-    seoDescription: "برای قبولی ارشد هوش مصنوعی در شریف، تهران، امیرکبیر و علم‌وصنعت چه رتبه و درصدی لازم است؟ جدول میانهٔ رتبه، درصد و معدل از ۲۵۵ کارنامهٔ واقعی.",
+    seoTitle: "رتبه قبولی ارشد هوش مصنوعی ۱۴۰۶ | شریف، تهران و امیرکبیر",
+    seoDescription: "آخرین رتبه و میانهٔ قبولی ارشد هوش مصنوعی از ۲۵۵ کارنامهٔ واقعی: شریف (میانهٔ ۱۵)، تهران (۴۲)، امیرکبیر (۹۶)، علم‌وصنعت (۱۵۴) و بهشتی (۱۸۴).",
   },
   "master-computer-sharif-admission": {
     seoTitle: "رتبه قبولی ارشد کامپیوتر دانشگاه شریف | درصد از ۱۵۱ کارنامه",
@@ -333,12 +333,43 @@ async function relatedContent(article: PublicArticleRecord, editorialLinks: Rela
   };
 }
 
+const AI_ADMISSION_LINKS: RelatedPublicItem[] = [
+  {
+    href: "/report-cards",
+    title: "بانک ۱٬۹۸۲ کارنامهٔ واقعی ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵",
+    label: "کارنامه‌های واقعی",
+    summary: "جدول میانهٔ درصد ۵ بازهٔ رتبه و رتبهٔ قبولی ۲۸ رشته‌محل دولتی از جمله هوش مصنوعی شریف، تهران و امیرکبیر.",
+  },
+  {
+    href: "/guides/master-ai-references-and-guide-1406",
+    title: "منابع و معرفی گرایش ارشد هوش مصنوعی ۱۴۰۶ (۱٬۶۷۱ ظرفیت)",
+    label: "منابع هوش مصنوعی",
+    summary: "جدول منابع هر ۱۱ درس با ضرایب ۱-۲-۴ و مقایسهٔ ظرفیت روزانهٔ دانشگاه‌های برتر در هوش مصنوعی.",
+  },
+  {
+    href: "/guides/best-and-hardest-computer-master-orientations-1406",
+    title: "بهترین و سخت‌ترین گرایش ارشد کامپیوتر ۱۴۰۶ بر اساس آمار واقعی",
+    label: "مقایسهٔ گرایش‌ها",
+    summary: "مقایسهٔ سختی قبولی و بازار کار هوش مصنوعی در برابر نرم‌افزار، علم داده، رایانش امن و معماری.",
+  },
+  {
+    href: "/rank-calculator/master-computer-engineering",
+    title: "تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶ با درصد و معدل",
+    label: "تخمین رتبه",
+    summary: "ببین با درصدهای فعلی‌ات شانس قبولی در هوش مصنوعی کدام دانشگاه را داری.",
+  },
+];
+
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
   // next.config.mjs answers these first; this keeps the merge if that layer is bypassed.
   if (isMergedArticle(params.slug)) permanentRedirect(canonicalHref(`/articles/${params.slug}`));
   const result = await loadArticle(params.slug);
-  const editorialLinks = MASTER_PILLAR_ARTICLE_SLUGS.has(params.slug) ? examAnalysisLinks : [];
+  const editorialLinks = MASTER_PILLAR_ARTICLE_SLUGS.has(params.slug)
+    ? examAnalysisLinks
+    : params.slug === "master-ai-admission-ranks"
+      ? AI_ADMISSION_LINKS
+      : [];
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.
