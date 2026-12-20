@@ -38,9 +38,9 @@ import "./start.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ ارشد و دکتری ۱۴۰۶، بانک تست و تخمین رتبه";
+const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ بانک ۸٬۱۲۳ تست تشریحی و تخمین رتبه ۱۴۰۶";
 const HOME_PAGE_DESCRIPTION =
-  "مرجع کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: بیش از ۸٬۱۰۰ تست تشریحی، کارنامه و تخمین رتبه با ۱٬۹۸۲ کارنامهٔ واقعی، بودجه‌بندی، جزوه و دوره‌های رتبه‌های برتر.";
+  "سایت تخصصی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: بانک ۸٬۱۲۳ تست تشریحی رایگان، تخمین رتبه با ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵، بودجه‌بندی و واژگان زبان.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_PAGE_TITLE,
@@ -107,9 +107,13 @@ const TOOLS: HeroEntry[] = [
 
 /** The decision tools, each a page of its own. */
 const EXAM_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "violet" | "amber"; title: string; text: string }[] = [
-  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبه", text: "میانگینت را با ضرایب ۱۴۰۶ حساب کن و با کارنامه‌های سال‌های قبل بسنج." },
+  { href: "/rank-calculator/master-computer-engineering", icon: "curve", tone: "teal", title: "تخمین رتبهٔ ۱۴۰۶", text: "میانگینت را رایگان با ضرایب ۱۴۰۶ حساب کن و با ۱٬۹۸۲ کارنامهٔ واقعی بسنج." },
+  { href: "/report-cards", icon: "trophy", tone: "blue", title: "کارنامه‌های ۱۴۰۴ و ۱۴۰۵", text: "آمار ۱٬۹۸۲ کارنامهٔ واقعی، میانهٔ درصد ۵ بازهٔ رتبه و رتبهٔ قبولی ۲۸ رشته‌محل." },
+  { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی ۱۷ ساله", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
+  { href: "/english-vocab", icon: "book", tone: "amber", title: "واژگان و فلش‌کارت زبان", text: "۱۲۰ واژهٔ پرتکرار کنکور کامپیوتر با مرور فاصله‌دار و آزمونک رایگان بدون ثبت‌نام." },
+  { href: "/phd", icon: "doc", tone: "teal", title: "مرجع دکتری ۱۴۰۶", text: "محاسبه‌گر ضرایب ۱-۵-۵ بدون استعداد تحصیلی، شمارشگر ۱۶ بهمن و ۱۷۷ دفترچهٔ PDF." },
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
-  { href: "/budget", icon: "list", tone: "violet", title: "بودجه‌بندی", text: "ببین از هر درس در کنکورهای قبل چند تست آمده و وقتت را دقیقاً کجا بگذاری." },
+  { href: "/programs", icon: "building", tone: "violet", title: "۶۸۵ کد رشته‌محل و ظرفیت", text: "جست‌وجوی ظرفیت رسمی ۶٬۸۹۰ صندلی ارشد کامپیوتر، IT و علوم کامپیوتر در کل کشور." },
   { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را در زمان واقعی بزن و کارنامهٔ مشابه کنکور بگیر." },
 ];
 

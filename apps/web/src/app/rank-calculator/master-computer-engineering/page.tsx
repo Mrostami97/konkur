@@ -30,8 +30,8 @@ const lastYear = Math.max(...model.years.map((year) => year.year));
 const freeShifts = model.years.filter((year) => year.quota === "free").map((year) => year.gpaShift);
 const { sameYearMedianErrorPct, sameYearChecks, nextYearMedianErrorPct } = model.accuracy;
 
-const title = "تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ با درصد و معدل";
-const description = `میانگین وزنی زبان، ریاضیات و تخصصی را با ضرایب ۱۴۰۶ حساب کن و رتبه‌ات را با داده‌های ${fa(cardCount)} کارنامهٔ ارشد کامپیوتر از ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)} مقایسه کن.`;
+const title = "تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ رایگان (۱٬۹۸۲ کارنامه)";
+const description = `تخمین رتبه رایگان و بدون ثبت‌نام ارشد کامپیوتر ۱۴۰۶ با ضرایب ۱-۲-۴ و معدل؛ مقایسهٔ فوری درصدهایت با ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)}.`;
 
 export const metadata: Metadata = pageMetadata({ title, description, path: PATH });
 

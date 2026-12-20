@@ -47,6 +47,10 @@ let availabilityFail = false;
 const route = loadTs("../src/app/sitemap.xml/route.ts", {
   "../../lib/seo": seo,
   "../../lib/public-sitemaps": {
+    staticSitemapIndexLastmod: (p) =>
+      ["/sitemaps/guides.xml", "/sitemaps/pages.xml", "/sitemaps/report-cards.xml"].includes(p)
+        ? "2026-12-20T00:00:00.000Z"
+        : undefined,
     topicSitemapEntries: async () => {
       if (topicsFail) throw new Error("Topics unavailable");
       return topics;

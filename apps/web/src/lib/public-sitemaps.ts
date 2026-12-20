@@ -189,7 +189,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
         const share = guideShareImage(guide.slug, subjectImages, guide.title);
         return {
           loc: absoluteUrl(`/guides/${guide.slug}`),
-          lastmod: articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),
+          lastmod: asIso(guide.reviewedAtIso) ?? articleModifiedTime(editorialDateIso(guide.publishedAt), editorialDateIso(guide.reviewedAt)) ?? asIso(editorialDateIso(guide.publishedAt)),
           ...(share ? { images: [{ loc: share.url, ...(share.alt ? { title: share.alt } : {}) }] } : {}),
         };
       }),
@@ -515,12 +515,16 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
       .map((article) => articleModifiedTime(article.publishedAt, article.reviewedAt) ?? asIso(article.publishedAt)),
   );
   const latestExam = maxIso((loadedExams ?? []).map((exam) => exam.updatedAt ?? exam.createdAt));
+  const latestStaticHub = "2026-12-20T00:00:00.000Z";
   const latestHome = maxIso([latestArticle, latestCourse, latestResource]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
     map.set("/", latestHome);
     map.set("/evidence", latestHome);
   }
+  map.set("/english-vocab", latestStaticHub);
+  map.set("/phd", latestStaticHub);
+  map.set("/rank-calculator/master-computer-engineering", latestStaticHub);
   if (latestCourse) {
     map.set("/courses", latestCourse);
     map.set("/instructors", latestCourse);
@@ -549,7 +553,24 @@ export async function withoutEmptyListings(paths: readonly string[]): Promise<st
 export async function reportCardSitemapEntries(): Promise<SitemapEntry[]> {
   // /report-cards always renders the verified 1,982-scorecard (1400-1405) aggregate dataset
   // and 28 university-program admission rank tables even before individual opt-in cards exist.
-  return [{ loc: absoluteUrl("/report-cards") }];
+  return [{ loc: absoluteUrl("/report-cards"), lastmod: "2026-12-20T00:00:00.000Z" }];
+}
+
+/** Deterministic lastmod dates for child sitemaps that include recent static editorial waves. */
+export function staticSitemapIndexLastmod(sitemapPath: string): string | undefined {
+  if (sitemapPath === "/sitemaps/guides.xml") {
+    return maxIso([
+      ...phase33Guides.map((g) => g.reviewedAtIso),
+      ...phase35PhdGuides.map((g) => g.reviewedAtIso),
+      ...phase36Guides.map((g) => g.reviewedAtIso),
+      ...phase37UniversityGuides.map((g) => g.reviewedAtIso),
+      ...phase38StrategicGuides.map((g) => g.reviewedAtIso),
+    ]);
+  }
+  if (sitemapPath === "/sitemaps/pages.xml" || sitemapPath === "/sitemaps/report-cards.xml") {
+    return "2026-12-20T00:00:00.000Z";
+  }
+  return undefined;
 }
 
 const ADMISSIONS_GUIDE_SLUGS = new Set([
