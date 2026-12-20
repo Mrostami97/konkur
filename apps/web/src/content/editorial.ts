@@ -736,8 +736,15 @@ export function findSubject(slug: string): SubjectPage | undefined {
 
 export function editorialDateIso(value: string): string {
   const normalized = value.replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
-  const match = normalized.match(/^1405-06-(\d{1,2})$/);
-  if (!match) return value;
-  // 1 Shahrivar 1405 is 23 August 2026. Date.UTC safely rolls into September.
-  return new Date(Date.UTC(2026, 7, 22 + Number(match[1]))).toISOString().slice(0, 10);
+  const shahrivar = normalized.match(/^1405-06-(\d{1,2})$/);
+  if (shahrivar) {
+    // 1 Shahrivar 1405 is 23 August 2026. Date.UTC safely rolls into September.
+    return new Date(Date.UTC(2026, 7, 22 + Number(shahrivar[1]))).toISOString().slice(0, 10);
+  }
+  const azar = normalized.match(/^1405-09-(\d{1,2})$/);
+  if (azar) {
+    // 1 Azar 1405 is 22 November 2026 (29 Azar 1405 = 20 December 2026).
+    return new Date(Date.UTC(2026, 10, 21 + Number(azar[1]))).toISOString().slice(0, 10);
+  }
+  return value;
 }

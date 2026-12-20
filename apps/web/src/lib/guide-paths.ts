@@ -21,4 +21,18 @@ export const guidePaths = [
       ["phd-interview-preparation", "آمادگی مصاحبهٔ دکتری و ارائهٔ پایان‌نامه"],
     ],
   },
+  {
+    id: "rules-and-tracks", title: "قوانین آزمون، تغییر رشته و مسیرهای پذیرش",
+    links: [
+      ["master-exam-disqualification-1406", "محرومیت کنکور ارشد ۱۴۰۶ و دوره‌های بی‌محرومیت"],
+      ["master-floating-majors-1406", "رشته شناور کنکور ارشد کامپیوتر ۱۴۰۶ (۱۲۷۷ و ۱۲۷۶)"],
+      ["master-computer-azad-university", "رتبه قبولی ارشد کامپیوتر دانشگاه آزاد ۱۴۰۶"],
+      ["master-computer-payam-noor-nonprofit-virtual", "ارشد کامپیوتر پیام‌نور، غیرانتفاعی و مجازی"],
+      ["master-computer-provincial-state-universities", "ظرفیت و قبولی ۱۶ دانشگاه دولتی استان‌ها"],
+      ["master-computer-non-cs-degree", "تغییر رشته به ارشد کامپیوتر ۱۴۰۶ با لیسانس غیرمرتبط"],
+      ["master-computer-military-service", "ارشد کامپیوتر یا سربازی؛ معافیت تحصیلی و امریه"],
+      ["master-computer-quota-25-percent", "سهمیه ۲۵ درصد و ۵ درصد ایثارگران ارشد کامپیوتر"],
+      ["master-computer-taraz-and-key-objection", "محاسبه درصد، تراز و اعتراض به کلید سنجش"],
+    ],
+  },
 ] as const;

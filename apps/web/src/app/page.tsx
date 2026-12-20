@@ -8,6 +8,7 @@ import { Glyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
+import { phase33Guides } from "../content/phase33-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
@@ -193,7 +194,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,

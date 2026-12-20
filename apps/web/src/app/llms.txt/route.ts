@@ -4,6 +4,7 @@ import { withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pag
 
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
+import { phase33Guides } from "../../content/phase33-guides";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -110,7 +111,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
