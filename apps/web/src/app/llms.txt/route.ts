@@ -5,6 +5,7 @@ import { withoutMergedArticles, withoutMergedGuides } from "../../lib/merged-pag
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
 import { phase33Guides } from "../../content/phase33-guides";
+import { phase35PhdGuides } from "../../content/phase35-phd-guides";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -111,7 +112,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
@@ -121,6 +122,7 @@ export async function GET() {
     `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): بیش از ۸٬۱۰۰ تست کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
     `- [بانک سؤالات تألیفی کنکور کامپیوتر](${absoluteUrl("/questions/authored")}): تست‌های تألیفی و مفهومی با پاسخ تشریحی`,
     `- [بانک رایگان ۱۲۰ واژهٔ پرتکرار زبان کنکور ارشد کامپیوتر و فلش‌کارت مرور فاصله‌دار](${absoluteUrl("/english-vocab")}): واژگان آکادمیک، اصطلاحات تخصصی، کلوزتست، فلش‌کارت دوطرفه و آزمون ۴گزینه‌ای رایگان`,
+    `- [مرجع کنکور دکتری کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶](${absoluteUrl("/phd")}): جدول رسمی ضرایب ۲۳۵۴، ۲۳۵۸ و ۲۲۴۷، محاسبه‌گر میانگین کتبی و سهم ۵۰/۵۰ مصاحبه، و ۱۷۷ فایل PDF دفترچه و کلید ۱۳۹۱ تا ۱۴۰۵`,
     `- [کارنامه‌های واقعی کنکور ارشد کامپیوتر (۱۴۰۰ تا ۱۴۰۵)](${absoluteUrl("/report-cards")}): تحلیل تجمیعی ۱٬۹۸۲ کارنامهٔ واقعی شامل درصد رتبه‌های برتر ۱۴۰۴ و ۱۴۰۵ و رتبهٔ قبولی ۲۸ رشته‌محل`,
     `- [ویدیوهای آموزشی رایگان دروس](${absoluteUrl("/free-videos")}): ${toPersianDigits(OFFICIAL_CHANNEL_VIDEOS.length)} جلسهٔ رایگان در آپارات و یوتیوب به‌همراه جلسه‌های نمونهٔ دوره‌ها`,
     `- [مشاورهٔ تک‌جلسه‌ای و برنامه‌ریزی کنکور کامپیوتر](${absoluteUrl("/consultations")}): رزرو آنلاین جلسهٔ مشاوره و تدوین نقشهٔ مطالعه`,

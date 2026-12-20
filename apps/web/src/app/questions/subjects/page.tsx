@@ -120,8 +120,21 @@ export default async function SubjectsIndexPage() {
               </details>
             ))}
           </div>
+          <div className="sb-faq" style={{ borderStyle: "dashed" }}>
+            <h2>پوشش ۱۰۰٪ دروس رسمی ۱۴۰۶ و وضعیت دروس تکمیلی</h2>
+            <p style={{ margin: "0 0 .75rem", lineHeight: 1.85 }}>
+              هر ۱۳ درس حاضر در سرفصل رسمی کنکور ارشد و دکتری ۱۴۰۶ (مجموعه‌های ۱۲۷۷، ۱۲۷۶، ۱۲۰۹، ۲۳۵۴ و ۲۳۵۸) با پاسخ تشریحی کامل در بانک بالا پوشش داده شده‌اند. دو درس «مهندسی نرم‌افزار» و «اصول و خدمات فناوری اطلاعات» در سرفصل جدید ارشد ۱۴۰۶ درس امتحانی مستقل نیستند؛ برای مرور مفاهیم دانشگاهی و مصاحبهٔ آن‌ها، کارت‌های رایگان مرور سریع را در صفحات زیر ببین:
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: ".65rem 1.25rem", fontWeight: 700 }}>
+              <Link href="/subjects/software-engineering#quick-review">مرور سریع فرمول‌ها و اشتباهات رایج مهندسی نرم‌افزار ←</Link>
+              <Link href="/subjects/it-management#quick-review">مرور سریع اصول و خدمات فناوری اطلاعات (ITIL/COBIT) ←</Link>
+              <Link href="/english-vocab">فلش‌کارت رایگان ۱۲۰ واژهٔ پرتکرار زبان ←</Link>
+              <Link href="/phd">مرجع کنکور دکتری ۱۴۰۶ و ۱۷۷ دفترچه ←</Link>
+            </div>
+          </div>
           <nav className="sb-more" aria-label="مسیرهای مکمل تمرین">
             <Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶؛ جدول دروس، ضرایب و منابع ←</Link>
+            <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶؛ ضرایب جدید، محاسبه‌گر و دفترچه‌ها ←</Link>
             <Link href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (تعداد سؤالات ۱۳۸۹ تا ۱۴۰۵) ←</Link>
             <Link href="/guides/booklets-and-answer-keys">آرشیو PDF دفترچه و کلید رسمی کنکور ارشد و دکتری ←</Link>
             <Link href="/lesson-notes">درس‌نامه‌ها و تمرین‌های حل‌شده به تفکیک درس ←</Link>

@@ -19,6 +19,7 @@ import {
   type Phase12Page,
 } from "../../../content/phase12";
 import { findPhase33Guide, phase33Guides, phase33RelatedLinks } from "../../../content/phase33-guides";
+import { findPhase35PhdGuide, phase35PhdGuides, phase35RelatedLinks } from "../../../content/phase35-phd-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
@@ -133,6 +134,12 @@ const PHD_1406_GUIDE_SLUGS = new Set([
 
 const PHD_1406_COMPANION_LINKS: RelatedPublicItem[] = [
   {
+    href: "/phd",
+    title: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ + محاسبه‌گر نمره و ۱۷۷ دفترچه",
+    label: "هاب دکتری ۱۴۰۶",
+    summary: "جدول رسمی ۲۳۵۴، ۲۳۵۸ و ۲۲۴۷، شبیه‌ساز میانگین کتبی ۱-۵-۵ و ۵۰/۵۰ مصاحبه، و آرشیو رایگان دفترچه‌ها.",
+  },
+  {
     href: "/guides/booklets-and-answer-keys",
     title: "آرشیو رایگان دفترچه‌ها و کلیدهای رسمی دکتری کامپیوتر (۱۳۹۱ تا ۱۴۰۵)",
     label: "دفترچه و کلید دکتری",
@@ -203,13 +210,13 @@ const PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS: PublicArticleRecord["contentBlocks"] 
   },
   {
     type: "text",
-    text: "آزمون ورودی مقطع دکتری نیمه‌متمرکز ۱۴۰۶ روز پنجشنبه ۱۶ بهمن ۱۴۰۵ توسط سازمان سنجش آموزش کشور برگزار می‌شود. پذیرش نهایی در دانشگاه‌های دولتی در دو مرحلهٔ آزمون متمرکز و ارزیابی تخصصی (مصاحبه و سوابق علمی) انجام می‌گیرد.",
+    text: "آزمون ورودی مقطع دکتری نیمه‌متمرکز ۱۴۰۶ روز جمعه ۱۶ بهمن ۱۴۰۵ توسط سازمان سنجش آموزش کشور برگزار می‌شود. پذیرش نهایی در دانشگاه‌های دولتی در دو مرحلهٔ آزمون متمرکز و ارزیابی تخصصی (مصاحبه و سوابق علمی) انجام می‌گیرد.",
   },
   {
     type: "table",
     headers: ["مرحلهٔ پذیرش دکتری ۱۴۰۶", "سهم در نمرهٔ نهایی", "جزئیات رسمی و اقدام عملی داوطلب"],
     rows: [
-      ["مرحلهٔ اول: آزمون متمرکز سازمان سنجش (۱۶ بهمن ۱۴۰۵)", "۵۰٪ (دورهٔ آموزشی-پژوهشی) / ۳۰٪ (پژوهش‌محور)", "سنجش زبان انگلیسی، استعداد تحصیلی و دروس تخصصی مجموعه؛ معیار دعوت به مصاحبه در دانشگاه‌ها"],
+      ["مرحلهٔ اول: آزمون متمرکز سازمان سنجش (۱۶ بهمن ۱۴۰۵)", "۵۰٪ (دورهٔ آموزشی-پژوهشی) / ۳۰٪ (پژوهش‌محور)", "سنجش زبان انگلیسی، ریاضیات و دروس تخصصی مجموعه مطابق جدول رسمی ۱۴۰۶ (بدون استعداد تحصیلی)؛ معیار دعوت به مصاحبه"],
       ["مرحلهٔ دوم: ارزیابی تخصصی و مصاحبهٔ دانشگاه‌ها", "۵۰٪ (دورهٔ آموزشی-پژوهشی) / ۷۰٪ (پژوهش‌محور)", "بررسی سوابق آموزشی (معدل کارشناسی و ارشد)، سوابق پژوهشی (مقاله، پایان‌نامه، کتاب) و مصاحبهٔ علمی"],
       ["انتخاب رشته و کد رشته‌محل‌های دکتری", "پس از اعلام نتایج اولیهٔ آزمون", "کد رشته‌محل‌ها و ظرفیت دقیق هر دانشگاه در دفترچهٔ رسمی انتخاب رشتهٔ دکتری ۱۴۰۶ منتشر می‌شود"],
     ],
@@ -221,6 +228,7 @@ const PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS: PublicArticleRecord["contentBlocks"] 
   {
     type: "link_group",
     items: [
+      { label: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ + محاسبه‌گر نمره و ۱۷۷ دفترچه", href: "/phd" },
       { label: "دانلود رایگان دفترچه‌ها و کلیدهای رسمی دکتری ۱۳۹۱ تا ۱۴۰۵", href: "/guides/booklets-and-answer-keys" },
       { label: "بانک تست فصل‌به‌فصل ارشد و دکتری با پاسخ تشریحی", href: "/questions/subjects" },
       { label: "ویدیوهای رایگان ساختمان داده، الگوریتم و نظریهٔ زبان‌ها", href: "/free-videos" },
@@ -238,7 +246,7 @@ const PHD_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
   },
   {
     type: "text",
-    text: "بر اساس تقویم رسمی سازمان سنجش، آزمون دکتری نیمه‌متمرکز ۱۴۰۶ در روز پنجشنبه ۱۶ بهمن ۱۴۰۵ برگزار می‌شود و نتایج اولیه و دفترچهٔ انتخاب رشته پس از آزمون منتشر خواهند شد.",
+    text: "بر اساس تقویم رسمی سازمان سنجش، آزمون دکتری نیمه‌متمرکز ۱۴۰۶ در روز جمعه ۱۶ بهمن ۱۴۰۵ برگزار می‌شود و نتایج اولیه و دفترچهٔ انتخاب رشته پس از آزمون منتشر خواهند شد.",
   },
   {
     type: "heading",
@@ -346,13 +354,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
     });
   }
   const phase33Guide = findPhase33Guide(params.slug);
-  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide;
-  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides].some((item) => item.slug === params.slug)) {
+  const phase35Guide = findPhase35PhdGuide(params.slug);
+  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide;
+  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
     const seoOverride = staticGuide.slug === REGISTRATION_SLUG && priorSchedule(staticGuide.slug, staticGuide.quickAnswer ?? "")
       ? REGISTRATION_NOTICE : STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
-      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? staticGuide.title,
+      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? phase35Guide?.seoTitle ?? staticGuide.title,
       description: seoOverride?.description ?? staticGuide.description,
       path: `/guides/${staticGuide.slug}`,
       type: "article",
@@ -659,15 +668,20 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
     return phase12 ? <div data-phase12="verified-guide">{view}</div> : view;
   }
   const phase33Guide = findPhase33Guide(params.slug);
-  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide;
+  const phase35Guide = findPhase35PhdGuide(params.slug);
+  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide;
   const staticGuide = baseGuide && withReview(baseGuide, (await loadGuideReviews(cached)).get(baseGuide.slug));
-  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides].some((item) => item.slug === params.slug)) {
+  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides].some((item) => item.slug === params.slug)) {
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
   const enrichedStaticGuide = withMaster1406PillarEnrichment(staticGuide);
   const shareImage = guideShareImage(enrichedStaticGuide.slug, await loadSubjectShareImages(), enrichedStaticGuide.title);
-  const relatedStatic = phase33Guide ? phase33RelatedLinks(phase33Guide.slug) : staticGuideRelated(enrichedStaticGuide.slug, phase12);
+  const relatedStatic = phase33Guide
+    ? phase33RelatedLinks(phase33Guide.slug)
+    : phase35Guide
+      ? phase35RelatedLinks(phase35Guide.slug)
+      : staticGuideRelated(enrichedStaticGuide.slug, phase12);
   const view = (
     <EditorialPageView
       page={enrichedStaticGuide}

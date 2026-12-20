@@ -15,6 +15,7 @@ const publicPages = [
   "/products",
   "/daily",
   "/english-vocab",
+  "/phd",
   "/questions/authored",
   "/rank-calculator/master-computer-engineering",
   "/source-policy",

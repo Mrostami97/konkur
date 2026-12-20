@@ -77,7 +77,7 @@ export const GUIDES_MENU: NavMenu = {
         { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷", glyph: "chip" },
         { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶", glyph: "hub" },
         { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹", glyph: "matrix" },
-        { href: "/guides#phd", label: "راهنمای دکتری ۱۴۰۶", hint: "دروس، برنامهٔ مطالعه و مصاحبه", glyph: "doc" },
+        { href: "/phd", label: "کنکور دکتری ۱۴۰۶", hint: "ضرایب ۲۳۵۴، ۲۳۵۸ و ۲۲۴۷، محاسبه‌گر و ۱۷۷ دفترچه", glyph: "doc" },
         { href: "/guides/registration-calendar-1406", label: "تقویم ثبت‌نام و آزمون", hint: "تاریخ‌های رسمی سنجش", glyph: "calendar" },
       ],
     },
@@ -193,6 +193,7 @@ const aliases: Record<string, string> = {
   "/programs": "ظرفیت پذیرش دانشگاه",
   "/report-cards": "نمونه کارنامه ارشد",
   "/english-vocab": "لغت واژگان زبان انگلیسی فلش کارت لایتنر کلوزتست",
+  "/phd": "دکتری دکترا phd 2354 2358 2247 مصاحبه رزومه ۱۶ بهمن",
 };
 
 export const searchDestinations = [
