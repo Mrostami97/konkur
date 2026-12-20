@@ -39,7 +39,6 @@ export async function GET() {
     }
     paths = sitemapPaths.filter((path) => {
       if (path === "/sitemaps/topics.xml") return topics.entries.length > 0;
-      if (path === "/sitemaps/report-cards.xml") return availability.reportCards > 0;
       if (path === "/sitemaps/courses.xml") return availability.courses === undefined || availability.courses > 0;
       return true;
     });

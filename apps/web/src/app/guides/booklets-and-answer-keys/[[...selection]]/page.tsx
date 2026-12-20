@@ -29,6 +29,86 @@ const collectionIcons: Record<string, GlyphName> = {
   phd: "book",
 };
 
+const BOOKLET_1406_ALIGNMENT: readonly {
+  section: string;
+  count1405: string;
+  status1406: string;
+  tone: "keep" | "partial" | "removed" | "added";
+  links: readonly { href: string; label: string }[];
+}[] = [
+  {
+    section: "زبان عمومی و تخصصی (انگلیسی)",
+    count1405: "۲۵ سؤال",
+    status1406: "همه برای ۱۴۰۶ مفید است (ضریب ۱ در ۱۲۷۷ و ۱۲۷۶)",
+    tone: "keep",
+    links: [{ href: "/questions/subjects/english", label: "بانک تست زبان" }],
+  },
+  {
+    section: "آمار و احتمال مهندسی + ریاضیات گسسته",
+    count1405: "۷ + ۶ سؤال (از ۲۰ سؤال ریاضی)",
+    status1406: "باقی در ۱۴۰۶ با ضریب ۲؛ ۷ سؤال ریاضی عمومی ۱ و ۲ حذف شده است",
+    tone: "partial",
+    links: [
+      { href: "/questions/subjects/statistics", label: "آمار و احتمال" },
+      { href: "/questions/subjects/discrete-math", label: "ریاضیات گسسته" },
+    ],
+  },
+  {
+    section: "داده‌ساختارها و الگوریتم‌ها + هوش مصنوعی",
+    count1405: "۱۲ + ۸ سؤال",
+    status1406: "همه در بستهٔ تخصصی ۱۴۰۶ با ضریب ۴ باقی است",
+    tone: "keep",
+    links: [
+      { href: "/questions/subjects/data-structures-algorithms", label: "داده و الگوریتم" },
+      { href: "/questions/subjects/artificial-intelligence", label: "هوش مصنوعی" },
+    ],
+  },
+  {
+    section: "نظریهٔ زبان‌ها و ماشین‌ها",
+    count1405: "۵ سؤال (کنار ۵ سؤال سیگنال)",
+    status1406: "سؤال‌های نظریه با ضریب ۴ باقی است؛ ۵ سؤال سیگنال و سیستم حذف شد",
+    tone: "partial",
+    links: [{ href: "/questions/subjects/automata", label: "تست‌های نظریه زبان‌ها" }],
+  },
+  {
+    section: "مدارهای منطقی + معماری کامپیوتر",
+    count1405: "۷ + ۷ سؤال (کنار ۶ سؤال الکترونیک)",
+    status1406: "منطقی و معماری با ضریب ۴ باقی است؛ ۶ سؤال الکترونیک دیجیتال حذف شد",
+    tone: "partial",
+    links: [
+      { href: "/questions/subjects/digital-logic", label: "مدار منطقی" },
+      { href: "/questions/subjects/computer-architecture", label: "معماری کامپیوتر" },
+    ],
+  },
+  {
+    section: "سیستم‌های عامل",
+    count1405: "۷ سؤال",
+    status1406: "با ضریب ۴ در هر دو مجموعهٔ ۱۲۷۷ (کامپیوتر) و ۱۲۷۶ (IT) باقی است",
+    tone: "keep",
+    links: [{ href: "/questions/subjects/operating-systems", label: "تست‌های سیستم‌عامل" }],
+  },
+  {
+    section: "پایگاه داده + شبکه‌های کامپیوتری",
+    count1405: "۷ + ۶ سؤال",
+    status1406: "از مجموعهٔ مهندسی کامپیوتر (۱۲۷۷) حذف شد؛ برای فناوری اطلاعات (۱۲۷۶) همچنان مهم است",
+    tone: "removed",
+    links: [
+      { href: "/questions/subjects/databases", label: "پایگاه داده (IT)" },
+      { href: "/questions/subjects/computer-networks", label: "شبکه (IT)" },
+    ],
+  },
+  {
+    section: "جبر خطی + مبانی کامپیوتر و برنامه‌سازی",
+    count1405: "۰ سؤال (جدید در ۱۴۰۶)",
+    status1406: "به سرفصل ۱۴۰۶ اضافه شده‌اند (جبر خطی ضریب ۲، مبانی برنامه‌سازی ضریب ۴)؛ در دفترچه‌های قدیم ۱۲۷۷ نیستند",
+    tone: "added",
+    links: [
+      { href: "/questions/subjects/linear-algebra", label: "بانک تست جبر خطی" },
+      { href: "/questions/subjects/programming-fundamentals", label: "بانک تست مبانی برنامه‌سازی" },
+    ],
+  },
+];
+
 function copyFor({ year, entry, track, path }: ArchiveSelection) {
   const yearLabel = toPersianDigits(year);
   if (path === BOOKLET_ARCHIVE_PATH) return { title, description };
@@ -317,6 +397,48 @@ export default async function BookletArchivePage({ params }: PageProps) {
             {externalSources.length > 0 && (
               <ExternalBookletSources sources={externalSources} secondary={hostedFiles.length > 0 || individualTracks.length > 0} />
             )}
+          </section>
+        )}
+        {(isArchive || (year >= 1400 && featured?.collection.slug !== "phd")) && (
+          <section className="ba-panel" aria-labelledby="ba-1406-map-title" id="ba-1406-map">
+            <h2 id="ba-1406-map-title">کدام سؤالات دفترچه‌های ۱۴۰۰ تا ۱۴۰۵ برای کنکور ارشد ۱۴۰۶ به کار می‌آید؟</h2>
+            <p>
+              چون ساختار مجموعهٔ مهندسی و علم کامپیوتر (کد ۱۲۷۷) در سال ۱۴۰۶ تغییر کرده است، هنگام حل دفترچه‌های سال‌های قبل طبق جدول زیر سؤالات باقی‌مانده را جدا کن و برای دو درس جدید به بانک سؤال ۱۴۰۶ برو:
+            </p>
+            <div className="ba-table-wrap" tabIndex={0} role="region" aria-labelledby="ba-1406-map-title">
+              <table className="ba-table">
+                <caption>تطبیق بخش‌های دفترچهٔ کنکور ارشد کامپیوتر ۱۴۰۰ تا ۱۴۰۵ با سرفصل و ضرایب ۱۴۰۶ (کد ۱۲۷۷)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">بخش / درس در دفترچه‌های قدیم</th>
+                    <th scope="col">تعداد سؤال در ۱۴۰۵</th>
+                    <th scope="col">وضعیت در کنکور ۱۴۰۶</th>
+                    <th scope="col">تمرین تفکیک‌شده</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {BOOKLET_1406_ALIGNMENT.map((row) => (
+                    <tr key={row.section}>
+                      <th scope="row">{row.section}</th>
+                      <td>{row.count1405}</td>
+                      <td>
+                        <span className="ba-status" data-tone={row.tone}>{row.status1406}</span>
+                      </td>
+                      <td>
+                        <span className="ba-inline-links">
+                          {row.links.map((link) => (
+                            <Link key={link.href} href={link.href}>{link.label}</Link>
+                          ))}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="ba-note">
+              جزئیات کامل تغییرات دروس و ضرایب در <Link href="/guides/master-exam-changes-1406">صفحهٔ تغییرات کنکور ارشد کامپیوتر ۱۴۰۶</Link> و آمار ۱۷ساله در <Link href="/budget">بودجه‌بندی کنکور ارشد ۱۴۰۶</Link> و <Link href="/report-cards">کارنامه‌های ۱۴۰۴ و ۱۴۰۵</Link> آمده است.
+            </p>
           </section>
         )}
         {year >= 1400 && (

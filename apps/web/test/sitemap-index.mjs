@@ -75,9 +75,9 @@ async function indexPaths() {
 const corePaths = [
   "/sitemaps/pages.xml", "/sitemaps/guides.xml", "/sitemaps/articles.xml",
   "/sitemaps/subjects.xml", "/sitemaps/courses.xml", "/sitemaps/resources.xml",
-  "/sitemaps/admissions.xml",
+  "/sitemaps/report-cards.xml", "/sitemaps/admissions.xml",
 ];
-assert.deepEqual(await indexPaths(), corePaths, "confirmed-empty maps must be omitted without dropping populated sections");
+assert.deepEqual(await indexPaths(), corePaths, "confirmed-empty maps must be omitted without dropping always-populated sections like /report-cards");
 topics = { complete: true, entries: [{ loc: "https://kunkurcomputer.ir/topics/graphs" }] };
 assert.ok((await indexPaths()).includes("/sitemaps/topics.xml"), "publishing the first topic must restore its map automatically");
 availability = { reportCards: 1 };

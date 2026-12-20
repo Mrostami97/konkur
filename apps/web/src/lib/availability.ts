@@ -27,7 +27,8 @@ export function comingSoonPaths(availability: Availability | null): Set<string> 
   const soon = new Set<string>();
   if (!availability) return soon;
   if (!availability.courses) soon.add("/courses");
-  if (!availability.freeVideos) soon.add("/free-videos");
+  // /free-videos always lists our 16 official Aparat & YouTube channel lectures
+  // alongside published course preview sessions, so it is never "coming soon".
   if (!availability.resources) soon.add("/resources");
   if (!availability.instructors) soon.add("/instructors");
   // /consultations always shows its plans and prices, and /report-cards and
