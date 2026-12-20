@@ -216,6 +216,7 @@ export default function PhdHubPage() {
       identifier: "https://doi.org/10.5281/zenodo.25452645",
       sameAs: [
         "https://zenodo.org/records/25452645",
+        "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-and-it-phd-1406-exam-weights-and-simulator",
         "https://github.com/Mrostami97/iran-cs-phd-1406-calculator",
         "https://pypi.org/project/konkur-computer-rank-1406/",
       ],
@@ -390,7 +391,7 @@ export default function PhdHubPage() {
             zenodoUrl="https://zenodo.org/records/25452645"
             zenodoDoi="10.5281/zenodo.25452645"
             huggingFaceUrl={null}
-            kaggleUrl={null}
+            kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-cs-and-it-phd-1406-exam-weights-and-simulator"
             pypiUrl="https://pypi.org/project/konkur-computer-rank-1406/"
           />
         </section>

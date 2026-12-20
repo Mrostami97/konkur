@@ -97,6 +97,23 @@ export const guidePaths = [
       ["master-emerging-orientations-games-quantum-medical-ai-1406", "گرایش‌های خاص: بازی‌های رایانه‌ای، کوانتوم و هوش پزشکی"],
       ["dynamic-programming-and-dijkstra-konkur-guide", "جمع‌بندی کنکوری برنامه‌ریزی پویا (DP) و دایکسترا"],
       ["virtual-memory-paging-and-cache-konkur-guide", "جمع‌بندی حافظهٔ مجازی، صفحه‌بندی، کش و خط لوله"],
+      ["master-computer-low-gpa-compensation-guide-1406", "قبولی ارشد کامپیوتر ۱۴۰۶ با معدل پایین (محاسبهٔ اثر معدل)"],
+      ["master-computer-retake-and-rank-jump-1406", "راهنمای پشت‌کنکوری‌های ارشد کامپیوتر ۱۴۰۶ و جهش رتبه"],
+    ],
+  },
+  {
+    id: "textbooks-and-concepts", title: "نقشهٔ فصل‌به‌فصل کتاب‌های مرجع و جمع‌بندی مباحث پربودجه",
+    links: [
+      ["clrs-algorithms-and-data-structures-konkur-roadmap", "راهنمای فصل‌به‌فصل کتاب CLRS (کورمن) برای کنکور ۱۴۰۶"],
+      ["silberschatz-operating-systems-konkur-roadmap", "راهنمای کتاب سیستم‌عامل سیلبرشاتس برای کنکور ۱۴۰۶"],
+      ["mano-and-patterson-architecture-konkur-roadmap", "راهنمای مدار منطقی مانو و معماری پترسون-هنسی ۱۴۰۶"],
+      ["russell-norvig-ai-and-linz-automata-konkur-roadmap", "راهنمای هوش مصنوعی راسل-نورویگ و نظریهٔ پیتر لینز ۱۴۰۶"],
+      ["linear-algebra-and-c-programming-textbooks-1406", "بهترین کتاب‌های جبر خطی و مبانی برنامه‌سازی ۱۴۰۶"],
+      ["rosen-discrete-math-and-ross-probability-roadmap-1406", "راهنمای ریاضی گسسته روزن و آمار و احتمال راس ۱۴۰۶"],
+      ["automata-cfg-pda-turing-decidability-konkur-guide", "جمع‌بندی نظریهٔ زبان‌ها؛ بستار و تصمیم‌پذیری چامسکی"],
+      ["cpu-scheduling-deadlock-synchronization-konkur-guide", "جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست سیستم‌عامل"],
+      ["trees-heaps-hashing-and-recurrences-konkur-guide", "جمع‌بندی درخت‌ها، هیپ، هش و قضیهٔ اصلی ساختمان داده"],
+      ["boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", "جمع‌بندی کارنو، فلیپ‌فلاپ، شمارنده و مخاطرات خط لوله"],
     ],
   },
 ] as const;

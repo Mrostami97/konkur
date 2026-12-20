@@ -219,6 +219,12 @@ export default function BudgetPage() {
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه رایگان از درصدها</Link></li>
             <li><Link href="/guides/dynamic-programming-and-dijkstra-konkur-guide">جمع‌بندی برنامه‌ریزی پویا (DP) و الگوریتم دایکسترا</Link></li>
             <li><Link href="/guides/virtual-memory-paging-and-cache-konkur-guide">جمع‌بندی حافظهٔ مجازی، صفحه‌بندی، کش و خط لوله</Link></li>
+            <li><Link href="/guides/automata-cfg-pda-turing-decidability-konkur-guide">جمع‌بندی نظریهٔ زبان‌ها؛ جدول بستار و تصمیم‌پذیری</Link></li>
+            <li><Link href="/guides/cpu-scheduling-deadlock-synchronization-konkur-guide">جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست سیستم‌عامل</Link></li>
+            <li><Link href="/guides/trees-heaps-hashing-and-recurrences-konkur-guide">جمع‌بندی درخت‌ها، هیپ، هش و قضیهٔ اصلی ساختمان داده</Link></li>
+            <li><Link href="/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide">جمع‌بندی کارنو، فلیپ‌فلاپ، شمارنده و مخاطرات خط لوله</Link></li>
+            <li><Link href="/guides/clrs-algorithms-and-data-structures-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب CLRS (کورمن) برای کنکور ۱۴۰۶</Link></li>
+            <li><Link href="/guides/silberschatz-operating-systems-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب سیستم‌عامل سیلبرشاتس ۱۴۰۶</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>
           <CiteDataBox

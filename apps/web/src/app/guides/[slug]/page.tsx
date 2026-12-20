@@ -23,6 +23,7 @@ import { findPhase35PhdGuide, phase35PhdGuides, phase35RelatedLinks } from "../.
 import { findPhase36Guide, phase36Guides, phase36RelatedLinks } from "../../../content/phase36-guides";
 import { findPhase37UniversityGuide, phase37RelatedLinks, phase37UniversityGuides } from "../../../content/phase37-university-guides";
 import { findPhase38StrategicGuide, phase38RelatedLinks, phase38StrategicGuides } from "../../../content/phase38-strategic-guides";
+import { findPhase41Guide, phase41Guides, phase41RelatedLinks } from "../../../content/phase41-textbooks-and-blueprints";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
@@ -361,13 +362,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const phase36Guide = findPhase36Guide(params.slug);
   const phase37Guide = findPhase37UniversityGuide(params.slug);
   const phase38Guide = findPhase38StrategicGuide(params.slug);
-  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide;
-  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides].some((item) => item.slug === params.slug)) {
+  const phase41Guide = findPhase41Guide(params.slug);
+  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide;
+  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
     const seoOverride = staticGuide.slug === REGISTRATION_SLUG && priorSchedule(staticGuide.slug, staticGuide.quickAnswer ?? "")
       ? REGISTRATION_NOTICE : STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
-      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? phase35Guide?.seoTitle ?? phase36Guide?.seoTitle ?? phase37Guide?.seoTitle ?? phase38Guide?.seoTitle ?? staticGuide.title,
+      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? phase35Guide?.seoTitle ?? phase36Guide?.seoTitle ?? phase37Guide?.seoTitle ?? phase38Guide?.seoTitle ?? phase41Guide?.seoTitle ?? staticGuide.title,
       description: seoOverride?.description ?? staticGuide.description,
       path: `/guides/${staticGuide.slug}`,
       type: "article",
@@ -678,9 +680,10 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
   const phase36Guide = findPhase36Guide(params.slug);
   const phase37Guide = findPhase37UniversityGuide(params.slug);
   const phase38Guide = findPhase38StrategicGuide(params.slug);
-  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide;
+  const phase41Guide = findPhase41Guide(params.slug);
+  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide;
   const staticGuide = baseGuide && withReview(baseGuide, (await loadGuideReviews(cached)).get(baseGuide.slug));
-  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides].some((item) => item.slug === params.slug)) {
+  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides].some((item) => item.slug === params.slug)) {
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
@@ -696,7 +699,9 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
           ? phase37RelatedLinks(phase37Guide.slug)
           : phase38Guide
             ? phase38RelatedLinks(phase38Guide.slug)
-            : staticGuideRelated(enrichedStaticGuide.slug, phase12);
+            : phase41Guide
+              ? phase41RelatedLinks(phase41Guide.slug)
+              : staticGuideRelated(enrichedStaticGuide.slug, phase12);
   const view = (
     <EditorialPageView
       page={enrichedStaticGuide}
