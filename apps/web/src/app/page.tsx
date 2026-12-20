@@ -12,6 +12,7 @@ import { phase33Guides } from "../content/phase33-guides";
 import { findPhase35PhdGuide, phase35PhdGuides } from "../content/phase35-phd-guides";
 import { phase36Guides } from "../content/phase36-guides";
 import { phase37UniversityGuides } from "../content/phase37-university-guides";
+import { phase38StrategicGuides } from "../content/phase38-strategic-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
@@ -199,7 +200,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,

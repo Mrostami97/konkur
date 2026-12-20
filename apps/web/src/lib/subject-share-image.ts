@@ -363,6 +363,20 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-azad-tehran-central-north-south": "_guide_master_1406_changes",
   "master-computer-azad-karaj-mashhad-najafabad-qazvin": "_guide_master_1406_changes",
   "master-computer-pardis-sharif-tehran-amirkabir": "_guide_master_1406_changes",
+  "master-registration-conditions-and-gpa-1406": "_guide_master_1406_changes",
+  "master-computer-faq-1406": "_guide_master_1406_changes",
+  "master-computer-period-types-comparison-1406": "_guide_master_1406_changes",
+  "best-and-hardest-computer-master-orientations-1406": "artificial-intelligence",
+  "master-computer-mock-exams-and-analysis-1406": "_guide_study_plan",
+  "master-computer-thesis-advisor-and-credits": "_guide_study_plan",
+  "master-it-orientations-1276-capacities-1406": "computer-networks",
+  "master-cs-orientations-1209-guide-1406": "discrete-math",
+  "master-iot-orientation-1406": "computer-networks",
+  "master-emerging-orientations-games-quantum-medical-ai-1406": "artificial-intelligence",
+  "master-computer-top-nonprofit-universities-1406": "_guide_master_1406_changes",
+  "master-computer-east-west-south-state-universities-1406": "data-structures-algorithms",
+  "dynamic-programming-and-dijkstra-konkur-guide": "data-structures-algorithms",
+  "virtual-memory-paging-and-cache-konkur-guide": "operating-systems",
 };
 
 export function guideShareImage(
