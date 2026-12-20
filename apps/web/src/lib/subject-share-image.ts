@@ -328,6 +328,13 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-english-vocabulary-strategy-1406": "english",
   "master-computer-careers-and-apply-by-specialization": "_guide_master_1406_changes",
   "master-computer-exam-day-and-final-week-1406": "_guide_study_plan",
+  "phd-computer-exam-changes-1406": "_guide_master_1406_changes",
+  "phd-computer-combination-codes-1406": "_guide_master_1406_changes",
+  "phd-computer-references-1406": "data-structures-algorithms",
+  "phd-computer-universities-and-admission-stages-1406": "_guide_master_1406_changes",
+  "phd-computer-interview-scoring-and-gpa": "_guide_study_plan",
+  "phd-computer-final-month-and-exam-day-1406": "_guide_study_plan",
+  "phd-computer-question-patterns-and-negative-marking-1406": "data-structures-algorithms",
 };
 
 export function guideShareImage(

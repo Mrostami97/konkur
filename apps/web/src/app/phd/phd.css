@@ -1,0 +1,438 @@
+.phd-page {
+  min-height: 70vh;
+  background: var(--paper);
+  color: var(--ink-900);
+}
+
+.phd-wrap {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.phd-hero {
+  padding-block: clamp(1.8rem, 4.5vw, 3.3rem);
+  color: var(--on-ink);
+  background:
+    radial-gradient(ellipse at 10% 100%, rgb(11 122 106 / 38%), transparent 56%),
+    linear-gradient(130deg, var(--surface-ink), var(--surface-ink-2));
+  border-block-end: 3px solid var(--accent-on-ink);
+}
+
+.phd-hero h1 {
+  margin: .35rem 0 .65rem;
+  font-size: clamp(1.55rem, 3.8vw, 2.7rem);
+  line-height: 1.4;
+}
+
+.phd-lead {
+  margin: 0;
+  max-width: 50rem;
+  color: var(--on-ink-soft);
+  line-height: 1.85;
+}
+
+.phd-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.3rem;
+  margin-block-start: 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--on-ink-soft);
+}
+
+.phd-facts b {
+  color: var(--accent-on-ink-hover);
+}
+
+.phd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-block-start: 1.25rem;
+}
+
+.phd-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: .58rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-on-ink);
+  color: var(--surface-ink);
+  font-weight: 750;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.phd-btn:hover {
+  background: var(--accent-on-ink-hover);
+}
+
+.phd-btn-ghost {
+  background: rgb(255 255 255 / 12%);
+  color: var(--on-ink);
+  border: 1px solid rgb(255 255 255 / 26%);
+}
+
+.phd-btn-ghost:hover {
+  background: rgb(255 255 255 / 20%);
+}
+
+.phd-body {
+  display: grid;
+  gap: 1.8rem;
+  padding-block: 1.8rem 3.6rem;
+}
+
+.phd-tool,
+.phd-panel {
+  display: grid;
+  gap: 1.05rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.phd-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.4rem;
+}
+
+.phd-tool-head h2,
+.phd-panel h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2vw, 1.4rem);
+}
+
+.phd-sub {
+  margin: .32rem 0 0;
+  color: var(--ink-500);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.phd-tabs {
+  display: flex;
+  gap: .35rem;
+  background: var(--paper);
+  padding: .25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.phd-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  padding: .45rem .85rem;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.phd-tab-active {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.phd-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .7rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #9ad3cb;
+  background: linear-gradient(130deg, #effaf8, #f3f7ff);
+  font-size: var(--text-sm);
+  color: var(--ink-700);
+}
+
+.phd-days-pill {
+  padding: .22rem .75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: .84rem;
+}
+
+.phd-calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.phd-inputs {
+  display: grid;
+  gap: .95rem;
+}
+
+.phd-set-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.phd-chip {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-700);
+  padding: .38rem .78rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.phd-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink-900);
+}
+
+.phd-chip-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.phd-chip-active:hover {
+  color: var(--surface);
+}
+
+.phd-set-note {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.phd-field {
+  display: grid;
+  gap: .35rem;
+  padding: .75rem .9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.phd-field-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  font-size: .9rem;
+}
+
+.phd-field-top strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.phd-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.phd-output {
+  display: grid;
+  gap: .75rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #9ad3cb;
+  background: linear-gradient(155deg, #f3faf8, #f7f9ff);
+}
+
+.phd-out-label {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--ink-500);
+}
+
+.phd-out-big {
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.phd-out-note {
+  margin: 0;
+  font-size: .84rem;
+  color: var(--ink-700);
+  line-height: 1.8;
+}
+
+.phd-breakdown {
+  display: grid;
+  gap: .5rem;
+}
+
+.phd-b-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .55rem .75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .85rem;
+}
+
+.phd-b-row small {
+  display: block;
+  margin-top: .15rem;
+  color: var(--ink-500);
+  font-size: .78rem;
+}
+
+.phd-b-val {
+  font-weight: 800;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+.phd-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.phd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+.phd-table caption {
+  text-align: right;
+  padding: .65rem .85rem;
+  font-weight: 700;
+  font-size: .86rem;
+  color: var(--ink-500);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.phd-table th,
+.phd-table td {
+  padding: .72rem .85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+  line-height: 1.75;
+}
+
+.phd-table thead th {
+  background: var(--paper);
+  color: var(--ink-900);
+  font-weight: 750;
+}
+
+.phd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .9rem;
+}
+
+.phd-card {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink-900);
+}
+
+.phd-card:hover {
+  border-color: var(--accent);
+  background: #effaf8;
+}
+
+.phd-card-meta {
+  font-size: .78rem;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+.phd-card h3 {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.65;
+}
+
+.phd-card p {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--ink-500);
+  line-height: 1.75;
+}
+
+.phd-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.phd-year-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-900);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.phd-year-chip:hover {
+  border-color: var(--accent);
+  background: #effaf8;
+}
+
+.phd-year-chip small {
+  color: var(--ink-500);
+  font-weight: 500;
+}
+
+.phd-faq details {
+  border-top: 1px solid var(--line);
+  padding-block: .75rem;
+}
+
+.phd-faq summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.phd-faq summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: .98rem;
+}
+
+.phd-faq details p {
+  margin: .5rem 0 0;
+  color: var(--ink-700);
+  line-height: 1.85;
+}
+
+@media (max-width: 840px) {
+  .phd-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}

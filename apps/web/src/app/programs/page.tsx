@@ -47,10 +47,10 @@ interface Catalog {
 // immediately by /internal/revalidate; React.cache() also deduplicates the
 // generateMetadata + page render calls on the same request.
 const CATALOG_REVALIDATE = 3600;
-const loadCatalog = cache(async () => {
+const loadCatalog = cache(async (degree: "master" | "phd" = "master") => {
   try {
     return {
-      catalog: await apiGetPublic<Catalog>("/admissions/catalog?degree=master", { revalidate: CATALOG_REVALIDATE }),
+      catalog: await apiGetPublic<Catalog>(`/admissions/catalog?degree=${degree}`, { revalidate: CATALOG_REVALIDATE }),
       unavailable: false,
     };
   } catch {
@@ -59,6 +59,10 @@ const loadCatalog = cache(async () => {
 });
 
 const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value) ?? "";
+
+function degreeFrom(searchParams: SearchParams): "master" | "phd" {
+  return first(searchParams.degree).toLowerCase() === "phd" ? "phd" : "master";
+}
 
 function filtersFrom(searchParams: SearchParams): FinderFilters {
   return {
@@ -75,13 +79,20 @@ function filtersFrom(searchParams: SearchParams): FinderFilters {
 
 export async function generateMetadata({ searchParams: pending }: { searchParams: Promise<SearchParams> }): Promise<Metadata> {
   const searchParams = await pending;
-  const { catalog, unavailable } = await loadCatalog();
+  const degree = degreeFrom(searchParams);
+  const { catalog, unavailable } = await loadCatalog(degree);
   // One indexable page: a filtered view is the same list.
   const noIndex = Object.keys(searchParams).length > 0 || unavailable || !catalog?.programs.length;
   const year = catalog?.examYear ? toPersianDigits(catalog.examYear) : "";
   return pageMetadata({
-    title: `انتخاب رشتهٔ کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
-    description: "همهٔ کدهای رشته‌محل ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر از دفترچهٔ انتخاب رشته: فیلتر بر اساس گرایش، دوره، شهر و جنسیت، و ساختن فهرست انتخاب‌ها به ترتیب.",
+    title:
+      degree === "phd"
+        ? `انتخاب رشتهٔ دکتری کامپیوتر ۱۴۰۶${year ? `؛ کدها و ظرفیت‌ها (${year})` : ""}`
+        : `انتخاب رشتهٔ کنکور کامپیوتر${year ? `؛ کدها و ظرفیت‌های ارشد ${year}` : ""}`,
+    description:
+      degree === "phd"
+        ? "وضعیت کد رشته‌محل‌ها و ظرفیت‌های دکتری مهندسی کامپیوتر (۲۳۵۴)، IT (۲۳۵۸) و علوم کامپیوتر (۲۲۴۷) ۱۴۰۶ بر پایهٔ دفترچهٔ رسمی سازمان سنجش."
+        : "همهٔ کدهای رشته‌محل ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر از دفترچهٔ انتخاب رشته: فیلتر بر اساس گرایش، دوره، شهر و جنسیت، و ساختن فهرست انتخاب‌ها به ترتیب.",
     path: "/programs",
     noIndex,
   });
@@ -89,7 +100,8 @@ export async function generateMetadata({ searchParams: pending }: { searchParams
 
 export default async function ProgramsPage({ searchParams: pending }: { searchParams: Promise<SearchParams> }) {
   const searchParams = await pending;
-  const { catalog, unavailable } = await loadCatalog();
+  const degree = degreeFrom(searchParams);
+  const { catalog, unavailable } = await loadCatalog(degree);
 
   if (unavailable || !catalog) {
     return (
@@ -186,8 +198,10 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
       <header className="af-hero">
         <div className="af-wrap af-hero-grid">
           <div className="af-hero-copy">
-            <span className="af-eyebrow">ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر</span>
-            <h1>انتخاب رشتهٔ کنکور کامپیوتر</h1>
+            <span className="af-eyebrow">
+              {degree === "phd" ? "دکتری مهندسی کامپیوتر (۲۳۵۴)، IT (۲۳۵۸) و علوم کامپیوتر (۲۲۴۷)" : "ارشد مهندسی کامپیوتر، IT و علوم کامپیوتر"}
+            </span>
+            <h1>{degree === "phd" ? "انتخاب رشتهٔ دکتری کامپیوتر ۱۴۰۶" : "انتخاب رشتهٔ کنکور کامپیوتر"}</h1>
             {rows.length > 0 ? (
               <>
                 <p>
@@ -202,10 +216,23 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                 <div className="af-hero-actions">
                   <a className="af-cta" href="#finder">پیدا کردن کدها</a>
                   <Link className="af-cta af-cta-ghost" href="/choices">فهرست انتخاب‌های من</Link>
+                  <Link className="af-cta af-cta-ghost" href={degree === "phd" ? "/programs" : "/programs?degree=phd"}>
+                    {degree === "phd" ? "رشته‌محل‌های ارشد" : "بخش دکتری ۱۴۰۶"}
+                  </Link>
                 </div>
               </>
             ) : (
-              <p>کدهای رشته‌محل هر سال با منبع رسمی سازمان سنجش اینجا می‌آیند.</p>
+              <>
+                <p>
+                  {degree === "phd"
+                    ? "کدهای رشته‌محل و ظرفیت دقیق دکتری ۱۴۰۶ پس از آزمون ۱۶ بهمن ۱۴۰۵ و انتشار دفترچهٔ انتخاب رشتهٔ سازمان سنجش (بهار ۱۴۰۶) با منبع رسمی در همین جست‌وجوگر فعال می‌شوند."
+                    : "کدهای رشته‌محل هر سال با منبع رسمی سازمان سنجش اینجا می‌آیند."}
+                </p>
+                <div className="af-hero-actions">
+                  {degree === "phd" && <Link className="af-cta" href="/phd">مرجع دکتری ۱۴۰۶ + محاسبه‌گر نمره</Link>}
+                  <Link className="af-cta af-cta-ghost" href="/programs">مشاهدهٔ ۶۸۵ کد رشته‌محل ارشد</Link>
+                </div>
+              </>
             )}
           </div>
           <div className="af-hero-art" aria-hidden={rows.length === 0 || undefined}>
@@ -218,12 +245,25 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
         {rows.length === 0 ? (
           <ComingSoon
             icon="building"
-            title="کدهای رشته‌محل به‌زودی"
-            text="هر رشته‌محل فقط با منبع رسمی سازمان سنجش اینجا می‌آید."
-            alternatives={[
-              { href: "/articles/master-computer-engineering-capacity-1405", label: "ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵" },
-              { href: "/articles/admitted-ranks-by-university", label: "رتبهٔ قبولی هر دانشگاه" },
-            ]}
+            title={degree === "phd" ? "دفترچهٔ انتخاب رشتهٔ دکتری ۱۴۰۶ پس از آزمون ۱۶ بهمن منتشر می‌شود" : "کدهای رشته‌محل به‌زودی"}
+            text={
+              degree === "phd"
+                ? "هر کد رشته‌محل دکتری فقط از روی فایل رسمی دفترچهٔ انتخاب رشتهٔ سازمان سنجش بارگذاری می‌شود تا هیچ ظرفیت یا کد نادرستی نمایش داده نشود. تا زمان انتشار دفترچهٔ انتخاب رشتهٔ بهار ۱۴۰۶، می‌توانی از مرجع دکتری ۱۴۰۶، محاسبه‌گر نمرهٔ ۵۰/۵۰ و راهنمای دانشگاه‌ها و مصاحبه استفاده کنی."
+                : "هر رشته‌محل فقط با منبع رسمی سازمان سنجش اینجا می‌آید."
+            }
+            alternatives={
+              degree === "phd"
+                ? [
+                    { href: "/phd", label: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ + محاسبه‌گر و ۱۷۷ دفترچه" },
+                    { href: "/guides/phd-computer-universities-and-admission-stages-1406", label: "دانشگاه‌ها، دوره‌ها و مراحل پذیرش دکتری ۱۴۰۶" },
+                    { href: "/guides/phd-computer-interview-scoring-and-gpa", label: "امتیازدهی مصاحبهٔ دکتری و شانس با معدل متوسط" },
+                    { href: "/programs", label: "بازگشت به ۶۸۵ کد رشته‌محل کارشناسی ارشد" },
+                  ]
+                : [
+                    { href: "/articles/master-computer-engineering-capacity-1405", label: "ظرفیت ارشد مهندسی کامپیوتر ۱۴۰۵" },
+                    { href: "/articles/admitted-ranks-by-university", label: "رتبهٔ قبولی هر دانشگاه" },
+                  ]
+            }
           />
         ) : (
           <>

@@ -156,6 +156,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase11": { phase11DateIso: () => "", phase11SubjectContent: {} },
   "../content/phase12": { phase12EditorialPages: [] },
   "../content/phase33-guides": { phase33Guides: [] },
+  "../content/phase35-phd-guides": { phase35PhdGuides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": calendarApi,
   "./seo": seo,
@@ -238,6 +239,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase11": { phase11DateIso: () => "2026-09-10", phase11SubjectContent: { automata: { reviewedAt: "۱۴۰۵/۰۶/۱۹" } } },
   "../content/phase12": { phase12EditorialPages: [] },
   "../content/phase33-guides": { phase33Guides: [] },
+  "../content/phase35-phd-guides": { phase35PhdGuides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": {
     apiGetPublic: async (path) => {

@@ -9,6 +9,7 @@ import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
 import { phase33Guides } from "../content/phase33-guides";
+import { findPhase35PhdGuide, phase35PhdGuides } from "../content/phase35-phd-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
@@ -93,6 +94,7 @@ const TOOLS: HeroEntry[] = [
   { title: "بانک سؤال کنکور با پاسخ تشریحی (۸٬۱۰۰+ تست)", href: "/questions/subjects", kind: "ابزار" },
   { title: "بانک سؤالات تألیفی سطح دانشگاه‌های برتر", href: "/questions/authored", kind: "تألیفی" },
   { title: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان", href: "/english-vocab", kind: "زبان" },
+  { title: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ (ضرایب، محاسبه‌گر و ۱۷۷ دفترچه)", href: "/phd", kind: "دکتری" },
   { title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", href: "/report-cards", kind: "کارنامه" },
   { title: "جلسه‌های رایگان دوره‌ها در آپارات و یوتیوب", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
@@ -194,8 +196,8 @@ export default async function HomePage() {
   const publishedGuides = withoutMergedGuides((published ?? []).filter((item) => item.contentType === "GUIDE"));
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
-    .filter(([slug]) => publishedGuideSlugs.has(slug));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...guides])];
+    .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,
