@@ -92,6 +92,7 @@ const TOOLS: HeroEntry[] = [
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی (۸٬۱۰۰+ تست)", href: "/questions/subjects", kind: "ابزار" },
   { title: "بانک سؤالات تألیفی سطح دانشگاه‌های برتر", href: "/questions/authored", kind: "تألیفی" },
+  { title: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان", href: "/english-vocab", kind: "زبان" },
   { title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", href: "/report-cards", kind: "کارنامه" },
   { title: "جلسه‌های رایگان دوره‌ها در آپارات و یوتیوب", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
