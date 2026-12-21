@@ -216,11 +216,16 @@ export default function RankCalculatorPage() {
           <section aria-labelledby="rc-next">
             <h2 id="rc-next">قدم بعدی</h2>
             <ul className="rc-next">
+              <li><Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی، هدف‌گذاری تست خالص و زمان‌بندی جلسه ۱۴۰۶</Link></li>
               <li><Link href="/report-cards">کارنامه‌های کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)</Link></li>
+              <li><Link href="/programs">جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ارشد ۱۴۰۵</Link></li>
               <li><Link href="/budget">بودجه‌بندی ۱۷ ساله و میانهٔ درصد رتبه‌های کنکور ارشد ۱۴۰۶</Link></li>
+              <li><Link href="/english-vocab">بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت مرور فاصله‌دار رایگان</Link></li>
+              <li><Link href="/phd">مرجع و محاسبه‌گر کنکور دکتری کامپیوتر ۱۴۰۶ (۱-۵-۵ بدون GMAT)</Link></li>
+              <li><Link href="/articles/master-computer-admitted-ranks-full-table">جدول کامل رتبهٔ قبولی دانشگاه‌ها و گرایش‌های ارشد کامپیوتر</Link></li>
               <li><Link href="/articles/admitted-ranks-by-university">با چه رتبه‌ای کجا قبول شدند؟ رتبهٔ قبولی در ۲۶ رشته‌محل</Link></li>
               <li><Link href="/articles/read-exam-report-card">کارنامهٔ کنکور ارشد را چطور بخوانیم؟</Link></li>
-              <li><Link href="/guides/master-computer-engineering-1406">راهنمای ارشد مهندسی کامپیوتر ۱۴۰۶</Link></li>
+              <li><Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶ (راهنمای جامع دروس، ضرایب و منابع)</Link></li>
               <li><Link href="/consultations">رزرو مشاورهٔ تک‌جلسه‌ای کنکور ارشد و دکتری کامپیوتر</Link></li>
               <li><Link href="/admissions">مسیر انتخاب رشته</Link></li>
             </ul>

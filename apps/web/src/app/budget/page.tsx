@@ -217,6 +217,13 @@ export default function BudgetPage() {
             <li><Link href="/lesson-notes">درس‌نامه‌ها</Link></li>
             <li><Link href="/report-cards">کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)</Link></li>
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه رایگان از درصدها</Link></li>
+            <li><Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و زمان‌بندی جلسه ۱۴۰۶</Link></li>
+            <li><Link href="/programs">۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ارشد ۱۴۰۵</Link></li>
+            <li><Link href="/english-vocab">بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان</Link></li>
+            <li><Link href="/phd">مرجع و محاسبه‌گر کنکور دکتری کامپیوتر ۱۴۰۶</Link></li>
+            <li><Link href="/articles/master-computer-admitted-ranks-full-table">جدول کامل رتبهٔ قبولی دانشگاه‌ها و گرایش‌ها</Link></li>
+            <li><Link href="/articles/data-structures-practice-linked-lists-hashing">تمرین حل‌شدهٔ لیست پیوندی و درهم‌سازی (هش)</Link></li>
+            <li><Link href="/articles/algorithm-practice-sorting-and-order-statistics">تمرین‌های تشریحی مرتب‌سازی و آماره‌های ترتیبی</Link></li>
             <li><Link href="/guides/dynamic-programming-and-dijkstra-konkur-guide">جمع‌بندی برنامه‌ریزی پویا (DP) و الگوریتم دایکسترا</Link></li>
             <li><Link href="/guides/virtual-memory-paging-and-cache-konkur-guide">جمع‌بندی حافظهٔ مجازی، صفحه‌بندی، کش و خط لوله</Link></li>
             <li><Link href="/guides/automata-cfg-pda-turing-decidability-konkur-guide">جمع‌بندی نظریهٔ زبان‌ها؛ جدول بستار و تصمیم‌پذیری</Link></li>
