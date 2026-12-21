@@ -59,7 +59,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
             <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={56} height={56} unoptimized />
             <span>
               <strong>کنکور کامپیوتر</strong>
-              <small dir="ltr">kunkurcomputer.ir</small>
+              <small>مرجع کنکور ارشد کامپیوتر ۱۴۰۶ · <span dir="ltr">kunkurcomputer.ir</span></small>
             </span>
           </Link>
           <p>کلاس درس‌به‌درس، ویدیوی رایگان، راهنمای رسمی ۱۴۰۶ و ابزار انتخاب رشته برای ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.</p>

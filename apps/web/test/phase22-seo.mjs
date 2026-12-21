@@ -60,7 +60,7 @@ assert.deepEqual(
 const homeSrc = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
 const homeTitle = extractConstString(homeSrc, "HOME_PAGE_TITLE");
 const homeDesc = extractConstString(homeSrc, "HOME_PAGE_DESCRIPTION");
-assert.ok(homeTitle.startsWith("کنکور کامپیوتر؛"), `Homepage title must lead with exact brand/head query: ${homeTitle}`);
+assert.ok(homeTitle.startsWith("کنکور ارشد کامپیوتر"), `Homepage title must lead with exact head query: ${homeTitle}`);
 assert.ok(homeTitle.length <= 60, `Homepage title must stay <= 60 chars (got ${homeTitle.length})`);
 assert.ok(homeDesc.length >= 120 && homeDesc.length <= 158, `Homepage description out of range (${homeDesc.length})`);
 assert.ok(homeSrc.includes('href: "/guides/master-computer-engineering-1406"'), "Homepage must link directly to Master 1406 pillar guide");
