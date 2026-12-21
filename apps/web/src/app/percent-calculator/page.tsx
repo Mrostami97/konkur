@@ -180,6 +180,8 @@ export default function PercentCalculatorPage() {
           <h2 id="pc-next-title">ابزارها و راهنماهای مکمل برای تحلیل کارنامهٔ ۱۴۰۶</h2>
           <ul className="pc-links">
             <li><Link href="/rank-calculator/master-computer-engineering">تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶ با معدل و ۱٬۹۸۲ کارنامه</Link></li>
+            <li><Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶ (خروجی PDF)</Link></li>
+            <li><Link href="/articles/exam-1405-analysis">تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ (کلید، دشواری و درصد قبولی)</Link></li>
             <li><Link href="/report-cards">بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵ + میانهٔ ۲۸ رشته‌محل</Link></li>
             <li><Link href="/phd">مرجع و محاسبه‌گر کنکور دکتری کامپیوتر ۱۴۰۶ (۱-۵-۵ بدون GMAT)</Link></li>
             <li><Link href="/budget">بودجه‌بندی ۱۷ ساله و میانهٔ درصد هر بازهٔ رتبه</Link></li>
