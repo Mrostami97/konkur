@@ -518,6 +518,7 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestExam = maxIso((loadedExams ?? []).map((exam) => exam.updatedAt ?? exam.createdAt));
   const latestStaticHub = "2026-12-20T00:00:00.000Z";
   const latestPhase42Tool = "2026-12-21T00:00:00.000Z";
+  const latestPhase44Tool = "2026-12-22T00:00:00.000Z";
   const latestHome = maxIso([latestArticle, latestCourse, latestResource]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
@@ -527,6 +528,7 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/english-vocab", latestStaticHub);
   map.set("/percent-calculator", latestPhase42Tool);
   map.set("/phd", latestStaticHub);
+  map.set("/study-planner", latestPhase44Tool);
   map.set("/rank-calculator/master-computer-engineering", latestPhase42Tool);
   if (latestCourse) {
     map.set("/courses", latestCourse);
@@ -572,7 +574,7 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
     ]);
   }
   if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-21T00:00:00.000Z";
+    return "2026-12-22T00:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/report-cards.xml") {
     return "2026-12-20T00:00:00.000Z";

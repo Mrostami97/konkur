@@ -8,8 +8,8 @@ import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
 
-const title = "دروس کنکور ارشد کامپیوتر و IT ۱۴۰۶ | سرفصل و ضرایب";
-const description = "درس‌های کنکور ارشد مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر ۱۴۰۶ را مقایسه کن. ضریب هر بسته، سرفصل و پیش‌نیاز هر درس را ببین و تست‌های فصل را تمرین کن.";
+const title = "۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶؛ ضرایب ۱-۲-۴، سرفصل و تست";
+const description = "فهرست کامل ۱۱ درس رسمی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۲۷۷)، IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹): ضریب ۱-۲-۴، حذف ۵ درس قدیمی، بودجه ۱۷ ساله و بانک تست رایگان.";
 
 interface PublicSubjectSummary {
   code: string;
@@ -100,7 +100,7 @@ export default async function SubjectsPage() {
         <div className="pg-head">
           <div>
             <h2 id="master-tracks-title">ابتدا مجموعه‌ات را انتخاب کن</h2>
-            <p>برای مقایسهٔ ضرایب، راهنمای مجموعهٔ مورد نظرت را باز کن. برای تعداد سؤال‌های سال‌های قبل، <Link className="text-link" href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر</Link> را ببین.</p>
+            <p>برای مقایسهٔ ضرایب، راهنمای مجموعهٔ مورد نظرت را باز کن. برای تعداد سؤال‌های سال‌های قبل <Link className="text-link" href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر</Link>، برای تقسیم ساعت هفتگی <Link className="text-link" href="/study-planner">برنامه‌ریز مطالعهٔ ۱۴۰۶</Link> و برای بررسی سطح آزمون اخیر <Link className="text-link" href="/articles/exam-1405-analysis">تحلیل کنکور ارشد ۱۴۰۵</Link> را ببین.</p>
           </div>
         </div>
         <div className="pg-grid pg-grid-wide">

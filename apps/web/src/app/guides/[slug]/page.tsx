@@ -180,6 +180,12 @@ const PHD_1406_COMPANION_LINKS: RelatedPublicItem[] = [
     summary: "محاسبهٔ دقیق نمرهٔ منفی ۱/۳ و میانگین وزنی ۱-۵-۵ بدون GMAT + جدول زمان‌بندی جلسهٔ ۱۶ بهمن.",
   },
   {
+    href: "/study-planner",
+    title: "برنامه‌ریز مطالعه و روزشمار کنکور دکتری ۱۴۰۶ (آزمون ۱۶ بهمن)",
+    label: "برنامه‌ریز دکتری",
+    summary: "تقسیم ساعت هفتگی ریاضیات و تخصصی (ضرایب ۱-۵-۵) بر پایهٔ هفته‌های باقی‌مانده تا ۱۶ بهمن.",
+  },
+  {
     href: "/guides/booklets-and-answer-keys",
     title: "آرشیو رایگان دفترچه‌ها و کلیدهای رسمی دکتری کامپیوتر (۱۳۹۱ تا ۱۴۰۵)",
     label: "دفترچه و کلید دکتری",
@@ -350,6 +356,18 @@ const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
     title: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۳۸۹ تا ۱۴۰۵)",
     label: "بودجه‌بندی",
     summary: "تعداد سؤالات هر درس در ادوار گذشته و میانهٔ درصدها در هر بازهٔ رتبه.",
+  },
+  {
+    href: "/study-planner",
+    title: "برنامه‌ریز مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶ (رایگان)",
+    label: "برنامه‌ریز و روزشمار",
+    summary: "روزشمار زنده تا ۱۶ اردیبهشت ۱۴۰۶ و تقسیم ساعت هفتگی هر ۱۱ درس با خروجی چاپی.",
+  },
+  {
+    href: "/articles/exam-1405-analysis",
+    title: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵؛ کلید، دشواری و درصد قبولی",
+    label: "تحلیل ۱۴۰۵",
+    summary: "بررسی سطح دشواری ۹ درس دفترچهٔ ۱۴۰۵، درصد رتبه‌های برتر و تست‌های کلیدی ۱۴۰۶.",
   },
 ];
 
@@ -606,6 +624,12 @@ function staticGuideRelated(slug: string, phase12?: Phase12Page): RelatedPublicI
     pushUnique(companion);
   }
   if (phase12?.kind === "PLANNING") {
+    pushUnique({
+      href: "/study-planner",
+      title: "برنامه‌ریز هوشمند مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶",
+      label: "ابزار برنامه‌ریز",
+      summary: "روزشمار تا ۱۶ اردیبهشت و تقسیم خودکار ساعت هفتگی هر ۱۱ درس با خروجی PDF رایگان.",
+    });
     let added = 0;
     for (const candidateSlug of PLANNING_SIBLING_PRIORITY) {
       if (added >= 2) break;
@@ -654,6 +678,8 @@ const MASTER_1406_SUBJECTS_SECTION: EditorialPage["sections"][number] = {
     { label: "درس‌نامه‌ها و تمرین‌های حل‌شده", href: "/lesson-notes" },
     { label: "تخمین رتبه با ضرایب جدید ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
     { label: "ماشین‌حساب درصد نمرهٔ منفی و زمان‌بندی جلسه ۱۴۰۶", href: "/percent-calculator" },
+    { label: "برنامه‌ریز هوشمند مطالعه و روزشمار کنکور ۱۴۰۶", href: "/study-planner" },
+    { label: "تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ (دشواری و کارنامه‌ها)", href: "/articles/exam-1405-analysis" },
     { label: "بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵", href: "/report-cards" },
     { label: "جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی", href: "/programs" },
     { label: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان", href: "/english-vocab" },

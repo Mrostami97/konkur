@@ -103,6 +103,7 @@ const TOOLS: HeroEntry[] = [
   { title: "جلسه‌های رایگان دوره‌ها در آپارات و یوتیوب", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "ماشین‌حساب درصد نمرهٔ منفی، هدف تست خالص و زمان‌بندی ۱۴۰۶", href: "/percent-calculator", kind: "ابزار" },
+  { title: "برنامه‌ریز هوشمند مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶", href: "/study-planner", kind: "ابزار" },
   { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
@@ -117,6 +118,10 @@ const EXAM_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "viol
   { href: "/admissions", icon: "compass", tone: "blue", title: "انتخاب رشته", text: "با رتبه‌ات ببین کدام دانشگاه و گرایش در دسترس است و فهرست انتخاب‌هایت را بچین." },
   { href: "/programs", icon: "building", tone: "violet", title: "۶۸۵ کد رشته‌محل و ظرفیت", text: "جست‌وجوی ظرفیت رسمی ۶٬۸۹۰ صندلی ارشد کامپیوتر، IT و علوم کامپیوتر در کل کشور." },
   { href: "/exams", icon: "pace", tone: "amber", title: "شبیه‌ساز کنکور", text: "دفترچهٔ یک سال را در زمان واقعی بزن و کارنامهٔ مشابه کنکور بگیر." },
+  { href: "/study-planner", icon: "calendar", tone: "teal", title: "برنامه‌ریز و روزشمار ۱۴۰۶", text: "روزشمار تا ۱۶ اردیبهشت و تقسیم هوشمند ساعت هفتگی هر ۱۱ درس با خروجی PDF." },
+  { href: "/percent-calculator", icon: "bolt", tone: "blue", title: "محاسبهٔ درصد و زمان‌بندی", text: "درصد نمرهٔ منفی ۱/۳، میانگین وزنی ۱-۲-۴ و ۱-۵-۵ و چک‌پوینت زمان جلسه." },
+  { href: "/guides/booklets-and-answer-keys", icon: "doc", tone: "violet", title: "دانلود رایگان ۳۱۰ دفترچه", text: "آرشیو PDF دفترچه‌ها و کلیدهای رسمی ارشد و دکتری ۱۳۸۴ تا ۱۴۰۵ + تطبیق ۱۴۰۶." },
+  { href: "/articles/exam-1405-analysis", icon: "target", tone: "amber", title: "تحلیل کنکور ارشد ۱۴۰۵", text: "سطح دشواری ۹ درس دفترچهٔ ۱۴۰۵، درصد رتبه‌های برتر و تست‌های کلیدی ۱۴۰۶." },
 ];
 
 /** GET /questions/counts: questions and worked solutions per subject. */
