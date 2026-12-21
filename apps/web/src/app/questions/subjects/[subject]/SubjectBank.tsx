@@ -367,9 +367,49 @@ export function SubjectBank({
         <nav className="sb-more" aria-label="ادامهٔ مطالعهٔ این درس">
           <Link href={`/subjects/${code}`}>درس‌نامه، منابع و تست‌های نمونهٔ رایگان {title} ←</Link>
           {budget && <Link href={budget.href}>{budget.title} ←</Link>}
+          {code === "english" && (
+            <>
+              <Link href="/english-vocab">بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان ←</Link>
+              <Link href="/articles/konkur-1405-english-solutions">پاسخ تشریحی سؤالات زبان کنکور ارشد ۱۴۰۵ ←</Link>
+            </>
+          )}
+          {code === "data-structures-algorithms" && (
+            <>
+              <Link href="/articles/data-structures-practice-linked-lists-hashing">تمرین حل‌شدهٔ لیست پیوندی و درهم‌سازی (هش) ←</Link>
+              <Link href="/articles/algorithm-practice-sorting-and-order-statistics">تمرین‌های تشریحی مرتب‌سازی و آماره‌های ترتیبی ←</Link>
+              <Link href="/guides/clrs-algorithms-and-data-structures-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب CLRS برای کنکور ۱۴۰۶ ←</Link>
+            </>
+          )}
+          {code === "artificial-intelligence" && (
+            <>
+              <Link href="/articles/informed-search-konkur-tests">تست جست‌وجوی آگاهانه و A* با پاسخ تشریحی ←</Link>
+              <Link href="/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب راسل-نورویگ ۱۴۰۶ ←</Link>
+            </>
+          )}
+          {code === "digital-logic" && (
+            <>
+              <Link href="/articles/konkur-1404-digital-logic-solutions">پاسخ تشریحی مدار منطقی کنکور ۱۴۰۴ ←</Link>
+              <Link href="/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide">جمع‌بندی کارنو، فلیپ‌فلاپ و خط لوله ←</Link>
+            </>
+          )}
+          {code === "automata" && (
+            <>
+              <Link href="/articles/context-free-grammars-pda">آموزش و تست گرامرهای مستقل از متن و PDA ←</Link>
+              <Link href="/guides/automata-cfg-pda-turing-decidability-konkur-guide">جدول بستار و تصمیم‌پذیری نظریهٔ زبان‌ها ←</Link>
+            </>
+          )}
+          {(code === "linear-algebra" || code === "programming-fundamentals") && (
+            <>
+              <Link href="/guides/linear-algebra-and-c-programming-textbooks-1406">بهترین منابع ۲ درس جدید ۱۴۰۶ (جبر خطی و مبانی) ←</Link>
+              <Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶ (ضرایب ۱-۲-۴) ←</Link>
+            </>
+          )}
           {solutions.map((link) => (
             <Link key={link.slug} href={`/articles/${link.slug}`}>{link.title} ←</Link>
           ))}
+          <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و زمان‌بندی جلسه ←</Link>
+          <Link href="/rank-calculator/master-computer-engineering">تخمین رتبهٔ ارشد کامپیوتر ۱۴۰۶ ←</Link>
+          <Link href="/report-cards">بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵ ←</Link>
           <Link href={`/questions/build?subject=${encodeURIComponent(code)}`}>آزمون‌ساز: آزمون دلخواه از چند فصل ←</Link>
           <Link href="/questions/subjects">بانک فصل‌به‌فصل درس‌های دیگر ←</Link>
         </nav>

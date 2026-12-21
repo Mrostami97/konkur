@@ -50,14 +50,32 @@ const examAnalysisLinks: RelatedPublicItem[] = [
   {
     href: "/guides/master-computer-engineering-1406",
     title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای جامع دروس، ضرایب و منابع",
-    label: "راهنمای مرجع ۱۴۰۶",
+    label: "کنکور ارشد کامپیوتر",
     summary: "ببین دروس، ضرایب و ساختار مجموعهٔ ۱۲۷۷ در سال ۱۴۰۶ نسبت به ادوار گذشته چه تغییری کرده‌اند.",
+  },
+  {
+    href: "/report-cards",
+    title: "بانک ۱٬۹۸۲ کارنامهٔ واقعی کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵",
+    label: "کارنامه‌های واقعی",
+    summary: "میانه و چارک درصد هر درس در پنج بازهٔ رتبه و رتبهٔ قبولی ۲۸ رشته‌محل دولتی.",
+  },
+  {
+    href: "/percent-calculator",
+    title: "ماشین‌حساب درصد نمرهٔ منفی، هدف‌گذاری تست و زمان‌بندی ۱۴۰۶",
+    label: "محاسبهٔ درصد ۱۴۰۶",
+    summary: "درصد واقعی با نمرهٔ منفی ۱/۳، میانگین وزنی ۱-۲-۴ و ۱-۵-۵ و چک‌پوینت‌های زمان جلسه.",
   },
   {
     href: "/budget",
     title: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۳۸۹ تا ۱۴۰۵)",
     label: "بودجه‌بندی",
     summary: "مقایسهٔ تعداد تست هر درس در دفترچه‌های سال‌های گذشته و میانهٔ درصدها در هر بازهٔ رتبه.",
+  },
+  {
+    href: "/programs",
+    title: "جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ارشد ۱۴۰۵",
+    label: "ظرفیت دانشگاه‌ها",
+    summary: "فیلتر کدهای رسمی روزانه، شبانه، پردیس، مجازی و غیرانتفاعی ارشد کامپیوتر، IT و علوم کامپیوتر.",
   },
   {
     href: "/questions/subjects",
@@ -341,6 +359,12 @@ const AI_ADMISSION_LINKS: RelatedPublicItem[] = [
     summary: "جدول میانهٔ درصد ۵ بازهٔ رتبه و رتبهٔ قبولی ۲۸ رشته‌محل دولتی از جمله هوش مصنوعی شریف، تهران و امیرکبیر.",
   },
   {
+    href: "/programs",
+    title: "بانک ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ارشد ۱۴۰۵",
+    label: "ظرفیت‌ها",
+    summary: "فیلتر سریع ظرفیت روزانه، شبانه، مجازی و غیرانتفاعی هوش مصنوعی در تمام دانشگاه‌های ایران.",
+  },
+  {
     href: "/guides/master-ai-references-and-guide-1406",
     title: "منابع و معرفی گرایش ارشد هوش مصنوعی ۱۴۰۶ (۱٬۶۷۱ ظرفیت)",
     label: "منابع هوش مصنوعی",
@@ -358,7 +382,233 @@ const AI_ADMISSION_LINKS: RelatedPublicItem[] = [
     label: "تخمین رتبه",
     summary: "ببین با درصدهای فعلی‌ات شانس قبولی در هوش مصنوعی کدام دانشگاه را داری.",
   },
+  {
+    href: "/percent-calculator",
+    title: "ماشین‌حساب درصد نمرهٔ منفی و هدف‌گذاری تست خالص ۱۴۰۶",
+    label: "محاسبهٔ درصد",
+    summary: "حساب کن برای رسیدن به میانگین قبولی هوش مصنوعی شریف یا تهران چند تست خالص نیاز داری.",
+  },
 ];
+
+/**
+ * Curated internal links from our top-traffic GSC articles and crawled-not-indexed
+ * practice articles into flagship hubs (/report-cards, /programs, /english-vocab,
+ * /phd, /percent-calculator) and queued high-intent pages.
+ */
+const HIGH_TRAFFIC_HUB_LINKS: Record<string, RelatedPublicItem[]> = {
+  "sharif-tehran-amirkabir-comparison": [
+    {
+      href: "/report-cards",
+      title: "بانک ۱٬۹۸۲ کارنامهٔ واقعی ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵",
+      label: "کارنامه‌های واقعی",
+      summary: "مقایسهٔ دقیق میانه و چارک رتبهٔ قبولی شریف، تهران و امیرکبیر در ۲۸ رشته‌محل دولتی.",
+    },
+    {
+      href: "/programs",
+      title: "جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ۱۴۰۵",
+      label: "ظرفیت‌ها",
+      summary: "ظرفیت دقیق روزانه، شبانه و پردیس دانشگاه‌های شریف، تهران، امیرکبیر و علم‌وصنعت.",
+    },
+    {
+      href: "/articles/master-computer-admitted-ranks-full-table",
+      title: "جدول کامل رتبهٔ قبولی دانشگاه‌ها و گرایش‌های ارشد کامپیوتر",
+      label: "جدول رتبه قبولی",
+      summary: "مرجع یکپارچهٔ آخرین رتبه و میانهٔ قبولی دانشگاه‌های دولتی تهران و مراکز استان.",
+    },
+    {
+      href: "/guides/master-computer-pardis-sharif-tehran-amirkabir",
+      title: "پردیس خودگردان و کیش شریف، تهران و امیرکبیر ۱۴۰۶",
+      label: "پردیس خودگردان",
+      summary: "ظرفیت، تفاوت رتبه با روزانه و شرایط ثبت‌نام پردیس دانشگاه‌های برتر تهران.",
+    },
+    {
+      href: "/articles/master-without-exam-top-students",
+      title: "پذیرش ارشد کامپیوتر بدون کنکور (استعداد درخشان) ۱۴۰۶",
+      label: "استعداد درخشان",
+      summary: "شرایط معدل و رتبهٔ الف دانشگاه‌های شریف، تهران و امیرکبیر در سهمیهٔ بدون آزمون.",
+    },
+    {
+      href: "/phd",
+      title: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ (ضرایب ۱-۵-۵ و ۱۷۷ دفترچه)",
+      label: "کنکور دکتری ۱۴۰۶",
+      summary: "محاسبه‌گر نمرهٔ کتبی و مصاحبهٔ ۵۰/۵۰ برای ادامهٔ تحصیل در دانشگاه‌های برتر.",
+    },
+  ],
+  "konkur-1405-computer-engineering-solutions": [
+    {
+      href: "/percent-calculator",
+      title: "ماشین‌حساب درصد نمرهٔ منفی و میانگین وزنی ۱۴۰۶ (۱-۲-۴)",
+      label: "محاسبهٔ درصد",
+      summary: "پس از تصحیح دفترچهٔ ۱۴۰۵، درصد واقعی هر درس و میانگین وزنی ۱۴۰۶ را حساب کن.",
+    },
+    {
+      href: "/report-cards",
+      title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۵ و ۱۴۰۴ (۱٬۹۸۲ کارنامه)",
+      label: "کارنامهٔ ۱۴۰۵",
+      summary: "درصدهایت در آزمون ۱۴۰۵ را مستقیم با میانهٔ رتبه‌های ۱ تا ۳۰، ۳۱ تا ۱۰۰ و ۱۰۱ تا ۳۰۰ بسنج.",
+    },
+    {
+      href: "/articles/konkur-1405-english-solutions",
+      title: "پاسخ تشریحی سؤالات زبان کنکور ارشد کامپیوتر ۱۴۰۵",
+      label: "پاسخ زبان ۱۴۰۵",
+      summary: "تحلیل کامل تست‌های واژگان، کلوزتست و درک مطلب دفترچهٔ ۱۴۰۵.",
+    },
+    {
+      href: "/english-vocab",
+      title: "بانک ۱۲۰ واژهٔ پرتکرار زبان کنکور کامپیوتر + فلش‌کارت رایگان",
+      label: "واژگان زبان",
+      summary: "مرور فاصله‌دار واژگان کلیدی و پرتکرار زبان عمومی و تخصصی ارشد و دکتری.",
+    },
+    {
+      href: "/guides/master-computer-engineering-1406",
+      title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای جامع دروس، ضرایب و منابع",
+      label: "کنکور ارشد کامپیوتر",
+      summary: "تطبیق کامل دفترچهٔ ۱۴۰۵ با تغییرات و ضرایب جدید ۱-۲-۴ کنکور ۱۴۰۶.",
+    },
+  ],
+  "master-computer-engineering-capacity-1405": [
+    {
+      href: "/programs",
+      title: "جست‌وجوگر تعاملی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت ارشد ۱۴۰۵",
+      label: "بانک کدها",
+      summary: "فیلتر کامل ظرفیت‌ها بر اساس گرایش، دانشگاه، شهر، دوره و جنسیت.",
+    },
+    {
+      href: "/report-cards",
+      title: "بانک ۱٬۹۸۲ کارنامهٔ واقعی و میانهٔ ۲۸ رشته‌محل قبولی",
+      label: "کارنامه‌های واقعی",
+      summary: "ببین هر بازهٔ ظرفیت در کارنامه‌های واقعی با چه رتبه و درصدی پر شده است.",
+    },
+    {
+      href: "/guides/master-computer-period-types-comparison-1406",
+      title: "مقایسهٔ ۶ دورهٔ روزانه، شبانه، پردیس، آزاد، پیام‌نور و غیرانتفاعی",
+      label: "مقایسهٔ دوره‌ها",
+      summary: "تحلیل شهریه، محرومیت، اعتبار مدرک و شانس قبولی هر دوره در ارشد ۱۴۰۶.",
+    },
+    {
+      href: "/guides/master-computer-azad-university",
+      title: "رتبه و تراز قبولی ارشد کامپیوتر دانشگاه آزاد ۱۴۰۶",
+      label: "دانشگاه آزاد",
+      summary: "راهنمای واحدهای علوم‌تحقیقات، تهران مرکز، جنوب، شمال، کرج و نجف‌آباد.",
+    },
+    {
+      href: "/articles/master-computer-rank-100-report-card",
+      title: "کارنامهٔ رتبهٔ ۱۰۰ کنکور ارشد کامپیوتر (درصد و قبولی)",
+      label: "کارنامهٔ رتبه ۱۰۰",
+      summary: "درصدهای واقعی لازم برای تثبیت رتبهٔ دو رقمی و اوایل سه رقمی در ۱۲۷۷.",
+    },
+    {
+      href: "/articles/master-computer-rank-300-report-card",
+      title: "کارنامهٔ رتبهٔ ۳۰۰ کنکور ارشد کامپیوتر (درصد و قبولی)",
+      label: "کارنامهٔ رتبه ۳۰۰",
+      summary: "مرز دقیق درصدها برای قبولی در دانشگاه‌های دولتی برتر تهران.",
+    },
+  ],
+  "small-orientations-bioinformatics-algorithms-data-science": [
+    {
+      href: "/guides/master-bioinformatics-orientation-1406",
+      title: "معرفی و قبولی گرایش بیوانفورماتیک ارشد کامپیوتر (شریف و امیرکبیر)",
+      label: "بیوانفورماتیک ۱۴۰۶",
+      summary: "ظرفیت رسمی، دروس دانشگاهی، بازار کار پژوهشی و میانهٔ رتبهٔ قبولی.",
+    },
+    {
+      href: "/guides/master-data-science-and-data-mining-1406",
+      title: "ارشد علم داده و داده‌کاوی ۱۴۰۶ در مجموعه‌های ۱۲۷۷ و ۱۲۰۹",
+      label: "علم داده ۱۴۰۶",
+      summary: "مقایسهٔ گرایش‌های علم داده و داده‌کاوی در مهندسی و علوم کامپیوتر.",
+    },
+    {
+      href: "/programs",
+      title: "جست‌وجوی کدها و ظرفیت‌های بیوانفورماتیک، الگوریتم و علم داده",
+      label: "۶۸۵ کدرشته‌محل",
+      summary: "فیلتر فوری کدهای رسمی این سه گرایش در دفترچهٔ سازمان سنجش.",
+    },
+    {
+      href: "/report-cards",
+      title: "کارنامه‌های واقعی پذیرفته‌شدگان ۲۸ رشته‌محل ارشد کامپیوتر",
+      label: "۱٬۹۸۲ کارنامه",
+      summary: "جدول میانه و چارک‌های P25–P75 از جمله بیوانفورماتیک شریف (میانهٔ ۶۶).",
+    },
+  ],
+  "data-structures-practice-linked-lists-hashing": [
+    {
+      href: "/guides/trees-heaps-hashing-and-recurrences-konkur-guide",
+      title: "جمع‌بندی درخت‌ها (BST/AVL/RB)، هیپ، جداول هش و روابط بازگشتی",
+      label: "جمع‌بندی ساختمان داده",
+      summary: "جدول پیچیدگی زمانی، ضریب بار هش، خوشه‌بندی و ۵ اشتباه رایج کنکور ۱۴۰۶.",
+    },
+    {
+      href: "/guides/clrs-algorithms-and-data-structures-konkur-roadmap",
+      title: "راهنمای فصل‌به‌فصل کتاب CLRS (کورمن) برای کنکور ارشد ۱۴۰۶",
+      label: "نقشهٔ CLRS",
+      summary: "کدام ۱۱ فصل CLRS بیش از ۸۵٪ تست‌های ساختمان داده و الگوریتم را می‌سازند؟",
+    },
+    {
+      href: "/questions/subjects/data-structures-algorithms",
+      title: "بانک تست فصل‌به‌فصل ساختمان داده و الگوریتم با پاسخ تشریحی",
+      label: "بانک تست",
+      summary: "تمرین تست‌های طبقه‌بندی‌شدهٔ لیست پیوندی، درخت و هش از کنکورهای واقعی.",
+    },
+    {
+      href: "/percent-calculator",
+      title: "ماشین‌حساب درصد نمرهٔ منفی و هدف‌گذاری تست خالص ۱۴۰۶",
+      label: "محاسبهٔ درصد",
+      summary: "اثر هر تست خالص ساختمان داده (ضریب ۴) روی میانگین وزنی ۱۴۰۶ را بسنج.",
+    },
+  ],
+  "algorithm-practice-sorting-and-order-statistics": [
+    {
+      href: "/guides/clrs-algorithms-and-data-structures-konkur-roadmap",
+      title: "راهنمای فصل‌به‌فصل کتاب CLRS (کورمن) برای کنکور ارشد ۱۴۰۶",
+      label: "نقشهٔ CLRS",
+      summary: "اولویت‌بندی فصل‌های مرتب‌سازی، آماره‌های ترتیبی، DP و گراف در کورمن.",
+    },
+    {
+      href: "/guides/dynamic-programming-and-dijkstra-konkur-guide",
+      title: "جمع‌بندی برنامه‌ریزی پویا (DP) و الگوریتم دایکسترا برای کنکور",
+      label: "جمع‌بندی الگوریتم",
+      summary: "جدول الگوریتم‌های حریصانه، کوتاه‌ترین مسیر و اشتباهات رایج طراحی الگوریتم.",
+    },
+    {
+      href: "/questions/subjects/data-structures-algorithms",
+      title: "بانک تست فصل‌به‌فصل داده‌ساختارها و الگوریتم‌ها با پاسخ تشریحی",
+      label: "بانک تست",
+      summary: "تست‌های زمان‌دار مرتب‌سازی سریع، ادغام، هیپ و انتخاب خطی.",
+    },
+    {
+      href: "/report-cards",
+      title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)",
+      label: "کارنامه‌های واقعی",
+      summary: "ببین رتبه‌های زیر ۱۰۰ در بستهٔ ساختمان داده و الگوریتم چه درصدی زده‌اند.",
+    },
+  ],
+  "informed-search-konkur-tests": [
+    {
+      href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap",
+      title: "راهنمای فصل‌به‌فصل کتاب هوش مصنوعی راسل-نورویگ برای کنکور ۱۴۰۶",
+      label: "نقشهٔ راسل-نورویگ",
+      summary: "فصل‌های پرتست جست‌وجوی آگاهانه، A*، بازی، CSP، منطق و شبکه‌های بیزی.",
+    },
+    {
+      href: "/questions/subjects/artificial-intelligence",
+      title: "بانک تست فصل‌به‌فصل هوش مصنوعی با پاسخ تشریحی کامل",
+      label: "بانک تست هوش",
+      summary: "تمرین فصل‌به‌فصل سؤالات A*، هرس آلفا-بتا و ارضای محدودیت.",
+    },
+    {
+      href: "/guides/master-ai-references-and-guide-1406",
+      title: "منابع و معرفی گرایش ارشد هوش مصنوعی ۱۴۰۶ (۱٬۶۷۱ ظرفیت)",
+      label: "ارشد هوش مصنوعی",
+      summary: "مسیر کامل قبولی در هوش مصنوعی با ضرایب جدید ۱-۲-۴.",
+    },
+    {
+      href: "/report-cards",
+      title: "بانک ۱٬۹۸۲ کارنامهٔ واقعی و رتبهٔ قبولی هوش مصنوعی دانشگاه‌ها",
+      label: "کارنامه‌های واقعی",
+      summary: "میانهٔ رتبه و درصد واقعی قبولی هوش مصنوعی شریف، تهران، امیرکبیر و علم‌وصنعت.",
+    },
+  ],
+};
 
 export default async function ArticlePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
   const params = await pendingParams;
@@ -369,7 +619,7 @@ export default async function ArticlePage({ params: pendingParams }: { params: P
     ? examAnalysisLinks
     : params.slug === "master-ai-admission-ranks"
       ? AI_ADMISSION_LINKS
-      : [];
+      : HIGH_TRAFFIC_HUB_LINKS[params.slug] ?? [];
   if (result.article) {
     // A guide reached here is redirected to /guides by middleware.ts; if that
     // list was stale, the page still shows it, with /guides as its canonical.

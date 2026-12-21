@@ -102,6 +102,7 @@ const TOOLS: HeroEntry[] = [
   { title: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", href: "/report-cards", kind: "کارنامه" },
   { title: "جلسه‌های رایگان دوره‌ها در آپارات و یوتیوب", href: "/free-videos", kind: "ویدیو" },
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
+  { title: "ماشین‌حساب درصد نمرهٔ منفی، هدف تست خالص و زمان‌بندی ۱۴۰۶", href: "/percent-calculator", kind: "ابزار" },
   { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
