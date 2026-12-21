@@ -417,7 +417,7 @@ try {
   );
 
   const homeHtml = await (await fetch(`${baseUrl}/`)).text();
-  assert.match(visibleMarkup(homeHtml), /<h1[^>]*>[\s\S]*?ارشد و دکتری[\s\S]*?<\/h1>/);
+  assert.match(visibleMarkup(homeHtml), /<h1[^>]*>[\s\S]*?کنکور ارشد کامپیوتر[\s\S]*?دکتری[\s\S]*?<\/h1>/);
   const homeSchemas = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((match) => { const value = JSON.parse(match[1]); return Array.isArray(value) ? value : [value]; });
   assert.ok(

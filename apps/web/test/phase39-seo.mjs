@@ -36,7 +36,7 @@ for (const href of ["/report-cards", "/english-vocab", "/phd", "/programs"]) {
 }
 const homeTitle = homeSrc.match(/const HOME_PAGE_TITLE = "([^"]+)"/)?.[1] ?? "";
 const homeDesc = homeSrc.match(/const HOME_PAGE_DESCRIPTION =\s*"([^"]+)"/)?.[1] ?? "";
-assert.ok(homeTitle.startsWith("کنکور کامپیوتر؛") && homeTitle.length <= 60, `Homepage title invalid (${homeTitle.length})`);
+assert.ok(homeTitle.startsWith("کنکور ارشد کامپیوتر") && homeTitle.length <= 60, `Homepage title invalid (${homeTitle.length})`);
 assert.ok(homeDesc.length >= 120 && homeDesc.length <= 158, `Homepage description out of 120..158 (${homeDesc.length})`);
 
 // 4. Rank calculator CTR title targets free + 1,982 report cards cleanly within 60 chars.

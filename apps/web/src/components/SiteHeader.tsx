@@ -298,7 +298,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
             <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={42} height={42} priority unoptimized />
             <span>
               <strong>کنکور کامپیوتر</strong>
-              <small>کلاس، منابع و مسیر کنکور کامپیوتر</small>
+              <small>مرجع کنکور ارشد کامپیوتر و دکتری ۱۴۰۶</small>
             </span>
           </Link>
 

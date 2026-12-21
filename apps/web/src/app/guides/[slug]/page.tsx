@@ -71,9 +71,9 @@ const subjectTitleBySlug = new Map(editorialSubjects.map((item) => [item.slug, i
 
 const STATIC_GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
   "master-computer-engineering-1406": {
-    title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ ضرایب ۱-۲-۴، منابع، بودجه و تست",
+    title: "راهنمای مجموعه ۱۲۷۷ ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب و منابع",
     description:
-      "مرجع کامل کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷): ضرایب جدید ۱-۲-۴، ۱۱ درس رسمی، حذف ۵ درس قدیمی، بودجه‌بندی ۱۷ ساله، تخمین رتبه با ۱٬۹۸۲ کارنامه و تست.",
+      "راهنمای تخصصی مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر ۱۴۰۶): جدول ۱۱ درس با ضرایب ۱-۲-۴، حذف ۵ درس قدیم، منابع مرجع، بودجه‌بندی ۱۷ ساله و بانک تست.",
   },
   "master-exam-changes-1406": {
     title: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶؛ حذف ۵ درس و ضرایب ۱-۲-۴",
@@ -334,9 +334,15 @@ function withGuideSeoOverride(article: PublicArticleRecord): PublicArticleRecord
 
 const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
   {
+    href: "/",
+    title: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (بانک ۸٬۱۲۳ تست و ۱۲ ابزار رایگان)",
+    label: "کنکور ارشد کامپیوتر",
+    summary: "صفحهٔ اصلی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: جدول دروس ۱-۲-۴، تخمین رتبه، کارنامه‌ها، برنامه‌ریز و بانک تست.",
+  },
+  {
     href: "/guides/master-computer-engineering-1406",
-    title: "کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای جامع دروس، ضرایب، منابع و گرایش‌ها",
-    label: "راهنمای مرجع ۱۴۰۶",
+    title: "راهنمای مجموعه ۱۲۷۷ ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب و منابع",
+    label: "راهنمای مجموعه ۱۲۷۷",
     summary: "نمای کامل مجموعهٔ ۱۲۷۷، جدول ۱۱ درس، تغییرات ۱۴۰۶ نسبت به ۱۴۰۵، منابع و ظرفیت پذیرش.",
   },
   {
@@ -673,6 +679,7 @@ const MASTER_1406_SUBJECTS_SECTION: EditorialPage["sections"][number] = {
     ],
   },
   links: [
+    { label: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (صفحهٔ اصلی و ۱۲ ابزار رایگان)", href: "/" },
     { label: "نقشهٔ کامل درس‌ها و پیش‌نیازها", href: "/subjects" },
     { label: "بانک تست فصل‌به‌فصل کنکور کامپیوتر", href: "/questions/subjects" },
     { label: "درس‌نامه‌ها و تمرین‌های حل‌شده", href: "/lesson-notes" },

@@ -19,6 +19,7 @@ import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merg
 import { toPersianDigits } from "../lib/format";
 import { guidePaths } from "../lib/guide-paths";
 import { absoluteUrl, pageMetadata, SHARE_IMAGE } from "../lib/seo";
+import { faqSchemaFromPairs } from "../lib/faq-schema";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
@@ -39,9 +40,9 @@ import "./start.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-const HOME_PAGE_TITLE = "کنکور کامپیوتر؛ بانک ۸٬۱۲۳ تست تشریحی و تخمین رتبه ۱۴۰۶";
+const HOME_PAGE_TITLE = "کنکور ارشد کامپیوتر ۱۴۰۶ | بانک ۸٬۱۲۳ تست و تخمین رتبه";
 const HOME_PAGE_DESCRIPTION =
-  "سایت تخصصی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: بانک ۸٬۱۲۳ تست تشریحی رایگان، تخمین رتبه با ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵، بودجه‌بندی و واژگان زبان.";
+  "مرجع تخصصی کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷، IT و علوم کامپیوتر) و دکتری: دروس و ضرایب ۱-۲-۴، ۸٬۱۲۳ تست تشریحی، تخمین رتبه با ۱٬۹۸۲ کارنامه و دفترچه رایگان.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_PAGE_TITLE,
@@ -123,6 +124,84 @@ const EXAM_TOOLS: { href: string; icon: GlyphName; tone: "teal" | "blue" | "viol
   { href: "/guides/booklets-and-answer-keys", icon: "doc", tone: "violet", title: "دانلود رایگان ۳۱۰ دفترچه", text: "آرشیو PDF دفترچه‌ها و کلیدهای رسمی ارشد و دکتری ۱۳۸۴ تا ۱۴۰۵ + تطبیق ۱۴۰۶." },
   { href: "/articles/exam-1405-analysis", icon: "target", tone: "amber", title: "تحلیل کنکور ارشد ۱۴۰۵", text: "سطح دشواری ۹ درس دفترچهٔ ۱۴۰۵، درصد رتبه‌های برتر و تست‌های کلیدی ۱۴۰۶." },
 ];
+
+const HOME_1406_PACKAGES: readonly {
+  pack: string;
+  weight: string;
+  share: string;
+  subjects: readonly { label: string; href: string }[];
+  note: string;
+}[] = [
+  {
+    pack: "زبان عمومی و تخصصی انگلیسی",
+    weight: "ضریب ۱",
+    share: "۱۴٫۳٪ نمرهٔ کل",
+    subjects: [
+      { label: "زبان عمومی و تخصصی", href: "/subjects/english" },
+      { label: "۱۲۰ واژهٔ پرتکرار + فلش‌کارت", href: "/english-vocab" },
+    ],
+    note: "تداوم ساختار سال‌های قبل؛ مرور روزانهٔ واژگان و درک مطلب بیشترین بازده را دارد.",
+  },
+  {
+    pack: "بستهٔ ریاضیات (۳ درس)",
+    weight: "ضریب ۲",
+    share: "۲۸٫۶٪ نمرهٔ کل",
+    subjects: [
+      { label: "ریاضیات گسسته", href: "/subjects/discrete-math" },
+      { label: "آمار و احتمال مهندسی", href: "/subjects/statistics" },
+      { label: "جبر خطی (جدید ۱۴۰۶)", href: "/subjects/linear-algebra" },
+    ],
+    note: "ریاضی عمومی ۱ و ۲ از مجموعهٔ ۱۲۷۷ حذف شده و جبر خطی جایگزین آن شده است.",
+  },
+  {
+    pack: "بستهٔ دروس تخصصی (۷ درس)",
+    weight: "ضریب ۴",
+    share: "۵۷٫۱٪ نمرهٔ کل",
+    subjects: [
+      { label: "داده‌ساختارها و الگوریتم‌ها", href: "/subjects/data-structures-algorithms" },
+      { label: "سیستم‌های عامل", href: "/subjects/operating-systems" },
+      { label: "معماری کامپیوتر", href: "/subjects/computer-architecture" },
+      { label: "مدارهای منطقی", href: "/subjects/digital-logic" },
+      { label: "نظریهٔ زبان‌ها و ماشین‌ها", href: "/subjects/automata" },
+      { label: "هوش مصنوعی", href: "/subjects/artificial-intelligence" },
+      { label: "مبانی برنامه‌سازی (جدید ۱۴۰۶)", href: "/subjects/programming-fundamentals" },
+    ],
+    note: "شبکه، پایگاه داده، سیگنال‌ها و الکترونیک دیجیتال از ۱۲۷۷ حذف شده‌اند (شبکه و دیتابیس در IT کد ۱۲۷۶ باقی است).",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷) چیست؟",
+    answer:
+      "در کنکور ارشد مهندسی و علم کامپیوتر ۱۴۰۶ همهٔ گرایش‌ها با یک ساختار واحد سنجیده می‌شوند: زبان انگلیسی با ضریب ۱، بستهٔ ریاضیات (گسسته، آمار و احتمال، جبر خطی) با ضریب ۲، و بستهٔ دروس تخصصی (داده‌ساختارها و الگوریتم‌ها، سیستم‌عامل، مدار منطقی، معماری کامپیوتر، نظریهٔ زبان‌ها، هوش مصنوعی و مبانی برنامه‌سازی) با ضریب ۴.",
+  },
+  {
+    question: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶ نسبت به سال ۱۴۰۵ چیست؟",
+    answer:
+      "در مجموعهٔ ۱۲۷۷ سال ۱۴۰۶ پنج درس ریاضی عمومی ۱ و ۲، شبکه‌های کامپیوتری، پایگاه داده، سیگنال‌ها و سیستم‌ها و الکترونیک دیجیتال حذف شده‌اند و دو درس جبر خطی (ضریب ۲) و مبانی کامپیوتر و برنامه‌سازی (ضریب ۴) به سرفصل اضافه شده‌اند. همچنین ضرایب همهٔ گرایش‌ها یکپارچه ۱-۲-۴ شده است.",
+  },
+  {
+    question: "تاریخ ثبت‌نام و برگزاری کنکور ارشد کامپیوتر ۱۴۰۶ چه زمانی است؟",
+    answer:
+      "بر اساس اطلاعیهٔ رسمی سازمان سنجش، ثبت‌نام کنکور ارشد ۱۴۰۶ از ۳۰ آذر تا ۶ دی ۱۴۰۵ انجام می‌شود و آزمون روزهای پنجشنبه و جمعه ۱۶ و ۱۷ اردیبهشت ۱۴۰۶ برگزار خواهد شد. همچنین آزمون دکتری کامپیوتر ۱۴۰۶ روز جمعه ۱۶ بهمن ۱۴۰۵ است.",
+  },
+  {
+    question: "برای قبولی در دانشگاه شریف و تهران در ارشد کامپیوتر چه رتبه و درصدی لازم است؟",
+    answer:
+      "بر پایهٔ ۱٬۹۸۲ کارنامهٔ واقعی منتشرشده در سایت کنکور کامپیوتر، میانهٔ رتبهٔ قبولی روزانهٔ هوش مصنوعی شریف ۱۵، نرم‌افزار شریف ۳۹ و هوش مصنوعی دانشگاه تهران ۴۲ بوده است؛ رتبه‌های زیر ۵۰ معمولاً میانگین ۵۰ تا ۶۰ درصد در دروس تخصصی هسته‌ای ثبت کرده‌اند.",
+  },
+  {
+    question: "بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ کدام‌اند؟",
+    answer:
+      "بهترین ترکیب برای ۱۴۰۶، انتخاب یک منبع استاندارد برای هر درس (مانند CLRS برای الگوریتم، سیلبرشاتز برای سیستم‌عامل، پترسون و هنسی برای معماری، مانو برای مدار منطقی، روزن برای گسسته، استرنگ برای جبر خطی و دایتل برای C/C++) همراه با حل تست‌های فصل‌به‌فصل کنکور ۱۳۸۹ تا ۱۴۰۵ است.",
+  },
+  {
+    question: "تفاوت مجموعهٔ ۱۲۷۷ (مهندسی کامپیوتر) با ۱۲۷۶ (IT) و ۱۲۰۹ (علوم کامپیوتر) چیست؟",
+    answer:
+      "در ۱۴۰۶ مجموعهٔ ۱۲۷۷ شامل جبر خطی، مدار، معماری، نظریه و مبانی برنامه‌سازی است اما شبکه و دیتابیس ندارد؛ در مقابل در مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) شبکه و پایگاه داده با ضریب ۴ باقی مانده‌اند. مجموعهٔ ۱۲۰۹ (علوم کامپیوتر) نیز در ۱۴۰۶ به رشتهٔ اصلی تبدیل شده و ضرایب ۲-۳-۴ دارد.",
+  },
+] as const;
 
 /** GET /questions/counts: questions and worked solutions per subject. */
 interface BankCounts { samples?: number; subjects: Record<string, number>; solved?: Record<string, number> }
@@ -228,27 +307,45 @@ export default async function HomePage() {
   }));
   const searchEntries = unique([...searchDestinations, ...TOOLS, ...subjectEntries, ...courseEntries, ...guideEntries, ...articleEntries]);
 
-  const homeWebPage = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${absoluteUrl("/")}#webpage`,
-    url: absoluteUrl("/"),
-    name: HOME_PAGE_TITLE,
-    description: HOME_PAGE_DESCRIPTION,
-    inLanguage: "fa-IR",
-    isPartOf: { "@id": absoluteUrl("/#website") },
-    about: { "@id": absoluteUrl("/#organization") },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: absoluteUrl(SHARE_IMAGE.url),
-      width: SHARE_IMAGE.width,
-      height: SHARE_IMAGE.height,
+  const homeFaqSchema = faqSchemaFromPairs([...HOME_FAQS], absoluteUrl("/"));
+  const homeStructured: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${absoluteUrl("/")}#webpage`,
+      url: absoluteUrl("/"),
+      name: HOME_PAGE_TITLE,
+      description: HOME_PAGE_DESCRIPTION,
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      about: { "@id": absoluteUrl("/#organization") },
+      mainEntity: { "@id": `${absoluteUrl("/")}#tools` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl(SHARE_IMAGE.url),
+        width: SHARE_IMAGE.width,
+        height: SHARE_IMAGE.height,
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${absoluteUrl("/")}#tools`,
+      name: "ابزارهای رایگان کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
+      numberOfItems: EXAM_TOOLS.length,
+      itemListElement: EXAM_TOOLS.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.title,
+        url: absoluteUrl(tool.href),
+      })),
+    },
+    ...(homeFaqSchema ? [homeFaqSchema] : []),
+  ];
 
   return (
     <main className="h">
-      <StructuredData data={homeWebPage} />
+      <StructuredData data={homeStructured} />
 
       {/* What the site is for, a search box, and the two ways in. */}
       <section className="hx-hero">
@@ -273,9 +370,9 @@ export default async function HomePage() {
               از اینجا تا شریف
             </p>
             <h1>
-              کنکور کامپیوتر{" "}
+              کنکور ارشد کامپیوتر{" "}
               <br />
-              <span className="hx-h1-accent">ارشد و دکتری <span className="hx-sharif">۱۴۰۶<svg aria-hidden="true" viewBox="0 0 138 14" preserveAspectRatio="none">
+              <span className="hx-h1-accent">و دکتری کامپیوتر <span className="hx-sharif">۱۴۰۶<svg aria-hidden="true" viewBox="0 0 138 14" preserveAspectRatio="none">
                 <path d="M3 10 Q51 -3 135 6 Q66 4 3 13Z" fill="currentColor" />
               </svg></span></span>
             </h1>
@@ -471,6 +568,93 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Authoritative 1406 Master's Computer Engineering reference summary + FAQPage on / */}
+      <section className="hc-sec hm-sec" aria-labelledby="hm-guide-title">
+        <div className="h-wrap hm-wrap">
+          <header className="hx-head">
+            <div>
+              <p className="hc-eyebrow">مرجع رسمی ۱۴۰۶</p>
+              <h2 id="hm-guide-title">همه‌چیز دربارهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دروس، ضرایب ۱-۲-۴ و تقویم)</h2>
+              <p>
+                ساختار یکپارچهٔ مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر)، مقایسه با IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، و دسترسی مستقیم به ابزارهای رایگان.
+              </p>
+            </div>
+            <Link href="/guides/master-computer-engineering-1406" className="h-link">جزئیات کامل مجموعهٔ ۱۲۷۷ ←</Link>
+          </header>
+
+          <div className="hm-facts">
+            <Link href="/guides/registration-calendar-1406" className="hm-fact">
+              <span>ثبت‌نام رسمی سنجش</span>
+              <strong>۳۰ آذر تا ۶ دی ۱۴۰۵</strong>
+            </Link>
+            <Link href="/study-planner" className="hm-fact">
+              <span>تاریخ آزمون ارشد ۱۴۰۶</span>
+              <strong>۱۶ و ۱۷ اردیبهشت ۱۴۰۶</strong>
+            </Link>
+            <Link href="/programs" className="hm-fact">
+              <span>ظرفیت کل کشور</span>
+              <strong>۶٬۸۹۰ صندلی · ۶۸۵ کد</strong>
+            </Link>
+            <Link href="/report-cards" className="hm-fact">
+              <span>دیتای واقعی سایت</span>
+              <strong>۱٬۹۸۲ کارنامه + ۳۱۰ PDF</strong>
+            </Link>
+          </div>
+
+          <div className="hm-table-wrap">
+            <table className="hm-table">
+              <caption>جدول رسمی ۱۱ درس و ضرایب کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">بستهٔ امتحانی</th>
+                  <th scope="col">ضریب و وزن</th>
+                  <th scope="col">درس‌های رسمی ۱۴۰۶ (لینک سرفصل و تست)</th>
+                  <th scope="col">تغییر نسبت به ۱۴۰۵</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HOME_1406_PACKAGES.map((row) => (
+                  <tr key={row.pack}>
+                    <th scope="row">{row.pack}</th>
+                    <td>
+                      <strong>{row.weight}</strong>
+                      <small>{row.share}</small>
+                    </td>
+                    <td>
+                      <span className="hm-subject-links">
+                        {row.subjects.map((subject) => (
+                          <Link key={subject.href} href={subject.href}>{subject.label}</Link>
+                        ))}
+                      </span>
+                    </td>
+                    <td>{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="hm-cross-note">
+            داوطلب مجموعه‌های هم‌خانواده هستی؟ جدول ضرایب{" "}
+            <Link href="/guides/master-information-technology-1406">ارشد فناوری اطلاعات (کد ۱۲۷۶)</Link>،{" "}
+            <Link href="/guides/master-computer-science-1406">ارشد علوم کامپیوتر (کد ۱۲۰۹)</Link> و{" "}
+            <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶ (آزمون ۱۶ بهمن، بدون GMAT)</Link> را هم همین‌جا مقایسه کن.
+          </p>
+
+          <div className="hm-faq" id="faq">
+            <h3>پرسش‌های پرتکرار کنکور ارشد کامپیوتر ۱۴۰۶</h3>
+            <div className="hm-faq-grid">
+              {HOME_FAQS.map((item) => (
+                <details className="hm-faq-item" key={item.question}>
+                  <summary><h4>{item.question}</h4></summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
     </main>
   );
