@@ -19,8 +19,9 @@ type ArchiveSelection = NonNullable<ReturnType<typeof getBookletArchiveSelection
 type BookletEntry = NonNullable<ReturnType<typeof getBookletEntry>>;
 type BookletSource = BookletEntry["sources"][number];
 
-const title = "آرشیو دفترچه‌های کنکور کامپیوتر";
-const description = "مشاهده و دانلود مستقیم دفترچهٔ سؤالات و کلید کنکور ارشد و دکتری کامپیوتر از ۱۴۰۵ تا ۱۳۸۴، به تفکیک سال، مجموعه و گرایش.";
+const title = "دانلود رایگان ۳۱۰ دفترچه و کلید کنکور کامپیوتر (۱۳۸۴–۱۴۰۵)";
+const description =
+  "دانلود مستقیم و رایگان ۳۱۰ فایل PDF دفترچه سؤالات و کلید رسمی کنکور ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴ تا ۱۴۰۵) + جدول تطبیق با سرفصل ۱۴۰۶.";
 const sanjesh = "https://www8.sanjesh.org/noet_tk/";
 const collectionIcons: Record<string, GlyphName> = {
   "computer-engineering": "chip",
@@ -479,6 +480,20 @@ export default async function BookletArchivePage({ params }: PageProps) {
                   <small>تمرین تست‌های همین سال‌ها به تفکیک درس و فصل‌های سرفصل ۱۴۰۶</small>
                 </div>
                 <Link href="/questions/subjects" className="button button-secondary">ورود به بانک سؤال ←</Link>
+              </li>
+              <li className="ba-source">
+                <div>
+                  <strong>ماشین‌حساب درصد نمرهٔ منفی و میانگین وزنی ۱۴۰۶</strong>
+                  <small>پس از حل دفترچه، درصد واقعی ۱/۳، میانگین ۱-۲-۴ یا ۱-۵-۵ و زمان‌بندی جلسه را حساب کن</small>
+                </div>
+                <Link href="/percent-calculator" className="button button-secondary">محاسبهٔ درصد ←</Link>
+              </li>
+              <li className="ba-source">
+                <div>
+                  <strong>بانک ۱٬۹۸۲ کارنامهٔ واقعی ارشد ۱۴۰۴ و ۱۴۰۵</strong>
+                  <small>درصد دفترچه‌ای که زدی را مستقیم با میانهٔ رتبه‌های زیر ۱۰۰ و زیر ۳۰۰ بسنج</small>
+                </div>
+                <Link href="/report-cards" className="button button-secondary">مشاهدهٔ کارنامه‌ها ←</Link>
               </li>
             </ul>
           </section>

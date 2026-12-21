@@ -169,6 +169,10 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription: 
     seoTitle: "رتبه قبولی ارشد کامپیوتر دانشگاه شریف | درصد از ۱۵۱ کارنامه",
     seoDescription: "با چه رتبه و درصدی در ارشد کامپیوتر دانشگاه صنعتی شریف قبول می‌شویم؟ جدول میانهٔ رتبه، درصد هر درس و معدل گرایش‌های شریف از ۱۵۱ کارنامهٔ واقعی ۱۴۰۰ تا ۱۴۰۴.",
   },
+  "master-computer-engineering-capacity-1405": {
+    seoTitle: "ظرفیت ارشد کامپیوتر ۱۴۰۵ و ۱۴۰۶؛ جدول ۶٬۸۹۰ صندلی و گرایش",
+    seoDescription: "آمار رسمی ۶۸۵ کدرشته‌محل و ۶٬۸۹۰ ظرفیت ارشد کامپیوتر، IT و علوم کامپیوتر (۵٬۱۷۳ مهندسی کامپیوتر): تفکیک روزانه، شبانه، پردیس، مجازی و غیرانتفاعی + فیلتر.",
+  },
 };
 
 function insertBeforeFaqAndAppendFaqs(
