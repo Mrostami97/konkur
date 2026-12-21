@@ -21,7 +21,7 @@ type BookletSource = BookletEntry["sources"][number];
 
 const title = "دانلود رایگان ۳۱۰ دفترچه و کلید کنکور کامپیوتر (۱۳۸۴–۱۴۰۵)";
 const description =
-  "دانلود مستقیم و رایگان ۳۱۰ فایل PDF دفترچه سؤالات و کلید رسمی کنکور ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴ تا ۱۴۰۵) + جدول تطبیق با سرفصل ۱۴۰۶.";
+  "آرشیو دفترچه‌های کنکور کامپیوتر: دانلود رایگان ۳۱۰ فایل PDF سؤال و کلید رسمی ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴–۱۴۰۵) + جدول تطبیق ۱۴۰۶.";
 const sanjesh = "https://www8.sanjesh.org/noet_tk/";
 const collectionIcons: Record<string, GlyphName> = {
   "computer-engineering": "chip",
