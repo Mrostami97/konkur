@@ -133,7 +133,13 @@ export default async function SubjectsIndexPage() {
             </div>
           </div>
           <nav className="sb-more" aria-label="مسیرهای مکمل تمرین">
-            <Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶؛ جدول دروس، ضرایب و منابع ←</Link>
+            <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱۱ درس ۱-۲-۴ و ابزارها) ←</Link>
+            <Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع) ←</Link>
+            <Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF) ←</Link>
+            <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴ ←</Link>
+            <Link href="/rank-calculator/master-computer-engineering">تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶ (۱٬۹۸۲ کارنامه) ←</Link>
+            <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (چاپی PDF) ←</Link>
+            <Link href="/universities">مقایسهٔ دانشگاه‌ها و رتبهٔ قبولی ارشد کامپیوتر ۱۴۰۶ ←</Link>
             <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶؛ ضرایب جدید، محاسبه‌گر و دفترچه‌ها ←</Link>
             <Link href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (تعداد سؤالات ۱۳۸۹ تا ۱۴۰۵) ←</Link>
             <Link href="/guides/booklets-and-answer-keys">آرشیو PDF دفترچه و کلید رسمی کنکور ارشد و دکتری ←</Link>

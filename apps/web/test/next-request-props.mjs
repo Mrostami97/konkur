@@ -206,9 +206,10 @@ try {
   assert.equal(index.response.status, 200);
   assert.match(index.body, /<sitemapindex/);
   const locations = [...index.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  assert.equal(locations.length, 8, "the fixture has no published topics, while /report-cards always serves its 1,982-scorecard aggregate dataset");
+  assert.equal(locations.length, 9, "the fixture has no published topics, while /report-cards and /sitemaps/videos.xml are always populated");
   assert.ok(!locations.includes("/sitemaps/topics.xml"));
   assert.ok(locations.includes("/sitemaps/report-cards.xml"));
+  assert.ok(locations.includes("/sitemaps/videos.xml"));
   for (const route of locations) {
     const sitemap = await read(route);
     assert.equal(sitemap.response.status, 200, route);
@@ -221,12 +222,12 @@ try {
   reportCards = 1;
   const populatedIndex = await read("/sitemap.xml");
   assert.equal(populatedIndex.response.status, 200);
-  assert.equal([...populatedIndex.body.matchAll(/<loc>/g)].length, 9, "new content must restore optional maps without a rebuild");
+  assert.equal([...populatedIndex.body.matchAll(/<loc>/g)].length, 10, "new content must restore optional maps without a rebuild");
   assert.match(populatedIndex.body, /\/sitemaps\/topics.xml/);
   assert.match(populatedIndex.body, /\/sitemaps\/report-cards.xml/);
   topics = [];
   reportCards = 0;
-  assert.equal([...(await read("/sitemap.xml")).body.matchAll(/<loc>/g)].length, 8);
+  assert.equal([...(await read("/sitemap.xml")).body.matchAll(/<loc>/g)].length, 9);
   for (const source of ["topics", "availability"]) {
     topicsAvailable = source !== "topics";
     availabilityAvailable = source !== "availability";

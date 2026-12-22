@@ -384,6 +384,13 @@ export default function PhdHubPage() {
               </details>
             ))}
           </div>
+          <p className="phd-sub" style={{ marginTop: "0.75rem" }}>
+            ابزارهای مکمل ۱۴۰۶:{" "}
+            <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار دکتری ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
+            <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و ضرایب ۱-۵-۵ دکتری</Link> ·{" "}
+            <Link href="/universities">مقایسهٔ دانشگاه‌های برتر کامپیوتر</Link> ·{" "}
+            <Link href="/">مرجع جامع کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</Link>
+          </p>
           <CiteDataBox
             url={url}
             label="مرجع کنکور دکتری کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶ — کنکور کامپیوتر"
