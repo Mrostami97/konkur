@@ -182,6 +182,10 @@ export default function StudyPlannerPage() {
               <strong>تقویم رسمی ثبت‌نام و روزشمار ۱۴۰۶ ←</strong>
               <span>تاریخ دقیق ثبت‌نام (۳۰ آذر تا ۶ دی)، زمان آزمون و لینک اطلاعیه‌های رسمی سازمان سنجش.</span>
             </Link>
+            <Link className="sp-handoff-card" href="/poster-1406">
+              <strong>پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (چاپی PDF) ←</strong>
+              <span>جدول ۱۱ درس و ضرایب ۱-۲-۴، ۵ درس حذف‌شده و میانهٔ رتبهٔ ۵ دانشگاه برتر در یک صفحه.</span>
+            </Link>
             <Link className="sp-handoff-card" href="/percent-calculator">
               <strong>ماشین‌حساب درصد نمرهٔ منفی و زمان‌بندی ←</strong>
               <span>درصد آزمون‌های آزمایشی را با نمرهٔ منفی ۱/۳ حساب کن و زمان جلسه را دقیقه‌ای ببند.</span>
