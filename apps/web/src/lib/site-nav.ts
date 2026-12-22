@@ -115,6 +115,7 @@ export const TOOLS_MENU: NavMenu = {
       links: [
         { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه", hint: "با ضرایب جدید ارشد ۱۴۰۶", glyph: "target" },
         { href: "/percent-calculator", label: "محاسبهٔ درصد و زمان‌بندی", hint: "نمرهٔ منفی، هدف تست خالص و زمان جلسه", glyph: "pace" },
+        { href: "/gpa-calculator", label: "محاسبهٔ اثر معدل و تراز", hint: "جبران معدل پایین و مقایسهٔ دو کارنامه", glyph: "curve" },
         { href: "/report-cards", label: "کارنامه‌های قبولی", hint: "درصد، تراز و رتبهٔ پذیرفته‌شدگان", glyph: "trophy" },
         { href: "/admissions", label: "انتخاب رشته", hint: "از رتبه تا فهرست نهایی", glyph: "compass" },
         { href: "/choices", label: "فهرست انتخاب‌های من", hint: "بچین، مرتب کن، ذخیره کن", glyph: "list" },

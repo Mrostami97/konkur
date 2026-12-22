@@ -15,6 +15,7 @@ const publicPages = [
   "/products",
   "/daily",
   "/english-vocab",
+  "/gpa-calculator",
   "/percent-calculator",
   "/phd",
   "/poster-1406",
