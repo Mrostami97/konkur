@@ -178,6 +178,22 @@ export default function StudyPlannerPage() {
         <section className="sp-panel" aria-labelledby="sp-next-title">
           <h2 id="sp-next-title">ابزارها و راهنماهای مکمل در کنار برنامهٔ مطالعهٔ شما</h2>
           <div className="sp-handoff">
+            <Link className="sp-handoff-card" href="/">
+              <strong>مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ ←</strong>
+              <span>جدول یکپارچهٔ ۱۱ درس با ضرایب ۱-۲-۴، بانک ۸٬۱۲۳ تست تشریحی و همهٔ ابزارهای رایگان.</span>
+            </Link>
+            <Link className="sp-handoff-card" href="/subject-planner">
+              <strong>سازندهٔ ترکیب درصد و استراتژی حذف درس ۱۴۰۶ ←</strong>
+              <span>پیش از زمان‌بندی هفتگی، بسنج حذف کدام دروس سقف رتبهٔ هدفت را نمی‌سوزاند.</span>
+            </Link>
+            <Link className="sp-handoff-card" href="/selection-simulator">
+              <strong>شبیه‌ساز انتخاب رشته ۱۴۰۶ (خوش‌بینانه، منطقی، مطمئن) ←</strong>
+              <span>با رتبهٔ هدفت ببین کدام گرایش‌های شریف، تهران، امیرکبیر، استانی و آزاد در دسترس‌اند.</span>
+            </Link>
+            <Link className="sp-handoff-card" href="/guides/master-computer-1406-registration-checklist-and-mistakes">
+              <strong>چک‌لیست ثبت‌نام ارشد ۱۴۰۶ (۳۰ آذر تا ۶ دی) ←</strong>
+              <span>کد ۱۲۷۷/۱۲۷۶/۱۲۰۹، رشتهٔ شناور، معدل ترم آخر و اشتباهات رایج فرم سنجش.</span>
+            </Link>
             <Link className="sp-handoff-card" href="/guides/registration-calendar-1406">
               <strong>تقویم رسمی ثبت‌نام و روزشمار ۱۴۰۶ ←</strong>
               <span>تاریخ دقیق ثبت‌نام (۳۰ آذر تا ۶ دی)، زمان آزمون و لینک اطلاعیه‌های رسمی سازمان سنجش.</span>

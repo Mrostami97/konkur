@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const PILLAR_TOOLS = [
   { href: "/study-planner", label: "برنامه‌ریز هوشمند و روزشمار ۱۴۰۶" },
+  { href: "/subject-planner", label: "استراتژی حذف درس و ترکیب درصد ۱۴۰۶" },
   { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه ۱۴۰۶ (۱٬۹۸۲ کارنامه)" },
   { href: "/selection-simulator", label: "شبیه‌ساز انتخاب رشته ۱۴۰۶ (با رتبه‌ات کجا؟)" },
   { href: "/gpa-calculator", label: "محاسبه‌گر اثر معدل ۲۰٪ و تراز" },

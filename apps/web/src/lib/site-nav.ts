@@ -126,6 +126,7 @@ export const TOOLS_MENU: NavMenu = {
       title: "برنامه و اطلاعات",
       links: [
         { href: "/study-planner", label: "برنامه‌ریز مطالعه ۱۴۰۶", hint: "روزشمار و تقسیم ساعت هفتگی رایگان", glyph: "calendar" },
+        { href: "/subject-planner", label: "استراتژی حذف درس ۱۴۰۶", hint: "ترکیب درصد ۱۱ درس و سقف نمره ۱-۲-۴", glyph: "target" },
         { href: "/poster-1406", label: "پوستر چاپی نقشهٔ ۱۴۰۶", hint: "جدول ۱-۲-۴ و رتبهٔ ۵ دانشگاه در یک صفحه A4", glyph: "doc" },
         { href: "/programs", label: "ظرفیت و گرایش‌ها", hint: "کدام دانشگاه چه گرایشی دارد", glyph: "building" },
         { href: "/universities", label: "راهنمای دانشگاه‌های ارشد", hint: "مقایسهٔ شریف، تهران، دولتی، آزاد و پردیس", glyph: "building" },
@@ -202,6 +203,7 @@ const aliases: Record<string, string> = {
   "/report-cards": "نمونه کارنامه ارشد",
   "/english-vocab": "لغت واژگان زبان انگلیسی فلش کارت لایتنر کلوزتست",
   "/selection-simulator": "انتخاب رشته شبیه ساز احتمال قبولی دانشگاه شریف تهران امیرکبیر خوشبینانه منطقی مطمئن",
+  "/subject-planner": "حذف درس استراتژی ترکیب درصد بازده کدام درس را حذف کنیم سقف رتبه ۱۴۰۶",
   "/phd": "دکتری دکترا phd 2354 2358 2247 مصاحبه رزومه ۱۶ بهمن",
 };
 

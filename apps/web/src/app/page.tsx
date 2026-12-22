@@ -16,6 +16,7 @@ import { phase38StrategicGuides } from "../content/phase38-strategic-guides";
 import { phase41Guides } from "../content/phase41-textbooks-and-blueprints";
 import { phase47Guides } from "../content/phase47-conceptual-and-decisions";
 import { phase51Guides } from "../content/phase51-final-gaps";
+import { phase52Guides } from "../content/phase52-roi-and-registration";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
@@ -110,6 +111,7 @@ const TOOLS: HeroEntry[] = [
   { title: "پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دانلود PDF)", href: "/poster-1406", kind: "چاپی" },
   { title: "محاسبه‌گر اثر معدل (۲۰٪) و تراز کنکور ارشد کامپیوتر ۱۴۰۶", href: "/gpa-calculator", kind: "ابزار" },
   { title: "شبیه‌ساز انتخاب رشته و احتمال قبولی ارشد کامپیوتر ۱۴۰۶", href: "/selection-simulator", kind: "ابزار" },
+  { title: "سازندهٔ ترکیب درصد و استراتژی حذف درس ارشد کامپیوتر ۱۴۰۶", href: "/subject-planner", kind: "ابزار" },
   { title: "دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶؛ رتبه قبولی و مقایسه", href: "/universities", kind: "دانشگاه‌ها" },
   { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
@@ -296,7 +298,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,
@@ -648,7 +650,8 @@ export default async function HomePage() {
             <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶ (آزمون ۱۶ بهمن، بدون GMAT)</Link> را هم همین‌جا مقایسه کن؛ همچنین{" "}
             <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (نسخهٔ چاپی PDF)</Link>،{" "}
             <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل و تراز تقریبی</Link>،{" "}
-            <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته ۱۴۰۶ (با ۱٬۹۸۲ کارنامه)</Link> و{" "}
+            <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته ۱۴۰۶ (با ۱٬۹۸۲ کارنامه)</Link>،{" "}
+            <Link href="/subject-planner">ابزار حذف درس و ترکیب درصد ۱-۲-۴</Link> و{" "}
             <Link href="/universities">راهنمای مقایسهٔ دانشگاه‌های ارشد کامپیوتر</Link> را رایگان ببین.
           </p>
 
