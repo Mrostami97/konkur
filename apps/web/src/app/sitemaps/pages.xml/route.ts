@@ -17,6 +17,7 @@ const publicPages = [
   "/english-vocab",
   "/percent-calculator",
   "/phd",
+  "/poster-1406",
   "/study-planner",
   "/questions/authored",
   "/rank-calculator/master-computer-engineering",

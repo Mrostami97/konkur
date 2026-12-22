@@ -124,6 +124,7 @@ export const TOOLS_MENU: NavMenu = {
       title: "برنامه و اطلاعات",
       links: [
         { href: "/study-planner", label: "برنامه‌ریز مطالعه ۱۴۰۶", hint: "روزشمار و تقسیم ساعت هفتگی رایگان", glyph: "calendar" },
+        { href: "/poster-1406", label: "پوستر چاپی نقشهٔ ۱۴۰۶", hint: "جدول ۱-۲-۴ و رتبهٔ ۵ دانشگاه در یک صفحه A4", glyph: "doc" },
         { href: "/programs", label: "ظرفیت و گرایش‌ها", hint: "کدام دانشگاه چه گرایشی دارد", glyph: "building" },
         { href: "/today", label: "برنامهٔ امروز من", hint: "کار امروزت را بدان", glyph: "calendar" },
         { href: "/evidence", label: "مستندات تدریس", hint: "نتایج واقعی همراه با سند", glyph: "shield" },

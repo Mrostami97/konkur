@@ -105,6 +105,7 @@ const TOOLS: HeroEntry[] = [
   { title: "تخمین رتبه با ضرایب ارشد ۱۴۰۶", href: "/rank-calculator/master-computer-engineering", kind: "ابزار" },
   { title: "ماشین‌حساب درصد نمرهٔ منفی، هدف تست خالص و زمان‌بندی ۱۴۰۶", href: "/percent-calculator", kind: "ابزار" },
   { title: "برنامه‌ریز هوشمند مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶", href: "/study-planner", kind: "ابزار" },
+  { title: "پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دانلود PDF)", href: "/poster-1406", kind: "چاپی" },
   { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
@@ -639,7 +640,8 @@ export default async function HomePage() {
             داوطلب مجموعه‌های هم‌خانواده هستی؟ جدول ضرایب{" "}
             <Link href="/guides/master-information-technology-1406">ارشد فناوری اطلاعات (کد ۱۲۷۶)</Link>،{" "}
             <Link href="/guides/master-computer-science-1406">ارشد علوم کامپیوتر (کد ۱۲۰۹)</Link> و{" "}
-            <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶ (آزمون ۱۶ بهمن، بدون GMAT)</Link> را هم همین‌جا مقایسه کن.
+            <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶ (آزمون ۱۶ بهمن، بدون GMAT)</Link> را هم همین‌جا مقایسه کن؛ همچنین{" "}
+            <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (نسخهٔ چاپی PDF)</Link> را رایگان روی میز مطالعه‌ات ذخیره کن.
           </p>
 
           <div className="hm-faq" id="faq">

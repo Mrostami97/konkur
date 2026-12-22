@@ -43,6 +43,7 @@ export default function robots(): MetadataRoute.Robots {
           "/report-cards",
           "/english-vocab",
           "/percent-calculator",
+          "/poster-1406",
           "/study-planner",
           "/phd",
           "/admissions",

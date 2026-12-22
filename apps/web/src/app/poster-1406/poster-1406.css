@@ -1,0 +1,356 @@
+.ps-page {
+  min-height: 70vh;
+  background: var(--paper);
+  color: var(--ink-900);
+}
+
+.ps-wrap {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.ps-hero {
+  padding-block: clamp(1.7rem, 4vw, 2.9rem);
+  color: var(--on-ink);
+  background:
+    radial-gradient(ellipse at 14% 100%, rgb(11 122 106 / 38%), transparent 56%),
+    linear-gradient(130deg, var(--surface-ink), var(--surface-ink-2));
+  border-block-end: 3px solid var(--accent-on-ink);
+}
+
+.ps-hero h1 {
+  margin: .35rem 0 .65rem;
+  font-size: clamp(1.45rem, 3.4vw, 2.45rem);
+  line-height: 1.4;
+}
+
+.ps-lead {
+  margin: 0;
+  max-width: 54rem;
+  color: var(--on-ink-soft);
+  line-height: 1.85;
+}
+
+.ps-body {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1.6rem 3.5rem;
+}
+
+.ps-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ps-toolbar-btns,
+.ps-toolbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-900);
+  padding: .5rem .9rem;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ps-btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* Printable A4 sheet frame */
+.ps-sheet {
+  display: grid;
+  gap: 1.05rem;
+  padding: clamp(1.1rem, 2.6vw, 1.85rem);
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: 0 12px 34px rgb(15 23 42 / 6%);
+}
+
+.ps-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.2rem;
+  padding-block-end: .85rem;
+  border-block-end: 2px solid var(--accent);
+}
+
+.ps-sheet-head h2 {
+  margin: 0;
+  font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  color: var(--ink-900);
+}
+
+.ps-sheet-head p {
+  margin: .2rem 0 0;
+  font-size: .86rem;
+  color: var(--ink-500);
+}
+
+.ps-brand-tag {
+  display: grid;
+  justify-items: end;
+  gap: .1rem;
+  font-size: .82rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.ps-brand-tag small {
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.ps-dates-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.ps-date-box {
+  display: grid;
+  gap: .15rem;
+  padding: .65rem .8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ps-date-box span {
+  font-size: .74rem;
+  color: var(--ink-500);
+}
+
+.ps-date-box strong {
+  font-size: .9rem;
+  color: var(--ink-900);
+}
+
+.ps-two-col {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.ps-block {
+  display: grid;
+  gap: .55rem;
+}
+
+.ps-block h3 {
+  margin: 0;
+  font-size: .98rem;
+  color: var(--ink-900);
+}
+
+.ps-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.ps-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+
+.ps-table th,
+.ps-table td {
+  padding: .5rem .65rem;
+  text-align: right;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.ps-table thead th {
+  background: var(--paper);
+  color: var(--ink-700);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ps-table tbody tr:last-child th,
+.ps-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.ps-removed {
+  padding: .65rem .85rem;
+  border-radius: var(--radius-md);
+  background: rgb(225 29 72 / 6%);
+  border: 1px solid rgb(225 29 72 / 24%);
+  font-size: .82rem;
+  line-height: 1.7;
+  color: var(--ink-900);
+}
+
+.ps-removed strong {
+  color: #be123c;
+}
+
+.ps-ranks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+}
+
+.ps-rank-card {
+  display: grid;
+  gap: .15rem;
+  padding: .6rem .75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ps-rank-card span {
+  font-size: .74rem;
+  color: var(--ink-500);
+}
+
+.ps-rank-card strong {
+  font-size: .95rem;
+  color: var(--accent);
+}
+
+.ps-rank-card small {
+  font-size: .73rem;
+  color: var(--ink-700);
+}
+
+.ps-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block-start: .7rem;
+  border-block-start: 1px dashed var(--line);
+  font-size: .78rem;
+  color: var(--ink-500);
+}
+
+.ps-sheet-foot b {
+  color: var(--accent);
+}
+
+.ps-panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ps-panel h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+}
+
+.ps-faq-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.ps-faq-item {
+  padding: .85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ps-faq-item h3 {
+  margin: 0 0 .3rem;
+  font-size: .95rem;
+}
+
+.ps-faq-item p {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--ink-700);
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .ps-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-dates-strip,
+  .ps-ranks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ps-dates-strip,
+  .ps-ranks-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  header.hd,
+  footer.ft,
+  .ps-hero,
+  .ps-toolbar,
+  .ps-panel,
+  .cite-data-box {
+    display: none !important;
+  }
+
+  .ps-page,
+  .ps-wrap,
+  .ps-body {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  .ps-sheet {
+    box-shadow: none !important;
+    border: 1.5px solid #0b7a6a !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+
+  .ps-table th,
+  .ps-table td {
+    padding: 4px 6px !important;
+    font-size: 10.5px !important;
+  }
+}
