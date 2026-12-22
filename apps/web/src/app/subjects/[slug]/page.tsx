@@ -215,6 +215,55 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
   );
 }
 
+const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: string }[]> = {
+  "linear-algebra": [
+    { href: "/guides/linear-algebra-eigenvalues-matrices-konkur-guide-1406", label: "جمع‌بندی جبر خطی ۱۴۰۶ (ماتریس و مقادیر ویژه)" },
+    { href: "/guides/linear-algebra-and-c-programming-textbooks-1406", label: "نقشهٔ منابع مرجع جبر خطی ۱۴۰۶" },
+  ],
+  "programming-fundamentals": [
+    { href: "/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406", label: "جمع‌بندی مبانی برنامه‌سازی (اشاره‌گر و بازگشت)" },
+    { href: "/guides/linear-algebra-and-c-programming-textbooks-1406", label: "نقشهٔ منابع C/C++ کنکور ۱۴۰۶" },
+  ],
+  "artificial-intelligence": [
+    { href: "/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406", label: "جمع‌بندی هوش مصنوعی (A*، آلفابتا، CSP و ML)" },
+    { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل راسل و نورویگ" },
+  ],
+  "discrete-math": [
+    { href: "/guides/discrete-math-and-probability-formulas-konkur-guide-1406", label: "جمع‌بندی فرمول‌های گسسته و گراف ۱۴۰۶" },
+    { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل کتاب کنت روزن" },
+  ],
+  statistics: [
+    { href: "/guides/discrete-math-and-probability-formulas-konkur-guide-1406", label: "جمع‌بندی توزیع‌ها و فرمول‌های احتمال ۱۴۰۶" },
+    { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل شلدون راس" },
+  ],
+  "data-structures-algorithms": [
+    { href: "/guides/trees-heaps-hashing-and-recurrences-konkur-guide", label: "جمع‌بندی درخت، هیپ، هش و روابط بازگشتی" },
+    { href: "/guides/dynamic-programming-and-dijkstra-konkur-guide", label: "جمع‌بندی برنامه‌ریزی پویا (DP) و دایکسترا" },
+    { href: "/guides/clrs-algorithms-and-data-structures-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل کتاب CLRS (کورمن)" },
+  ],
+  "operating-systems": [
+    { href: "/guides/cpu-scheduling-deadlock-synchronization-konkur-guide", label: "جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست" },
+    { href: "/guides/virtual-memory-paging-and-cache-konkur-guide", label: "جمع‌بندی حافظهٔ مجازی و صفحه‌بندی" },
+    { href: "/guides/silberschatz-operating-systems-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل سیلبرشاتز" },
+  ],
+  "computer-architecture": [
+    { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی پایپ‌لاین، مخاطرات و مدار منطقی" },
+    { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل مانو و پترسون-هنسی" },
+  ],
+  "digital-logic": [
+    { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی جبر بول، کارنو و فلیپ‌فلاپ‌ها" },
+    { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل موریس مانو" },
+  ],
+  automata: [
+    { href: "/guides/automata-cfg-pda-turing-decidability-konkur-guide", label: "جمع‌بندی بستار، CFG، تورینگ و تصمیم‌پذیری" },
+    { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل پیتر لینز" },
+  ],
+  english: [
+    { href: "/guides/master-computer-english-reading-and-cloze-strategy-1406", label: "روش زدن درک مطلب و کلوزتست زبان ۱۴۰۶" },
+    { href: "/guides/master-computer-english-vocabulary-strategy-1406", label: "استراتژی واژگان و مطالعهٔ زبان کنکور" },
+  ],
+};
+
 function SubjectAside({
   learning,
   hasTopics = false,
@@ -225,6 +274,7 @@ function SubjectAside({
   hasQuickReview?: boolean;
 }) {
   const hasBank = Boolean(SYLLABUS[learning.slug]);
+  const conceptualGuides = SUBJECT_CONCEPTUAL_GUIDES[learning.slug] ?? [];
   const tocItems = [
     ...TOC.slice(0, 3),
     ...(hasTopics ? [{ href: "#topics-title", label: "مباحث پرتکرار" }] : []),
@@ -241,6 +291,9 @@ function SubjectAside({
       <div className="rd-side-cta">
         <strong>همین امروز شروع کن</strong>
         {learning.slug === "english" && <Link href="/english-vocab">فلش‌کارت ۱۲۰ واژهٔ پرتکرار زبان</Link>}
+        {conceptualGuides.map((guide) => (
+          <Link key={guide.href} href={guide.href}>{guide.label}</Link>
+        ))}
         {hasQuickReview && <a href="#quick-review">مرور سریع فرمول‌ها و اشتباهات رایج</a>}
         {learning.links.length > 0 && <a href="#subject-study">مطالعه و مرور این درس</a>}
         {hasBank && <Link href={`/questions/subjects/${learning.slug}`}>بانک تست فصل‌به‌فصل این درس</Link>}
@@ -250,6 +303,9 @@ function SubjectAside({
           <Link href="/free-videos">ویدیوهای رایگان</Link>
         )}
         {learning.course ? <Link href={`/courses/${learning.course.slug}`}>دورهٔ کامل این درس</Link> : <Link href="/courses">دوره‌ها</Link>}
+        <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار ۱۴۰۶</Link>
+        <Link href="/gpa-calculator">محاسبهٔ اثر معدل و تراز ۱۴۰۶</Link>
+        <Link href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link>
       </div>
     </aside>
   );
