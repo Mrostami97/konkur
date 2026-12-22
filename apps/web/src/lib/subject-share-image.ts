@@ -401,6 +401,14 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-virtual-and-elearning-universities-1406": "_guide_master_1406_changes",
   "master-computer-study-hours-and-test-ratio-1406": "_guide_study_plan",
   "master-computer-english-reading-and-cloze-strategy-1406": "english",
+  "master-computer-rank-needed-for-sharif-tehran-amirkabir-1406": "_guide_master_1406_changes",
+  "master-computer-with-full-time-job-and-army-1406": "_guide_study_plan",
+  "master-computer-negative-marking-and-guessing-math-1406": "_guide_study_plan",
+  "master-computer-last-90-days-summary-and-mock-plan-1406": "_guide_study_plan",
+  "operating-systems-deadlock-and-bankers-algorithm-konkur-1406": "operating-systems",
+  "algorithms-greedy-mst-shortest-path-and-np-complete-1406": "data-structures-algorithms",
+  "computer-architecture-cache-mapping-and-amat-formulas-1406": "computer-architecture",
+  "phd-computer-last-45-days-sprint-bahman-1405": "_guide_study_plan",
 };
 
 export function guideShareImage(

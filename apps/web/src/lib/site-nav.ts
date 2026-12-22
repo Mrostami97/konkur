@@ -116,6 +116,7 @@ export const TOOLS_MENU: NavMenu = {
         { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه", hint: "با ضرایب جدید ارشد ۱۴۰۶", glyph: "target" },
         { href: "/percent-calculator", label: "محاسبهٔ درصد و زمان‌بندی", hint: "نمرهٔ منفی، هدف تست خالص و زمان جلسه", glyph: "pace" },
         { href: "/gpa-calculator", label: "محاسبهٔ اثر معدل و تراز", hint: "جبران معدل پایین و مقایسهٔ دو کارنامه", glyph: "curve" },
+        { href: "/selection-simulator", label: "شبیه‌ساز انتخاب رشته ۱۴۰۶", hint: "با رتبه‌ات کجا مطمئن و منطقی است؟", glyph: "compass" },
         { href: "/report-cards", label: "کارنامه‌های قبولی", hint: "درصد، تراز و رتبهٔ پذیرفته‌شدگان", glyph: "trophy" },
         { href: "/admissions", label: "انتخاب رشته", hint: "از رتبه تا فهرست نهایی", glyph: "compass" },
         { href: "/choices", label: "فهرست انتخاب‌های من", hint: "بچین، مرتب کن، ذخیره کن", glyph: "list" },
@@ -200,6 +201,7 @@ const aliases: Record<string, string> = {
   "/programs": "ظرفیت پذیرش دانشگاه",
   "/report-cards": "نمونه کارنامه ارشد",
   "/english-vocab": "لغت واژگان زبان انگلیسی فلش کارت لایتنر کلوزتست",
+  "/selection-simulator": "انتخاب رشته شبیه ساز احتمال قبولی دانشگاه شریف تهران امیرکبیر خوشبینانه منطقی مطمئن",
   "/phd": "دکتری دکترا phd 2354 2358 2247 مصاحبه رزومه ۱۶ بهمن",
 };
 

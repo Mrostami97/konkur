@@ -96,6 +96,12 @@ const PHD_SETS_TABLE = [
 
 const CORE_PHD_PILLAR_GUIDES = [
   {
+    slug: "phd-computer-last-45-days-sprint-bahman-1405",
+    badge: "جمع‌بندی ۱۶ بهمن",
+    title: "برنامهٔ ۴۵ روز طلایی جمع‌بندی کنکور دکتری کامپیوتر تا ۱۶ بهمن ۱۴۰۵",
+    summary: "نقشهٔ ۶ هفته‌ای از اول دی تا آزمون ۱۶ بهمن با تمرکز روی ضرایب ۵ ریاضیات و تخصصی.",
+  },
+  {
     slug: "phd-computer-engineering-1406",
     badge: "کد ۲۳۵۴",
     title: "راهنمای دکتری مهندسی و علم کامپیوتر ۱۴۰۶",
@@ -386,6 +392,7 @@ export default function PhdHubPage() {
           </div>
           <p className="phd-sub" style={{ marginTop: "0.75rem" }}>
             ابزارهای مکمل ۱۴۰۶:{" "}
+            <Link href="/guides/phd-computer-last-45-days-sprint-bahman-1405">برنامهٔ ۴۵ روز جمع‌بندی تا ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
             <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار دکتری ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
             <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و ضرایب ۱-۵-۵ دکتری</Link> ·{" "}
             <Link href="/universities">مقایسهٔ دانشگاه‌های برتر کامپیوتر</Link> ·{" "}

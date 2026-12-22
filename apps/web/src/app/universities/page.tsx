@@ -78,6 +78,12 @@ const TOP_UNIVERSITY_BENCHMARKS = [
 
 const COMPARISON_GUIDES = [
   {
+    tag: "جدول رتبه‌های تراز اول",
+    title: "با چه رتبه‌ای شریف، تهران و امیرکبیر قبول می‌شویم؟ (جدول ۱۴۰۶)",
+    summary: "میانه و چارک ۲۵٪ تا ۷۵٪ رتبهٔ قبولی ۱۵ گرایش روزانه و شبانه از ۱٬۹۸۲ کارنامهٔ واقعی.",
+    href: "/guides/master-computer-rank-needed-for-sharif-tehran-amirkabir-1406",
+  },
+  {
     tag: "مقایسهٔ قطب‌های تهران",
     title: "مقایسهٔ امیرکبیر، علم و صنعت و شهید بهشتی در ارشد کامپیوتر",
     summary: "مقایسهٔ رتبهٔ قبولی، فضای آزمایشگاهی، گرایش‌های هوش و نرم‌افزار و مسیر اپلای.",
@@ -211,8 +217,11 @@ export default function UniversitiesHubPage() {
           <strong>۶۸۵ کد رشته‌محل رسمی</strong> و <strong>۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۰ تا ۱۴۰۵</strong>.
         </p>
         <div className="uni-hero-actions">
-          <Link href="/programs" className="uni-btn uni-btn-primary">
-            جست‌وجو در ۶۸۵ کد و ۶٬۸۹۰ ظرفیت ←
+          <Link href="/selection-simulator" className="uni-btn uni-btn-primary">
+            شبیه‌ساز انتخاب رشته با رتبه ←
+          </Link>
+          <Link href="/programs" className="uni-btn uni-btn-ghost">
+            جست‌وجو در ۶۸۵ کد و ۶٬۸۹۰ ظرفیت
           </Link>
           <Link href="/report-cards" className="uni-btn uni-btn-ghost">
             بانک ۱٬۹۸۲ کارنامهٔ قبولی
@@ -326,6 +335,7 @@ export default function UniversitiesHubPage() {
       <aside className="uni-root-strip">
         برای دیدن نقشهٔ یکپارچهٔ دروس و ضرایب ۱-۲-۴، بانک ۸٬۱۲۳ تست و ابزارهای رایگان، به{" "}
         <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶</Link> برگرد یا همین الان{" "}
+        <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته با رتبه</Link>،{" "}
         <Link href="/gpa-calculator">اثر ۲۰٪ معدل و تراز تقریبی</Link> و{" "}
         <Link href="/study-planner">برنامهٔ مطالعهٔ هفتگی تا ۱۶ اردیبهشت</Link> خودت را محاسبه کن.
       </aside>
