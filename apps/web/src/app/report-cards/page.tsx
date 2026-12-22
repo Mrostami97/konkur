@@ -154,6 +154,11 @@ const RANK_BAND_ARTICLES = [
   { href: "/guides/master-computer-provincial-state-universities", title: "ظرفیت و قبولی ۱۶ دانشگاه دولتی استان‌ها در ارشد کامپیوتر" },
   { href: "/guides/master-computer-payam-noor-nonprofit-virtual", title: "مقایسهٔ ارشد کامپیوتر پیام‌نور، غیرانتفاعی و مجازی" },
   { href: "/guides/master-computer-quota-25-percent", title: "قانون سهمیهٔ ۲۵٪ و ۵٪ ایثارگران و حد نصاب ۷۰ درصد" },
+  { href: "/", title: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱-۲-۴ و ۱۳ ابزار رایگان)" },
+  { href: "/universities", title: "مقایسهٔ دانشگاه‌های ارشد کامپیوتر ۱۴۰۶ (شریف، تهران، امیرکبیر، استان‌ها و آزاد)" },
+  { href: "/gpa-calculator", title: "محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴" },
+  { href: "/study-planner", title: "برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF)" },
+  { href: "/poster-1406", title: "پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (چاپی PDF)" },
 ] as const;
 
 const filterKeys = ["examYear", "degree", "field", "quota", "specialization", "university", "rankMin", "rankMax"] as const;
