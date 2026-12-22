@@ -5,6 +5,7 @@ import { toPersianDigits } from "../lib/format";
 import { StructuredData } from "./StructuredData";
 import { RelatedContentGrid, sectionNumberStyle, type RelatedPublicItem } from "./PublicContent";
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
+import { ExamToolsRail } from "./reading/ExamToolsRail";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
 import { RegistrationNotice, PreviousCalendar } from "./reading/RegistrationNotice";
@@ -293,6 +294,7 @@ export function EditorialPageView({
             <strong>در این صفحه</strong>
             {contents}
           </div>
+          <ExamToolsRail />
           <div className="rd-side-cta">
             <strong>خبرها و اصلاحیه‌های کنکور را از دست نده</strong>
             <p>خبرهای رسمی، تحلیل‌ها و اصلاحیه‌ها در کانال رسمی کنکور کامپیوتر منتشر می‌شوند.</p>

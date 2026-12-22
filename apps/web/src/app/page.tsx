@@ -108,6 +108,7 @@ const TOOLS: HeroEntry[] = [
   { title: "برنامه‌ریز هوشمند مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶", href: "/study-planner", kind: "ابزار" },
   { title: "پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دانلود PDF)", href: "/poster-1406", kind: "چاپی" },
   { title: "محاسبه‌گر اثر معدل (۲۰٪) و تراز کنکور ارشد کامپیوتر ۱۴۰۶", href: "/gpa-calculator", kind: "ابزار" },
+  { title: "دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶؛ رتبه قبولی و مقایسه", href: "/universities", kind: "دانشگاه‌ها" },
   { title: "رزرو مشاورهٔ تک‌جلسه‌ای کنکور کامپیوتر", href: "/consultations", kind: "مشاوره" },
   { title: "نتیجهٔ شاگردان کنار سندش", href: "/evidence", kind: "نتایج" },
 ];
@@ -643,7 +644,9 @@ export default async function HomePage() {
             <Link href="/guides/master-information-technology-1406">ارشد فناوری اطلاعات (کد ۱۲۷۶)</Link>،{" "}
             <Link href="/guides/master-computer-science-1406">ارشد علوم کامپیوتر (کد ۱۲۰۹)</Link> و{" "}
             <Link href="/phd">کنکور دکتری کامپیوتر ۱۴۰۶ (آزمون ۱۶ بهمن، بدون GMAT)</Link> را هم همین‌جا مقایسه کن؛ همچنین{" "}
-            <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (نسخهٔ چاپی PDF)</Link> را رایگان روی میز مطالعه‌ات ذخیره کن.
+            <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (نسخهٔ چاپی PDF)</Link>،{" "}
+            <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل و تراز تقریبی</Link> و{" "}
+            <Link href="/universities">راهنمای مقایسهٔ دانشگاه‌های ارشد کامپیوتر</Link> را رایگان ببین.
           </p>
 
           <div className="hm-faq" id="faq">

@@ -20,6 +20,7 @@ const publicPages = [
   "/phd",
   "/poster-1406",
   "/study-planner",
+  "/universities",
   "/questions/authored",
   "/rank-calculator/master-computer-engineering",
   "/source-policy",

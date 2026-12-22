@@ -154,6 +154,7 @@ export async function GET() {
     ...uniqueBySlug(resourceResult.items.filter((item) => !isBookletArchiveResource(item))).map((item) => `- [${item.title}](${absoluteUrl(`/resources/${item.slug}`)}): ${item.summary ?? item.description ?? "منبع آموزشی"}`),
     "",
     "## دانشگاه‌ها و رشته‌محل‌های دارای منبع رسمی",
+    `- [راهنمای دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶](${absoluteUrl("/universities")}): مقایسهٔ شریف، تهران، امیرکبیر، علم‌وصنعت، بهشتی، دولتی استان‌ها، آزاد و پردیس با رتبهٔ قبولی`,
     `- [راهنمای انتخاب‌رشتهٔ کنکور کامپیوتر](${absoluteUrl("/admissions")}): مسیر تخمین رتبه، مقایسهٔ دانشگاه‌ها و چیدن انتخاب‌ها`,
     `- [جست‌وجوگر رشته‌محل‌ها و ظرفیت‌ها](${absoluteUrl("/programs")}): فهرست کامل ${universityResult.items.length} دانشگاه و ${programResult.items.length} رشته‌محل متصل به منبع رسمی`,
     "",

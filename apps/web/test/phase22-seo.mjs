@@ -70,7 +70,7 @@ const siteNav = loadTs("../src/lib/site-nav.ts");
 const allGuideNavLinks = siteNav.GUIDES_MENU.columns.flatMap((col) => col.links);
 assert.equal(
   allGuideNavLinks.find((l) => l.href === "/guides/master-computer-engineering-1406")?.label,
-  "کنکور ارشد کامپیوتر ۱۴۰۶",
+  "راهنمای مجموعهٔ ۱۲۷۷ (مهندسی کامپیوتر)",
 );
 assert.equal(
   allGuideNavLinks.find((l) => l.href === "/guides/master-exam-changes-1406")?.label,

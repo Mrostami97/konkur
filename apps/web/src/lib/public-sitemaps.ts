@@ -533,6 +533,7 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/study-planner", latestPhase44Tool);
   map.set("/poster-1406", latestPhase46);
   map.set("/gpa-calculator", latestPhase46);
+  map.set("/universities", latestPhase46);
   map.set("/rank-calculator/master-computer-engineering", latestPhase42Tool);
   if (latestCourse) {
     map.set("/courses", latestCourse);

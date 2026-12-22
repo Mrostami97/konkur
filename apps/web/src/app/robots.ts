@@ -49,6 +49,7 @@ export default function robots(): MetadataRoute.Robots {
           "/phd",
           "/admissions",
           "/rank-calculator/",
+          "/universities",
           "/universities/",
           "/programs/",
         ],
