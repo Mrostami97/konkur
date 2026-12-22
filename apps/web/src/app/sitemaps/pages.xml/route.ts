@@ -21,6 +21,7 @@ const publicPages = [
   "/poster-1406",
   "/selection-simulator",
   "/study-planner",
+  "/subject-planner",
   "/universities",
   "/questions/authored",
   "/rank-calculator/master-computer-engineering",

@@ -409,6 +409,12 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "algorithms-greedy-mst-shortest-path-and-np-complete-1406": "data-structures-algorithms",
   "computer-architecture-cache-mapping-and-amat-formulas-1406": "computer-architecture",
   "phd-computer-last-45-days-sprint-bahman-1405": "_guide_study_plan",
+  "which-subjects-to-skip-in-master-computer-1406": "_guide_study_plan",
+  "master-computer-1406-registration-checklist-and-mistakes": "_guide_master_1406_changes",
+  "digital-logic-sequential-circuits-counters-and-fsm-1406": "digital-logic",
+  "computer-architecture-pipeline-hazards-and-speedup-1406": "computer-architecture",
+  "probability-bayes-distributions-and-expectation-konkur-1406": "statistics",
+  "automata-pumping-lemma-and-chomsky-hierarchy-konkur-1406": "automata",
 };
 
 export function guideShareImage(

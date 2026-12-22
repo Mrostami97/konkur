@@ -233,6 +233,7 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل کتاب کنت روزن" },
   ],
   statistics: [
+    { href: "/guides/probability-bayes-distributions-and-expectation-konkur-1406", label: "جمع‌بندی بیز، توزیع‌ها و امید ریاضی آمار ۱۴۰۶" },
     { href: "/guides/discrete-math-and-probability-formulas-konkur-guide-1406", label: "جمع‌بندی توزیع‌ها و فرمول‌های احتمال ۱۴۰۶" },
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل شلدون راس" },
   ],
@@ -249,15 +250,18 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/silberschatz-operating-systems-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل سیلبرشاتز" },
   ],
   "computer-architecture": [
+    { href: "/guides/computer-architecture-pipeline-hazards-and-speedup-1406", label: "جمع‌بندی خط لوله (Pipeline)، مخاطرات و شتاب ۱۴۰۶" },
     { href: "/guides/computer-architecture-cache-mapping-and-amat-formulas-1406", label: "جمع‌بندی نگاشت حافظهٔ نهان (Cache) و فرمول AMAT" },
     { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی پایپ‌لاین، مخاطرات و مدار منطقی" },
     { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل مانو و پترسون-هنسی" },
   ],
   "digital-logic": [
+    { href: "/guides/digital-logic-sequential-circuits-counters-and-fsm-1406", label: "جمع‌بندی مدارهای ترتیبی، شمارنده‌ها و FSM ۱۴۰۶" },
     { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی جبر بول، کارنو و فلیپ‌فلاپ‌ها" },
     { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل موریس مانو" },
   ],
   automata: [
+    { href: "/guides/automata-pumping-lemma-and-chomsky-hierarchy-konkur-1406", label: "جمع‌بندی لم تزریق و سلسله‌مراتب چامسکی ۱۴۰۶" },
     { href: "/guides/automata-cfg-pda-turing-decidability-konkur-guide", label: "جمع‌بندی بستار، CFG، تورینگ و تصمیم‌پذیری" },
     { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل پیتر لینز" },
   ],
@@ -307,6 +311,7 @@ function SubjectAside({
         )}
         {learning.course ? <Link href={`/courses/${learning.course.slug}`}>دورهٔ کامل این درس</Link> : <Link href="/courses">دوره‌ها</Link>}
         <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار ۱۴۰۶</Link>
+        <Link href="/subject-planner">استراتژی حذف درس و ترکیب درصد ۱۴۰۶</Link>
         <Link href="/gpa-calculator">محاسبهٔ اثر معدل و تراز ۱۴۰۶</Link>
         <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته ۱۴۰۶</Link>
         <Link href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link>
