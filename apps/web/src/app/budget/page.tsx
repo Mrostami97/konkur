@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CiteDataBox } from "../../components/CiteDataBox";
 import { StructuredData } from "../../components/StructuredData";
 import budgetData from "../../content/budget-data.json";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import { BudgetExplorer, type BudgetData } from "./BudgetExplorer";
@@ -12,6 +13,29 @@ const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپی�
 const BUDGET_PAGE_DESCRIPTION =
   "در دفترچهٔ ۱۴۰۵، از ۱۱۵ سؤال مهندسی کامپیوتر، ۸۴ سؤال از درس‌های مشترک با ۱۴۰۶ بود. تعداد سؤال هر درس از ۱۳۸۹ تا ۱۴۰۵، پاسخ تشریحی و فایل CSV را ببین.";
 const CE_CSV = "https://mrostami97.github.io/konkur-computer-1406/data/budget-ce-1277-1389-1405.csv";
+
+const BUDGET_FAQS = [
+  {
+    question: "بودجه‌بندی دروس کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷) چه تغییری نسبت به ۱۴۰۵ کرده است؟",
+    answer:
+      "در کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷) پنج درس ریاضی عمومی، شبکه‌های کامپیوتری، پایگاه داده، سیگنال و سیستم‌ها و الکترونیک دیجیتال حذف شده‌اند و دو درس جبر خطی (در بستهٔ ریاضیات با ضریب ۲) و مبانی کامپیوتر و برنامه‌سازی (در بستهٔ تخصصی با ضریب ۴) اضافه شده‌اند؛ تمام گرایش‌ها با یک فرمول ضریب ۱-۲-۴ رتبه‌بندی می‌شوند.",
+  },
+  {
+    question: "در ۱۷ سال گذشته کدام درس بیشترین تعداد سؤال را در دفترچهٔ ارشد کامپیوتر داشته است؟",
+    answer:
+      "در میان درس‌های مشترک با سرفصل ۱۴۰۶، بستهٔ داده‌ساختارها و الگوریتم‌ها (به‌همراه طراحی الگوریتم) بیشترین سهم و تکرار را از ۱۳۸۹ تا ۱۴۰۵ داشته است و پس از آن سیستم‌های عامل، معماری کامپیوتر و مدارهای منطقی ستون اصلی بستهٔ ضریب ۴ را می‌سازند.",
+  },
+  {
+    question: "از دفترچهٔ ۱۴۰۵ کدام سؤالات برای تمرین کنکور ارشد کامپیوتر ۱۴۰۶ مناسب‌اند؟",
+    answer:
+      "از ۱۱۵ سؤال دفترچهٔ مهندسی کامپیوتر ۱۴۰۵، دقیقاً ۸۴ سؤال مربوط به ۹ درس مشترک با سرفصل ۱۴۰۶ (زبان، گسسته، آمار، ساختمان داده و الگوریتم، سیستم‌عامل، معماری، مدار منطقی، نظریهٔ زبان‌ها و هوش مصنوعی) هستند و ۳۱ سؤال مربوط به دروس حذف‌شده‌اند.",
+  },
+  {
+    question: "برای رتبهٔ زیر ۱۰۰ و زیر ۳۰۰ ارشد کامپیوتر در کدام بخش‌ها بیشترین اختلاف درصد ساخته می‌شود؟",
+    answer:
+      "بر اساس تحلیل ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۰ تا ۱۴۰۵، بیشترین شکاف میان رتبه‌های ۱۰۰۰ به بالا با رتبه‌های زیر ۳۰۰ و زیر ۱۰۰ در بستهٔ تخصصی (ساختمان داده و الگوریتم، سیستم‌عامل و معماری/مدار) شکل می‌گیرد؛ در ۱۴۰۶ سهم این بسته به ۴ از ۷ (بیش از ۵۷٪ وزن کل) رسیده است.",
+  },
+] as const;
 
 export const metadata: Metadata = pageMetadata({
   title: BUDGET_PAGE_TITLE,
@@ -46,6 +70,7 @@ export default function BudgetPage() {
   const shared = ce.subjects.filter((subject) => subject.in1406);
   const commonCount = shared.reduce((sum, subject) => sum + subject.counts[yearIndex], 0);
   const total = ce.totals![yearIndex];
+  const budgetFaqSchema = faqSchemaFromPairs([...BUDGET_FAQS], absoluteUrl("/budget"));
   return (
     <main className="bd">
       <StructuredData
@@ -88,6 +113,7 @@ export default function BudgetPage() {
               { "@type": "ListItem", position: 2, name: "بودجه‌بندی", item: absoluteUrl("/budget") },
             ],
           },
+          ...(budgetFaqSchema ? [budgetFaqSchema] : []),
         ]}
       />
       <header className="bd-hero">
@@ -202,10 +228,24 @@ export default function BudgetPage() {
             </table>
           </div>
         </section>
+        <section className="bd-card" aria-labelledby="bd-faq-title" style={{ marginBottom: "1.25rem" }}>
+          <h2 id="bd-faq-title">پرسش‌های پرتکرار بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶</h2>
+          {BUDGET_FAQS.map((item) => (
+            <details key={item.question} className="bd-analysis" open={item === BUDGET_FAQS[0]}>
+              <summary>{item.question}</summary>
+              <p className="bd-note" style={{ marginTop: "0.55rem" }}>{item.answer}</p>
+            </details>
+          ))}
+        </section>
         <section className="bd-card bd-links" aria-labelledby="bd-next-title">
           <h2 id="bd-next-title">منابع بودجه‌بندی و تحلیل سؤال‌ها</h2>
           <ul>
-            <li><Link href="/guides/master-computer-engineering-1406">راهنمای جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس و ضرایب)</Link></li>
+            <li><Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱-۲-۴ و ابزارهای رایگان)</Link></li>
+            <li><Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع)</Link></li>
+            <li><Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF)</Link></li>
+            <li><Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴</Link></li>
+            <li><Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (چاپی PDF)</Link></li>
+            <li><Link href="/universities">راهنمای دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶ و مقایسهٔ رتبه قبولی</Link></li>
             <li><Link href="/articles/exam-1405-analysis">تحلیل کنکور ارشد کامپیوتر ۱۴۰۵ و درصد هر رتبه</Link></li>
             <li><Link href="/guides/historical-budget-computer-engineering">تاریخچهٔ بودجه‌بندی ارشد مهندسی کامپیوتر</Link></li>
             <li><Link href="/guides/historical-budget-information-technology">تاریخچهٔ بودجه‌بندی ارشد فناوری اطلاعات (IT)</Link></li>
@@ -232,6 +272,10 @@ export default function BudgetPage() {
             <li><Link href="/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide">جمع‌بندی کارنو، فلیپ‌فلاپ، شمارنده و مخاطرات خط لوله</Link></li>
             <li><Link href="/guides/clrs-algorithms-and-data-structures-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب CLRS (کورمن) برای کنکور ۱۴۰۶</Link></li>
             <li><Link href="/guides/silberschatz-operating-systems-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب سیستم‌عامل سیلبرشاتس ۱۴۰۶</Link></li>
+            <li><Link href="/guides/linear-algebra-eigenvalues-matrices-konkur-guide-1406">جمع‌بندی جبر خطی ۱۴۰۶ (ماتریس، رتبه و مقادیر ویژه)</Link></li>
+            <li><Link href="/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406">جمع‌بندی مبانی برنامه‌سازی ۱۴۰۶ (اشاره‌گر و بازگشت C/C++)</Link></li>
+            <li><Link href="/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406">جمع‌بندی هوش مصنوعی ۱۴۰۶ (A*، آلفابتا، CSP و یادگیری ماشین)</Link></li>
+            <li><Link href="/guides/discrete-math-and-probability-formulas-konkur-guide-1406">جمع‌بندی فرمول‌های گسسته، گراف و احتمال کنکور ۱۴۰۶</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>
           <CiteDataBox
