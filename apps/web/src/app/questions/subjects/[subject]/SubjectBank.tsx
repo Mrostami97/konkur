@@ -365,16 +365,20 @@ export function SubjectBank({
           </section>
         )}
         <nav className="sb-more" aria-label="ادامهٔ مطالعهٔ این درس">
+          <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس ۱-۲-۴ و ابزارها) ←</Link>
           <Link href={`/subjects/${code}`}>درس‌نامه، منابع و تست‌های نمونهٔ رایگان {title} ←</Link>
           {budget && <Link href={budget.href}>{budget.title} ←</Link>}
           {code === "english" && (
             <>
               <Link href="/english-vocab">بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان ←</Link>
+              <Link href="/guides/master-computer-english-reading-and-cloze-strategy-1406">روش زدن درک مطلب و کلوزتست زبان ۱۴۰۶ ←</Link>
               <Link href="/articles/konkur-1405-english-solutions">پاسخ تشریحی سؤالات زبان کنکور ارشد ۱۴۰۵ ←</Link>
             </>
           )}
           {code === "data-structures-algorithms" && (
             <>
+              <Link href="/guides/trees-heaps-hashing-and-recurrences-konkur-guide">جمع‌بندی درخت، هیپ، هش و روابط بازگشتی ←</Link>
+              <Link href="/guides/dynamic-programming-and-dijkstra-konkur-guide">جمع‌بندی برنامه‌ریزی پویا (DP) و الگوریتم دایکسترا ←</Link>
               <Link href="/articles/data-structures-practice-linked-lists-hashing">تمرین حل‌شدهٔ لیست پیوندی و درهم‌سازی (هش) ←</Link>
               <Link href="/articles/algorithm-practice-sorting-and-order-statistics">تمرین‌های تشریحی مرتب‌سازی و آماره‌های ترتیبی ←</Link>
               <Link href="/guides/clrs-algorithms-and-data-structures-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب CLRS برای کنکور ۱۴۰۶ ←</Link>
@@ -382,8 +386,22 @@ export function SubjectBank({
           )}
           {code === "artificial-intelligence" && (
             <>
+              <Link href="/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406">جمع‌بندی هوش مصنوعی (A*، آلفابتا، CSP، بیز و ML) ←</Link>
               <Link href="/articles/informed-search-konkur-tests">تست جست‌وجوی آگاهانه و A* با پاسخ تشریحی ←</Link>
               <Link href="/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب راسل-نورویگ ۱۴۰۶ ←</Link>
+            </>
+          )}
+          {code === "operating-systems" && (
+            <>
+              <Link href="/guides/cpu-scheduling-deadlock-synchronization-konkur-guide">جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست ←</Link>
+              <Link href="/guides/virtual-memory-paging-and-cache-konkur-guide">جمع‌بندی حافظهٔ مجازی و صفحه‌بندی ←</Link>
+              <Link href="/guides/silberschatz-operating-systems-konkur-roadmap">راهنمای فصل‌به‌فصل کتاب سیلبرشاتس ۱۴۰۶ ←</Link>
+            </>
+          )}
+          {code === "computer-architecture" && (
+            <>
+              <Link href="/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide">جمع‌بندی پایپ‌لاین، مخاطرات و حافظهٔ کش ←</Link>
+              <Link href="/guides/mano-and-patterson-architecture-konkur-roadmap">راهنمای فصل‌به‌فصل پترسون-هنسی و مانو ←</Link>
             </>
           )}
           {code === "digital-logic" && (
@@ -398,17 +416,35 @@ export function SubjectBank({
               <Link href="/guides/automata-cfg-pda-turing-decidability-konkur-guide">جدول بستار و تصمیم‌پذیری نظریهٔ زبان‌ها ←</Link>
             </>
           )}
-          {(code === "linear-algebra" || code === "programming-fundamentals") && (
+          {(code === "discrete-math" || code === "statistics") && (
             <>
+              <Link href="/guides/discrete-math-and-probability-formulas-konkur-guide-1406">جمع‌بندی فرمول‌های گسسته، گراف و احتمال ۱۴۰۶ ←</Link>
+              <Link href="/guides/rosen-discrete-math-and-ross-probability-roadmap-1406">نقشهٔ فصل‌به‌فصل روزن و شلدون راس ←</Link>
+            </>
+          )}
+          {code === "linear-algebra" && (
+            <>
+              <Link href="/guides/linear-algebra-eigenvalues-matrices-konkur-guide-1406">جمع‌بندی جبر خطی ۱۴۰۶ (ماتریس، رتبه و مقادیر ویژه) ←</Link>
               <Link href="/guides/linear-algebra-and-c-programming-textbooks-1406">بهترین منابع ۲ درس جدید ۱۴۰۶ (جبر خطی و مبانی) ←</Link>
-              <Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶ (ضرایب ۱-۲-۴) ←</Link>
+              <Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ (ضرایب ۱-۲-۴ و دروس ۱۴۰۶) ←</Link>
+            </>
+          )}
+          {code === "programming-fundamentals" && (
+            <>
+              <Link href="/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406">جمع‌بندی مبانی برنامه‌سازی ۱۴۰۶ (اشاره‌گر و بازگشت C/C++) ←</Link>
+              <Link href="/guides/linear-algebra-and-c-programming-textbooks-1406">بهترین منابع ۲ درس جدید ۱۴۰۶ (جبر خطی و مبانی) ←</Link>
+              <Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ (ضرایب ۱-۲-۴ و دروس ۱۴۰۶) ←</Link>
             </>
           )}
           {solutions.map((link) => (
             <Link key={link.slug} href={`/articles/${link.slug}`}>{link.title} ←</Link>
           ))}
+          <Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۴۰۶ ←</Link>
+          <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل و تراز تقریبی ۱-۲-۴ ←</Link>
           <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و زمان‌بندی جلسه ←</Link>
           <Link href="/rank-calculator/master-computer-engineering">تخمین رتبهٔ ارشد کامپیوتر ۱۴۰۶ ←</Link>
+          <Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ (چاپی PDF) ←</Link>
+          <Link href="/universities">مقایسهٔ دانشگاه‌ها و رتبهٔ قبولی ارشد کامپیوتر ←</Link>
           <Link href="/report-cards">بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵ ←</Link>
           <Link href={`/questions/build?subject=${encodeURIComponent(code)}`}>آزمون‌ساز: آزمون دلخواه از چند فصل ←</Link>
           <Link href="/questions/subjects">بانک فصل‌به‌فصل درس‌های دیگر ←</Link>

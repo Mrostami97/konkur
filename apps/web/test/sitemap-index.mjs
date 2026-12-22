@@ -79,19 +79,20 @@ async function indexPaths() {
 const corePaths = [
   "/sitemaps/pages.xml", "/sitemaps/guides.xml", "/sitemaps/articles.xml",
   "/sitemaps/subjects.xml", "/sitemaps/courses.xml", "/sitemaps/resources.xml",
-  "/sitemaps/report-cards.xml", "/sitemaps/admissions.xml",
+  "/sitemaps/report-cards.xml", "/sitemaps/admissions.xml", "/sitemaps/videos.xml",
 ];
 assert.deepEqual(await indexPaths(), corePaths, "confirmed-empty maps must be omitted without dropping always-populated sections like /report-cards");
 topics = { complete: true, entries: [{ loc: "https://kunkurcomputer.ir/topics/graphs" }] };
 assert.ok((await indexPaths()).includes("/sitemaps/topics.xml"), "publishing the first topic must restore its map automatically");
 availability = { reportCards: 1 };
 const populated = await indexPaths();
-assert.equal(populated.length, 9);
+assert.equal(populated.length, 10);
 assert.ok(populated.includes("/sitemaps/report-cards.xml"));
+assert.ok(populated.includes("/sitemaps/videos.xml"));
 assert.equal(new Set(populated).size, populated.length);
 topics = { complete: true, entries: [] };
 const onlyCards = await indexPaths();
-assert.equal(onlyCards.length, 8);
+assert.equal(onlyCards.length, 9);
 assert.ok(onlyCards.includes("/sitemaps/report-cards.xml"));
 assert.ok(!onlyCards.includes("/sitemaps/topics.xml"));
 availability = { reportCards: 0, courses: 0 };
@@ -364,7 +365,7 @@ const ceGuideEntry = guideMap.entries.find((entry) => entry.loc === "https://kun
 assert.equal(ceGuideEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/cccc", "static track guides must attach their representative budget chart in guides.xml");
 
 const pagesLastmods = await hubSitemaps.pagesSitemapLastmods();
-assert.equal(pagesLastmods.get("/"), "2026-12-22T01:00:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
+assert.equal(pagesLastmods.get("/"), "2026-12-22T12:00:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
 assert.equal(pagesLastmods.get("/courses"), "2026-11-25T00:00:00.000Z", "pages.xml /courses lastmod must track newest course update");
 
 const topicMap = await hubSitemaps.topicSitemapEntries();

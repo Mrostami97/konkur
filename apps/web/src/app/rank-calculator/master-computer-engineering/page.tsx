@@ -216,6 +216,11 @@ export default function RankCalculatorPage() {
           <section aria-labelledby="rc-next">
             <h2 id="rc-next">قدم بعدی</h2>
             <ul className="rc-next">
+              <li><Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس ۱-۲-۴، ۸٬۱۲۳ تست و ابزارها)</Link></li>
+              <li><Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران معدل پایین با تست و تراز تقریبی ۱-۲-۴</Link></li>
+              <li><Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (خروجی PDF)</Link></li>
+              <li><Link href="/poster-1406">پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (چاپی PDF)</Link></li>
+              <li><Link href="/universities">مقایسهٔ دانشگاه‌های ارشد کامپیوتر و رتبهٔ قبولی شریف، تهران، امیرکبیر و استان‌ها</Link></li>
               <li><Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی، هدف‌گذاری تست خالص و زمان‌بندی جلسه ۱۴۰۶</Link></li>
               <li><Link href="/report-cards">کارنامه‌های کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامهٔ واقعی)</Link></li>
               <li><Link href="/programs">جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی ارشد ۱۴۰۵</Link></li>
@@ -225,7 +230,7 @@ export default function RankCalculatorPage() {
               <li><Link href="/articles/master-computer-admitted-ranks-full-table">جدول کامل رتبهٔ قبولی دانشگاه‌ها و گرایش‌های ارشد کامپیوتر</Link></li>
               <li><Link href="/articles/admitted-ranks-by-university">با چه رتبه‌ای کجا قبول شدند؟ رتبهٔ قبولی در ۲۶ رشته‌محل</Link></li>
               <li><Link href="/articles/read-exam-report-card">کارنامهٔ کنکور ارشد را چطور بخوانیم؟</Link></li>
-              <li><Link href="/guides/master-computer-engineering-1406">کنکور ارشد کامپیوتر ۱۴۰۶ (راهنمای جامع دروس، ضرایب و منابع)</Link></li>
+              <li><Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع)</Link></li>
               <li><Link href="/consultations">رزرو مشاورهٔ تک‌جلسه‌ای کنکور ارشد و دکتری کامپیوتر</Link></li>
               <li><Link href="/admissions">مسیر انتخاب رشته</Link></li>
             </ul>

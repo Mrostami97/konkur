@@ -521,7 +521,8 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestPhase42Tool = "2026-12-21T00:00:00.000Z";
   const latestPhase44Tool = "2026-12-22T00:00:00.000Z";
   const latestPhase46 = "2026-12-22T01:00:00.000Z";
-  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase46]);
+  const latestPhase50 = "2026-12-22T12:00:00.000Z";
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase50]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
     map.set("/", latestHome);
@@ -532,9 +533,9 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/phd", latestStaticHub);
   map.set("/study-planner", latestPhase44Tool);
   map.set("/poster-1406", latestPhase46);
-  map.set("/gpa-calculator", latestPhase46);
-  map.set("/universities", latestPhase46);
-  map.set("/rank-calculator/master-computer-engineering", latestPhase42Tool);
+  map.set("/gpa-calculator", latestPhase50);
+  map.set("/universities", latestPhase50);
+  map.set("/rank-calculator/master-computer-engineering", latestPhase50);
   if (latestCourse) {
     map.set("/courses", latestCourse);
     map.set("/instructors", latestCourse);
@@ -542,8 +543,9 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   if (latestStore) {
     map.set("/products", latestStore);
   }
-  if (latestBudgetArticle) {
-    map.set("/budget", latestBudgetArticle);
+  const latestBudget = maxIso([latestBudgetArticle, latestPhase50]);
+  if (latestBudget) {
+    map.set("/budget", latestBudget);
   }
   if (latestExam) {
     map.set("/exams", latestExam);
@@ -580,7 +582,10 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
     ]);
   }
   if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-22T01:00:00.000Z";
+    return "2026-12-22T12:00:00.000Z";
+  }
+  if (sitemapPath === "/sitemaps/videos.xml") {
+    return "2026-12-22T12:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/report-cards.xml") {
     return "2026-12-20T00:00:00.000Z";

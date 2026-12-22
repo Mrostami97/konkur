@@ -15,6 +15,7 @@ const sitemapPaths = [
   "/sitemaps/resources.xml",
   "/sitemaps/report-cards.xml",
   "/sitemaps/admissions.xml",
+  "/sitemaps/videos.xml",
 ] as const;
 
 function xml(value: string) {
