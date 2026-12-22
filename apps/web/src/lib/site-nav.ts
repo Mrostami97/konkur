@@ -74,7 +74,7 @@ export const GUIDES_MENU: NavMenu = {
     {
       title: "رشتهٔ من",
       links: [
-        { href: "/guides/master-computer-engineering-1406", label: "کنکور ارشد کامپیوتر ۱۴۰۶", hint: "دروس، ضرایب و منابع ۱۲۷۷", glyph: "chip" },
+        { href: "/guides/master-computer-engineering-1406", label: "راهنمای مجموعهٔ ۱۲۷۷ (مهندسی کامپیوتر)", hint: "دروس، ضرایب و منابع ۱۲۷۷", glyph: "chip" },
         { href: "/guides/master-information-technology-1406", label: "فناوری اطلاعات (IT)", hint: "مجموعهٔ ۱۲۷۶", glyph: "hub" },
         { href: "/guides/master-computer-science-1406", label: "علوم کامپیوتر", hint: "مجموعهٔ ۱۲۰۹", glyph: "matrix" },
         { href: "/phd", label: "کنکور دکتری ۱۴۰۶", hint: "ضرایب ۲۳۵۴، ۲۳۵۸ و ۲۲۴۷، محاسبه‌گر و ۱۷۷ دفترچه", glyph: "doc" },
@@ -127,6 +127,7 @@ export const TOOLS_MENU: NavMenu = {
         { href: "/study-planner", label: "برنامه‌ریز مطالعه ۱۴۰۶", hint: "روزشمار و تقسیم ساعت هفتگی رایگان", glyph: "calendar" },
         { href: "/poster-1406", label: "پوستر چاپی نقشهٔ ۱۴۰۶", hint: "جدول ۱-۲-۴ و رتبهٔ ۵ دانشگاه در یک صفحه A4", glyph: "doc" },
         { href: "/programs", label: "ظرفیت و گرایش‌ها", hint: "کدام دانشگاه چه گرایشی دارد", glyph: "building" },
+        { href: "/universities", label: "راهنمای دانشگاه‌های ارشد", hint: "مقایسهٔ شریف، تهران، دولتی، آزاد و پردیس", glyph: "building" },
         { href: "/today", label: "برنامهٔ امروز من", hint: "کار امروزت را بدان", glyph: "calendar" },
         { href: "/evidence", label: "مستندات تدریس", hint: "نتایج واقعی همراه با سند", glyph: "shield" },
       ],

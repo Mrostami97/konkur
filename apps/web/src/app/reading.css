@@ -477,6 +477,14 @@
 .rd-toc a::before { content: counter(rd-toc, persian); flex: none; min-width: 1.2rem; color: var(--rd-accent); font-weight: 900; }
 .rd-toc a:hover { background: var(--rd-soft); color: var(--rd-ink); }
 
+.rd-side-tools { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem; border-radius: var(--radius-lg); background: var(--rd-card); border: 1px solid var(--rd-line); }
+.rd-side-tools strong { display: block; font-size: 0.85rem; color: var(--rd-ink); }
+.rd-side-tools-root { display: block; padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--rd-soft); border: 1px solid var(--rd-line); color: var(--rd-accent); font-size: 0.82rem; font-weight: 800; text-decoration: none; line-height: 1.6; }
+.rd-side-tools-root:hover { border-color: var(--rd-accent); color: var(--rd-ink); }
+.rd-side-tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.rd-side-tools li a { display: block; padding: 0.42rem 0.55rem; border-radius: 10px; color: var(--rd-muted); font-size: 0.8rem; line-height: 1.65; text-decoration: none; }
+.rd-side-tools li a:hover { background: var(--rd-soft); color: var(--rd-ink); }
+
 .rd-side-cta { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.2rem; border-radius: var(--radius-lg); background: var(--surface-ink); color: #fff; }
 .rd-side-cta strong { font-size: 0.95rem; }
 .rd-side-cta p { margin: 0; color: var(--on-ink-muted); font-size: 0.8rem; line-height: 1.8; }

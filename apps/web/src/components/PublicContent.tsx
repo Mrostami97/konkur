@@ -5,6 +5,7 @@ import { ContentBlocks, RichText } from "./ContentBlocks";
 import { StructuredData } from "./StructuredData";
 import { EmptyState } from "./ui";
 import { NextSteps, readingNextSteps } from "./reading/NextSteps";
+import { ExamToolsRail } from "./reading/ExamToolsRail";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
 import { RegistrationNotice, PreviousCalendar } from "./reading/RegistrationNotice";
@@ -543,6 +544,7 @@ export function PublicArticleView({
               {contents}
             </div>
           )}
+          <ExamToolsRail />
           <div className="rd-side-cta">
             <strong>کانال رسمی کنکور کامپیوتر</strong>
             <p>خبرها، آموزش‌ها و اصلاحیه‌های کنکور را از کانال رسمی دنبال کن.</p>

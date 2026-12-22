@@ -8,6 +8,7 @@ import {
   type RelatedPublicItem,
 } from "../../../components/PublicContent";
 import { StructuredData } from "../../../components/StructuredData";
+import { ExamToolsRail } from "../../../components/reading/ExamToolsRail";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "../../../components/SubjectIcon";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { toPersianDigits } from "../../../lib/format";
@@ -661,6 +662,7 @@ function SyllabusTopicView({
               )}
             </div>
           </div>
+          <ExamToolsRail variant="topic" />
         </aside>
       </div>
     </main>
