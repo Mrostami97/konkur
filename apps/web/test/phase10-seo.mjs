@@ -30,7 +30,8 @@ assert.equal(sitemapIndex.response.status, 200);
 assert.match(sitemapIndex.response.headers.get("content-type") ?? "", /application\/xml/);
 assert.match(sitemapIndex.body, /<sitemapindex/);
 const sitemapLocations = [...sitemapIndex.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-assert.ok(sitemapLocations.length >= 7 && sitemapLocations.length <= 9);
+assert.ok(sitemapLocations.length >= 8 && sitemapLocations.length <= 10);
+assert.ok(sitemapLocations.some((location) => location.endsWith("/sitemaps/videos.xml")), "videos.xml must be listed in sitemap.xml");
 assert.equal(new Set(sitemapLocations).size, sitemapLocations.length, "sitemap index entries must be unique");
 
 for (const location of sitemapLocations) {
