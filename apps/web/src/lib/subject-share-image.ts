@@ -389,6 +389,18 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide": "digital-logic",
   "master-computer-low-gpa-compensation-guide-1406": "_guide_master_1406_changes",
   "master-computer-retake-and-rank-jump-1406": "_guide_study_plan",
+  "linear-algebra-eigenvalues-matrices-konkur-guide-1406": "linear-algebra",
+  "c-cpp-pointers-recursion-programming-konkur-guide-1406": "programming-fundamentals",
+  "ai-search-csp-games-bayesian-ml-konkur-guide-1406": "artificial-intelligence",
+  "discrete-math-and-probability-formulas-konkur-guide-1406": "discrete-math",
+  "amirkabir-vs-iust-vs-beheshti-computer-master": "_guide_master_1406_changes",
+  "ferdowsi-vs-iut-vs-shiraz-vs-tabriz-computer-master": "_guide_master_1406_changes",
+  "kntu-vs-tarbiat-modares-vs-kharazmi-computer-master": "_guide_master_1406_changes",
+  "tehran-night-vs-provincial-day-computer-master-1406": "_guide_master_1406_changes",
+  "master-computer-from-electrical-math-industrial-engineering": "_guide_study_plan",
+  "master-computer-virtual-and-elearning-universities-1406": "_guide_master_1406_changes",
+  "master-computer-study-hours-and-test-ratio-1406": "_guide_study_plan",
+  "master-computer-english-reading-and-cloze-strategy-1406": "english",
 };
 
 export function guideShareImage(
