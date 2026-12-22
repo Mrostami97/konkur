@@ -11,6 +11,7 @@ import { phase37UniversityGuides } from "../../content/phase37-university-guides
 import { phase38StrategicGuides } from "../../content/phase38-strategic-guides";
 import { phase41Guides } from "../../content/phase41-textbooks-and-blueprints";
 import { phase47Guides } from "../../content/phase47-conceptual-and-decisions";
+import { phase51Guides } from "../../content/phase51-final-gaps";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -117,7 +118,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
@@ -128,6 +129,7 @@ export async function GET() {
     `- [برنامه‌ریز مطالعه و روزشمار کنکور کامپیوتر ۱۴۰۶](${absoluteUrl("/study-planner")}): روزشمار رسمی ارشد (۱۶ اردیبهشت ۱۴۰۶) و دکتری (۱۶ بهمن ۱۴۰۵) به‌همراه تقسیم هوشمند ساعت هفتگی دروس بر پایهٔ ضرایب ۱-۲-۴ و ۱-۵-۵`,
     `- [پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶](${absoluteUrl("/poster-1406")}): نسخهٔ چاپی و دانلود رایگان PDF شامل جدول ۱۱ درس و ضرایب ۱-۲-۴، ۵ درس حذف‌شده، تقویم رسمی و میانهٔ رتبهٔ ۵ دانشگاه برتر`,
     `- [محاسبه‌گر اثر معدل (۲۰٪) و تراز کنکور ارشد کامپیوتر ۱۴۰۶](${absoluteUrl("/gpa-calculator")}): شبیه‌ساز رایگان جبران معدل پایین با تست خالص، تخمین تراز تقریبی ۱-۲-۴ و مقایسهٔ دو آزمون آزمایشی`,
+    `- [شبیه‌ساز انتخاب رشته و احتمال قبولی ارشد کامپیوتر ۱۴۰۶](${absoluteUrl("/selection-simulator")}): شبیه‌ساز رایگان بدون ثبت‌نام بر پایهٔ ۲۸ رشته‌محل دارای کارنامهٔ واقعی (۱٬۹۸۲ کارنامه) و ۶۸۵ کدرشته‌محل با تفکیک خوش‌بینانه، منطقی و مطمئن`,
     `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): بیش از ۸٬۱۰۰ تست کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
     `- [بانک سؤالات تألیفی کنکور کامپیوتر](${absoluteUrl("/questions/authored")}): تست‌های تألیفی و مفهومی با پاسخ تشریحی`,
     `- [بانک رایگان ۱۲۰ واژهٔ پرتکرار زبان کنکور ارشد کامپیوتر و فلش‌کارت مرور فاصله‌دار](${absoluteUrl("/english-vocab")}): واژگان آکادمیک، اصطلاحات تخصصی، کلوزتست، فلش‌کارت دوطرفه و آزمون ۴گزینه‌ای رایگان`,

@@ -19,6 +19,7 @@ const publicPages = [
   "/percent-calculator",
   "/phd",
   "/poster-1406",
+  "/selection-simulator",
   "/study-planner",
   "/universities",
   "/questions/authored",

@@ -12,6 +12,7 @@ import { phase37UniversityGuides } from "../../content/phase37-university-guides
 import { phase38StrategicGuides } from "../../content/phase38-strategic-guides";
 import { phase41Guides } from "../../content/phase41-textbooks-and-blueprints";
 import { phase47Guides } from "../../content/phase47-conceptual-and-decisions";
+import { phase51Guides } from "../../content/phase51-final-gaps";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { loadGuideReviews, withReview } from "../../lib/guide-reviews";
 import { isMergedGuide, withoutMergedGuides } from "../../lib/merged-pages";
@@ -40,7 +41,7 @@ export default async function GuidesPage() {
   else published = articlesResult;
   const apiGuides = published.filter((item) => item.contentType === "GUIDE" && !isMergedGuide(item.slug));
   const publishedSlugs = new Set(published.map((guide) => guide.slug));
-  const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides])
+  const staticOnly = withoutMergedGuides([...legacyGuides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides])
     .filter((guide) => !publishedSlugs.has(guide.slug))
     .map((guide) => withReview(guide, reviews.get(guide.slug)));
 

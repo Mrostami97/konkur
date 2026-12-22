@@ -45,6 +45,7 @@ export default function robots(): MetadataRoute.Robots {
           "/gpa-calculator",
           "/percent-calculator",
           "/poster-1406",
+          "/selection-simulator",
           "/study-planner",
           "/phd",
           "/admissions",
