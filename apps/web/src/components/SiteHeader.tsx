@@ -284,6 +284,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
               <b suppressHydrationWarning>{toPersianDigits(phd)}</b> روز تا دکتری
             </Link>
             <nav className="hd-strip-links" aria-label="پیوندهای سریع">
+              <Link href="/students">مرجع دانشجویان کامپیوتر</Link>
               <Link href="/articles#reading-list" className="mn-saved"><NavigationIcon name="saved" /> ذخیره‌شده‌ها</Link>
               <Link href="/lesson-notes">درس‌نامه‌ها</Link>
               <Link href="/results">نتایج شاگردان{soon.has("/results") && <span className="soon-pill">به‌زودی</span>}</Link>
