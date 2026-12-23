@@ -190,6 +190,14 @@ export default function GpaCalculatorPage() {
               <strong>پوستر یک‌صفحه‌ای A4 نقشهٔ ۱۴۰۶ ←</strong>
               <span>نسخهٔ چاپی یک‌صفحه‌ای ضرایب ۱-۲-۴ و میانهٔ رتبهٔ ۵ دانشگاه برتر.</span>
             </Link>
+            <Link className="gc-handoff-card" href="/term-gpa">
+              <strong>محاسبه‌گر معدل ترم، مشروطی و ۲۴ واحد ←</strong>
+              <span>محاسبهٔ معدل نیمسال و کل داخل دانشگاه با شبیه‌ساز حذف اضطراری یک درس.</span>
+            </Link>
+            <Link className="gc-handoff-card" href="/gpa-convert">
+              <strong>تبدیل معدل ۲۰ به GPA 4.0، WES و آلمان ←</strong>
+              <span>معادل‌سازی دقیق درس‌به‌درس برای اپلای آمریکا، کانادا، آلمان و انگلستان.</span>
+            </Link>
           </div>
         </section>
 

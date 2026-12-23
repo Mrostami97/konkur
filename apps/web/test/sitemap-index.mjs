@@ -169,6 +169,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase47-conceptual-and-decisions": { phase47Guides: [] },
   "../content/phase51-final-gaps": { phase51Guides: [] },
   "../content/phase52-roi-and-registration": { phase52Guides: [] },
+  "../content/phase54-student-hub": { phase54Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": calendarApi,
   "./seo": seo,
@@ -259,6 +260,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase47-conceptual-and-decisions": { phase47Guides: [] },
   "../content/phase51-final-gaps": { phase51Guides: [] },
   "../content/phase52-roi-and-registration": { phase52Guides: [] },
+  "../content/phase54-student-hub": { phase54Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": {
     apiGetPublic: async (path) => {
@@ -369,7 +371,7 @@ const ceGuideEntry = guideMap.entries.find((entry) => entry.loc === "https://kun
 assert.equal(ceGuideEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/cccc", "static track guides must attach their representative budget chart in guides.xml");
 
 const pagesLastmods = await hubSitemaps.pagesSitemapLastmods();
-assert.equal(pagesLastmods.get("/"), "2026-12-22T18:00:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
+assert.equal(pagesLastmods.get("/"), "2026-12-23T06:00:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
 assert.equal(pagesLastmods.get("/courses"), "2026-11-25T00:00:00.000Z", "pages.xml /courses lastmod must track newest course update");
 
 const topicMap = await hubSitemaps.topicSitemapEntries();

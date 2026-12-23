@@ -415,6 +415,10 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "computer-architecture-pipeline-hazards-and-speedup-1406": "computer-architecture",
   "probability-bayes-distributions-and-expectation-konkur-1406": "statistics",
   "automata-pumping-lemma-and-chomsky-hierarchy-konkur-1406": "automata",
+  "university-academic-regulations-iran-cs-guide": "_guide_study_plan",
+  "computer-engineering-new-chart-1403-vs-1396": "_guide_master_1406_changes",
+  "computer-science-and-it-curriculum-chart-comparison": "_guide_master_1406_changes",
+  "unit-selection-guide-computer-engineering-students": "_guide_study_plan",
 };
 
 export function guideShareImage(
