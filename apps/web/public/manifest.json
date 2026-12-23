@@ -1,5 +1,5 @@
 {
-  "name": "کنکور کامپیوتر | kunkurcomputer.ir",
+  "name": "کنکور کامپیوتر",
   "short_name": "کنکور کامپیوتر",
   "description": "سایت مادر آموزش، سنجش و انتخاب‌رشته کنکور ارشد و دکتری کامپیوتر",
   "start_url": "/",
@@ -7,7 +7,7 @@
   "background_color": "#F5F8FC",
   "theme_color": "#0c1b2e",
   "dir": "rtl",
-  "lang": "fa",
+  "lang": "fa-IR",
   "icons": [
     {
       "src": "/icon-192.png",

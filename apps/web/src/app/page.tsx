@@ -21,7 +21,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits } from "../lib/format";
 import { guidePaths } from "../lib/guide-paths";
-import { absoluteUrl, pageMetadata, SHARE_IMAGE } from "../lib/seo";
+import { absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_NAME } from "../lib/seo";
 import { faqSchemaFromPairs } from "../lib/faq-schema";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
@@ -43,7 +43,7 @@ import "./start.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 60;
 
-const HOME_PAGE_TITLE = "کنکور ارشد کامپیوتر ۱۴۰۶ | بانک ۸٬۱۲۳ تست و تخمین رتبه";
+const HOME_PAGE_TITLE = "کنکور ارشد کامپیوتر ۱۴۰۶ | کنکور کامپیوتر (۸٬۱۲۳ تست)";
 const HOME_PAGE_DESCRIPTION =
   "مرجع تخصصی کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷، IT و علوم کامپیوتر) و دکتری: دروس و ضرایب ۱-۲-۴، ۸٬۱۲۳ تست تشریحی، تخمین رتبه با ۱٬۹۸۲ کارنامه و دفترچه رایگان.";
 
@@ -317,6 +317,21 @@ export default async function HomePage() {
 
   const homeFaqSchema = faqSchemaFromPairs([...HOME_FAQS], absoluteUrl("/"));
   const homeStructured: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: SITE_NAME,
+      alternateName: [...SITE_ALTERNATE_NAMES],
+      url: absoluteUrl("/"),
+      inLanguage: "fa-IR",
+      publisher: { "@id": absoluteUrl("/#organization") },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${absoluteUrl("/search")}?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
