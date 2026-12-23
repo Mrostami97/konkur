@@ -59,7 +59,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
             <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={56} height={56} unoptimized />
             <span>
               <strong>کنکور کامپیوتر</strong>
-              <small>مرجع کنکور ارشد کامپیوتر ۱۴۰۶ · <span dir="ltr">kunkurcomputer.ir</span></small>
+              <small>مرجع کنکور ارشد کامپیوتر ۱۴۰۶</small>
             </span>
           </Link>
           <p>کلاس درس‌به‌درس، ویدیوی رایگان، راهنمای رسمی ۱۴۰۶ و ابزار انتخاب رشته برای ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.</p>
@@ -105,7 +105,7 @@ export function SiteFooter({ subjects }: { subjects: FooterSubject[] }) {
       </div>
 
       <div className="ft-bottom">
-        <span>© ۱۴۰۵ کنکور کامپیوتر · <bdi dir="ltr">kunkurcomputer.ir</bdi></span>
+        <span>© ۱۴۰۵ کنکور کامپیوتر · مرجع کنکور ارشد و دکتری کامپیوتر</span>
         <span>پیش از ثبت‌نام و انتخاب رشته، اطلاعیهٔ رسمی سنجش را هم ببین.</span>
       </div>
     </footer>

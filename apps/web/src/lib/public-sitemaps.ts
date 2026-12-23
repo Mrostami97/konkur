@@ -526,7 +526,8 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestPhase50 = "2026-12-22T12:00:00.000Z";
   const latestPhase51 = "2026-12-22T15:30:00.000Z";
   const latestPhase52 = "2026-12-22T16:30:00.000Z";
-  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase52]);
+  const latestPhase53 = "2026-12-22T18:00:00.000Z";
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase53]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
     map.set("/", latestHome);
@@ -590,7 +591,7 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
     ]);
   }
   if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-22T16:30:00.000Z";
+    return "2026-12-22T18:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/videos.xml") {
     return "2026-12-22T12:00:00.000Z";

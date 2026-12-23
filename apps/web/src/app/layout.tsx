@@ -9,7 +9,7 @@ import { ServiceWorkerRegistration } from "../components/ServiceWorkerRegistrati
 import { StructuredData } from "../components/StructuredData";
 import { WebVitalsReporter } from "../components/WebVitalsReporter";
 import { subjects } from "../content/editorial";
-import { absoluteUrl, INDEXABLE_ROBOTS, OWNER_PERSON_ID, SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
+import { absoluteUrl, INDEXABLE_ROBOTS, OWNER_PERSON_ID, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
 import "./globals.css";
 import "./design-system.css";
 
@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "کنکور کامپیوتر", description: SITE_DESCRIPTION, images: [SHARE_IMAGE.url] },
   manifest: "/manifest.json",
   alternates: {
+    languages: {
+      "fa-IR": "/",
+      "x-default": "/",
+    },
     types: {
       "application/rss+xml": "/rss.xml",
     },
@@ -65,7 +69,7 @@ const FOOTER_SUBJECTS = FOOTER_SUBJECT_SLUGS.flatMap((slug) => NAV_SUBJECTS.filt
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa-IR" dir="rtl">
       <head>
         {/* The one font file every page needs before first paint. */}
         <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossOrigin="" />
@@ -76,8 +80,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             "@id": absoluteUrl("/#organization"),
-            name: "کنکور کامپیوتر",
-            alternateName: "kunkurcomputer",
+            name: SITE_NAME,
+            alternateName: [...SITE_ALTERNATE_NAMES],
             url: absoluteUrl("/"),
             description: SITE_DESCRIPTION,
             logo: { "@type": "ImageObject", url: absoluteUrl("/brand/konkurcom-logo.png"), width: 600, height: 600 },
@@ -123,21 +127,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               "https://www.aparat.com/kunkurcomputer",
               "https://virgool.ir/@stackexchangn1997",
             ],
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": absoluteUrl("/#website"),
-            name: "کنکور کامپیوتر",
-            alternateName: "kunkurcomputer",
-            url: absoluteUrl("/"),
-            inLanguage: "fa-IR",
-            publisher: { "@id": absoluteUrl("/#organization") },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: `${absoluteUrl("/search")}?q={search_term_string}`,
-              "query-input": "required name=search_term_string",
-            },
           },
         ]} />
         <PublicChrome>

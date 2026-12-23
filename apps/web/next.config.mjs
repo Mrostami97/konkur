@@ -46,6 +46,7 @@ const nextConfig = {
     // from waiting on every visitor's first request.
     const staticCache = "public, max-age=2592000, stale-while-revalidate=2592000";
     return [
+      { source: "/((?!api|_next/static|_next/image|icons|fonts|brand).*)", headers: [{ key: "Content-Language", value: "fa-IR" }] },
       { source: "/icons/solar-sprite.v1.svg", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: staticCache }] },
