@@ -4,6 +4,7 @@ import { CiteDataBox } from "../../components/CiteDataBox";
 import { PublicBreadcrumbs } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
 import { phase54Guides } from "../../content/phase54-student-hub";
+import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./students.css";
@@ -39,6 +40,12 @@ const STUDENT_TOOLS = [
     badge: "WES + آلمان + انگلستان",
     title: "مبدل معدل ایران (از ۲۰) به GPA 4.0 برای اپلای",
     desc: "تبدیل سریع و درس‌به‌درس WES برای آمریکا و کانادا، فرمول باواریایی (Modified Bavarian) برای دانشگاه‌های آلمان و معادل انگلستان بدون خطای تقسیم خطی.",
+  },
+  {
+    href: "/cs-tools",
+    badge: "۴ ابزار فنی در ۱ صفحه",
+    title: "جعبه ابزار مهندسی کامپیوتر (مبنا، IEEE-754، Subnet و کارنو)",
+    desc: "تبدیل مبنا و مکمل ۲، رمزگذار ممیز شناور IEEE-754، محاسبه‌گر زیرشبکه IPv4/CIDR، ساده‌ساز جدول کارنو (K-Map) و جدول پیچیدگی Big-O.",
   },
   {
     href: "/gpa-calculator",
@@ -173,6 +180,7 @@ export default function StudentsHubPage() {
   const allItems = [
     ...STUDENT_TOOLS.map((t) => ({ name: t.title, url: absoluteUrl(t.href) })),
     ...phase54Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
+    ...phase55Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
   ];
 
   const schemas = [
@@ -232,6 +240,9 @@ export default function StudentsHubPage() {
           </Link>
           <Link href="/gpa-convert" className="sth-cta-secondary">
             تبدیل معدل به GPA 4.0 (WES)
+          </Link>
+          <Link href="/cs-tools" className="sth-cta-secondary">
+            جعبه ابزار کامپیوتر (IEEE-754، شبکه، کارنو)
           </Link>
         </div>
       </header>
@@ -294,6 +305,22 @@ export default function StudentsHubPage() {
             </Link>
           ))}
           {EXTRA_STUDENT_GUIDES.map((guide) => (
+            <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
+              <span className="sth-guide-cat">{guide.category}</span>
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="sth-sec" aria-labelledby="sth-cheats-title">
+        <div className="sth-sec-head">
+          <h2 id="sth-cheats-title">بستهٔ تقلب‌نامه‌های شب امتحان، آزمایشگاه و ابزارهای فنی</h2>
+          <p>خلاصهٔ فرمول‌ها، اشتباهات رایج پایان‌ترم و راهنماهای عملی لینوکس، گیت و لاتک فارسی:</p>
+        </div>
+        <div className="sth-guides-grid">
+          {phase55Guides.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
               <span className="sth-guide-cat">{guide.category}</span>
               <h3>{guide.title}</h3>

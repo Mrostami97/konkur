@@ -166,6 +166,7 @@ export default function CurriculumPage() {
 
         <div className="cur-links">
           <Link href="/students">مرجع جامع دانشجویان کامپیوتر ←</Link>
+          <Link href="/cs-tools">جعبه ابزار کامپیوتر (IEEE-754، Subnet و کارنو) ←</Link>
           <Link href="/term-gpa">محاسبه‌گر معدل ترم و مشروطی ←</Link>
           <Link href="/gpa-convert">تبدیل معدل ۲۰ به GPA 4.0 و WES ←</Link>
           <Link href="/guides/computer-engineering-new-chart-1403-vs-1396">مقایسهٔ چارت ۱۴۰۳ با ۱۳۹۶ ←</Link>

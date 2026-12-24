@@ -14,6 +14,7 @@ import { phase47Guides } from "../../content/phase47-conceptual-and-decisions";
 import { phase51Guides } from "../../content/phase51-final-gaps";
 import { phase52Guides } from "../../content/phase52-roi-and-registration";
 import { phase54Guides } from "../../content/phase54-student-hub";
+import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -120,7 +121,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
@@ -135,6 +136,7 @@ export async function GET() {
     `- [سازندهٔ ترکیب درصد و استراتژی حذف درس کنکور ارشد کامپیوتر ۱۴۰۶](${absoluteUrl("/subject-planner")}): ابزار رایگان انتخاب و حذف استراتژیک ۱۱ درس کد ۱۲۷۷ (ضرایب ۱-۲-۴) با لحاظ ۲۰٪ معدل و بازده زمانی مطالعه`,
     `- [مرجع جامع دانشجویان مهندسی و علوم کامپیوتر](${absoluteUrl("/students")}): هاب کامل دوران دانشگاه از ترم ۱ تا ارشد شامل چارت درسی، قوانین آموزشی، محاسبهٔ معدل و مبدل اپلای`,
     `- [چارت درسی تعاملی و گراف پیش‌نیاز مهندسی کامپیوتر، علوم کامپیوتر و IT](${absoluteUrl("/curriculum")}): ۶ چارت کامل (وزارت علوم ۱۴۰۳، شریف، تهران/امیرکبیر، آزاد، CS و IT) با تیک دروس پاس‌شده و پیشنهاد انتخاب واحد ترم آینده`,
+    `- [جعبه ابزار مهندسی کامپیوتر (تبدیل مبنا، IEEE-754، Subnetting، کارنو و Big-O)](${absoluteUrl("/cs-tools")}): ۴ محاسبه‌گر فنی دقیق بدون ثبت‌نام ویژهٔ تمرین، آزمایشگاه و شب امتحان`,
     `- [محاسبه‌گر معدل ترم، معدل کل، مشروطی و حذف اضطراری](${absoluteUrl("/term-gpa")}): محاسبهٔ دقیق معدل نیمسال و کل (کارشناسی و ارشد)، شرط ۲۴ واحد (معدل ۱۷+) و شبیه‌ساز هدف معدل`,
     `- [مبدل معدل ایران (از ۲۰) به GPA 4.0، روش درس‌به‌درس WES و فرمول آلمان](${absoluteUrl("/gpa-convert")}): تبدیل دقیق برای اپلای آمریکا، کانادا، آلمان (Modified Bavarian) و انگلستان`,
     `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): بیش از ۸٬۱۰۰ تست کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
