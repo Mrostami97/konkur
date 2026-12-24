@@ -419,6 +419,14 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "computer-engineering-new-chart-1403-vs-1396": "_guide_master_1406_changes",
   "computer-science-and-it-curriculum-chart-comparison": "_guide_master_1406_changes",
   "unit-selection-guide-computer-engineering-students": "_guide_study_plan",
+  "calculus-1-2-and-differential-equations-cheat-sheet-cs": "discrete-math",
+  "databases-sql-and-normalization-exam-cheat-sheet": "databases",
+  "computer-networks-subnetting-and-protocols-cheat-sheet": "computer-networks",
+  "compiler-design-parsing-and-ll-lr-exam-cheat-sheet": "automata",
+  "software-engineering-uml-testing-and-agile-cheat-sheet": "software-engineering",
+  "physics-1-2-and-electrical-circuits-exam-cheat-sheet-cs": "digital-logic",
+  "linux-wsl2-and-git-github-survival-guide-cs-students": "operating-systems",
+  "persian-latex-xepersian-thesis-and-lab-report-guide": "_guide_study_plan",
 };
 
 export function guideShareImage(

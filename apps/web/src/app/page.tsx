@@ -7,6 +7,15 @@ import { Icon3D, type Icon3DName } from "../components/Icon3D";
 import { Glyph, type GlyphName } from "../components/SubjectIcon";
 import { evidenceStats, studentResults } from "../content/evidence";
 import { guides, subjects } from "../content/editorial";
+import {
+  OFFICIAL_APARAT_CHANNEL_URL,
+  OFFICIAL_CHANNEL_VIDEOS,
+  OFFICIAL_YOUTUBE_CHANNEL_URL,
+  aparatEmbedUrl,
+  aparatWatchUrl,
+  isoDurationFromSeconds,
+  youtubeWatchUrl,
+} from "../content/channel-videos";
 import { findPhase12EditorialPage, phase12EditorialPages } from "../content/phase12";
 import { phase33Guides } from "../content/phase33-guides";
 import { findPhase35PhdGuide, phase35PhdGuides } from "../content/phase35-phd-guides";
@@ -18,11 +27,12 @@ import { phase47Guides } from "../content/phase47-conceptual-and-decisions";
 import { phase51Guides } from "../content/phase51-final-gaps";
 import { phase52Guides } from "../content/phase52-roi-and-registration";
 import { phase54Guides } from "../content/phase54-student-hub";
+import { phase55Guides } from "../content/phase55-exam-night-and-labs";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
-import { toPersianDigits } from "../lib/format";
+import { toPersianDigits, formatDuration } from "../lib/format";
 import { guidePaths } from "../lib/guide-paths";
-import { absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_NAME } from "../lib/seo";
+import { OWNER_PERSON_ID, absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_NAME } from "../lib/seo";
 import { faqSchemaFromPairs } from "../lib/faq-schema";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
@@ -115,6 +125,7 @@ const TOOLS: HeroEntry[] = [
   { title: "سازندهٔ ترکیب درصد و استراتژی حذف درس ارشد کامپیوتر ۱۴۰۶", href: "/subject-planner", kind: "ابزار" },
   { title: "مرجع جامع دانشجویان مهندسی و علوم کامپیوتر (چارت و ابزارها)", href: "/students", kind: "دانشجویی" },
   { title: "چارت درسی تعاملی و گراف پیش‌نیاز کامپیوتر، CS و IT", href: "/curriculum", kind: "دانشجویی" },
+  { title: "جعبه ابزار کامپیوتر (تبدیل مبنا، IEEE-754، Subnet، کارنو و Big-O)", href: "/cs-tools", kind: "دانشجویی" },
   { title: "محاسبه‌گر معدل ترم، معدل کل، مشروطی و حذف اضطراری", href: "/term-gpa", kind: "دانشجویی" },
   { title: "تبدیل معدل ایران (از ۲۰) به GPA 4.0، WES و آلمان", href: "/gpa-convert", kind: "اپلای" },
   { title: "دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶؛ رتبه قبولی و مقایسه", href: "/universities", kind: "دانشگاه‌ها" },
@@ -214,7 +225,139 @@ const HOME_FAQS = [
     answer:
       "در ۱۴۰۶ مجموعهٔ ۱۲۷۷ شامل جبر خطی، مدار، معماری، نظریه و مبانی برنامه‌سازی است اما شبکه و دیتابیس ندارد؛ در مقابل در مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) شبکه و پایگاه داده با ضریب ۴ باقی مانده‌اند. مجموعهٔ ۱۲۰۹ (علوم کامپیوتر) نیز در ۱۴۰۶ به رشتهٔ اصلی تبدیل شده و ضرایب ۲-۳-۴ دارد.",
   },
+  {
+    question: "تأثیر معدل کارشناسی در کنکور ارشد کامپیوتر ۱۴۰۶ چقدر است و آیا معدل پایین قابل جبران است؟",
+    answer:
+      "سهم معدل مؤثر همترازشده ۲۰ درصد و سهم آزمون کتبی ۸۰ درصد نمرهٔ کل است. بر پایهٔ مدل آماری کارنامه‌ها، هر ۱ نمره اختلاف معدل تنها با حدود ۳ تا ۴ تست خالص بیشتر در بستهٔ تخصصی (ضریب ۴) کاملاً جبران می‌شود و در /gpa-calculator قابل محاسبه است.",
+  },
+  {
+    question: "دفترچه سؤالات و کلید رسمی کنکور ارشد کامپیوتر سال‌های گذشته را از کجا رایگان دانلود کنیم؟",
+    answer:
+      "آرشیو کامل ۳۱۰ فایل PDF دفترچهٔ سؤالات و کلیدهای رسمی سازمان سنجش از سال ۱۳۸۴ تا ۱۴۰۵ (ارشد و دکتری مهندسی کامپیوتر، فناوری اطلاعات و علوم کامپیوتر) به‌صورت رایگان و مستقیم در بخش دفترچه و کلید آزمون سایت (/guides/booklets-and-answer-keys) در دسترس است.",
+  },
 ] as const;
+
+const HOME_TOC_ITEMS: readonly { id: string; label: string }[] = [
+  { id: "hm-changes", label: "دروس و ضرایب ۱-۲-۴" },
+  { id: "hm-pdfs", label: "دانلود رایگان PDF ۱۴۰۶" },
+  { id: "hm-diff", label: "تغییرات ۱۴۰۶ نسبت به ۱۴۰۵" },
+  { id: "hm-specializations", label: "گرایش‌های ارشد کامپیوتر" },
+  { id: "hm-ranks", label: "رتبه و درصد ۵ دانشگاه برتر" },
+  { id: "hm-references", label: "بهترین منابع ۱۱ درس" },
+  { id: "hm-videos", label: "ویدیوهای رایگان ۱۴۰۶" },
+  { id: "faq", label: "پرسش‌های پرتکرار" },
+];
+
+const HOME_CHANGES_1406_ROWS: readonly [string, string, string, string][] = [
+  ["ساختار ضرایب گرایش‌ها", "ضرایب متفاوت برای هر گرایش (۶ زیرگروه جدا)", "یکپارچه‌سازی کامل ۱-۲-۴ برای تمام گرایش‌های ۱۲۷۷", "امکان رقابت هم‌زمان در همهٔ گرایش‌ها با یک ترکیب درصد"],
+  ["بستهٔ ریاضیات (ضریب ۲)", "ریاضی عمومی ۱ و ۲ + گسسته + آمار و احتمال", "حذف ریاضی عمومی ۱ و ۲ و افزودن جبر خطی", "کاهش حجم مطالعه و همسویی کامل با هوش مصنوعی"],
+  ["بستهٔ تخصصی (ضریب ۴)", "ساختمان داده، الگوریتم، مدار، معماری، سیستم‌عامل، شبکه، دیتابیس، نظریه، هوش، سیگنال، الکترونیک", "حذف شبکه، دیتابیس، سیگنال و الکترونیک؛ افزودن مبانی برنامه‌سازی C/C++", "تمرکز عمیق‌تر روی ۷ درس هسته‌ای با ۵۷٫۱٪ وزن کل"],
+  ["مجموعهٔ علوم کامپیوتر (۱۲۰۹)", "مجموعهٔ شناور در کنار مهندسی کامپیوتر", "تبدیل به مجموعهٔ اصلی با ضرایب ۲-۳-۴", "نیازمند انتخاب هوشمند بین ۱۲۷۷ و ۱۲۰۹ هنگام ثبت‌نام"],
+  ["مجموعهٔ فناوری اطلاعات (۱۲۷۶)", "شبکه و پایگاه داده با ضریب بالا در کنار گسسته", "حفظ شبکه و پایگاه داده با ضریب ۴ + مبانی برنامه‌سازی", "بهترین انتخاب برای داوطلبان مسلط به شبکه و دیتابیس"],
+];
+
+const HOME_SPECIALIZATIONS_ROWS: readonly {
+  name: string;
+  focus: string;
+  career: string;
+  href: string;
+}[] = [
+  {
+    name: "هوش مصنوعی و رباتیک",
+    focus: "یادگیری ماشین، یادگیری عمیق، پردازش زبان طبیعی (NLP)، بینایی ماشین و علم داده",
+    career: "بالاترین تقاضای پژوهش، اپلای دکتری و نقش‌های AI/ML Engineer",
+    href: "/guides/computer-engineering-master-specializations",
+  },
+  {
+    name: "مهندسی نرم‌افزار",
+    focus: "معماری سیستم‌های مقیاس‌پذیر، سیستم‌های توزیع‌شده، پایگاه داده پیشرفته و مهندسی وب",
+    career: "گسترده‌ترین بازار کار Backend، Full-Stack و معمار نرم‌افزار در ایران و خارج",
+    href: "/guides/master-computer-careers-and-apply-by-specialization",
+  },
+  {
+    name: "معماری سیستم‌های کامپیوتری",
+    focus: "طراحی پردازنده، FPGA/VLSI، سیستم‌های نهفته، حافظه و پردازش موازی GPU",
+    career: "بازار تخصصی سخت‌افزار، شتاب‌دهنده‌های هوش مصنوعی و فاند قوی در آمریکا و اروپا",
+    href: "/subjects/computer-architecture",
+  },
+  {
+    name: "شبکه‌های کامپیوتری و رایانش امن",
+    focus: "امنیت سایبری، رمزنگاری، رایانش ابری، DevSecOps و زیرساخت شبکه‌های بزرگ",
+    career: "درآمد بالا در تیم‌های امنیت، کلود، SRE و زیرساخت سازمانی",
+    href: "/guides/master-information-technology-1406",
+  },
+  {
+    name: "الگوریتم و محاسبات (علوم کامپیوتر)",
+    focus: "الگوریتم‌های پیشرفته، نظریهٔ پیچیدگی، بهینه‌سازی، گراف و رمزنگاری نظری",
+    career: "بهترین سکوی پرتاب برای پژوهش عمیق، المپیاد، مصاحبه‌های الگوریتمی و دکتری",
+    href: "/guides/master-computer-science-1406",
+  },
+];
+
+const HOME_UNIVERSITY_RANKS_ROWS: readonly {
+  uni: string;
+  medianRank: string;
+  weightedPct: string;
+  specPct: string;
+  href: string;
+}[] = [
+  { uni: "دانشگاه صنعتی شریف (هوش / نرم‌افزار روزانه)", medianRank: "رتبه ۱۵ تا ۴۵", weightedPct: "۵۵٪ تا ۶۲٪", specPct: "۶۰٪ تا ۷۰٪", href: "/articles/master-computer-sharif-admission" },
+  { uni: "دانشگاه تهران (هوش / نرم‌افزار / معماری روزانه)", medianRank: "رتبه ۴۰ تا ۱۳۰", weightedPct: "۴۸٪ تا ۵۵٪", specPct: "۵۵٪ تا ۶۴٪", href: "/articles/admitted-ranks-by-university" },
+  { uni: "صنعتی امیرکبیر، علم‌وصنعت و شهید بهشتی (روزانه)", medianRank: "رتبه ۸۰ تا ۴۲۰", weightedPct: "۳۸٪ تا ۵۰٪", specPct: "۴۵٪ تا ۵۸٪", href: "/guides/amirkabir-vs-iust-vs-beheshti-computer-master" },
+  { uni: "خواجه‌نصیر، تربیت مدرس و خوارزمی (تهران روزانه)", medianRank: "رتبه ۲۲۰ تا ۵۵۰", weightedPct: "۳۵٪ تا ۴۲٪", specPct: "۴۲٪ تا ۵۰٪", href: "/guides/kntu-vs-tarbiat-modares-vs-kharazmi-computer-master" },
+  { uni: "قطب‌های استانی (فردوسی، صنعتی اصفهان، شیراز، تبریز)", medianRank: "رتبه ۳۵۰ تا ۷۵۰", weightedPct: "۳۳٪ تا ۳۹٪", specPct: "۴۰٪ تا ۴۸٪", href: "/guides/ferdowsi-vs-iut-vs-shiraz-vs-tabriz-computer-master" },
+  { uni: "شبانه تهران، مجازی دولتی و آزاد علوم و تحقیقات", medianRank: "رتبه ۵۰۰ تا ۱٬۸۰۰", weightedPct: "۲۵٪ تا ۳۴٪", specPct: "۳۲٪ تا ۴۲٪", href: "/guides/master-computer-azad-science-and-research" },
+];
+
+const HOME_REFERENCES_ROWS: readonly {
+  subject: string;
+  weight: string;
+  book: string;
+  tip: string;
+  href: string;
+}[] = [
+  { subject: "داده‌ساختارها و الگوریتم‌ها", weight: "تخصصی ×۴", book: "کورمن (CLRS) + هوروویتس", tip: "پرتست‌ترین درس کنکور؛ ترکیب درخت، گراف، پیچیدگی و DP", href: "/subjects/data-structures-algorithms" },
+  { subject: "سیستم‌های عامل", weight: "تخصصی ×۴", book: "سیلبرشاتز (دایناسور) + استالینگز", tip: "۴ فصل فرآیند، همگام‌سازی، بن‌بست و حافظه ۸۰٪ تست‌هاست", href: "/subjects/operating-systems" },
+  { subject: "مدارهای منطقی", weight: "تخصصی ×۴", book: "موریس مانو (طراحی دیجیتال)", tip: "کم‌حجم‌ترین و پربازده‌ترین درس ضریب ۴ برای درصد ۶۰٪+", href: "/subjects/digital-logic" },
+  { subject: "معماری کامپیوتر", weight: "تخصصی ×۴", book: "پترسون و هنسی + موریس مانو", tip: "کش، پایپ‌لاین، محاسبات و حافظهٔ مجازی بسیار قاعده‌مندند", href: "/subjects/computer-architecture" },
+  { subject: "مبانی برنامه‌سازی (جدید ۱۴۰۶)", weight: "تخصصی ×۴", book: "دایتل و دایتل (C/C++)", tip: "ردیابی اشاره‌گر، آرایه، بازگشت و حافظه؛ سریع‌ترین درصد ضریب ۴", href: "/subjects/programming-fundamentals" },
+  { subject: "نظریهٔ زبان‌ها و ماشین‌ها", weight: "تخصصی ×۴", book: "پیتر لینز + هاپکرافت", tip: "تمرکز روی DFA/NFA، لم تزریق، CFG و تصمیم‌پذیری تورینگ", href: "/subjects/automata" },
+  { subject: "هوش مصنوعی", weight: "تخصصی ×۴", book: "راسل و نورویگ", tip: "جست‌وجوی آگاهانه، آلفابتا، CSP و منطق مرتبه اول پربازده‌ترین‌اند", href: "/subjects/artificial-intelligence" },
+  { subject: "ریاضیات گسسته", weight: "ریاضی ×۲", book: "کنت روزن", tip: "گراف، ترکیبیات و رابطه‌ها هم‌افزایی مستقیم با الگوریتم دارد", href: "/subjects/discrete-math" },
+  { subject: "جبر خطی (جدید ۱۴۰۶)", weight: "ریاضی ×۲", book: "گیلبرت استرنگ / هافمن", tip: "ماتریس، دترمینان، مقادیر ویژه و کمترین مربعات (حجم مطالعه کم)", href: "/subjects/linear-algebra" },
+  { subject: "آمار و احتمال مهندسی", weight: "ریاضی ×۲", book: "شلدون راس", tip: "احتمال شرطی، بیز، توزیع‌های پرتکرار و امید ریاضی", href: "/subjects/statistics" },
+  { subject: "زبان عمومی و تخصصی انگلیسی", weight: "زبان ×۱", book: "واژگان تخصصی کامپیوتر + کلوزتست", tip: "مرور روزانهٔ ۱۵ دقیقه‌ای ۱۲۰ واژهٔ پرتکرار با فلش‌کارت رایگان", href: "/english-vocab" },
+];
+
+const HOME_QUICK_WIN_CLUSTERS: readonly { href: string; label: string; tag: string }[] = [
+  { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر (۱۷ ساله)", tag: "پربازدید" },
+  { href: "/guides/booklets-and-answer-keys", label: "دانلود دفترچه سؤالات کنکور ارشد کامپیوتر (۳۱۰ PDF)", tag: "رایگان" },
+  { href: "/guides/master-computer-engineering-subjects-1406", label: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)", tag: "۱-۲-۴" },
+  { href: "/report-cards", label: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", tag: "دادهٔ واقعی" },
+  { href: "/guides/master-computer-science-1406", label: "کنکور ارشد علوم کامپیوتر ۱۴۰۶ (کد ۱۲۰۹)", tag: "اصلی‌شده" },
+  { href: "/guides/master-information-technology-1406", label: "کنکور ارشد فناوری اطلاعات ۱۴۰۶ (کد ۱۲۷۶)", tag: "IT" },
+  { href: "/articles/master-computer-references-1406", label: "بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶", tag: "کتاب و جزوه" },
+  { href: "/guides/computer-engineering-master-specializations", label: "گرایش‌های ارشد مهندسی کامپیوتر و مقایسهٔ آن‌ها", tag: "انتخاب گرایش" },
+  { href: "/guides/registration-calendar-1406", label: "ثبت‌نام و تقویم رسمی کنکور ارشد کامپیوتر ۱۴۰۶", tag: "سنجش" },
+  { href: "/guides/master-computer-1406-registration-checklist-and-mistakes", label: "چک‌لیست ثبت‌نام و اشتباهات رایج دفترچه ۱۴۰۶", tag: "جدید" },
+  { href: "/guides/which-subjects-to-skip-in-master-computer-1406", label: "کدام درس‌ها را در کنکور ارشد ۱۴۰۶ حذف کنیم؟", tag: "استراتژی" },
+  { href: "/guides/master-computer-rank-needed-for-sharif-tehran-amirkabir-1406", label: "رتبه لازم برای شریف، تهران و امیرکبیر ۱۴۰۶", tag: "هدف‌گذاری" },
+  { href: "/guides/twelve-month-study-plan", label: "برنامهٔ مطالعهٔ ۱۲ ماهه تا اردیبهشت ۱۴۰۶", tag: "برنامه‌ریزی" },
+  { href: "/guides/six-month-study-plan", label: "برنامهٔ ۶ ماههٔ فشرده ارشد کامپیوتر", tag: "برنامه‌ریزی" },
+  { href: "/guides/three-month-study-plan", label: "برنامهٔ ۹۰ روزه و جمع‌بندی ارشد کامپیوتر", tag: "جمع‌بندی" },
+  { href: "/guides/working-candidate-study-plan", label: "برنامهٔ کنکور ارشد برای داوطلبان شاغل", tag: "شاغلین" },
+  { href: "/consultations", label: "مشاورهٔ تخصصی کنکور ارشد کامپیوتر (تک‌جلسه‌ای)", tag: "مشاوره" },
+  { href: "/students", label: "مرجع دانشجویان کامپیوتر (چارت، معدل ترم و ابزار فنی)", tag: "دانشجویی" },
+];
+
+const HOME_FEATURED_VIDEO_IDS = new Set([
+  "automata-prereq-math",
+  "automata-languages",
+  "automata-pumping-lemma",
+  "automata-turing-machine",
+  "automata-test-session-1",
+  "dsa-course-intro",
+]);
 
 /** GET /questions/counts: questions and worked solutions per subject. */
 interface BankCounts { samples?: number; subjects: Record<string, number>; solved?: Record<string, number> }
@@ -303,7 +446,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,
@@ -319,6 +462,30 @@ export default async function HomePage() {
     title: course.title, href, kind: "دوره", keywords: `دوره ${course.subject?.title ?? ""} ${courseFormat(course)}`,
   }));
   const searchEntries = unique([...searchDestinations, ...TOOLS, ...subjectEntries, ...courseEntries, ...guideEntries, ...articleEntries]);
+
+  const featuredVideos = OFFICIAL_CHANNEL_VIDEOS.filter((v) => HOME_FEATURED_VIDEO_IDS.has(v.id));
+  const homeVideoObjects = featuredVideos.map((video) => {
+    const watchUrl = aparatWatchUrl(video.aparatUid);
+    const thumbnailUrl = video.youtubeId
+      ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`
+      : absoluteUrl(SHARE_IMAGE.url);
+    return {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "@id": `${absoluteUrl("/")}#video-${video.id}`,
+      name: video.title,
+      description: video.description,
+      thumbnailUrl: [thumbnailUrl],
+      uploadDate: video.uploadDate,
+      duration: isoDurationFromSeconds(video.durationSeconds),
+      contentUrl: watchUrl,
+      embedUrl: aparatEmbedUrl(video.aparatUid),
+      inLanguage: "fa-IR",
+      isAccessibleForFree: true,
+      author: { "@id": OWNER_PERSON_ID },
+      publisher: { "@id": absoluteUrl("/#organization") },
+    };
+  });
 
   const homeFaqSchema = faqSchemaFromPairs([...HOME_FAQS], absoluteUrl("/"));
   const homeStructured: Record<string, unknown>[] = [
@@ -345,6 +512,7 @@ export default async function HomePage() {
       name: HOME_PAGE_TITLE,
       description: HOME_PAGE_DESCRIPTION,
       inLanguage: "fa-IR",
+      dateModified: "2026-12-25",
       isPartOf: { "@id": absoluteUrl("/#website") },
       about: { "@id": absoluteUrl("/#organization") },
       mainEntity: { "@id": `${absoluteUrl("/")}#tools` },
@@ -368,6 +536,7 @@ export default async function HomePage() {
         url: absoluteUrl(tool.href),
       })),
     },
+    ...homeVideoObjects,
     ...(homeFaqSchema ? [homeFaqSchema] : []),
   ];
 
@@ -407,7 +576,7 @@ export default async function HomePage() {
             <div className="hx-mentor">
               <Link href="/about" prefetch={false} className="hx-profile">
                 <span className="hx-portrait">
-                  <Image src="/brand/mohammad-rostami-avatar.webp" width={72} height={72} alt="" unoptimized priority />
+                  <Image src="/brand/mohammad-rostami-avatar.webp" width={72} height={72} alt="محمد رستمی، مدرس کنکور ارشد کامپیوتر" unoptimized priority />
                 </span>
                 <span><strong>محمد رستمی</strong><small>دانش‌آموختهٔ ارشد دانشگاه صنعتی شریف</small></span>
               </Link>
@@ -597,19 +766,33 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Authoritative 1406 Master's Computer Engineering reference summary + FAQPage on / */}
+      {/* Authoritative 1406 Master's Computer Engineering Pillar + TOC + 5 Tables + PDFs + VideoObject + FAQPage */}
       <section className="hc-sec hm-sec" aria-labelledby="hm-guide-title">
         <div className="h-wrap hm-wrap">
           <header className="hx-head">
             <div>
-              <p className="hc-eyebrow">مرجع رسمی ۱۴۰۶</p>
-              <h2 id="hm-guide-title">همه‌چیز دربارهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دروس، ضرایب ۱-۲-۴ و تقویم)</h2>
+              <p className="hc-eyebrow">مرجع رسمی ۱۴۰۶ · به‌روزرسانی دی ۱۴۰۵</p>
+              <h2 id="hm-guide-title">همه‌چیز دربارهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (دروس، ضرایب ۱-۲-۴، منابع و کارنامه)</h2>
               <p>
-                ساختار یکپارچهٔ مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر)، مقایسه با IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، و دسترسی مستقیم به ابزارهای رایگان.
+                راهنمای یکپارچهٔ مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر)، مقایسه با فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، همراه با جداول رسمی ۱۴۰۶، دانلود رایگان PDF و آمار ۱٬۹۸۲ کارنامهٔ واقعی.
               </p>
             </div>
             <Link href="/guides/master-computer-engineering-1406" className="h-link">جزئیات کامل مجموعهٔ ۱۲۷۷ ←</Link>
           </header>
+
+          {/* Jump-Link Table of Contents (TOC) */}
+          <nav className="hm-toc" id="toc" aria-label="فهرست مطالب کنکور ارشد کامپیوتر ۱۴۰۶">
+            <strong>فهرست سریع مطالب این صفحه:</strong>
+            <ul>
+              {HOME_TOC_ITEMS.map((item, idx) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>
+                    <span>{toPersianDigits(String(idx + 1))}.</span> {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="hm-facts">
             <Link href="/guides/registration-calendar-1406" className="hm-fact">
@@ -630,38 +813,273 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="hm-table-wrap">
-            <table className="hm-table">
-              <caption>جدول رسمی ۱۱ درس و ضرایب کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">بستهٔ امتحانی</th>
-                  <th scope="col">ضریب و وزن</th>
-                  <th scope="col">درس‌های رسمی ۱۴۰۶ (لینک سرفصل و تست)</th>
-                  <th scope="col">تغییر نسبت به ۱۴۰۵</th>
-                </tr>
-              </thead>
-              <tbody>
-                {HOME_1406_PACKAGES.map((row) => (
-                  <tr key={row.pack}>
-                    <th scope="row">{row.pack}</th>
-                    <td>
-                      <strong>{row.weight}</strong>
-                      <small>{row.share}</small>
-                    </td>
-                    <td>
-                      <span className="hm-subject-links">
-                        {row.subjects.map((subject) => (
-                          <Link key={subject.href} href={subject.href}>{subject.label}</Link>
-                        ))}
-                      </span>
-                    </td>
-                    <td>{row.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* Direct Free PDF Download Box */}
+          <div className="hm-pdf-box" id="hm-pdfs">
+            <div className="hm-pdf-copy">
+              <span className="hm-pdf-kicker">دانلود رایگان و بدون ثبت‌نام</span>
+              <h3>بستهٔ PDF رسمی کنکور ارشد کامپیوتر ۱۴۰۶ (دفترچه، کلید و پوستر ضرایب)</h3>
+              <p>
+                پوستر یک‌صفحه‌ای A4 جدول ۱۱ درس و ضرایب ۱-۲-۴ را برای میز مطالعه‌ات چاپ کن و آرشیو ۳۱۰ فایل PDF دفترچه و کلید رسمی سنجش (۱۳۸۴ تا ۱۴۰۵) را مستقیم دانلود کن.
+              </p>
+            </div>
+            <div className="hm-pdf-actions">
+              <Link href="/poster-1406" className="hm-pdf-btn hm-pdf-primary">
+                دانلود پوستر A4 ضرایب ۱۴۰۶ (PDF) ←
+              </Link>
+              <Link href="/guides/booklets-and-answer-keys" className="hm-pdf-btn">
+                آرشیو ۳۱۰ PDF دفترچه و کلید رسمی ←
+              </Link>
+              <Link href="/budget" className="hm-pdf-btn">
+                جدول بودجه‌بندی ۱۷ ساله ←
+              </Link>
+            </div>
           </div>
+
+          {/* Table 1: Official 11 Subjects & 1-2-4 Coefficients */}
+          <div className="hm-block" id="hm-changes">
+            <h3>۱. دروس و ضرایب رسمی کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)</h3>
+            <p className="hm-lead">
+              در ساختار جدید کنکور ارشد کامپیوتر ۱۴۰۶، تفکیک ضرایب بین گرایش‌ها برداشته شده و تمام داوطلبان مجموعهٔ ۱۲۷۷ در یک چارچوب یکپارچه (زبان ۱، ریاضیات ۲، تخصصی ۴) سنجیده می‌شوند. این تغییر باعث شده تسلط روی ۷ درس بستهٔ تخصصی به‌تنهایی ۵۷٫۱ درصد نمرهٔ آزمون کتبی را بسازد.
+            </p>
+            <div className="hm-table-wrap">
+              <table className="hm-table">
+                <caption>جدول رسمی ۱۱ درس و ضرایب کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">بستهٔ امتحانی</th>
+                    <th scope="col">ضریب و وزن</th>
+                    <th scope="col">درس‌های رسمی ۱۴۰۶ (لینک سرفصل و تست)</th>
+                    <th scope="col">تغییر نسبت به ۱۴۰۵</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOME_1406_PACKAGES.map((row) => (
+                    <tr key={row.pack}>
+                      <th scope="row">{row.pack}</th>
+                      <td>
+                        <strong>{row.weight}</strong>
+                        <small>{row.share}</small>
+                      </td>
+                      <td>
+                        <span className="hm-subject-links">
+                          {row.subjects.map((subject) => (
+                            <Link key={subject.href} href={subject.href}>{subject.label}</Link>
+                          ))}
+                        </span>
+                      </td>
+                      <td>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <figure className="hm-figure">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png"
+                alt="جدول تصویری دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷ با ضرایب ۱، ۲ و ۴)"
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                نقشهٔ یک‌نگاهی دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷): ۷ درس تخصصی ضریب ۴، ۳ درس ریاضی ضریب ۲، زبان ضریب ۱ و ۵ درس حذف‌شده.
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Table 2: 1406 vs 1405 Diff */}
+          <div className="hm-block" id="hm-diff">
+            <h3>۲. مقایسهٔ تغییرات کنکور ارشد کامپیوتر ۱۴۰۶ نسبت به ۱۴۰۵</h3>
+            <p className="hm-lead">
+              اگر از روی برنامه‌ها یا ویدیوهای سال‌های قبل مطالعه می‌کنی، حتماً این ۵ تغییر ساختاری را اعمال کن تا وقتت روی درس‌های حذف‌شده (مانند ریاضی عمومی یا سیگنال و شبکه در کد ۱۲۷۷) هدر نرود:
+            </p>
+            <div className="hm-table-wrap">
+              <table className="hm-table">
+                <caption>جدول تطبیق تغییرات رسمی دفترچهٔ ۱۴۰۶ در برابر کنکور ۱۴۰۵</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">محور تغییر</th>
+                    <th scope="col">وضعیت در ۱۴۰۵ و قبل</th>
+                    <th scope="col">وضعیت رسمی در ۱۴۰۶</th>
+                    <th scope="col">تأثیر عملی روی برنامه‌ریزی تو</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOME_CHANGES_1406_ROWS.map(([axis, oldVal, newVal, impact]) => (
+                    <tr key={axis}>
+                      <th scope="row">{axis}</th>
+                      <td>{oldVal}</td>
+                      <td><strong>{newVal}</strong></td>
+                      <td>{impact}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Table 3: Specializations */}
+          <div className="hm-block" id="hm-specializations">
+            <h3>۳. گرایش‌های ارشد مهندسی و علوم کامپیوتر و مقایسهٔ بازار کار و اپلای</h3>
+            <p className="hm-lead">
+              شناخت گرایش هدف قبل از انتخاب رشته به تو کمک می‌کند هم دانشگاه درست را انتخاب کنی و هم در طول ارشد، پایان‌نامه و مهارتت را در مسیر بازار کار یا اپلای دکتری بچینی:
+            </p>
+            <div className="hm-table-wrap">
+              <table className="hm-table">
+                <caption>مقایسهٔ ۵ شاخه و گرایش اصلی ارشد کامپیوتر در دانشگاه‌های ایران</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">گرایش ارشد</th>
+                    <th scope="col">محور دروس و پژوهش</th>
+                    <th scope="col">چشم‌انداز بازار کار و اپلای</th>
+                    <th scope="col">راهنمای مرتبط</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOME_SPECIALIZATIONS_ROWS.map((row) => (
+                    <tr key={row.name}>
+                      <th scope="row">{row.name}</th>
+                      <td>{row.focus}</td>
+                      <td>{row.career}</td>
+                      <td><Link href={row.href} className="hm-inline-go">بررسی ←</Link></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Table 4: Admitted Ranks from 1,982 Scorecards */}
+          <div className="hm-block" id="hm-ranks">
+            <h3>۴. رتبه و درصد قبولی ۵ دانشگاه برتر (بر پایهٔ ۱٬۹۸۲ کارنامهٔ واقعی)</h3>
+            <p className="hm-lead">
+              اعداد زیر نه تخمین ذهنی، بلکه خلاصهٔ آماری ۱٬۹۸۲ کارنامهٔ واقعی پذیرفته‌شدگان ۱۴۰۴ و ۱۴۰۵ است. برای شبیه‌سازی شخصی با درصد و معدل خودت از{" "}
+              <Link href="/rank-calculator/master-computer-engineering">تخمین رتبه ۱۴۰۶</Link> و{" "}
+              <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته</Link> استفاده کن:
+            </p>
+            <div className="hm-table-wrap">
+              <table className="hm-table">
+                <caption>حدود رتبه و میانگین درصد لازم برای قبولی دانشگاه‌های کلیدی ارشد کامپیوتر</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">دانشگاه و دوره</th>
+                    <th scope="col">بازهٔ رتبهٔ قبولی</th>
+                    <th scope="col">میانگین وزنی ۱-۲-۴</th>
+                    <th scope="col">بستهٔ تخصصی ×۴</th>
+                    <th scope="col">تحلیل دانشگاه</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOME_UNIVERSITY_RANKS_ROWS.map((row) => (
+                    <tr key={row.uni}>
+                      <th scope="row">{row.uni}</th>
+                      <td><strong>{row.medianRank}</strong></td>
+                      <td>{row.weightedPct}</td>
+                      <td>{row.specPct}</td>
+                      <td><Link href={row.href} className="hm-inline-go">جزئیات ←</Link></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Table 5: Best References + Infographic #2 */}
+          <div className="hm-block" id="hm-references">
+            <h3>۵. بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ (برای تمام ۱۱ درس رسمی)</h3>
+            <p className="hm-lead">
+              کلید کسب رتبهٔ زیر ۲۰۰ خواندن ۵ کتاب برای هر درس نیست؛ انتخاب یک منبع اصلی استاندارد در کنار حل تست‌های کنکور ۱۳۸۹ تا ۱۴۰۵ و مرور خلاصه‌نکات است. جدول زیر نقشهٔ منابع هر ۱۱ درس را نشان می‌دهد:
+            </p>
+            <div className="hm-table-wrap">
+              <table className="hm-table">
+                <caption>جدول بهترین کتاب‌های مرجع و نکات کلیدی ۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">درس رسمی ۱۴۰۶</th>
+                    <th scope="col">بسته و ضریب</th>
+                    <th scope="col">منبع مرجع اصلی</th>
+                    <th scope="col">نکتهٔ کلیدی مطالعه</th>
+                    <th scope="col">سرفصل و تست</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOME_REFERENCES_ROWS.map((row) => (
+                    <tr key={row.subject}>
+                      <th scope="row">{row.subject}</th>
+                      <td><strong>{row.weight}</strong></td>
+                      <td>{row.book}</td>
+                      <td>{row.tip}</td>
+                      <td><Link href={row.href} className="hm-inline-go">ورود ←</Link></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <figure className="hm-figure">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/infographics/manabe-konkur-arshad-computer-1406.png"
+                alt="اینفوگرافیک بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ برای هر ۱۱ درس کد ۱۲۷۷"
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                خلاصهٔ تصویری بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶: کتاب‌های مرجع استاندارد برای ۷ درس تخصصی ×۴، ۳ درس ریاضی ×۲ و زبان انگلیسی ×۱.
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Free Videos Showcase on Homepage (with VideoObject JSON-LD) */}
+          <div className="hm-block" id="hm-videos">
+            <div className="hm-block-head">
+              <div>
+                <h3>۶. ویدیوهای آموزشی رایگان کنکور ارشد کامپیوتر ۱۴۰۶</h3>
+                <p className="hm-lead">
+                  ۶ جلسهٔ منتخب از مجموعهٔ ۱۶ ویدیوی رایگان درس‌نامه و حل تست ۱۴۰۶ با تدریس محمد رستمی (منتشرشده در{" "}
+                  <a href={OFFICIAL_APARAT_CHANNEL_URL} target="_blank" rel="noopener noreferrer">کانال رسمی آپارات</a> و{" "}
+                  <a href={OFFICIAL_YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">یوتیوب</a>):
+                </p>
+              </div>
+              <Link href="/free-videos" className="h-link">همهٔ ۱۶ ویدیوی رایگان ←</Link>
+            </div>
+            <div className="hm-videos-grid">
+              {featuredVideos.map((video) => (
+                <article key={video.id} className="hm-video-card">
+                  <div className="hm-video-meta">
+                    <span className="hm-video-dur">{formatDuration(Math.round(video.durationSeconds / 60))}</span>
+                    <span className="hm-video-free">رایگان ۱۴۰۶</span>
+                  </div>
+                  <h4>{video.title}</h4>
+                  <p>{video.description}</p>
+                  <div className="hm-video-links">
+                    <a href={aparatWatchUrl(video.aparatUid)} target="_blank" rel="noopener noreferrer">تماشا در آپارات ←</a>
+                    {video.youtubeId && (
+                      <a href={youtubeWatchUrl(video.youtubeId)} target="_blank" rel="noopener noreferrer">یوتیوب</a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick-Win Cluster Links Directory (~90+ unique internal links on /) */}
+          <nav className="hm-clusters" id="hm-clusters" aria-label="صفحات تخصصی و خوشه‌های کلیدی کنکور ارشد کامپیوتر ۱۴۰۶">
+            <h3>مسیرهای تخصصی، برنامه‌ریزی و ابزارهای مکمل ۱۴۰۶</h3>
+            <div className="hm-cluster-grid">
+              {HOME_QUICK_WIN_CLUSTERS.map((item) => (
+                <Link key={item.href} href={item.href} className="hm-cluster-pill">
+                  <span>{item.label}</span>
+                  <small>{item.tag}</small>
+                </Link>
+              ))}
+            </div>
+          </nav>
 
           <p className="hm-cross-note">
             داوطلب مجموعه‌های هم‌خانواده هستی؟ جدول ضرایب{" "}
@@ -673,7 +1091,7 @@ export default async function HomePage() {
             <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته ۱۴۰۶ (با ۱٬۹۸۲ کارنامه)</Link>،{" "}
             <Link href="/subject-planner">ابزار حذف درس و ترکیب درصد ۱-۲-۴</Link>،{" "}
             <Link href="/universities">راهنمای مقایسهٔ دانشگاه‌های ارشد کامپیوتر</Link> و{" "}
-            <Link href="/students">مرجع دانشجویان کامپیوتر (چارت درسی، معدل ترم و GPA 4.0)</Link> را رایگان ببین.
+            <Link href="/students">مرجع دانشجویان کامپیوتر (چارت درسی، معدل ترم، جعبه ابزار و GPA 4.0)</Link> را رایگان ببین.
           </p>
 
           <div className="hm-faq" id="faq">

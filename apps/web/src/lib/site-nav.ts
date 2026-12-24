@@ -139,6 +139,7 @@ export const TOOLS_MENU: NavMenu = {
       links: [
         { href: "/students", label: "مرجع دانشجویان کامپیوتر", hint: "هاب کامل ترم ۱ تا ارشد، اپلای و سربازی", glyph: "spark" },
         { href: "/curriculum", label: "چارت درسی و گراف پیش‌نیاز", hint: "۶ چارت (۱۴۰۳، شریف، تهران، آزاد، CS و IT)", glyph: "list" },
+        { href: "/cs-tools", label: "جعبه ابزار مهندسی کامپیوتر", hint: "تبدیل مبنا، IEEE-754، Subnet، کارنو و Big-O", glyph: "chip" },
         { href: "/term-gpa", label: "محاسبه‌گر معدل ترم و مشروطی", hint: "گلستان/آموزشیار، ۲۴ واحد و حذف اضطراری", glyph: "curve" },
         { href: "/gpa-convert", label: "تبدیل معدل به GPA 4.0 و آلمان", hint: "روش درس‌به‌درس WES و فرمول باواریایی", glyph: "compass" },
       ],
@@ -218,6 +219,7 @@ const aliases: Record<string, string> = {
   "/curriculum": "چارت درسی مهندسی کامپیوتر علوم کامپیوتر فناوری اطلاعات گراف پیش نیاز انتخاب واحد شریف امیرکبیر آزاد ۱۴۰۳",
   "/term-gpa": "محاسبه معدل ترم معدل کل مشروطی ۲۴ واحد حذف اضطراری گلستان آموزشیار",
   "/gpa-convert": "تبدیل معدل ۲۰ به 4 gpa wes آلمان باواریایی اپلای ریزنمرات",
+  "/cs-tools": "تبدیل مبنا دودویی هگز مکمل دو ieee 754 ممیز شناور سابنت شبکه subnetting cidr جدول کارنو kmap پیچیدگی big o",
 };
 
 export const searchDestinations = [
