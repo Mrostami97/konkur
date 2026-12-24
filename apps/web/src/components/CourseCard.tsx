@@ -39,9 +39,15 @@ export function CourseCard({
 
   return (
     <article className="ccd" data-tone={courseTone(course)} data-format={format === "حل تست" ? "tests" : "lessons"}>
-      <div className="ccd-cover" aria-hidden="true">
-        <span className="ccd-grid" />
-        <CourseCover coverUrl={course.coverUrl} subject={subject} label={subjectTitle ?? courseShortTitle(course.title)} priority={priority} />
+      <div className="ccd-cover">
+        <span className="ccd-grid" aria-hidden="true" />
+        <CourseCover
+          coverUrl={course.coverUrl}
+          subject={subject}
+          label={subjectTitle ?? courseShortTitle(course.title)}
+          alt={`دورهٔ ${courseShortTitle(course.title)} — ${subjectTitle ?? "کنکور ارشد کامپیوتر ۱۴۰۶"}`}
+          priority={priority}
+        />
         <span className="ccd-format">
           <Glyph name={format === "حل تست" ? "target" : "book"} className="ccd-format-icon" />
           {format}
@@ -77,7 +83,7 @@ export function CourseCard({
             {publishers.slice(0, 3).map((person) =>
               person.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={person.displayName} src={person.avatarUrl} alt="" width={28} height={28} loading="lazy" />
+                <img key={person.displayName} src={person.avatarUrl} alt={`تصویر ${person.displayName}`} width={28} height={28} loading="lazy" />
               ) : (
                 <span key={person.displayName}>{person.displayName.slice(0, 1)}</span>
               ),

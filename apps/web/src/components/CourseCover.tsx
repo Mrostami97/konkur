@@ -16,6 +16,7 @@ export function CourseCover({
   coverUrl,
   subject,
   label,
+  alt,
   className,
   priority = false,
 }: {
@@ -23,10 +24,12 @@ export function CourseCover({
   subject: string | null;
   /** What the plain cover says: the subject, or the course's short title. */
   label: string;
+  alt?: string;
   className?: string;
   priority?: boolean;
 }) {
   const [unavailable, setUnavailable] = useState<string>();
+  const resolvedAlt = alt?.trim() || (label ? `کاور دورهٔ ${label} — کنکور ارشد کامپیوتر ۱۴۰۶` : "کاور دوره کنکور کامپیوتر");
   if (coverUrl && unavailable !== coverUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -38,7 +41,7 @@ export function CourseCover({
           if (image?.complete && !image.naturalWidth) setUnavailable(coverUrl);
         }}
         onError={() => setUnavailable(coverUrl)}
-        alt=""
+        alt={resolvedAlt}
         width={800}
         height={450}
         loading={priority ? "eager" : "lazy"}
