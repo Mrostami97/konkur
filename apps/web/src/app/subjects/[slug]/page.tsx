@@ -39,7 +39,7 @@ import { indexableSubjectTopics, withEffectiveArticleTaxonomy, type SubjectChapt
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
 // made it slow under crawler bursts (2026-10-29).
-export const revalidate = 60;
+export const revalidate = 300;
 
 interface TaxonomyReference {
   code: string;

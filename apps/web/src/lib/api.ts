@@ -109,7 +109,7 @@ async function parseBody(res: Response) {
  * CDN get a ready page instead of a fresh render each time. An edit does not
  * wait for it: the API drops the cache through /internal/revalidate.
  */
-export const PUBLIC_PAGE_REVALIDATE = 60;
+export const PUBLIC_PAGE_REVALIDATE = 300;
 /** The cache tag of every cached public read, dropped as one on any edit. */
 export const PUBLIC_CONTENT_TAG = "public-content";
 

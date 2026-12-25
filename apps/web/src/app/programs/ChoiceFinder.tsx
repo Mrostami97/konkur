@@ -4,25 +4,11 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ApiError, apiFetch } from "../../lib/api";
 import { getPublicSession } from "../../lib/session";
-import { EXAM_SETS, GENDER_LABEL, MAX_CHOICES, PERIODS, groupLabel, isKeyNote, noteItems, periodLabel, type ProgramGender, type StudyPeriod } from "../../lib/admissions";
+import { EXAM_SETS, GENDER_LABEL, MAX_CHOICES, PERIODS, groupLabel, isKeyNote, noteItems, periodLabel } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
+import { unpackCatalogPayload, type CatalogRow, type CompactCatalogPayload } from "./catalog-codec";
 
-export interface CatalogRow {
-  id: string;
-  code: string;
-  set: string;
-  group: number;
-  orientation: string;
-  period: StudyPeriod;
-  university: string;
-  universityCode: string;
-  city: string;
-  location: string;
-  gender: ProgramGender;
-  capacity: number;
-  selectionCode: string;
-  notes: string;
-}
+export type { CatalogRow, CompactCatalogPayload };
 
 export interface FinderFilters {
   set: string;
@@ -54,7 +40,18 @@ function fold(text: string) {
 
 type ChoiceState = { status: "loading" } | { status: "anonymous" } | { status: "ready"; ids: Set<string> };
 
-export function ChoiceFinder({ rows, year, initial }: { rows: CatalogRow[]; year: number; initial: FinderFilters }) {
+export function ChoiceFinder({
+  rows: rawRows,
+  compact,
+  year,
+  initial,
+}: {
+  rows?: CatalogRow[];
+  compact?: CompactCatalogPayload;
+  year: number;
+  initial: FinderFilters;
+}) {
+  const rows = useMemo(() => (compact ? unpackCatalogPayload(compact) : rawRows ?? []), [compact, rawRows]);
   const sets = useMemo(() => EXAM_SETS.filter((item) => rows.some((row) => row.set === item.code)), [rows]);
   const [set, setSet] = useState(sets.some((s) => s.code === initial.set) ? initial.set : sets[0]?.code ?? "");
   const [group, setGroup] = useState(initial.group);

@@ -296,7 +296,7 @@ export function SiteHeader({ subjects }: { subjects: NavSubject[] }) {
 
         <div className="hd-inner">
           <Link href="/" className="hd-brand" onMouseEnter={hoverClose} aria-label="کنکور کامپیوتر، صفحهٔ اصلی">
-            <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={42} height={42} priority unoptimized />
+            <Image src="/brand/logo-128.webp" alt="لوگوی کنکور کامپیوتر" width={42} height={42} unoptimized />
             <span>
               <strong>کنکور کامپیوتر</strong>
               <small>مرجع کنکور ارشد کامپیوتر و دکتری ۱۴۰۶</small>
