@@ -19,9 +19,9 @@ type ArchiveSelection = NonNullable<ReturnType<typeof getBookletArchiveSelection
 type BookletEntry = NonNullable<ReturnType<typeof getBookletEntry>>;
 type BookletSource = BookletEntry["sources"][number];
 
-const title = "دانلود رایگان ۳۱۰ دفترچه و کلید کنکور کامپیوتر (۱۳۸۴–۱۴۰۵)";
+const title = "دانلود رایگان دفترچه سوالات کنکور ارشد کامپیوتر (۳۱۰ فایل)";
 const description =
-  "آرشیو دفترچه‌های کنکور کامپیوتر: دانلود رایگان ۳۱۰ فایل PDF سؤال و کلید رسمی ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴–۱۴۰۵) + جدول تطبیق ۱۴۰۶.";
+  "دانلود رایگان ۳۱۰ فایل PDF دفترچه سوالات و کلید کنکور ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴ تا ۱۴۰۵) از سنجش + جدول تطبیق سرفصل ۱۴۰۶.";
 const sanjesh = "https://www8.sanjesh.org/noet_tk/";
 const collectionIcons: Record<string, GlyphName> = {
   "computer-engineering": "chip",
@@ -438,7 +438,7 @@ export default async function BookletArchivePage({ params }: PageProps) {
               </table>
             </div>
             <p className="ba-note">
-              جزئیات کامل تغییرات دروس و ضرایب در <Link href="/guides/master-exam-changes-1406">صفحهٔ تغییرات کنکور ارشد کامپیوتر ۱۴۰۶</Link> و آمار ۱۷ساله در <Link href="/budget">بودجه‌بندی کنکور ارشد ۱۴۰۶</Link> و <Link href="/report-cards">کارنامه‌های ۱۴۰۴ و ۱۴۰۵</Link> آمده است.
+              جزئیات کامل تغییرات دروس و ضرایب در <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶</Link> و <Link href="/guides/master-exam-changes-1406">صفحهٔ تغییرات کنکور ارشد کامپیوتر ۱۴۰۶</Link> و آمار ۱۷ساله در <Link href="/budget">بودجه‌بندی کنکور ارشد ۱۴۰۶</Link>، <Link href="/topics">مباحث پرتکرار هر درس</Link> و <Link href="/report-cards">کارنامه‌های ۱۴۰۴ و ۱۴۰۵</Link> آمده است.
             </p>
           </section>
         )}

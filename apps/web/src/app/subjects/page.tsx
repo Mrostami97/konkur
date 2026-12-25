@@ -4,12 +4,36 @@ import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects as legacySubjects } from "../../content/editorial";
 import { phase11MasterTracks } from "../../content/phase11";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { SYLLABUS } from "../../lib/syllabus";
 
 const title = "۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶؛ ضرایب ۱-۲-۴، سرفصل و تست";
 const description = "فهرست کامل ۱۱ درس رسمی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۲۷۷)، IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹): ضریب ۱-۲-۴، حذف ۵ درس قدیمی، بودجه ۱۷ ساله و بانک تست رایگان.";
+
+const SUBJECTS_HUB_FAQS = [
+  {
+    question: "۱۱ درس رسمی کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷) کدام‌اند؟",
+    answer:
+      "در سال ۱۴۰۶ مواد امتحانی مجموعهٔ ۱۲۷۷ در سه بسته خلاصه می‌شود: ۱) زبان عمومی و تخصصی انگلیسی (ضریب ۱)، ۲) ریاضیات گسسته، آمار و احتمال مهندسی و جبر خطی (ضریب ۲)، و ۳) مبانی کامپیوتر و برنامه‌سازی، مدارهای منطقی، معماری کامپیوتر، داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها، سیستم‌های عامل و هوش مصنوعی (ضریب ۴).",
+  },
+  {
+    question: "کدام درس‌های قدیمی در کنکور ارشد کامپیوتر ۱۴۰۶ حذف شده‌اند؟",
+    answer:
+      "پنج درس ریاضی عمومی ۱ و ۲، شبکه‌های کامپیوتری، طراحی پایگاه داده‌ها، سیگنال‌ها و سیستم‌ها و الکترونیک دیجیتال از مجموعهٔ ۱۲۷۷ حذف شده‌اند؛ اما شبکه و پایگاه داده در مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) با ضریب ۴ باقی مانده‌اند.",
+  },
+  {
+    question: "بهترین ترتیب شروع مطالعهٔ دروس ضریب ۴ کنکور ارشد کامپیوتر چیست؟",
+    answer:
+      "بهترین زوج‌های هم‌افزا برای شروع عبارت‌اند از: «مبانی برنامه‌سازی + داده‌ساختارها و الگوریتم‌ها» کنار «ریاضیات گسسته»، و در محور سیستم‌ها «مدارهای منطقی ← معماری کامپیوتر ← سیستم‌های عامل»؛ درس کم‌حجم «نظریهٔ زبان‌ها» نیز بازده بسیار سریعی دارد.",
+  },
+  {
+    question: "آیا برای قبولی در دانشگاه‌های برتر باید هر ۱۱ درس را ۱۰۰ درصد بخوانیم؟",
+    answer:
+      "خیر؛ بر پایهٔ ۱٬۹۸۲ کارنامهٔ واقعی، حتی رتبه‌های زیر ۵۰ شریف و تهران معمولاً ۵ تا ۶ درس کلیدی ضریب ۴ و ۱ تا ۲ درس ریاضی و زبان را عمیق می‌بندند. با ابزار رایگان /subject-planner می‌توانی ترکیب بهینهٔ خودت را شبیه‌سازی کنی.",
+  },
+] as const;
 
 interface PublicSubjectSummary {
   code: string;
@@ -74,6 +98,9 @@ export default async function SubjectsPage() {
         { "@type": "ListItem", position: 2, name: "درس‌ها", item: absoluteUrl("/subjects") },
       ],
     },
+    ...(faqSchemaFromPairs([...SUBJECTS_HUB_FAQS], absoluteUrl("/subjects"))
+      ? [faqSchemaFromPairs([...SUBJECTS_HUB_FAQS], absoluteUrl("/subjects"))!]
+      : []),
   ];
 
   return (
@@ -100,7 +127,7 @@ export default async function SubjectsPage() {
         <div className="pg-head">
           <div>
             <h2 id="master-tracks-title">ابتدا مجموعه‌ات را انتخاب کن</h2>
-            <p>برای مقایسهٔ ضرایب، راهنمای مجموعهٔ مورد نظرت را باز کن. برای تعداد سؤال‌های سال‌های قبل <Link className="text-link" href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر</Link>، برای تقسیم ساعت هفتگی <Link className="text-link" href="/study-planner">برنامه‌ریز مطالعهٔ ۱۴۰۶</Link> و برای بررسی سطح آزمون اخیر <Link className="text-link" href="/articles/exam-1405-analysis">تحلیل کنکور ارشد ۱۴۰۵</Link> را ببین.</p>
+            <p>برای مقایسهٔ ضرایب، راهنمای مجموعهٔ مورد نظرت را باز کن. برای مشاهدهٔ همهٔ مباحث پرتکرار <Link className="text-link" href="/topics">نقشهٔ ۱۳۷ مبحث کنکور</Link>، برای تعداد سؤال‌های سال‌های قبل <Link className="text-link" href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر</Link>، برای تقسیم ساعت هفتگی <Link className="text-link" href="/study-planner">برنامه‌ریز مطالعهٔ ۱۴۰۶</Link>، برای بررسی سطح آزمون اخیر <Link className="text-link" href="/articles/exam-1405-analysis">تحلیل کنکور ارشد ۱۴۰۵</Link> و برای نمای کامل <Link className="text-link" href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link> را ببین.</p>
           </div>
         </div>
         <div className="pg-grid pg-grid-wide">
@@ -112,6 +139,18 @@ export default async function SubjectsPage() {
             </Link>
           ))}
         </div>
+        <figure style={{ margin: "1.25rem 0 0" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png"
+            alt="جدول تصویری ۱۱ درس و ضرایب ۱-۲-۴ کنکور ارشد کامپیوتر ۱۴۰۶ و ۵ درس حذف‌شده"
+            width={1200}
+            height={675}
+            loading="eager"
+            decoding="async"
+            style={{ width: "100%", height: "auto", borderRadius: "16px", border: "1px solid var(--border, #e2e8f0)" }}
+          />
+        </figure>
       </section>
 
       <section className="pg-shell pg-sec pg-sec-line" aria-label="خلاصهٔ نقشهٔ دانش">
@@ -170,6 +209,28 @@ export default async function SubjectsPage() {
                 <small>تمرین فصل‌به‌فصل با پاسخ تشریحی ←</small>
               </Link>
             ))}
+        </div>
+      </section>
+
+      <section className="pg-shell pg-sec pg-sec-line" aria-labelledby="subjects-faq-title">
+        <div className="pg-head">
+          <div>
+            <h2 id="subjects-faq-title">پرسش‌های پرتکرار دربارهٔ دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶</h2>
+            <p>پاسخ خلاصه به مهم‌ترین سؤال‌ها پیش از انتخاب منبع و چیدن برنامهٔ هفتگی:</p>
+          </div>
+          <Link className="text-link" href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار ←</Link>
+        </div>
+        <div style={{ display: "grid", gap: "0.75rem" }}>
+          {SUBJECTS_HUB_FAQS.map((item) => (
+            <details
+              key={item.question}
+              open={item === SUBJECTS_HUB_FAQS[0]}
+              style={{ border: "1px solid var(--border, #e2e8f0)", borderRadius: "12px", padding: "0.85rem 1rem", background: "var(--surface, #fff)" }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+              <p style={{ marginTop: "0.5rem", lineHeight: 1.85 }}>{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>

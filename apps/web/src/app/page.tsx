@@ -113,6 +113,7 @@ const TOOLS: HeroEntry[] = [
   { title: "فهرست همهٔ محصولات (جزوهٔ سیستم عامل، دوره‌های ویدیویی و بانک تست)", href: "/products", kind: "محصولات" },
   { title: "شروع کنکور کامپیوتر از صفر", href: "/articles/study-plan-from-zero", kind: "شروع" },
   { title: "بانک سؤال کنکور با پاسخ تشریحی (۸٬۱۰۰+ تست)", href: "/questions/subjects", kind: "ابزار" },
+  { title: "فهرست ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶", href: "/topics", kind: "مباحث" },
   { title: "بانک سؤالات تألیفی سطح دانشگاه‌های برتر", href: "/questions/authored", kind: "تألیفی" },
   { title: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان", href: "/english-vocab", kind: "زبان" },
   { title: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ (ضرایب، محاسبه‌گر و ۱۷۷ دفترچه)", href: "/phd", kind: "دکتری" },
@@ -340,6 +341,7 @@ const HOME_REFERENCES_ROWS: readonly {
 
 const HOME_QUICK_WIN_CLUSTERS: readonly { href: string; label: string; tag: string }[] = [
   { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر (۱۷ ساله)", tag: "پربازدید" },
+  { href: "/topics", label: "۱۳۷ مبحث پرتکرار کنکور ارشد کامپیوتر و آمار تست هر مبحث", tag: "مبحث‌به‌مبحث" },
   { href: "/guides/booklets-and-answer-keys", label: "دانلود دفترچه سؤالات کنکور ارشد کامپیوتر (۳۱۰ PDF)", tag: "رایگان" },
   { href: "/guides/master-computer-engineering-subjects-1406", label: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)", tag: "۱-۲-۴" },
   { href: "/report-cards", label: "کارنامه کنکور ارشد کامپیوتر ۱۴۰۴ و ۱۴۰۵ (۱٬۹۸۲ کارنامه)", tag: "دادهٔ واقعی" },
