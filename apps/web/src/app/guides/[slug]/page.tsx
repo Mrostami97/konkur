@@ -199,6 +199,24 @@ const PHD_1406_COMPANION_LINKS: RelatedPublicItem[] = [
     summary: "دانلود مستقیم PDF دفترچهٔ سؤالات و کلیدهای رسمی دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
   },
   {
+    href: "/guides/master-computer-engineering-subjects-1406",
+    title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)",
+    label: "دروس و ضرایب ۱۴۰۶",
+    summary: "جدول رسمی ۱۱ درس مجموعهٔ ۱۲۷۷ با ضرایب ۱-۲-۴، ۵ درس حذف‌شده و لینک تمرین هر درس.",
+  },
+  {
+    href: "/articles/master-computer-references-1406",
+    title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان",
+    label: "منابع ۱۴۰۶",
+    summary: "ماتریس انتخاب منبع، مقایسهٔ کتاب‌های مرجع دانشگاهی و جزوه‌های کنکوری برای هر ۱۱ درس.",
+  },
+  {
+    href: "/topics",
+    title: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
+    label: "۱۳۷ مبحث پرتکرار",
+    summary: "فهرست یک‌صفحه‌ای مباحث هر درس بر اساس تعداد تست ۱۷ ساله و ورود مستقیم به تمرین.",
+  },
+  {
     href: "/questions/subjects",
     title: "بانک تست فصل‌به‌فصل ارشد و دکتری کامپیوتر با پاسخ تشریحی",
     label: "بانک تست دکتری",
@@ -439,7 +457,13 @@ const CHANGES_1406_ENRICHMENT_BLOCKS: PublicArticleRecord["contentBlocks"] = [
 
 function withGuideSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
   const override = DB_GUIDE_SEO_OVERRIDES[article.slug];
-  const withSeo = override ? { ...article, ...override } : article;
+  const titleOverride =
+    article.slug === "master-computer-engineering-1406"
+      ? { title: "راهنمای مجموعه ۱۲۷۷ کنکور ارشد مهندسی کامپیوتر ۱۴۰۶" }
+      : article.slug === "master-computer-engineering-subjects-1406"
+        ? { title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷؛ ساختار ۱-۲-۴)" }
+        : {};
+  const withSeo = { ...article, ...(override ?? {}), ...titleOverride };
   if (PHD_1406_GUIDE_SLUGS.has(withSeo.slug)) {
     const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
       (b) => b.type === "heading" && String(b.text ?? "").includes("ساختار پذیرش ۵۰-۵۰"),
@@ -497,6 +521,24 @@ const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
     title: "راهنمای مجموعه ۱۲۷۷ ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب و منابع",
     label: "راهنمای مجموعه ۱۲۷۷",
     summary: "نمای کامل مجموعهٔ ۱۲۷۷، جدول ۱۱ درس، تغییرات ۱۴۰۶ نسبت به ۱۴۰۵، منابع و ظرفیت پذیرش.",
+  },
+  {
+    href: "/guides/master-computer-engineering-subjects-1406",
+    title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)",
+    label: "دروس و ضرایب ۱۴۰۶",
+    summary: "جدول رسمی ۱۱ درس مجموعهٔ ۱۲۷۷ با ضرایب ۱-۲-۴، ۵ درس حذف‌شده و لینک تمرین هر درس.",
+  },
+  {
+    href: "/articles/master-computer-references-1406",
+    title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان",
+    label: "منابع ۱۴۰۶",
+    summary: "ماتریس انتخاب منبع، مقایسهٔ کتاب‌های مرجع دانشگاهی و جزوه‌های کنکوری برای هر ۱۱ درس.",
+  },
+  {
+    href: "/topics",
+    title: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
+    label: "۱۳۷ مبحث پرتکرار",
+    summary: "فهرست یک‌صفحه‌ای مباحث هر درس بر اساس تعداد تست ۱۷ ساله و ورود مستقیم به تمرین.",
   },
   {
     href: "/questions/subjects",
@@ -631,7 +673,7 @@ async function relatedContent(article: PublicArticleRecord): Promise<RelatedPubl
     ...topicHubs,
     ...relatedArticleItems(enrichedArticle, enrichedCatalog, 4),
   ];
-  const seen = new Set<string>();
+  const seen = new Set<string>([publicArticlePath(article)]);
   return combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href)));
 }
 
@@ -850,6 +892,8 @@ const MASTER_1406_SUBJECTS_SECTION: EditorialPage["sections"][number] = {
     { label: "بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵", href: "/report-cards" },
     { label: "جست‌وجوی ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت رسمی", href: "/programs" },
     { label: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان", href: "/english-vocab" },
+    { label: "فهرست یک‌صفحه‌ای ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶", href: "/topics" },
+    { label: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷)", href: "/guides/master-computer-engineering-subjects-1406" },
     { label: "منابع کنکور ارشد کامپیوتر ۱۴۰۶ (مقایسهٔ مرجع و جزوه)", href: "/articles/master-computer-references-1406" },
     { label: "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶", href: "/budget" },
     { label: "راهنمای انتخاب رشته و کارنامه‌ها", href: "/admissions" },
@@ -879,6 +923,7 @@ function withMaster1406PillarEnrichment(guide: EditorialPage): EditorialPage {
   if (guide.slug === "master-computer-engineering-1406") {
     return {
       ...guide,
+      title: "راهنمای مجموعه ۱۲۷۷ کنکور ارشد مهندسی کامپیوتر ۱۴۰۶",
       sections: [...guide.sections, MASTER_1406_SUBJECTS_SECTION],
       faq: [...(guide.faq ?? []), ...MASTER_1406_EXTRA_FAQS],
     };
@@ -886,6 +931,7 @@ function withMaster1406PillarEnrichment(guide: EditorialPage): EditorialPage {
   if (guide.slug === "master-computer-engineering-subjects-1406") {
     return {
       ...guide,
+      title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷؛ ساختار ۱-۲-۴)",
       sections: [
         ...guide.sections,
         {
@@ -914,6 +960,7 @@ function withMaster1406PillarEnrichment(guide: EditorialPage): EditorialPage {
             { label: "تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
             { label: "بودجه‌بندی ۱۷ ساله و جدول ۱۴۰۵", href: "/budget" },
             { label: "بهترین منابع هر ۱۱ درس ۱۴۰۶", href: "/articles/master-computer-references-1406" },
+            { label: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶", href: "/topics" },
           ],
         },
       ],

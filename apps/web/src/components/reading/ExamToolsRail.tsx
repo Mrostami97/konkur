@@ -1,13 +1,17 @@
 import Link from "next/link";
 
 const PILLAR_TOOLS = [
+  { href: "/guides/master-computer-engineering-subjects-1406", label: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶" },
+  { href: "/articles/master-computer-references-1406", label: "منابع کنکور ارشد کامپیوتر ۱۴۰۶" },
+  { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه ۱۴۰۶ (۱٬۹۸۲ کارنامه)" },
+  { href: "/report-cards", label: "کارنامه کنکور ارشد کامپیوتر (۱٬۹۸۲ کارنامه)" },
+  { href: "/guides/booklets-and-answer-keys", label: "دانلود رایگان ۳۱۰ دفترچه و کلید" },
+  { href: "/topics", label: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶" },
   { href: "/study-planner", label: "برنامه‌ریز هوشمند و روزشمار ۱۴۰۶" },
   { href: "/subject-planner", label: "استراتژی حذف درس و ترکیب درصد ۱۴۰۶" },
-  { href: "/rank-calculator/master-computer-engineering", label: "تخمین رتبه ۱۴۰۶ (۱٬۹۸۲ کارنامه)" },
   { href: "/selection-simulator", label: "شبیه‌ساز انتخاب رشته ۱۴۰۶ (با رتبه‌ات کجا؟)" },
   { href: "/gpa-calculator", label: "محاسبه‌گر اثر معدل ۲۰٪ و تراز" },
   { href: "/percent-calculator", label: "محاسبهٔ درصد نمرهٔ منفی و زمان‌بندی" },
-  { href: "/topics", label: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶" },
   { href: "/poster-1406", label: "پوستر چاپی A4 نقشهٔ ۱۴۰۶ (PDF)" },
 ] as const;
 

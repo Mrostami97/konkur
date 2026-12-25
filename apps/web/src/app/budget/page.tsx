@@ -259,6 +259,9 @@ export default function BudgetPage() {
           <h2 id="bd-next-title">منابع بودجه‌بندی و تحلیل سؤال‌ها</h2>
           <ul>
             <li><Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱-۲-۴ و ابزارهای رایگان)</Link></li>
+            <li><Link href="/guides/master-computer-engineering-subjects-1406">دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)</Link></li>
+            <li><Link href="/articles/master-computer-references-1406">منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان</Link></li>
+            <li><Link href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</Link></li>
             <li><Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع)</Link></li>
             <li><Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF)</Link></li>
             <li><Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴</Link></li>
