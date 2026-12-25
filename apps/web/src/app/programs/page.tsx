@@ -9,6 +9,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { apiGetPublic } from "../../lib/api";
 import { EXAM_SETS } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import { ChoiceFinder, type CatalogRow, type FinderFilters } from "./ChoiceFinder";
 import { ChoiceHeroArt } from "./ChoiceHeroArt";
@@ -98,6 +99,29 @@ export async function generateMetadata({ searchParams: pending }: { searchParams
     noIndex,
   });
 }
+
+const PROGRAMS_FAQS = [
+  {
+    question: "کل ظرفیت پذیرش کنکور ارشد کامپیوتر، IT و علوم کامپیوتر در دفترچهٔ رسمی چقدر است؟",
+    answer:
+      "بر پایهٔ آخرین دفترچهٔ رسمی انتخاب رشتهٔ سازمان سنجش (۱۴۰۵)، مجموعاً ۶۸۵ کدرشته‌محل با ۶٬۸۹۰ نفر ظرفیت در دوره‌های روزانه، نوبت دوم (شبانه)، پردیس خودگردان، پیام‌نور، مجازی و غیرانتفاعی برای مهندسی کامپیوتر (۱۲۷۷)، فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹) ارائه شده است.",
+  },
+  {
+    question: "آیا کد رشته‌محل‌های ارشد ۱۴۰۵ برای برنامه‌ریزی کنکور ارشد ۱۴۰۶ قابل استنادند؟",
+    answer:
+      "بله؛ هرچند سازمان سنجش کدهای عددی هر سال را هنگام انتشار دفترچهٔ انتخاب رشتهٔ جدید شماره‌گذاری مجدد می‌کند، اما فهرست دانشگاه‌ها، گرایش‌ها، دوره‌ها و حدود ظرفیت هر دانشگاه بهترین مبنای برنامه‌ریزی برای ارشد ۱۴۰۶ است و به محض انتشار دفترچهٔ جدید به‌روزرسانی می‌شود.",
+  },
+  {
+    question: "تفاوت دورهٔ روزانه، نوبت دوم (شبانه) و پردیس خودگردان در انتخاب رشته چیست؟",
+    answer:
+      "دورهٔ روزانه رایگان است اما انصراف یا عدم ثبت‌نام در آن محرومیت از کنکور سال بعد دارد؛ دورهٔ نوبت دوم (شبانه) و پردیس خودگردان شهریه‌پردازند، کلاس و مدرک یکسان با همان دانشگاه دارند و عدم ثبت‌نام در آن‌ها محرومیت روزانه ایجاد نمی‌کند.",
+  },
+  {
+    question: "چطور بفهمم با رتبه‌ام در کدام یک از این ۶۸۵ کد رشته‌محل شانس قبولی دارم؟",
+    answer:
+      "کافی است رتبه‌ات را در ابزار رایگان شبیه‌ساز انتخاب رشته (/selection-simulator) یا صفحهٔ مقایسهٔ دانشگاه‌ها (/universities) وارد کنی تا انتخاب‌های خوش‌بینانه، منطقی و مطمئن را بر پایهٔ ۱٬۹۸۲ کارنامهٔ واقعی ببینی.",
+  },
+] as const;
 
 export default async function ProgramsPage({ searchParams: pending }: { searchParams: Promise<SearchParams> }) {
   const searchParams = await pending;
@@ -201,6 +225,9 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
               { "@type": "ListItem", position: 3, name: "کدها و ظرفیت‌های رشته‌محل", item: absoluteUrl("/programs") },
             ],
           },
+          ...(faqSchemaFromPairs([...PROGRAMS_FAQS], absoluteUrl("/programs"))
+            ? [faqSchemaFromPairs([...PROGRAMS_FAQS], absoluteUrl("/programs"))!]
+            : []),
         ]}
       />
       <header className="af-hero">
@@ -291,6 +318,19 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             )}
           </>
         )}
+        <section style={{ marginTop: "1.5rem", display: "grid", gap: "0.7rem" }} aria-labelledby="af-faq-title">
+          <h2 id="af-faq-title">پرسش‌های پرتکرار دربارهٔ ظرفیت و کد رشته‌محل‌های ارشد کامپیوتر</h2>
+          {PROGRAMS_FAQS.map((item) => (
+            <details
+              key={item.question}
+              open={item === PROGRAMS_FAQS[0]}
+              style={{ border: "1px solid var(--border, #e2e8f0)", borderRadius: "12px", padding: "0.8rem 1rem", background: "var(--surface, #fff)" }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+              <p style={{ marginTop: "0.45rem", lineHeight: 1.8 }}>{item.answer}</p>
+            </details>
+          ))}
+        </section>
         <CiteDataBox
           url={absoluteUrl("/programs")}
           label="بانک ۶۸۵ کد رشته‌محل و ۶٬۸۹۰ ظرفیت ارشد کامپیوتر ۱۴۰۵ — کنکور کامپیوتر"

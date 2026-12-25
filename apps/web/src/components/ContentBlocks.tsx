@@ -209,9 +209,10 @@ function renderBlock(
     }
     case "image":
     case "chart": {
+      const staticSrc = typeof block.src === "string" && block.src.startsWith("/") ? block.src : null;
       const mediaKey = String(block.media_key ?? "");
-      const asset = findAsset(assets, mediaKey);
-      const url = asset ? `${API_URL}/media/${asset.checksum.replace("sha256:", "")}` : null;
+      const asset = mediaKey ? findAsset(assets, mediaKey) : undefined;
+      const url = staticSrc ?? (asset ? `${API_URL}/media/${asset.checksum.replace("sha256:", "")}` : null);
       if (!url) {
         // A student sees a plain note; the missing key stays in a tooltip
         // for whoever authored the content.
@@ -222,7 +223,9 @@ function renderBlock(
         );
       }
       const caption = typeof block.caption === "string" ? block.caption : null;
-      const isHeroWide = figureMode === "article" && Boolean(asset?.width && asset.width >= 1000);
+      const width = typeof block.width === "number" ? block.width : asset?.width;
+      const height = typeof block.height === "number" ? block.height : asset?.height;
+      const isHeroWide = figureMode === "article" && Boolean(width && width >= 1000);
       const eager = eagerFigures || eagerFirstFigure;
       return (
         <figure key={index} className={isHeroWide ? "cb-figure cb-figure-wide" : "cb-figure"}>
@@ -230,8 +233,8 @@ function renderBlock(
           <img
             src={url}
             alt={figureText(block, figureAlt)}
-            width={asset?.width}
-            height={asset?.height}
+            width={width}
+            height={height}
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eagerFirstFigure && isHeroWide ? "high" : undefined}
             decoding="async"

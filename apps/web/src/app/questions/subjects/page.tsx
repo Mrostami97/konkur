@@ -108,18 +108,55 @@ export default async function SubjectsIndexPage() {
           },
         ]}
       />
-      <SubjectsIndex catalog={catalog} initialCounts={counts} />
-      <section className="qb" aria-label="راهنمای بانک تست و پرسش‌های پرتکرار" style={{ minHeight: "auto", paddingBottom: "2.5rem" }}>
-        <div className="qb-wrap" style={{ display: "grid", gap: "1rem" }}>
+      <SubjectsIndex catalog={catalog} initialCounts={counts}>
+        <section aria-label="جدول جامع سرفصل ۱۴۰۶ و پرسش‌های پرتکرار بانک تست" style={{ display: "grid", gap: "1rem", marginTop: "1.75rem", paddingBottom: "1rem" }}>
+          <div className="sb-faq">
+            <h2>تعداد تست و فصل‌های هر درس در بانک سوالات کنکور کامپیوتر ۱۴۰۶</h2>
+            <p style={{ margin: "0 0 .75rem", lineHeight: 1.8 }}>
+              همهٔ تست‌های رسمی کنکور ارشد و دکتری کامپیوتر (مجموعه‌های ۱۲۷۷، ۱۲۷۶، ۱۲۰۹ و دکتری) بر اساس آخرین سرفصل ۱۴۰۶ تفکیک شده‌اند تا بدون سردرگمی دقیقاً سراغ فصل‌های پرتکرار بروی:
+            </p>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.93rem" }}>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid var(--border, #e2e8f0)", textAlign: "right" }}>
+                    <th style={{ padding: "0.55rem 0.65rem" }}>درس رسمی</th>
+                    <th style={{ padding: "0.55rem 0.65rem" }}>تعداد فصل ۱۴۰۶</th>
+                    <th style={{ padding: "0.55rem 0.65rem" }}>تعداد تست در بانک</th>
+                    <th style={{ padding: "0.55rem 0.65rem" }}>پاسخ تشریحی</th>
+                    <th style={{ padding: "0.55rem 0.65rem" }}>ورود به تمرین</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {listed.map((subject) => {
+                    const count = counts?.subjects?.[subject.code] ?? 0;
+                    const solved = counts?.solved?.[subject.code] ?? 0;
+                    return (
+                      <tr key={subject.code} style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                        <th scope="row" style={{ padding: "0.5rem 0.65rem", textAlign: "right", fontWeight: 700 }}>{subject.title}</th>
+                        <td style={{ padding: "0.5rem 0.65rem" }}>{toPersianDigits(subject.chapters)} فصل</td>
+                        <td style={{ padding: "0.5rem 0.65rem" }}>{count ? `${toPersianDigits(count)} تست` : "در حال تکمیل"}</td>
+                        <td style={{ padding: "0.5rem 0.65rem" }}>{solved ? `${toPersianDigits(solved)} تست` : "—"}</td>
+                        <td style={{ padding: "0.5rem 0.65rem" }}>
+                          <Link href={`/questions/subjects/${subject.code}`}>تمرین فصل‌به‌فصل ←</Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className="sb-faq">
             <h2>پرسش‌های پرتکرار دربارهٔ بانک تست کنکور کامپیوتر</h2>
             {faqs.map((item) => (
-              <details key={item.question}>
+              <details key={item.question} open={item === faqs[0]}>
                 <summary><h3>{item.question}</h3></summary>
                 <p>{item.answer}</p>
               </details>
             ))}
           </div>
+
           <div className="sb-faq" style={{ borderStyle: "dashed" }}>
             <h2>پوشش ۱۰۰٪ دروس رسمی ۱۴۰۶ و وضعیت دروس تکمیلی</h2>
             <p style={{ margin: "0 0 .75rem", lineHeight: 1.85 }}>
@@ -132,9 +169,11 @@ export default async function SubjectsIndexPage() {
               <Link href="/phd">مرجع کنکور دکتری ۱۴۰۶ و ۱۷۷ دفترچه ←</Link>
             </div>
           </div>
+
           <nav className="sb-more" aria-label="مسیرهای مکمل تمرین">
             <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱۱ درس ۱-۲-۴ و ابزارها) ←</Link>
             <Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع) ←</Link>
+            <Link href="/articles/master-computer-references-1406">بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ (مرجع و کمک‌آموزشی) ←</Link>
             <Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF) ←</Link>
             <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴ ←</Link>
             <Link href="/rank-calculator/master-computer-engineering">تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶ (۱٬۹۸۲ کارنامه) ←</Link>
@@ -146,8 +185,8 @@ export default async function SubjectsIndexPage() {
             <Link href="/lesson-notes">درس‌نامه‌ها و تمرین‌های حل‌شده به تفکیک درس ←</Link>
             <Link href="/products">مشاهدهٔ بسته‌های بانک تست، جزوه‌ها و دوره‌های ویدیویی ←</Link>
           </nav>
-        </div>
-      </section>
+        </section>
+      </SubjectsIndex>
     </>
   );
 }

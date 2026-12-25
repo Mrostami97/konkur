@@ -20,7 +20,15 @@ const share = (part: number, whole: number) => (whole ? Math.min(100, Math.round
  * student -- how far they have got in it. A subject with no questions yet is
  * a quiet line at the end, not an empty tile among the full ones.
  */
-export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; initialCounts: BankCounts | null }) {
+export function SubjectsIndex({
+  catalog,
+  initialCounts,
+  children,
+}: {
+  catalog: Subject[];
+  initialCounts: BankCounts | null;
+  children?: React.ReactNode;
+}) {
   const [counts, setCounts] = useState<BankCounts | null>(initialCounts);
   const [summary, setSummary] = useState<Summary | null>(null);
   const trial = useBankTrial();
@@ -45,7 +53,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
         <div className="qb-wrap qb-top-grid">
           <div className="qb-top-copy">
             <p className="qb-kicker"><Link href="/">خانه</Link> › بانک سؤال فصل‌به‌فصل</p>
-            <h1>بانک سؤال کنکور کامپیوتر، فصل‌به‌فصل</h1>
+            <h1>بانک تست و سوالات کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</h1>
             <p>
               تست‌های کنکور ارشد و دکتری کامپیوتر، به ترتیب فصل‌های سرفصل ۱۴۰۶. هر درس را باز کن تا ببینی هر فصل چند تست دارد و در
               کنکورهای اخیر چقدر آمده؛ بعد همان فصل را تمرین کن یا از آن آزمون بده.
@@ -157,6 +165,7 @@ export function SubjectsIndex({ catalog, initialCounts }: { catalog: Subject[]; 
             <small>دفترچهٔ کامل یک سال، با زمان استاندارد و کارنامهٔ کنکوری.</small>
           </Link>
         </section>
+        {children}
       </div>
     </main>
   );

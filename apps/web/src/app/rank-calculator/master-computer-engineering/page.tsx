@@ -13,7 +13,9 @@ import "./rank-calculator.css";
 
 const model = modelJson as unknown as RankModel;
 const rankMap1404 = budgetJson.rankMap["1404"];
+const rankMap1405 = budgetJson.rankMap["1405"];
 const rankMap1404TotalCards = rankMap1404.bands.reduce((sum, band) => sum + band.n, 0);
+const rankMap1405TotalCards = rankMap1405.bands.reduce((sum, band) => sum + band.n, 0);
 const BAND_LABELS: Record<string, string> = {
   "1-30": "رتبهٔ ۱ تا ۳۰",
   "31-100": "رتبهٔ ۳۱ تا ۱۰۰",
@@ -31,7 +33,7 @@ const freeShifts = model.years.filter((year) => year.quota === "free").map((year
 const { sameYearMedianErrorPct, sameYearChecks, nextYearMedianErrorPct } = model.accuracy;
 
 const title = "تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ رایگان (۱٬۹۸۲ کارنامه)";
-const description = `تخمین رتبه رایگان و بدون ثبت‌نام ارشد کامپیوتر ۱۴۰۶ با ضرایب ۱-۲-۴ و معدل؛ مقایسهٔ فوری درصدهایت با ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)}.`;
+const description = `تخمین رتبه کنکور ارشد کامپیوتر ۱۴۰۶ رایگان و بدون ثبت‌نام با ضرایب ۱-۲-۴ و معدل؛ مقایسهٔ فوری درصدهایت با ${fa(cardCount)} کارنامهٔ واقعی ${toPersianDigits(firstYear)} تا ${toPersianDigits(lastYear)}.`;
 
 export const metadata: Metadata = pageMetadata({ title, description, path: PATH });
 
@@ -113,7 +115,7 @@ export default function RankCalculatorPage() {
       <header className="rc-hero">
         <div className="rc-wrap">
           <PublicBreadcrumbs items={[{ name: "خانه", href: "/" }, { name: "انتخاب رشته", href: "/admissions" }, { name: "تخمین رتبه" }]} />
-          <h1>تخمین رتبهٔ ارشد کامپیوتر <em>۱۴۰۶</em></h1>
+          <h1>تخمین رتبه کنکور ارشد کامپیوتر <em>۱۴۰۶</em> (رایگان)</h1>
           <p className="rc-lead">درصدهایت را با ضرایب جدید بسنج و ببین با همین میانگین در سال‌های قبل چه رتبه‌ای می‌گرفتی.</p>
           <p className="rc-evidence">{fa(cardCount)} کارنامهٔ واقعی <span>·</span> مجموعهٔ ۱۲۷۷ <span>·</span> رایگان و بدون ثبت‌نام</p>
         </div>
@@ -159,6 +161,78 @@ export default function RankCalculatorPage() {
             <p>
               در کنکور ۱۴۰۶ (کد ۱۲۷۷) وزن بستهٔ تخصصی به ضریب ۴ رسیده است؛ یعنی همین شکاف درصد در درس‌های تخصصی هسته‌ای (ساختمان داده و الگوریتم، مدار منطقی، معماری، سیستم‌عامل، نظریه زبان‌ها، هوش مصنوعی و مبانی برنامه‌سازی) بیش از ۵۷ درصد نمرهٔ کل را تعیین می‌کند. برای مشاهدهٔ تعداد سؤال هر درس در ۱۷ سال اخیر و چارک‌های درصد هر بازه، <Link href="/budget">صفحهٔ بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶</Link> را ببین.
             </p>
+          </section>
+
+          <section aria-labelledby="rc-medians-1405">
+            <h2 id="rc-medians-1405">میانهٔ درصد کارنامه‌های جدید کنکور ۱۴۰۵ ({fa(rankMap1405TotalCards)} کارنامه) و هدف‌گذاری ۱۴۰۶</h2>
+            <p>
+              برای مقایسهٔ به‌روزترین دورهٔ برگزارشده، جدول زیر میانهٔ درصد کارنامه‌های واقعی کنکور ارشد کامپیوتر ۱۴۰۵ و هدف‌گذاری تقریبی میانگین وزنی ۱-۲-۴ را برای سه سطح قبولی دانشگاه‌های برتر نشان می‌دهد:
+            </p>
+            <div className="rc-table-wrap">
+              <table className="rc-table">
+                <caption>میانهٔ درصد دروس در کارنامه‌های واقعی کنکور ارشد کامپیوتر ۱۴۰۵</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">بازهٔ رتبه ۱۴۰۵</th>
+                    {rankMap1405.sections.map((section) => (
+                      <th scope="col" key={section}>{section}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rankMap1405.bands.map((band) => (
+                    <tr key={band.band}>
+                      <th scope="row">
+                        {BAND_LABELS[band.band] ?? toPersianDigits(band.band)}{" "}
+                        <small>({toPersianDigits(band.n)} کارنامه)</small>
+                      </th>
+                      {band.cells.map((cell, index) => (
+                        <td key={index} className="tnum">
+                          {fa(cell.med, 1)}٪
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="rc-table-wrap" style={{ marginTop: "1rem" }}>
+              <table className="rc-table">
+                <caption>سناریوهای سریع هدف‌گذاری درصد در ساختار جدید ۱-۲-۴ (ارشد کامپیوتر ۱۴۰۶)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">هدف دانشگاه و بازهٔ رتبه</th>
+                    <th scope="col">زبان (ضریب ۱)</th>
+                    <th scope="col">ریاضیات (ضریب ۲)</th>
+                    <th scope="col">تخصصی (ضریب ۴)</th>
+                    <th scope="col">میانگین وزنی ۱-۲-۴</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">رتبهٔ زیر ۵۰ (شریف و هوش تهران)</th>
+                    <td className="tnum">۵۵٪</td>
+                    <td className="tnum">۴۵٪</td>
+                    <td className="tnum">۵۵٪</td>
+                    <td className="tnum"><strong>۵۲٫۱٪</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">رتبهٔ ۵۰ تا ۲۰۰ (تهران، امیرکبیر، علم‌وصنعت)</th>
+                    <td className="tnum">۴۰٪</td>
+                    <td className="tnum">۳۰٪</td>
+                    <td className="tnum">۴۵٪</td>
+                    <td className="tnum"><strong>۴۰٫۰٪</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">رتبهٔ ۲۰۰ تا ۵۰۰ (بهشتی، خواجه‌نصیر، روزانه برتر)</th>
+                    <td className="tnum">۳۰٪</td>
+                    <td className="tnum">۲۰٪</td>
+                    <td className="tnum">۳۵٪</td>
+                    <td className="tnum"><strong>۳۰٫۰٪</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section aria-labelledby="rc-how">

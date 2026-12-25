@@ -103,6 +103,10 @@ const ARTICLE_FALLBACK_SHARE_IMAGES: Record<string, { path: string; alt: string 
     path: "/brand/subjects/ai-learning-roadmap.png",
     alt: "مسیر یادگیری هوش مصنوعی؛ از پایهٔ کنکور تا دوره‌های دانشگاهی",
   },
+  "master-computer-references-1406": {
+    path: "/brand/infographics/manabe-konkur-arshad-computer-1406.png",
+    alt: "اینفوگرافیک بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ برای هر ۱۱ درس کد ۱۲۷۷",
+  },
 };
 
 const DSA_PRACTICE_SLUG_PATTERN = /^(?:data-structures-practice|algorithm-practice|algorithm-design-practice)-/i;
@@ -439,11 +443,27 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "military-service-knowledge-based-and-elites-cs-iran": "_guide_study_plan",
 };
 
+const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {
+  "master-computer-engineering-subjects-1406": {
+    path: "/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png",
+    alt: "جدول تصویری دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷ با ضرایب ۱، ۲ و ۴)",
+  },
+};
+
 export function guideShareImage(
   slug: string,
   subjectImages: ReadonlyMap<string, PageShareImage>,
   altOverride?: string,
 ): PageShareImage | undefined {
+  const staticGraphic = STATIC_GUIDE_INFOGRAPHIC_IMAGES[slug];
+  if (staticGraphic) {
+    return {
+      url: absoluteUrl(staticGraphic.path),
+      width: 1200,
+      height: 675,
+      alt: altOverride?.trim() || staticGraphic.alt,
+    };
+  }
   const subjectSlug = GUIDE_SHARE_SUBJECT_SLUGS[slug];
   if (!subjectSlug) return undefined;
   const hit = subjectImages.get(subjectSlug);

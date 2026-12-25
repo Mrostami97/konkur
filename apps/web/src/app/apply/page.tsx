@@ -5,7 +5,7 @@ import { PublicBreadcrumbs } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
 import applyDataset from "../../content/apply-dataset.json";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
-import { absoluteUrl, pageMetadata } from "../../lib/seo";
+import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
 import {
   ApplyHubClient,
   type ApplyDatasetSummary,
@@ -84,7 +84,7 @@ export default function ApplyHubPage() {
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
       license: "https://creativecommons.org/licenses/by/4.0/",
-      creator: { "@id": absoluteUrl("/#organization") },
+      creator: datasetCreator(),
       variableMeasured: ["معدل ایران (از ۲۰)", "نمره TOEFL/IELTS", "وضعیت پذیرش (Accept/Reject)", "وضعیت فاند"],
     },
     {

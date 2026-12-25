@@ -321,22 +321,168 @@ const PHD_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
   },
 ];
 
+const SUBJECTS_1406_ENRICHMENT_BLOCKS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 2,
+    text: "اینفوگرافیک و مقایسهٔ دروس و ضرایب ۱۴۰۶ (۱۲۷۷ در برابر IT و علوم کامپیوتر)",
+  },
+  {
+    type: "image",
+    src: "/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png",
+    width: 1200,
+    height: 675,
+    alt: "جدول تصویری دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷ با ضرایب ۱، ۲ و ۴)",
+    caption: "نمای یک‌صفحه‌ای ۱۱ درس رسمی مجموعهٔ ۱۲۷۷ با ضرایب یکسان ۱-۲-۴ و ۵ درس حذف‌شده در کنکور ارشد ۱۴۰۶.",
+  },
+  {
+    type: "text",
+    text: "بسیاری از داوطلبان هنگام مطالعه یا ثبت‌نام، سرفصل مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر) را با مجموعهٔ ۱۲۷۶ (فناوری اطلاعات) یا ۱۲۰۹ (علوم کامپیوتر) اشتباه می‌گیرند. جدول زیر تفاوت دقیق دروس و ضرایب هر سه مجموعه را در سال ۱۴۰۶ یک‌جا نشان می‌دهد:",
+  },
+  {
+    type: "table",
+    headers: ["مجموعهٔ امتحانی ۱۴۰۶", "زبان انگلیسی", "بستهٔ ریاضیات", "بستهٔ دروس تخصصی"],
+    rows: [
+      ["مهندسی و علم کامپیوتر (کد ۱۲۷۷)", "ضریب ۱ (۱۴٫۳٪ وزن کل)", "ضریب ۲ (۲۸٫۶٪): گسسته، آمار و احتمال، جبر خطی (جدید)", "ضریب ۴ (۵۷٫۱٪): مبانی برنامه‌سازی (جدید)، مدار منطقی، معماری، ساختمان داده و الگوریتم، نظریهٔ زبان‌ها، سیستم‌عامل، هوش مصنوعی"],
+      ["مهندسی فناوری اطلاعات — IT (کد ۱۲۷۶)", "ضریب ۱", "ضریب ۲: ریاضیات گسسته، آمار و احتمال مهندسی (بدون جبر خطی)", "ضریب ۴: مبانی برنامه‌سازی، ساختمان داده و الگوریتم، سیستم‌عامل، شبکه‌های کامپیوتری، پایگاه داده‌ها، هوش مصنوعی"],
+      ["علوم کامپیوتر (کد ۱۲۰۹ — اصلی در ۱۴۰۶)", "ضریب ۲", "ضریب ۳: ریاضی عمومی، جبر خطی، آمار و احتمال (بسته به کد ضریب ۱ یا ۲)", "ضریب ۴: ساختمان داده و الگوریتم، نظریهٔ محاسبه، منطق، گراف و ترکیبیات (تخصصی علوم کامپیوتر)"],
+    ],
+  },
+  {
+    type: "heading",
+    level: 2,
+    text: "سهم وزنی و اولویت مطالعهٔ هر ۱۱ درس کد ۱۲۷۷ بر پایهٔ ۱۷ سال بودجه‌بندی",
+  },
+  {
+    type: "table",
+    headers: ["درس رسمی ۱۴۰۶", "ضریب و سهم کل", "فصل‌های پرتکرار و اولویت مطالعه", "تکلیف در ۱۴۰۵ ← ۱۴۰۶"],
+    rows: [
+      ["داده‌ساختارها و الگوریتم‌ها", "ضریب ۴ (ستون اصلی)", "درخت، هیپ، گراف، پیچیدگی زمانی، حریصانه و DP", "پرتست‌ترین درس مشترک ۱۷ ساله"],
+      ["سیستم‌های عامل", "ضریب ۴", "زمان‌بندی CPU، همگام‌سازی، بن‌بست و حافظهٔ مجازی", "ثابت و بسیار پربازده"],
+      ["مدار منطقی و معماری کامپیوتر", "ضریب ۴", "جدول کارنو، مدارهای ترتیبی، حافظهٔ نهان (Cache) و خط لوله", "ثابت؛ بازده محاسباتی بالا"],
+      ["نظریهٔ زبان‌ها و ماشین‌ها", "ضریب ۴", "DFA/NFA، لم تزریق، CFG/PDA، ماشین تورینگ و تصمیم‌پذیری", "ثابت؛ کم‌حجم‌ترین درس ضریب ۴"],
+      ["هوش مصنوعی", "ضریب ۴", "جست‌وجوی آگاهانه (A*)، بازی‌ها، CSP، منطق و یادگیری ماشین", "ثابت و پرتست در سال‌های اخیر"],
+      ["مبانی کامپیوتر و برنامه‌سازی", "ضریب ۴ (جدید ۱۴۰۶)", "اشاره‌گر، آرایه، بازگشت، حافظهٔ پویا و ردگیری کد C/C++", "تازه‌وارد؛ برای تراز بالا حیاتی"],
+      ["گسسته، آمار و جبر خطی", "ضریب ۲ (۲۸٫۶٪ کل)", "گراف و ترکیبیات، احتمال/بیز/توزیع، ماتریس و مقادیر ویژه", "جبر خطی جایگزین ریاضی عمومی ۱ و ۲"],
+      ["زبان عمومی و تخصصی", "ضریب ۱ (۱۴٫۳٪ کل)", "۱۲۰ واژهٔ پرتکرار، کلوزتست و درک مطلب فنی کامپیوتر", "ثابت؛ بهترین اهرم برای رتبهٔ زیر ۲۰۰"],
+    ],
+  },
+  {
+    type: "link_group",
+    items: [
+      { label: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (صفحهٔ اصلی و ۱۳ ابزار)", href: "/" },
+      { label: "سازندهٔ ترکیب درصد و استراتژی حذف درس ۱۴۰۶ (/subject-planner)", href: "/subject-planner" },
+      { label: "تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶ با ضرایب ۱-۲-۴", href: "/rank-calculator/master-computer-engineering" },
+      { label: "بودجه‌بندی ۱۷ سالهٔ هر درس و جدول ۱۴۰۵", href: "/budget" },
+      { label: "بهترین منابع هر ۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶", href: "/articles/master-computer-references-1406" },
+      { label: "بانک تست فصل‌به‌فصل ۸٬۱۲۳ سؤال کنکور", href: "/questions/subjects" },
+    ],
+  },
+];
+
+const SUBJECTS_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 3,
+    text: "آیا در کنکور ارشد کامپیوتر ۱۴۰۶ ضرایب هوش مصنوعی، نرم‌افزار و معماری با هم فرق دارد؟",
+  },
+  {
+    type: "text",
+    text: "خیر؛ مطابق جدول رسمی دفترچهٔ ۱۴۰۶ مجموعهٔ ۱۲۷۷ (مهندسی و علم کامپیوتر)، ضرایب همهٔ گرایش‌ها یکپارچه شده و برای تمام گرایش‌ها زبان ضریب ۱، ریاضیات ضریب ۲ و دروس تخصصی ضریب ۴ دارند (نسبت ۱-۲-۴).",
+  },
+  {
+    type: "heading",
+    level: 3,
+    text: "کدام ۵ درس از کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ حذف شده‌اند؟",
+  },
+  {
+    type: "text",
+    text: "پنج درس ریاضی عمومی ۱ و ۲، شبکه‌های کامپیوتری، طراحی پایگاه داده‌ها، سیگنال‌ها و سیستم‌ها و الکترونیک دیجیتال از مجموعهٔ ۱۲۷۷ حذف شده‌اند (دقت کن که شبکه و پایگاه داده همچنان در مجموعهٔ ۱۲۷۶ فناوری اطلاعات حضور دارند).",
+  },
+];
+
+const CHANGES_1406_ENRICHMENT_BLOCKS: PublicArticleRecord["contentBlocks"] = [
+  {
+    type: "heading",
+    level: 2,
+    text: "اینفوگرافیک و جدول مقایسهٔ کامل ۱۴۰۵ در برابر ۱۴۰۶ (چه کسانی سود می‌کنند؟)",
+  },
+  {
+    type: "image",
+    src: "/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png",
+    width: 1200,
+    height: 675,
+    alt: "اینفوگرافیک تغییرات دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ نسبت به ۱۴۰۵",
+    caption: "خلاصهٔ تصویری حذف ۵ درس قدیم، افزودن جبر خطی و مبانی برنامه‌سازی و فرمول جدید ۱-۲-۴ در ۱۴۰۶.",
+  },
+  {
+    type: "table",
+    headers: ["محور تغییر", "وضعیت تا کنکور ۱۴۰۵", "وضعیت جدید کنکور ۱۴۰۶ (کد ۱۲۷۷)", "توصیهٔ استراتژیک"],
+    rows: [
+      ["ساختار ضرایب گرایش‌ها", "۴ کد ضریب جداگانه (مجموع ضرایب ۱۵) برای نرم‌افزار، هوش، معماری و شبکه", "یک فرمول واحد ۱-۲-۴ برای کل مجموعهٔ ۱۲۷۷ (زبان ۱، ریاضی ۲، تخصصی ۴)", "تمرکز روی ۵ درس کلیدی تخصصی ۵۷٫۱٪ نمره را می‌سازد"],
+      ["ریاضی عمومی ۱ و ۲", "حاضر در بستهٔ ریاضیات", "حذف کامل و جایگزینی با جبر خطی", "وقت خود را روی ریاضی عمومی نگذار؛ جبر خطی را با تست ببند"],
+      ["شبکه، پایگاه داده، سیگنال و الکترونیک", "جزو دروس امتحانی مجموعهٔ ۱۲۷۷", "حذف از ۱۲۷۷ (شبکه و دیتابیس در ۱۲۷۶ IT باقی ماندند)", "در حل دفترچه‌های ۱۴۰۵ و قبل، فقط ۸۴ سؤال مشترک را بزن"],
+      ["مبانی کامپیوتر و برنامه‌سازی", "حذف‌شده در سال‌های ۱۳۹۹ تا ۱۴۰۵", "بازگشت به بستهٔ تخصصی با ضریب ۴", "تست‌های C/C++، اشاره‌گر و بازگشت را از /questions/subjects/programming-fundamentals کار کن"],
+    ],
+  },
+  {
+    type: "link_group",
+    items: [
+      { label: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (صفحهٔ اصلی)", href: "/" },
+      { label: "جدول کامل دروس و ضرایب ۱۴۰۶ (۱۲۷۷، ۱۲۷۶ و ۱۲۰۹)", href: "/guides/master-computer-engineering-subjects-1406" },
+      { label: "شبیه‌ساز حذف درس و انتخاب ۵ درس پربازده ۱۴۰۶", href: "/subject-planner" },
+      { label: "تخمین رتبه با فرمول جدید ۱-۲-۴", href: "/rank-calculator/master-computer-engineering" },
+      { label: "پوستر چاپی A4 نقشهٔ تغییرات ۱۴۰۶ (PDF رایگان)", href: "/poster-1406" },
+    ],
+  },
+];
+
 function withGuideSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
   const override = DB_GUIDE_SEO_OVERRIDES[article.slug];
   const withSeo = override ? { ...article, ...override } : article;
-  if (!PHD_1406_GUIDE_SLUGS.has(withSeo.slug)) return withSeo;
-  const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
-    (b) => b.type === "heading" && String(b.text ?? "").includes("ساختار پذیرش ۵۰-۵۰"),
-  );
-  if (alreadyEnriched) return withSeo;
-  return {
-    ...withSeo,
-    contentBlocks: insertGuideBeforeFaqAndAppendFaqs(
-      withSeo.contentBlocks,
-      PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS,
-      PHD_1406_EXTRA_FAQS,
-    ),
-  };
+  if (PHD_1406_GUIDE_SLUGS.has(withSeo.slug)) {
+    const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
+      (b) => b.type === "heading" && String(b.text ?? "").includes("ساختار پذیرش ۵۰-۵۰"),
+    );
+    if (alreadyEnriched) return withSeo;
+    return {
+      ...withSeo,
+      contentBlocks: insertGuideBeforeFaqAndAppendFaqs(
+        withSeo.contentBlocks,
+        PHD_1406_EXAM_AND_ADMISSIONS_BLOCKS,
+        PHD_1406_EXTRA_FAQS,
+      ),
+    };
+  }
+  if (withSeo.slug === "master-computer-engineering-subjects-1406") {
+    const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
+      (b) => b.type === "heading" && String(b.text ?? "").includes("مقایسهٔ دروس و ضرایب ۱۴۰۶"),
+    );
+    if (alreadyEnriched) return withSeo;
+    return {
+      ...withSeo,
+      contentBlocks: insertGuideBeforeFaqAndAppendFaqs(
+        withSeo.contentBlocks,
+        SUBJECTS_1406_ENRICHMENT_BLOCKS,
+        SUBJECTS_1406_EXTRA_FAQS,
+      ),
+    };
+  }
+  if (withSeo.slug === "master-exam-changes-1406") {
+    const alreadyEnriched = (withSeo.contentBlocks ?? []).some(
+      (b) => b.type === "heading" && String(b.text ?? "").includes("مقایسهٔ کامل ۱۴۰۵ در برابر ۱۴۰۶"),
+    );
+    if (alreadyEnriched) return withSeo;
+    return {
+      ...withSeo,
+      contentBlocks: insertGuideBeforeFaqAndAppendFaqs(
+        withSeo.contentBlocks,
+        CHANGES_1406_ENRICHMENT_BLOCKS,
+        [],
+      ),
+    };
+  }
+  return withSeo;
 }
 
 const MASTER_PILLAR_UPWARD_LINKS: RelatedPublicItem[] = [
@@ -730,12 +876,97 @@ const MASTER_1406_EXTRA_FAQS: NonNullable<EditorialPage["faq"]> = [
 ];
 
 function withMaster1406PillarEnrichment(guide: EditorialPage): EditorialPage {
-  if (guide.slug !== "master-computer-engineering-1406") return guide;
-  return {
-    ...guide,
-    sections: [...guide.sections, MASTER_1406_SUBJECTS_SECTION],
-    faq: [...(guide.faq ?? []), ...MASTER_1406_EXTRA_FAQS],
-  };
+  if (guide.slug === "master-computer-engineering-1406") {
+    return {
+      ...guide,
+      sections: [...guide.sections, MASTER_1406_SUBJECTS_SECTION],
+      faq: [...(guide.faq ?? []), ...MASTER_1406_EXTRA_FAQS],
+    };
+  }
+  if (guide.slug === "master-computer-engineering-subjects-1406") {
+    return {
+      ...guide,
+      sections: [
+        ...guide.sections,
+        {
+          title: "اینفوگرافیک و مقایسهٔ دروس و ضرایب ۱۴۰۶ (۱۲۷۷ در برابر ۱۲۷۶ و ۱۲۰۹)",
+          image: {
+            src: "/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png",
+            alt: "جدول تصویری دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷ با ضرایب ۱، ۲ و ۴)",
+            caption: "نمای یک‌صفحه‌ای ۱۱ درس رسمی مجموعهٔ ۱۲۷۷ با ضرایب ۱-۲-۴ و ۵ درس حذف‌شده در کنکور ۱۴۰۶.",
+            width: 1200,
+            height: 675,
+          },
+          paragraphs: [
+            "برای جلوگیری از اشتباه گرفتن مواد امتحانی مهندسی کامپیوتر (۱۲۷۷) با فناوری اطلاعات (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹)، مقایسهٔ دقیق سه مجموعه در جدول زیر جمع‌بندی شده است:",
+          ],
+          table: {
+            headers: ["مجموعهٔ امتحانی ۱۴۰۶", "زبان انگلیسی", "بستهٔ ریاضیات", "بستهٔ دروس تخصصی"],
+            rows: [
+              ["مهندسی و علم کامپیوتر (۱۲۷۷)", "ضریب ۱ (۱۴٫۳٪)", "ضریب ۲ (۲۸٫۶٪): گسسته، آمار و احتمال، جبر خطی (جدید)", "ضریب ۴ (۵۷٫۱٪): مبانی برنامه‌سازی (جدید)، مدار، معماری، ساختمان داده و الگوریتم، نظریه، سیستم‌عامل، هوش"],
+              ["فناوری اطلاعات — IT (۱۲۷۶)", "ضریب ۱", "ضریب ۲: گسسته و آمار و احتمال مهندسی", "ضریب ۴: مبانی برنامه‌سازی، ساختمان داده و الگوریتم، سیستم‌عامل، شبکه، پایگاه داده، هوش"],
+              ["علوم کامپیوتر (۱۲۰۹)", "ضریب ۲", "ضریب ۳: ریاضی عمومی، جبر خطی، آمار و احتمال", "ضریب ۴: ساختمان داده و الگوریتم، نظریهٔ محاسبه، منطق، گراف و ترکیبیات"],
+            ],
+          },
+          links: [
+            { label: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶", href: "/" },
+            { label: "سازندهٔ ترکیب درصد و حذف درس ۱۴۰۶", href: "/subject-planner" },
+            { label: "تخمین رتبه رایگان ارشد کامپیوتر ۱۴۰۶", href: "/rank-calculator/master-computer-engineering" },
+            { label: "بودجه‌بندی ۱۷ ساله و جدول ۱۴۰۵", href: "/budget" },
+            { label: "بهترین منابع هر ۱۱ درس ۱۴۰۶", href: "/articles/master-computer-references-1406" },
+          ],
+        },
+      ],
+      faq: [
+        ...(guide.faq ?? []),
+        {
+          question: "آیا ضرایب گرایش‌های هوش مصنوعی، نرم‌افزار و معماری در ۱۴۰۶ با هم فرق دارد؟",
+          answer: "خیر؛ در مجموعهٔ ۱۲۷۷ سال ۱۴۰۶ ضرایب یکپارچه شده‌اند و برای تمام گرایش‌ها زبان ضریب ۱، ریاضیات ضریب ۲ و تخصصی ضریب ۴ دارد.",
+        },
+        {
+          question: "کدام ۵ درس از کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ حذف شده‌اند؟",
+          answer: "ریاضی عمومی ۱ و ۲، شبکه‌های کامپیوتری، پایگاه داده‌ها، سیگنال‌ها و سیستم‌ها و الکترونیک دیجیتال از کد ۱۲۷۷ حذف و جبر خطی و مبانی برنامه‌سازی اضافه شده‌اند.",
+        },
+      ],
+    };
+  }
+  if (guide.slug === "master-exam-changes-1406") {
+    return {
+      ...guide,
+      sections: [
+        ...guide.sections,
+        {
+          title: "اینفوگرافیک و مقایسهٔ عملی ۱۴۰۵ در برابر ۱۴۰۶",
+          image: {
+            src: "/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png",
+            alt: "اینفوگرافیک تغییرات دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ نسبت به ۱۴۰۵",
+            caption: "خلاصهٔ تصویری حذف ۵ درس قدیم، افزودن جبر خطی و مبانی برنامه‌سازی و فرمول جدید ۱-۲-۴ در ۱۴۰۶.",
+            width: 1200,
+            height: 675,
+          },
+          paragraphs: [
+            "حذف ۵ درس و یکپارچه‌سازی ضرایب به نفع داوطلبانی است که به‌جای پراکنده‌خوانی، ۵ تا ۶ درس پربازدهٔ بستهٔ ضریب ۴ را عمیق می‌بندند:",
+          ],
+          table: {
+            headers: ["محور تغییر", "کنکور ۱۴۰۵ و قبل", "کنکور ۱۴۰۶ (کد ۱۲۷۷)", "اقدام پیشنهادی"],
+            rows: [
+              ["ساختار ضرایب", "۴ کد ضریب جداگانه (جمع ۱۵)", "فرمول واحد ۱-۲-۴ برای همهٔ گرایش‌ها", "اولویت مطلق با بستهٔ تخصصی (۵۷٫۱٪ وزن کل)"],
+              ["ریاضی عمومی ۱ و ۲", "حاضر در دفترچه", "حذف و جایگزینی با جبر خطی", "تمرین فصل‌به‌فصل جبر خطی در بانک تست"],
+              ["شبکه و پایگاه داده", "حاضر در ۱۲۷۷", "حذف از ۱۲۷۷ (باقیمانده در ۱۲۷۶ IT)", "در دفترچهٔ ۱۴۰۵ فقط ۸۴ سؤال مشترک را بزن"],
+              ["مبانی برنامه‌سازی", "حذف‌شده در ۹۹–۱۴۰۵", "بازگشت با ضریب ۴", "تست‌های C/C++ و اشاره‌گر را از بانک سؤال کار کن"],
+            ],
+          },
+          links: [
+            { label: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶", href: "/" },
+            { label: "جدول کامل دروس و ضرایب ۱۴۰۶", href: "/guides/master-computer-engineering-subjects-1406" },
+            { label: "استراتژی حذف درس ۱۴۰۶", href: "/subject-planner" },
+            { label: "پوستر چاپی A4 تغییرات ۱۴۰۶", href: "/poster-1406" },
+          ],
+        },
+      ],
+    };
+  }
+  return guide;
 }
 
 export default async function GuidePage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {

@@ -34,7 +34,7 @@ import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits, formatDuration } from "../lib/format";
 import { guidePaths } from "../lib/guide-paths";
-import { OWNER_PERSON_ID, absoluteUrl, pageMetadata, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_NAME } from "../lib/seo";
+import { OWNER_PROFILE_SLUG, absoluteUrl, pageMetadata, personReference, SHARE_IMAGE, SITE_ALTERNATE_NAMES, SITE_NAME } from "../lib/seo";
 import { faqSchemaFromPairs } from "../lib/faq-schema";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
@@ -486,7 +486,7 @@ export default async function HomePage() {
       embedUrl: aparatEmbedUrl(video.aparatUid),
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
-      author: { "@id": OWNER_PERSON_ID },
+      author: personReference({ slug: OWNER_PROFILE_SLUG, displayName: "محمد رستمی" }),
       publisher: { "@id": absoluteUrl("/#organization") },
     };
   });
