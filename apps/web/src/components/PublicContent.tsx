@@ -8,13 +8,13 @@ import { NextSteps, readingNextSteps } from "./reading/NextSteps";
 import { ExamToolsRail } from "./reading/ExamToolsRail";
 import { ReadingHero } from "./reading/ReadingHero";
 import { ReadingProgress } from "./reading/ReadingProgress";
-import { RegistrationNotice, PreviousCalendar } from "./reading/RegistrationNotice";
-import { needsScheduleNotice, oldCalendarBlock, REGISTRATION_NOTICE, REGISTRATION_SLUG } from "../lib/registration-notice";
+import { RegistrationNotice, PreviousCalendar, RegistrationCalendarFaq } from "./reading/RegistrationNotice";
+import { needsScheduleNotice, oldCalendarBlock, REGISTRATION_1406_FAQS, REGISTRATION_NOTICE, REGISTRATION_SLUG } from "../lib/registration-notice";
 import { ReadingTools } from "./reading/ReadingTools";
 import { OWNER_NAME, OwnerByline, OwnerPhoto } from "./OwnerByline";
 import { Glyph, SUBJECT_TONE, SubjectGlyph } from "./SubjectIcon";
 import { findSubject } from "../content/editorial";
-import { faqPageSchema, groupFaqSections } from "../lib/faq-schema";
+import { faqPageSchema, faqSchemaFromPairs, groupFaqSections } from "../lib/faq-schema";
 import { absoluteUrl, articleModifiedTime, personReference, type PageShareImage } from "../lib/seo";
 import { toPersianDigits } from "../lib/format";
 import { isLessonNote, LESSON_NOTES_LABEL, LESSON_NOTES_PATH } from "../lib/lesson-notes";
@@ -406,8 +406,13 @@ export function PublicArticleView({
     })),
   };
 
-  // Don't surface old answers about deadlines as current facts in search.
-  const faqSchema = updated ? null : faqPageSchema(Array.isArray(article.contentBlocks) ? article.contentBlocks : [], absoluteUrl(path));
+  // Don't surface old answers about deadlines as current facts in search; on the
+  // canonical 1406 calendar page, emit the verified revised-schedule FAQPage instead.
+  const faqSchema = calendar
+    ? faqSchemaFromPairs([...REGISTRATION_1406_FAQS], absoluteUrl(path))
+    : updated
+      ? null
+      : faqPageSchema(Array.isArray(article.contentBlocks) ? article.contentBlocks : [], absoluteUrl(path));
 
   function renderBlocks(blocks: PublicArticleRecord["contentBlocks"], eagerFirstFigure = false) {
     if (!updated || !blocks.some(oldCalendarBlock)) {
@@ -459,6 +464,7 @@ export function PublicArticleView({
         <article className="rd-main">
           <ReadingTools key={path} path={path} title={article.title}>{contents}</ReadingTools>
           {updated && <RegistrationNotice calendar={calendar} />}
+          {calendar && <RegistrationCalendarFaq />}
           {article.quickAnswer && !calendar && (
             <aside className="answer-first" aria-labelledby="quick-answer-title">
               <strong id="quick-answer-title">پاسخ سریع</strong>

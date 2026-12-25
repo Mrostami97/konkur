@@ -366,6 +366,9 @@ export function SubjectBank({
         )}
         <nav className="sb-more" aria-label="ادامهٔ مطالعهٔ این درس">
           <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس ۱-۲-۴ و ابزارها) ←</Link>
+          <Link href="/topics">نقشهٔ یک‌صفحه‌ای ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶ ←</Link>
+          <Link href="/guides/master-computer-engineering-subjects-1406">دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷) ←</Link>
+          <Link href="/articles/master-computer-references-1406">بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ (کتاب و جزوه) ←</Link>
           <Link href={`/subjects/${code}`}>درس‌نامه، منابع و تست‌های نمونهٔ رایگان {title} ←</Link>
           {budget && <Link href={budget.href}>{budget.title} ←</Link>}
           {code === "english" && (
