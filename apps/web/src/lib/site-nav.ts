@@ -143,6 +143,7 @@ export const TOOLS_MENU: NavMenu = {
         { href: "/term-gpa", label: "محاسبه‌گر معدل ترم و مشروطی", hint: "گلستان/آموزشیار، ۲۴ واحد و حذف اضطراری", glyph: "curve" },
         { href: "/brilliant-talents", label: "ارزیاب شانس استعداد درخشان", hint: "پذیرش بدون کنکور ارشد (۲۰٪ برتر و همترازی)", glyph: "trophy" },
         { href: "/gpa-convert", label: "تبدیل معدل به GPA 4.0 و آلمان", hint: "روش درس‌به‌درس WES و فرمول باواریایی", glyph: "compass" },
+        { href: "/apply", label: "بانک آمار واقعی اپلای کامپیوتر", hint: "۱٬۱۳۶ تصمیم، ۱۷۲ پروفایل ناشناس و ۵۰ دانشگاه", glyph: "compass" },
       ],
     },
   ],
@@ -222,6 +223,7 @@ const aliases: Record<string, string> = {
   "/gpa-convert": "تبدیل معدل ۲۰ به 4 gpa wes آلمان باواریایی اپلای ریزنمرات",
   "/cs-tools": "تبدیل مبنا دودویی هگز مکمل دو ieee 754 ممیز شناور سابنت شبکه subnetting cidr جدول کارنو kmap پیچیدگی big o",
   "/brilliant-talents": "استعداد درخشان بدون کنکور ارشد کامپیوتر ۲۰ درصد برتر همترازی معدل شریف تهران امیرکبیر فراخوان",
+  "/apply": "اپلای کامپیوتر آمار واقعی پذیرش فاند دانشگاه رایگان fee waiver cold email sop cv شریف بهشتی تافل آیلتس",
 };
 
 export const searchDestinations = [

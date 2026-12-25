@@ -48,6 +48,7 @@ export default function robots(): MetadataRoute.Robots {
           "/poster-1406",
           "/selection-simulator",
           "/students",
+          "/apply",
           "/brilliant-talents",
           "/cs-tools",
           "/curriculum",

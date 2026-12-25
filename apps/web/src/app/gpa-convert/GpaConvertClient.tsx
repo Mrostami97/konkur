@@ -377,6 +377,7 @@ export function GpaConvertClient() {
       </div>
 
       <div className="gcv-bridges">
+        <Link href="/apply">بانک آمار واقعی اپلای (۱٬۱۳۶ تصمیم و ۵۰ دانشگاه) ←</Link>
         <Link href="/term-gpa">محاسبه‌گر معدل ترم و هدف‌گذاری معدل کل ←</Link>
         <Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل در کنکور ارشد ایران ←</Link>
         <Link href="/guides/master-computer-careers-and-apply-by-specialization">مقایسهٔ اپلای و بازار کار گرایش‌های کامپیوتر ←</Link>

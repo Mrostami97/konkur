@@ -16,6 +16,7 @@ import { phase52Guides } from "../../content/phase52-roi-and-registration";
 import { phase54Guides } from "../../content/phase54-student-hub";
 import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
 import { phase57Guides } from "../../content/phase57-elite-and-career";
+import { phase58Guides } from "../../content/phase58-postgrad-and-apply";
 import { apiGetPublic } from "../../lib/api";
 import type { Availability } from "../../lib/availability";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
@@ -122,7 +123,7 @@ export async function GET() {
     "",
     "## راهنماهای ۱۴۰۶",
     `- [آرشیو دفترچه‌های کنکور کامپیوتر](${absoluteUrl(BOOKLET_ARCHIVE_PATH)}): دفترچهٔ سؤال و کلید کنکور ارشد و دکتری کامپیوتر به تفکیک سال و مجموعه`,
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.description}`),
     ...canonicalGuides.map((item) => `- [${item.title}](${absoluteUrl(`/guides/${item.slug}`)}): ${item.summary}`),
     "",
     "## ابزارها و بخش‌های اصلی",
@@ -141,6 +142,7 @@ export async function GET() {
     `- [ارزیاب شانس پذیرش بدون کنکور استعداد درخشان ارشد کامپیوتر](${absoluteUrl("/brilliant-talents")}): بررسی شرط ۲۰٪ برتر، ۳/۴ واحد ترم ۶، ضریب همترازی دانشگاه مبدأ و تخمین شانس شریف تا آزاد`,
     `- [محاسبه‌گر معدل ترم، معدل کل، مشروطی و حذف اضطراری](${absoluteUrl("/term-gpa")}): محاسبهٔ دقیق معدل نیمسال و کل (کارشناسی و ارشد)، شرط ۲۴ واحد (معدل ۱۷+) و شبیه‌ساز هدف معدل`,
     `- [مبدل معدل ایران (از ۲۰) به GPA 4.0، روش درس‌به‌درس WES و فرمول آلمان](${absoluteUrl("/gpa-convert")}): تبدیل دقیق برای اپلای آمریکا، کانادا، آلمان (Modified Bavarian) و انگلستان`,
+    `- [بانک آمار واقعی اپلای مهندسی و علوم کامپیوتر (۱٬۱۳۶ تصمیم، ۱۷۲ پروفایل ناشناس و ۵۰ دانشگاه)](${absoluteUrl("/apply")}): مرجع رایگان و ناشناس نرخ پذیرش و فاند ۵۰ دانشگاه دنیا، لیست دانشگاه‌های رایگان/Fee Waiver و قالب آمادهٔ Cold Email و SOP`,
     `- [بانک سؤال کنکور کامپیوتر به تفکیک درس و فصل](${absoluteUrl("/questions/subjects")}): بیش از ۸٬۱۰۰ تست کنکور ارشد و دکتری بر پایهٔ سرفصل ۱۴۰۶ با پاسخ تشریحی`,
     `- [بانک سؤالات تألیفی کنکور کامپیوتر](${absoluteUrl("/questions/authored")}): تست‌های تألیفی و مفهومی با پاسخ تشریحی`,
     `- [بانک رایگان ۱۲۰ واژهٔ پرتکرار زبان کنکور ارشد کامپیوتر و فلش‌کارت مرور فاصله‌دار](${absoluteUrl("/english-vocab")}): واژگان آکادمیک، اصطلاحات تخصصی، کلوزتست، فلش‌کارت دوطرفه و آزمون ۴گزینه‌ای رایگان`,
