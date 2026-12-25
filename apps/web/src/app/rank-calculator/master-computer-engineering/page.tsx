@@ -291,6 +291,9 @@ export default function RankCalculatorPage() {
             <h2 id="rc-next">قدم بعدی</h2>
             <ul className="rc-next">
               <li><Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (دروس ۱-۲-۴، ۸٬۱۲۳ تست و ابزارها)</Link></li>
+              <li><Link href="/guides/master-computer-engineering-subjects-1406">دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)</Link></li>
+              <li><Link href="/articles/master-computer-references-1406">منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان</Link></li>
+              <li><Link href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</Link></li>
               <li><Link href="/selection-simulator">شبیه‌ساز انتخاب رشته ارشد کامپیوتر ۱۴۰۶ (با رتبه‌ات کجا قبول می‌شوی؟)</Link></li>
               <li><Link href="/guides/master-computer-rank-needed-for-sharif-tehran-amirkabir-1406">جدول دقیق رتبهٔ قبولی شریف، تهران و امیرکبیر به تفکیک گرایش ۱۴۰۶</Link></li>
               <li><Link href="/gpa-calculator">محاسبه‌گر اثر ۲۰٪ معدل، جبران معدل پایین با تست و تراز تقریبی ۱-۲-۴</Link></li>

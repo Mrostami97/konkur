@@ -39,9 +39,8 @@ import { faqSchemaFromPairs } from "../lib/faq-schema";
 import { StructuredData } from "../components/StructuredData";
 import { SYLLABUS } from "../lib/syllabus";
 import { buildCourseCatalog, courseFormat, type CatalogCourse, type CatalogProduct } from "./courses/catalog";
-import { HeroSearch, type HeroEntry } from "./HeroSearch";
+import { HeroSearch, type CompactHeroEntry, type HeroEntry } from "./HeroSearch";
 import { SHELVES, shelvesOf } from "./articles/shelves";
-import { searchDestinations } from "../lib/site-nav";
 import { RecentActivity } from "./RecentActivity";
 import { DailyStart } from "./DailyStart";
 import { HomeHeroArt } from "./HomeHeroArt";
@@ -51,10 +50,10 @@ import { practiceCards, type PublicSample } from "./home-practice";
 import "./home.css";
 import "./start.css";
 
-// Cached like the article pages: rendered once, served from cache for a minute, and dropped at
-// once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
-// made it slow under crawler bursts (2026-10-29).
-export const revalidate = 60;
+// Cached like the article pages: rendered once, served from cache for 5 minutes, and dropped at
+// once by /internal/revalidate after an edit or a deploy. Matching HOME_DATA_REVALIDATE minimizes
+// cold SSR latency under crawler bursts while retaining instant editorial invalidation.
+export const revalidate = 300;
 
 const HOME_PAGE_TITLE = "کنکور ارشد کامپیوتر ۱۴۰۶ | کنکور کامپیوتر (شروع رایگان)";
 const HOME_PAGE_DESCRIPTION =
@@ -463,7 +462,10 @@ export default async function HomePage() {
     href: `/guides/${page.slug}`,
     kind: "راهنما",
   }));
-  const articleEntries: HeroEntry[] = fromPublished.map((row) => ({ title: row.title, href: row.href, kind: row.kind }));
+  // Keep initial SSR RSC flight payload lean: pass newest 35 articles plus all static guides &
+  // tools as compact tuples, while HeroSearch merges site-nav destinations on the client and
+  // lazily loads older DB articles on first focus.
+  const articleEntries: HeroEntry[] = fromPublished.slice(0, 35).map((row) => ({ title: row.title, href: row.href, kind: row.kind }));
   const subjectEntries: HeroEntry[] = subjects.map((subject) => ({ title: subject.title, href: `/subjects/${subject.slug}`, kind: "درس" }));
   const unique = (list: HeroEntry[]) => {
     const hrefs = new Set<string>();
@@ -472,7 +474,12 @@ export default async function HomePage() {
   const courseEntries = catalog.map(({ course, href }) => ({
     title: course.title, href, kind: "دوره", keywords: `دوره ${course.subject?.title ?? ""} ${courseFormat(course)}`,
   }));
-  const searchEntries = unique([...searchDestinations, ...TOOLS, ...subjectEntries, ...courseEntries, ...guideEntries, ...articleEntries]);
+  const compactSearchEntries: CompactHeroEntry[] = unique([
+    ...TOOLS,
+    ...subjectEntries,
+    ...guideEntries,
+    ...articleEntries,
+  ]).map((entry) => [entry.title, entry.href, entry.kind]);
 
   const featuredVideos = OFFICIAL_CHANNEL_VIDEOS.filter((v) => HOME_FEATURED_VIDEO_IDS.has(v.id));
   const homeVideoObjects = featuredVideos.map((video) => {
@@ -600,7 +607,7 @@ export default async function HomePage() {
               <DailyStart />
               <Link href="/products" className="hx-btn hx-btn-ghost"><Glyph name="play" />دوره‌ها و محصولات</Link>
             </div>
-            <HeroSearch entries={searchEntries} />
+            <HeroSearch entries={courseEntries} compactEntries={compactSearchEntries} />
           </div>
           {cards.length > 0 ? <HomePractice cards={cards} /> : <HomeHeroArt priority />}
         </div>

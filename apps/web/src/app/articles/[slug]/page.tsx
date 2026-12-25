@@ -54,6 +54,24 @@ const examAnalysisLinks: RelatedPublicItem[] = [
     summary: "نقطهٔ شروع کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: دروس ۱-۲-۴، تخمین رتبه، کارنامه‌ها، دفترچه‌ها و برنامه‌ریز.",
   },
   {
+    href: "/guides/master-computer-engineering-subjects-1406",
+    title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)",
+    label: "دروس و ضرایب ۱۴۰۶",
+    summary: "جدول رسمی ۱۱ درس مجموعهٔ ۱۲۷۷ با ضرایب ۱-۲-۴، ۵ درس حذف‌شده و مقایسه با ۱۲۷۶ و ۱۲۰۹.",
+  },
+  {
+    href: "/articles/master-computer-references-1406",
+    title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان",
+    label: "منابع ۱۴۰۶",
+    summary: "مقایسهٔ کتاب‌های مرجع دانشگاهی، جزوه‌های کنکوری و منابع رایگان برای هر ۱۱ درس.",
+  },
+  {
+    href: "/topics",
+    title: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
+    label: "۱۳۷ مبحث پرتکرار",
+    summary: "فهرست یک‌صفحه‌ای مباحث هر درس با آمار تست ۱۷ ساله و ورود مستقیم به تمرین رایگان.",
+  },
+  {
     href: "/guides/master-computer-engineering-1406",
     title: "راهنمای مجموعه ۱۲۷۷ ارشد کامپیوتر ۱۴۰۶؛ دروس، ضرایب و منابع",
     label: "مجموعهٔ ۱۲۷۷",
@@ -351,9 +369,14 @@ const REFERENCES_1406_EXTRA_FAQS: PublicArticleRecord["contentBlocks"] = [
 function withArticleSeoOverride(article: PublicArticleRecord): PublicArticleRecord {
   const override = ARTICLE_SEO_OVERRIDES[article.slug];
   const quickOverride = ARTICLE_QUICK_ANSWER_OVERRIDES[article.slug];
+  const titleOverride =
+    article.slug === "master-computer-references-1406"
+      ? { title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان ۱۱ درس" }
+      : {};
   const withSeo: PublicArticleRecord = {
     ...article,
     ...(override ?? {}),
+    ...titleOverride,
     ...(quickOverride && (!article.quickAnswer || article.quickAnswer.trim().length < 160)
       ? { quickAnswer: quickOverride }
       : {}),
@@ -442,7 +465,7 @@ async function relatedContent(article: PublicArticleRecord, editorialLinks: Rela
     ...topicHubs,
     ...relatedArticleItems(enrichedArticle, enrichedCatalog, 4),
   ];
-  const seen = new Set<string>();
+  const seen = new Set<string>([publicArticlePath(article)]);
   return {
     related: combined.filter((item) => !seen.has(item.href) && Boolean(seen.add(item.href))),
     series: readingSeries(article.slug, withoutMergedArticles(catalog ?? [])),

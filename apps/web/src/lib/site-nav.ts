@@ -95,6 +95,8 @@ export const GUIDES_MENU: NavMenu = {
     {
       title: "رسمی و تحلیلی",
       links: [
+        { href: "/guides/master-computer-engineering-subjects-1406", label: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶", glyph: "list" },
+        { href: "/articles/master-computer-references-1406", label: "منابع کنکور ارشد کامپیوتر ۱۴۰۶", glyph: "book" },
         { href: "/guides/master-exam-changes-1406", label: "تغییرات کنکور ارشد کامپیوتر ۱۴۰۶", glyph: "doc" },
         { href: "/budget", label: "بودجه‌بندی کنکور ارشد کامپیوتر", glyph: "curve" },
         { href: "/guides/booklets-and-answer-keys", label: "دفترچه و کلید آزمون", glyph: "list" },
@@ -226,6 +228,8 @@ const aliases: Record<string, string> = {
   "/brilliant-talents": "استعداد درخشان بدون کنکور ارشد کامپیوتر ۲۰ درصد برتر همترازی معدل شریف تهران امیرکبیر فراخوان",
   "/apply": "اپلای کامپیوتر آمار واقعی پذیرش فاند دانشگاه رایگان fee waiver cold email sop cv شریف بهشتی تافل آیلتس",
   "/topics": "مباحث پرتکرار کنکور ارشد کامپیوتر تست مبحثی فصل به فصل بودجه بندی مبحثی ۱۳۷ مبحث",
+  "/guides/master-computer-engineering-subjects-1406": "سرفصل ۱۱ درس یک دو چهار ۱-۲-۴ مجموعه ۱۲۷۷",
+  "/articles/master-computer-references-1406": "کتاب مرجع جزوه پوران مدرسان بهترین منبع مطالعه ارشد",
 };
 
 export const searchDestinations = [

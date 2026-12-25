@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
-import { foldSearch, scoreSearch } from "../lib/site-nav";
+import { type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { apiFetch } from "../lib/api";
+import { foldSearch, scoreSearch, searchDestinations } from "../lib/site-nav";
 
 export interface HeroEntry {
   title: string;
@@ -11,18 +12,58 @@ export interface HeroEntry {
   keywords?: string;
 }
 
-export function HeroSearch({ entries }: { entries: HeroEntry[] }) {
+export type CompactHeroEntry = readonly [title: string, href: string, kind: string];
+
+export function HeroSearch({
+  entries = [],
+  compactEntries = [],
+}: {
+  entries?: HeroEntry[];
+  compactEntries?: readonly CompactHeroEntry[];
+}) {
   const router = useRouter();
   const listId = useId();
   const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [remoteEntries, setRemoteEntries] = useState<HeroEntry[]>([]);
+  const fetchedRemote = useRef(false);
+
+  const loadRemoteArticles = useCallback(() => {
+    if (fetchedRemote.current) return;
+    fetchedRemote.current = true;
+    apiFetch<{ slug: string; title: string; contentType?: string }[]>("/articles?view=home")
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        setRemoteEntries(
+          rows
+            .filter((row) => row?.slug && row?.title)
+            .map((row) => ({
+              title: row.title,
+              href: row.contentType === "GUIDE" ? `/guides/${row.slug}` : `/articles/${row.slug}`,
+              kind: row.contentType === "GUIDE" ? "راهنما" : "مقاله",
+            })),
+        );
+      })
+      .catch(() => {});
+  }, []);
+
+  const allEntries = useMemo(() => {
+    const merged: HeroEntry[] = [
+      ...searchDestinations,
+      ...entries,
+      ...compactEntries.map(([title, href, kind]) => ({ title, href, kind })),
+      ...remoteEntries,
+    ];
+    const seen = new Set<string>();
+    return merged.filter((entry) => !seen.has(entry.href) && Boolean(seen.add(entry.href)));
+  }, [entries, compactEntries, remoteEntries]);
 
   const suggestions = useMemo(() => {
     const needle = foldSearch(query);
     if (needle.length < 2) return [];
-    const matches = entries
+    const matches = allEntries
       .map((entry) => ({ entry, score: scoreSearch(entry.title, entry.keywords ?? "", needle) }))
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score)
@@ -33,7 +74,7 @@ export function HeroSearch({ entries }: { entries: HeroEntry[] }) {
       href: `/search?q=${encodeURIComponent(query.trim())}`,
       kind: "",
     }];
-  }, [entries, query]);
+  }, [allEntries, query]);
 
   const showList = open && suggestions.length > 0;
   useEffect(() => {
@@ -92,8 +133,12 @@ export function HeroSearch({ entries }: { entries: HeroEntry[] }) {
               setQuery(event.target.value);
               setOpen(true);
               setActive(-1);
+              loadRemoteArticles();
             }}
-            onFocus={() => setOpen(true)}
+            onFocus={() => {
+              setOpen(true);
+              loadRemoteArticles();
+            }}
             onClick={() => setOpen(true)}
             onBlur={close}
             onKeyDown={onKeyDown}

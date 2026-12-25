@@ -8,13 +8,13 @@ export function readingNextSteps(subject?: { slug: string; shortTitle: string })
   return [
     subject
       ? { href: `/subjects/${subject.slug}`, icon: "book", title: `صفحهٔ درس ${subject.shortTitle}`, text: "سرفصل، جایگاه در کنکور ۱۴۰۶ و مسیر شروع", tone: "teal" }
-      : { href: "/subjects", icon: "book", title: "نقشهٔ درس‌ها", text: "ضریب، پیش‌نیاز و سرفصل هر درس", tone: "teal" },
+      : { href: "/", icon: "compass", title: "مرجع کنکور ارشد کامپیوتر ۱۴۰۶", text: "اول رایگان امتحان کن: دروس ۱-۲-۴، کارنامه و ۱۳ ابزار", tone: "teal" },
     ...(hasBank && subject
       ? [{ href: `/questions/subjects/${subject.slug}`, icon: "target" as const, title: `بانک تست ${subject.shortTitle}`, text: "تست‌های فصل‌به‌فصل کنکور با پاسخ تشریحی", tone: "blue" as const }]
-      : []),
-    { href: "/free-videos", icon: "play", title: "ویدیوی رایگان هر درس", text: "کلاس‌های ضبط‌شدهٔ دانشگاهی برای شروع", tone: "blue" },
-    { href: "/courses", icon: "trophy", title: "دوره‌های کنکوری", text: "کلاس کامل درس‌به‌درس تا تست کنکور", tone: "violet" },
-    { href: "/consultations", icon: "chat", title: "مشاوره با مدرس", text: "برنامهٔ هفتگی شخصی و رفع اشکال", tone: "amber" },
+      : [{ href: "/articles/master-computer-references-1406", icon: "book" as const, title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶", text: "فهرست کتاب مرجع، جزوه و منابع رایگان هر ۱۱ درس", tone: "blue" as const }]),
+    { href: "/free-videos", icon: "play", title: "ویدیوی رایگان هر درس", text: "اول رایگان ببین و کیفیت تدریس را بسنج", tone: "blue" },
+    { href: "/courses", icon: "trophy", title: "دوره‌های تک‌درس با حداقل هزینه", text: "فقط همان درسی را که نیاز داری پس از تست رایگان بخر", tone: "violet" },
+    { href: "/consultations", icon: "chat", title: "مشاوره تک‌جلسه‌ای با مدرس", text: "برنامهٔ شخصی‌شده و رفع اشکال بدون اجبار پکیج", tone: "amber" },
   ];
 }
 

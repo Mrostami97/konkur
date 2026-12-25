@@ -67,12 +67,6 @@ interface PublicReportCardsResponse {
   totalPages: number;
   cohort: CohortSummary;
 }
-interface PublicProgramOption {
-  id: string;
-  code: string;
-  title: string;
-  university: { code: string; title: string };
-}
 
 const rankModel = modelJson as unknown as RankModel & {
   cards: number;
@@ -155,6 +149,9 @@ const RANK_BAND_ARTICLES = [
   { href: "/guides/master-computer-payam-noor-nonprofit-virtual", title: "مقایسهٔ ارشد کامپیوتر پیام‌نور، غیرانتفاعی و مجازی" },
   { href: "/guides/master-computer-quota-25-percent", title: "قانون سهمیهٔ ۲۵٪ و ۵٪ ایثارگران و حد نصاب ۷۰ درصد" },
   { href: "/", title: "مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱-۲-۴ و ۱۳ ابزار رایگان)" },
+  { href: "/guides/master-computer-engineering-subjects-1406", title: "دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷: ۱-۲-۴)" },
+  { href: "/articles/master-computer-references-1406", title: "منابع کنکور ارشد کامپیوتر ۱۴۰۶؛ کتاب مرجع، جزوه و منابع رایگان" },
+  { href: "/topics", title: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶" },
   { href: "/universities", title: "مقایسهٔ دانشگاه‌های ارشد کامپیوتر ۱۴۰۶ (شریف، تهران، امیرکبیر، استان‌ها و آزاد)" },
   { href: "/gpa-calculator", title: "محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴" },
   { href: "/study-planner", title: "برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF)" },
@@ -259,15 +256,17 @@ function quotaLabel(value: string) {
 const fa = (value: number, digits = 0) => formatPersianNumber(value, { maximumFractionDigits: digits });
 
 const loadPageDataByQuery = cache(async (queryString: string) => {
-  const [reportResult, programResult] = await Promise.allSettled([
-    apiGetPublic<PublicReportCardsResponse>(`/report-cards?${queryString}`),
-    apiGetPublic<PublicProgramOption[]>("/programs"),
-  ]);
-  return {
-    reportData: reportResult.status === "fulfilled" ? reportResult.value : null,
-    reportUnavailable: reportResult.status === "rejected",
-    programs: programResult.status === "fulfilled" ? programResult.value ?? [] : [],
-  };
+  try {
+    return {
+      reportData: await apiGetPublic<PublicReportCardsResponse>(`/report-cards?${queryString}`),
+      reportUnavailable: false,
+    };
+  } catch {
+    return {
+      reportData: null,
+      reportUnavailable: true,
+    };
+  }
 });
 
 async function loadPageData(searchParams: ReportCardSearchParams, page: number) {
@@ -392,8 +391,6 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
     ? result.reportData
     : emptyData;
   const hasFilters = filterKeys.some((key) => first(searchParams[key]) !== "");
-  const universities = [...new Map(result.programs.map((program) => [program.university.code, program.university])).values()]
-    .sort((left, right) => left.title.localeCompare(right.title, "fa"));
   const faqSchema = faqSchemaFromPairs([...REPORT_CARDS_FAQS], absoluteUrl(path));
 
   const schemas: Record<string, unknown>[] = [
@@ -634,8 +631,8 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
                 <label className="field-group"><span>مقطع</span><select className="field-input" name="degree" defaultValue={first(searchParams.degree)}><option value="">همهٔ مقاطع</option><option value="MASTER">ارشد</option><option value="PHD">دکتری</option></select></label>
                 <label className="field-group"><span>رشته یا مجموعه</span><input className="field-input" name="field" defaultValue={first(searchParams.field)} placeholder="مثلاً computer-engineering" /></label>
                 <label className="field-group"><span>سهمیه</span><input className="field-input" name="quota" defaultValue={first(searchParams.quota)} placeholder="مثلاً region-1" /></label>
-                <label className="field-group"><span>گرایش و برنامه</span><select className="field-input" name="specialization" defaultValue={first(searchParams.specialization)}><option value="">همهٔ برنامه‌ها</option>{result.programs.map((program) => <option value={program.code} key={program.id}>{program.title}، {program.university.title}</option>)}</select></label>
-                <label className="field-group"><span>دانشگاه</span><select className="field-input" name="university" defaultValue={first(searchParams.university)}><option value="">همهٔ دانشگاه‌ها</option>{universities.map((university) => <option value={university.code} key={university.code}>{university.title}</option>)}</select></label>
+                <label className="field-group"><span>کد رشته‌محل یا گرایش</span><input className="field-input" name="specialization" defaultValue={first(searchParams.specialization)} placeholder="مثلاً کد رشته‌محل یا هوش مصنوعی" /></label>
+                <label className="field-group"><span>کد یا نام دانشگاه</span><input className="field-input" name="university" defaultValue={first(searchParams.university)} placeholder="مثلاً sharif یا دانشگاه تهران" /></label>
                 <label className="field-group"><span>رتبه از</span><input className="field-input" inputMode="numeric" name="rankMin" defaultValue={toPersianDigits(first(searchParams.rankMin))} placeholder="۱" /></label>
                 <label className="field-group"><span>رتبه تا</span><input className="field-input" inputMode="numeric" name="rankMax" defaultValue={toPersianDigits(first(searchParams.rankMax))} placeholder="۱۰۰" /></label>
               </div>
