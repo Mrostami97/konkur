@@ -303,7 +303,11 @@ export default async function BookletArchivePage({ params }: PageProps) {
                 ))}
               </ol>
             </nav>
-            <h1>{copy.title}</h1>
+            <h1>
+              {isArchive
+                ? "دانلود رایگان دفترچه سوالات کنکور ارشد کامپیوتر (آرشیو دفترچه‌های کنکور کامپیوتر)"
+                : copy.title}
+            </h1>
             <p>{copy.description}</p>
           </div>
           <div className="ba-year-stamp" aria-hidden="true"><Glyph name="doc" />{yearLabel}</div>
