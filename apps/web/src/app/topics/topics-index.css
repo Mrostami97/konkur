@@ -244,6 +244,11 @@
   font-weight: 700;
 }
 
+.tpi-sec {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 .tpi-faq p {
   margin: 0.5rem 0 0;
   line-height: 1.85;

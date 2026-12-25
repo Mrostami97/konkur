@@ -207,7 +207,8 @@ export function EditorialPageView({
                       alt={section.image.alt}
                       width={section.image.width ?? 1200}
                       height={section.image.height ?? 675}
-                      loading="eager"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : undefined}
                       decoding="async"
                     />
                     {section.image.caption && <figcaption><RichText text={section.image.caption} /></figcaption>}

@@ -98,7 +98,8 @@ export default async function TopicsDirectoryPage() {
       subjectTitle: g.subject.title,
     })),
   );
-  const top20Topics = [...allTopics].sort((a, b) => b.count - a.count).slice(0, 20);
+  const top25Topics = [...allTopics].sort((a, b) => b.count - a.count).slice(0, 25);
+  const top20Topics = top25Topics.slice(0, 20);
   const totalTopicCount = allTopics.length;
   const totalQuestionSum = groups.reduce((sum, g) => sum + g.totalQuestions, 0);
 
@@ -120,13 +121,13 @@ export default async function TopicsDirectoryPage() {
       url,
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
-      ...(allTopics.length > 0
+      ...(top25Topics.length > 0
         ? {
             mainEntity: {
               "@type": "ItemList",
               name: "مباحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶",
               numberOfItems: allTopics.length,
-              itemListElement: allTopics.map((item, idx) => ({
+              itemListElement: top25Topics.map((item, idx) => ({
                 "@type": "ListItem",
                 position: idx + 1,
                 name: `${item.title} (${item.subjectTitle})`,

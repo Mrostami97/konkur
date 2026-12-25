@@ -3,7 +3,7 @@
 # HTML -- whose JavaScript chunks no longer exist, leaving pages that load but
 # do not respond. A minute at the edge keeps pages fast and deploys visible.
 map $upstream_http_cache_control $web_cache_control {
-    "~s-maxage=31536000" "public, max-age=0, s-maxage=60";
+    "~s-maxage=31536000" "public, max-age=0, s-maxage=60, stale-while-revalidate=600";
     default $upstream_http_cache_control;
 }
 

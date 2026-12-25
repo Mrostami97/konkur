@@ -35,7 +35,9 @@ export interface SampleQuestion {
 /** The subject's samples; none (or the API down) simply leaves the section out. */
 export async function loadSamples(subjectCode: string): Promise<SampleQuestion[]> {
   try {
-    return (await apiGetPublic<SampleQuestion[]>(`/questions/samples?subjectCode=${encodeURIComponent(subjectCode)}&limit=6`, { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
+    // Cap inline rendered samples to 3 worked questions (enough for Quiz rich results
+    // and try-before-buy UX without inflating subject hubs past 3,000 KaTeX DOM nodes).
+    return (await apiGetPublic<SampleQuestion[]>(`/questions/samples?subjectCode=${encodeURIComponent(subjectCode)}&limit=3`, { revalidate: PUBLIC_PAGE_REVALIDATE })) ?? [];
   } catch {
     return [];
   }
@@ -141,7 +143,6 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                       assets={question.assets}
                       figureAlt={`شکل متن مشترک تست ${source(question)}`}
                       figureMode="question"
-                      eagerFigures
                       latinDigits={isEnglish}
                       autoLtr={isEnglish}
                     />
@@ -153,7 +154,6 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                     assets={question.assets}
                     figureAlt={`شکل صورت تست ${source(question)}`}
                     figureMode="question"
-                    eagerFigures
                     latinDigits={isEnglish}
                     autoLtr={isEnglish}
                   />
@@ -170,7 +170,6 @@ export function SubjectSamples({ subjectSlug, subjectTitle, samples }: { subject
                         assets={question.assets}
                         figureAlt={`شکل گزینهٔ ${toPersianDigits(option.number)} تست ${source(question)}`}
                         figureMode="question"
-                        eagerFigures
                         latinDigits={isEnglish}
                         autoLtr={isEnglish}
                       />

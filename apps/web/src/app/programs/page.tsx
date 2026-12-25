@@ -11,7 +11,8 @@ import { EXAM_SETS } from "../../lib/admissions";
 import { formatPersianNumber, toPersianDigits } from "../../lib/format";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, datasetCreator, pageMetadata } from "../../lib/seo";
-import { ChoiceFinder, type CatalogRow, type FinderFilters } from "./ChoiceFinder";
+import { ChoiceFinder, type FinderFilters } from "./ChoiceFinder";
+import { packCatalogRows, type CatalogRow } from "./catalog-codec";
 import { ChoiceHeroArt } from "./ChoiceHeroArt";
 import "./admissions.css";
 
@@ -309,7 +310,7 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
                 فهرستت را برای برنامه‌ریزی بساز و وقتی دفترچهٔ سال بعد آمد، کدهای تازه همین‌جا جایگزین می‌شوند. ملاک نهایی، دفترچه و اصلاحیه‌های سازمان سنجش است.
               </p>
             </aside>
-            <ChoiceFinder rows={rows} year={year} initial={filtersFrom(searchParams)} />
+            <ChoiceFinder compact={packCatalogRows(rows)} year={year} initial={filtersFrom(searchParams)} />
             {catalog.source && (
               <p className="af-source">
                 منبع: <a href={catalog.source.canonicalUrl} target="_blank" rel="noreferrer">{catalog.source.title}</a>، {catalog.source.publisher}.
