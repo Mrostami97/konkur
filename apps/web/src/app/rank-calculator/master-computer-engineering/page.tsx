@@ -115,7 +115,7 @@ export default function RankCalculatorPage() {
       <header className="rc-hero">
         <div className="rc-wrap">
           <PublicBreadcrumbs items={[{ name: "خانه", href: "/" }, { name: "انتخاب رشته", href: "/admissions" }, { name: "تخمین رتبه" }]} />
-          <h1>تخمین رتبه کنکور ارشد کامپیوتر <em>۱۴۰۶</em> (رایگان)</h1>
+          <h1>تخمین رتبهٔ ارشد کامپیوتر <em>۱۴۰۶</em> (رایگان)</h1>
           <p className="rc-lead">درصدهایت را با ضرایب جدید بسنج و ببین با همین میانگین در سال‌های قبل چه رتبه‌ای می‌گرفتی.</p>
           <p className="rc-evidence">{fa(cardCount)} کارنامهٔ واقعی <span>·</span> مجموعهٔ ۱۲۷۷ <span>·</span> رایگان و بدون ثبت‌نام</p>
         </div>
