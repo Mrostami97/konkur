@@ -427,6 +427,12 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "physics-1-2-and-electrical-circuits-exam-cheat-sheet-cs": "digital-logic",
   "linux-wsl2-and-git-github-survival-guide-cs-students": "operating-systems",
   "persian-latex-xepersian-thesis-and-lab-report-guide": "_guide_study_plan",
+  "brilliant-talents-master-computer-engineering-iran-guide": "_guide_master_1406_changes",
+  "computer-engineering-student-olympiad-iran-guide": "data-structures-algorithms",
+  "icpc-and-competitive-programming-roadmap-iran-cs": "data-structures-algorithms",
+  "best-laptop-for-computer-engineering-students-iran": "computer-architecture",
+  "cs-career-roadmaps-connected-to-university-courses": "software-engineering",
+  "bs-final-project-internship-resume-and-tech-interview-iran": "software-engineering",
 };
 
 export function guideShareImage(

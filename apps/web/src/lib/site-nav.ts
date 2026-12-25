@@ -141,6 +141,7 @@ export const TOOLS_MENU: NavMenu = {
         { href: "/curriculum", label: "چارت درسی و گراف پیش‌نیاز", hint: "۶ چارت (۱۴۰۳، شریف، تهران، آزاد، CS و IT)", glyph: "list" },
         { href: "/cs-tools", label: "جعبه ابزار مهندسی کامپیوتر", hint: "تبدیل مبنا، IEEE-754، Subnet، کارنو و Big-O", glyph: "chip" },
         { href: "/term-gpa", label: "محاسبه‌گر معدل ترم و مشروطی", hint: "گلستان/آموزشیار، ۲۴ واحد و حذف اضطراری", glyph: "curve" },
+        { href: "/brilliant-talents", label: "ارزیاب شانس استعداد درخشان", hint: "پذیرش بدون کنکور ارشد (۲۰٪ برتر و همترازی)", glyph: "trophy" },
         { href: "/gpa-convert", label: "تبدیل معدل به GPA 4.0 و آلمان", hint: "روش درس‌به‌درس WES و فرمول باواریایی", glyph: "compass" },
       ],
     },
@@ -220,6 +221,7 @@ const aliases: Record<string, string> = {
   "/term-gpa": "محاسبه معدل ترم معدل کل مشروطی ۲۴ واحد حذف اضطراری گلستان آموزشیار",
   "/gpa-convert": "تبدیل معدل ۲۰ به 4 gpa wes آلمان باواریایی اپلای ریزنمرات",
   "/cs-tools": "تبدیل مبنا دودویی هگز مکمل دو ieee 754 ممیز شناور سابنت شبکه subnetting cidr جدول کارنو kmap پیچیدگی big o",
+  "/brilliant-talents": "استعداد درخشان بدون کنکور ارشد کامپیوتر ۲۰ درصد برتر همترازی معدل شریف تهران امیرکبیر فراخوان",
 };
 
 export const searchDestinations = [

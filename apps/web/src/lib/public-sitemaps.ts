@@ -12,6 +12,7 @@ import { phase51Guides } from "../content/phase51-final-gaps";
 import { phase52Guides } from "../content/phase52-roi-and-registration";
 import { phase54Guides } from "../content/phase54-student-hub";
 import { phase55Guides } from "../content/phase55-exam-night-and-labs";
+import { phase57Guides } from "../content/phase57-elite-and-career";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
 import { isSupersededCalendarImage } from "./registration-notice";
@@ -189,7 +190,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides])
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides])
       .filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE")
       .map((guide) => {
         const share = guideShareImage(guide.slug, subjectImages, guide.title);
@@ -531,7 +532,8 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestPhase53 = "2026-12-22T18:00:00.000Z";
   const latestPhase54 = "2026-12-23T06:00:00.000Z";
   const latestPhase55 = "2026-12-25T00:00:00.000Z";
-  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase55]);
+  const latestPhase57 = "2026-12-25T11:00:00.000Z";
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase57]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
     map.set("/", latestHome);
@@ -544,7 +546,8 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/subject-planner", latestPhase52);
   map.set("/poster-1406", latestPhase46);
   map.set("/gpa-calculator", latestPhase54);
-  map.set("/students", latestPhase55);
+  map.set("/students", latestPhase57);
+  map.set("/brilliant-talents", latestPhase57);
   map.set("/cs-tools", latestPhase55);
   map.set("/curriculum", latestPhase55);
   map.set("/term-gpa", latestPhase54);
@@ -599,10 +602,11 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
       ...phase52Guides.map((g) => g.reviewedAtIso),
       ...phase54Guides.map((g) => g.reviewedAtIso),
       ...phase55Guides.map((g) => g.reviewedAtIso),
+      ...phase57Guides.map((g) => g.reviewedAtIso),
     ]);
   }
   if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-25T00:00:00.000Z";
+    return "2026-12-25T11:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/videos.xml") {
     return "2026-12-22T12:00:00.000Z";

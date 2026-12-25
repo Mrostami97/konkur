@@ -14,6 +14,7 @@ const publicPages = [
   "/instructors",
   "/products",
   "/daily",
+  "/brilliant-talents",
   "/cs-tools",
   "/curriculum",
   "/english-vocab",
