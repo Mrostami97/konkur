@@ -535,7 +535,8 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestPhase55 = "2026-12-25T00:00:00.000Z";
   const latestPhase57 = "2026-12-25T11:00:00.000Z";
   const latestPhase58 = "2026-12-25T15:30:00.000Z";
-  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase58]);
+  const latestPhase59 = "2026-12-25T17:00:00.000Z";
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase59]);
   const latestStore = maxIso([latestCourse, latestResource]);
   if (latestHome) {
     map.set("/", latestHome);
@@ -549,7 +550,7 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/poster-1406", latestPhase46);
   map.set("/gpa-calculator", latestPhase54);
   map.set("/students", latestPhase58);
-  map.set("/apply", latestPhase58);
+  map.set("/apply", latestPhase59);
   map.set("/brilliant-talents", latestPhase57);
   map.set("/cs-tools", latestPhase55);
   map.set("/curriculum", latestPhase55);
@@ -557,15 +558,15 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   map.set("/gpa-convert", latestPhase58);
   map.set("/universities", latestPhase51);
   map.set("/selection-simulator", latestPhase51);
-  map.set("/rank-calculator/master-computer-engineering", latestPhase51);
+  map.set("/rank-calculator/master-computer-engineering", latestPhase59);
   if (latestCourse) {
-    map.set("/courses", latestCourse);
+    map.set("/courses", maxIso([latestCourse, latestPhase59]) ?? latestCourse);
     map.set("/instructors", latestCourse);
   }
   if (latestStore) {
     map.set("/products", latestStore);
   }
-  const latestBudget = maxIso([latestBudgetArticle, latestPhase50]);
+  const latestBudget = maxIso([latestBudgetArticle, latestPhase59]);
   if (latestBudget) {
     map.set("/budget", latestBudget);
   }
@@ -587,7 +588,7 @@ export async function withoutEmptyListings(paths: readonly string[]): Promise<st
 export async function reportCardSitemapEntries(): Promise<SitemapEntry[]> {
   // /report-cards always renders the verified 1,982-scorecard (1400-1405) aggregate dataset
   // and 28 university-program admission rank tables even before individual opt-in cards exist.
-  return [{ loc: absoluteUrl("/report-cards"), lastmod: "2026-12-20T00:00:00.000Z" }];
+  return [{ loc: absoluteUrl("/report-cards"), lastmod: "2026-12-25T17:00:00.000Z" }];
 }
 
 /** Deterministic lastmod dates for child sitemaps that include recent static editorial waves. */
@@ -607,16 +608,17 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
       ...phase55Guides.map((g) => g.reviewedAtIso),
       ...phase57Guides.map((g) => g.reviewedAtIso),
       ...phase58Guides.map((g) => g.reviewedAtIso),
+      "2026-12-25T17:00:00.000Z",
     ]);
   }
   if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-25T15:30:00.000Z";
+    return "2026-12-25T17:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/videos.xml") {
-    return "2026-12-22T12:00:00.000Z";
+    return "2026-12-25T17:00:00.000Z";
   }
   if (sitemapPath === "/sitemaps/report-cards.xml") {
-    return "2026-12-20T00:00:00.000Z";
+    return "2026-12-25T17:00:00.000Z";
   }
   return undefined;
 }

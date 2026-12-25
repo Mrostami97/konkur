@@ -199,6 +199,20 @@ export function EditorialPageView({
                 </section>
               ) : <section id={`section-${index + 1}`} key={section.title} style={sectionNumberStyle(index + 1)}>
                 <h2><RichText text={section.title} /></h2>
+                {section.image && (
+                  <figure className="cb-figure cb-figure-wide">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      width={section.image.width ?? 1200}
+                      height={section.image.height ?? 675}
+                      loading="eager"
+                      decoding="async"
+                    />
+                    {section.image.caption && <figcaption><RichText text={section.image.caption} /></figcaption>}
+                  </figure>
+                )}
                 {section.paragraphs?.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}><RichText text={bullet} /></li>)}</ul>}
                 {section.table && (

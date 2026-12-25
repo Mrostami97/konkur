@@ -13,6 +13,7 @@ export interface EditorialSection {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  image?: { src: string; alt: string; caption?: string; width?: number; height?: number };
   table?: { headers: string[]; rows: string[][] };
   note?: string;
   /** Further reading for this section: internal pages only. */

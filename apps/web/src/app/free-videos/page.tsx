@@ -18,7 +18,8 @@ import {
 import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { formatDuration, toPersianDigits } from "../../lib/format";
-import { OWNER_PERSON_ID, SHARE_IMAGE, absoluteUrl, pageMetadata } from "../../lib/seo";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
+import { OWNER_PROFILE_SLUG, SHARE_IMAGE, absoluteUrl, pageMetadata, personReference } from "../../lib/seo";
 import { FREE_VIDEO_TITLE, freeVideoDescription, previewTotal } from "../courses/discovery";
 import { courseSubject } from "../courses/course-visual";
 import type { CatalogCourse } from "../courses/catalog";
@@ -49,13 +50,41 @@ const loadVideos = cache(async (): Promise<LinkedVideo[] | null> => {
 
 const loadCourses = cache(async (): Promise<Course[] | null> => load<Course[]>("/courses"));
 
+const FREE_VIDEOS_FAQS = [
+  {
+    question: "فیلم‌های رایگان کنکور ارشد کامپیوتر ۱۴۰۶ شامل کدام درس‌ها هستند؟",
+    answer:
+      "در این صفحه ۱۶ فیلم آموزشی رایگان کانال رسمی کنکور کامپیوتر (نظریهٔ زبان‌ها و ماشین‌ها، داده‌ساختارها و طراحی الگوریتم، مباحث پیش‌نیاز و حل تست کنکور ۱۴۰۶) به‌همراه جلسه‌های نمونهٔ رایگان دوره‌های کامل سایت بدون نیاز به ثبت‌نام در دسترس است.",
+  },
+  {
+    question: "آیا برای تماشای جلسه‌های نمونهٔ رایگان دوره‌ها نیاز به ثبت‌نام یا پرداخت است؟",
+    answer:
+      "خیر؛ تمام ویدیوهای کانال آپارات و یوتیوب و جلسه‌های نمونهٔ دوره‌های ساختمان داده، الگوریتم و نظریهٔ زبان‌ها کاملاً رایگان و بدون نیاز به ساخت حساب یا پرداخت قابل مشاهده هستند.",
+  },
+  {
+    question: "چطور از ویدیوهای رایگان در کنار بانک تست ۱۴۰۶ بهترین نتیجه را بگیریم؟",
+    answer:
+      "پس از دیدن هر جلسهٔ آموزشی، بلافاصله فصل متناظر همان درس را در بانک تست (/questions/subjects) باز کن و تست‌های ۵ سال اخیر را با پاسخ تشریحی بزن تا مفاهیم تثبیت شوند.",
+  },
+  {
+    question: "تفاوت ویدیوهای رایگان با دوره‌های کامل کنکور ارشد و دکتری کامپیوتر چیست؟",
+    answer:
+      "ویدیوهای رایگان برای آشنایی با سبک تدریس، یادگیری مفاهیم پایه و تست‌های کلیدی مناسب‌اند؛ دوره‌های کامل شامل پوشش ۱۰۰٪ سرفصل ۱۴۰۶، تمام فصل‌های درس‌نامه و حل تست جامع از ۱۳۸۶ تا ۱۴۰۵ به‌همراه جزوهٔ مرتب و پیگیری پیشرفت هستند.",
+  },
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const [videos, courses] = await Promise.all([loadVideos(), loadCourses()]);
   const hasVideos = Boolean(videos && videos.length > 0) || OFFICIAL_CHANNEL_VIDEOS.length > 0;
   const hasSamples = Boolean(courses && courses.some((course) => (course.previewCount ?? 0) > 0));
+  const baseDesc = freeVideoDescription(courses ?? [], (videos?.length ?? 0) + OFFICIAL_CHANNEL_VIDEOS.length);
+  const description =
+    baseDesc.length < 115
+      ? `${baseDesc} تماشای ۱۶ فیلم رایگان ساختمان داده، الگوریتم و نظریه زبان‌ها در آپارات و یوتیوب بدون ثبت‌نام.`
+      : baseDesc;
   return pageMetadata({
     title: FREE_VIDEO_TITLE,
-    description: freeVideoDescription(courses ?? [], (videos?.length ?? 0) + OFFICIAL_CHANNEL_VIDEOS.length),
+    description: description.slice(0, 158),
     path: "/free-videos",
     noIndex: !hasVideos && !hasSamples,
   });
@@ -106,7 +135,7 @@ export default async function FreeVideosPage() {
       ...(video.youtubeId ? { sameAs: youtubeWatchUrl(video.youtubeId) } : {}),
       inLanguage: "fa-IR",
       isAccessibleForFree: true,
-      author: { "@id": OWNER_PERSON_ID },
+      author: personReference({ slug: OWNER_PROFILE_SLUG, displayName: "محمد رستمی" }),
       publisher: { "@id": absoluteUrl("/#organization") },
     };
   });
@@ -161,6 +190,9 @@ export default async function FreeVideosPage() {
       ],
     },
     ...videoObjects,
+    ...(faqSchemaFromPairs([...FREE_VIDEOS_FAQS], absoluteUrl("/free-videos"))
+      ? [faqSchemaFromPairs([...FREE_VIDEOS_FAQS], absoluteUrl("/free-videos"))!]
+      : []),
   ];
 
   return (
@@ -239,7 +271,7 @@ export default async function FreeVideosPage() {
             <a href={OFFICIAL_YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="lp-jump-chip">
               کانال رسمی یوتیوب (@kunkurcomputer) ↗
             </a>
-            <Link href="/subjects/automata-theory" className="lp-jump-chip">
+            <Link href="/subjects/automata" className="lp-jump-chip">
               صفحهٔ درس نظریه زبان‌ها و ماشین‌ها ←
             </Link>
             <Link href="/subjects/data-structures-algorithms" className="lp-jump-chip">
@@ -410,6 +442,30 @@ export default async function FreeVideosPage() {
             </aside>
           </>
         )}
+
+        <section className="lp-group" aria-labelledby="fv-faq-title">
+          <header className="lp-group-head">
+            <span className="lp-group-icon h-t-teal"><Glyph name="chat" /></span>
+            <div>
+              <h2 id="fv-faq-title">پرسش‌های پرتکرار دربارهٔ فیلم‌های رایگان کنکور ارشد کامپیوتر ۱۴۰۶</h2>
+              <p>پاسخ کوتاه دربارهٔ نحوهٔ استفاده از ویدیوهای رایگان، تطابق با سرفصل ۱۴۰۶ و مسیر تکمیلی تمرین:</p>
+            </div>
+          </header>
+          <div style={{ display: "grid", gap: "0.75rem" }}>
+            {FREE_VIDEOS_FAQS.map((item) => (
+              <details key={item.question} className="lp-note" open={item === FREE_VIDEOS_FAQS[0]}>
+                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+                <p style={{ marginTop: "0.5rem" }}>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <div className="lp-channel-bar" style={{ marginTop: "1rem" }}>
+            <Link href="/" className="lp-jump-chip">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
+            <Link href="/courses" className="lp-jump-chip">مشاهدهٔ دوره‌های کامل کنکور ←</Link>
+            <Link href="/questions/subjects" className="lp-jump-chip">بانک ۸٬۱۲۳ تست تشریحی ←</Link>
+            <Link href="/articles/master-computer-references-1406" className="lp-jump-chip">منابع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -159,6 +159,24 @@ export default function BudgetPage() {
       </header>
       <div className="bd-wrap">
         <BudgetExplorer data={data} />
+        <section className="bd-card" aria-labelledby="bd-infographic-title" style={{ marginBottom: "1.25rem" }}>
+          <h2 id="bd-infographic-title">نقشهٔ تصویری دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷)</h2>
+          <p className="bd-lede">
+            در یک نگاه ببین سهم ضریب ۴ دروس تخصصی (۵۷٫۱٪ نمرهٔ کل)، ضریب ۲ ریاضیات و ضریب ۱ زبان چطور روی اولویت بودجه‌بندی و انتخاب دروس اثر می‌گذارد:
+          </p>
+          <figure style={{ margin: "0.75rem 0 0" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png"
+              alt="اینفوگرافیک دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (ضرایب ۱-۲-۴ و ۵ درس حذف‌شده)"
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              style={{ width: "100%", height: "auto", borderRadius: "14px", border: "1px solid var(--border, #e2e8f0)" }}
+            />
+          </figure>
+        </section>
         <section className="bd-card" aria-labelledby="bd-chapters-title" style={{ marginBottom: "1.25rem" }}>
           <h2 id="bd-chapters-title">مباحث پرتکرار هر درس در بودجه‌بندی کنکور ارشد ۱۴۰۶</h2>
           <p className="bd-lede">

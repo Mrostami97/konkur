@@ -8,6 +8,7 @@ import { Icon3D, type Icon3DName } from "../../components/Icon3D";
 import { StructuredData } from "../../components/StructuredData";
 import { EmptyState } from "../../components/ui";
 import { toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { CourseFilters } from "./CourseFilters";
 import "./course.css";
@@ -42,9 +43,14 @@ const loadCatalog = cache(async () => {
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadCatalog();
+  const baseDesc = catalogDescription(result.courses ?? []);
+  const description =
+    baseDesc.length < 115
+      ? `${baseDesc} اول رایگان امتحان کن، بعد با حداقل هزینه تک‌درس یا کامل بخر.`
+      : baseDesc;
   return pageMetadata({
-    title: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-    description: catalogDescription(result.courses ?? []),
+    title: "دوره‌های کنکور ارشد کامپیوتر؛ اول رایگان، بعد خرید کم‌هزینه",
+    description: description.slice(0, 158),
     path: "/courses",
     // A catalog with nothing in it yet is a "coming soon" page, not one to rank.
     noIndex: result.unavailable || result.courses?.length === 0,
@@ -66,6 +72,34 @@ const INCLUDED: { icon: Icon3DName; title: string; text: string }[] = [
   { icon: "book", title: "جزوه‌های همراه", text: "اگر دوره جزوه داشته باشد، فهرست آن در همان صفحه آمده است." },
   { icon: "bookmark", title: "ادامه از همان‌جا", text: "پیشرفتت ذخیره می‌شود و از آخرین درس ادامه می‌دهی." },
 ];
+
+const COURSES_FAQS = [
+  {
+    question: "تفاوت دورهٔ درس‌نامه و دورهٔ حل تست کنکور ارشد کامپیوتر چیست؟",
+    answer:
+      "دورهٔ درس‌نامه مفاهیم هر فصل را از پایه و منطبق بر کتاب‌های مرجع (مثل کورمن و پیتر لینز) آموزش می‌دهد و برای شروع یا تقویت پایه است؛ دورهٔ حل تست روی تیپ‌بندی، سرعت عمل و تحلیل تشریحی تست‌های کنکور ارشد و دکتری ۱۳۸۶ تا ۱۴۰۵ تمرکز دارد.",
+  },
+  {
+    question: "آیا دوره‌های کنکور ارشد کامپیوتر مطابق تغییرات و ضرایب جدید ۱۴۰۶ هستند؟",
+    answer:
+      "بله؛ تمامی سرفصل‌های دوره‌های داده‌ساختارها و الگوریتم‌ها و نظریهٔ زبان‌ها و ماشین‌ها بر پایهٔ مجموعهٔ ۱۲۷۷ سال ۱۴۰۶ (ضریب ۴ تخصصی) و همچنین دکتری ۱۴۰۶ (ضریب ۵ تخصصی) تنظیم شده‌اند.",
+  },
+  {
+    question: "چطور پیش از ثبت‌نام، کیفیت تدریس دوره‌ها را رایگان بررسی کنیم؟",
+    answer:
+      "در صفحهٔ هر دوره و همچنین در صفحهٔ فیلم‌های رایگان (/free-videos) جلسه‌های نمونهٔ رایگان بدون نیاز به خرید و ثبت‌نام قرار داده شده‌اند تا قبل از انتخاب، سبک تدریس و کیفیت جزوه را کامل ببینی.",
+  },
+  {
+    question: "آیا همراه دوره‌ها جزوه و بانک تست هم ارائه می‌شود؟",
+    answer:
+      "هر دوره دارای جزوهٔ منظم و فصل‌بندی‌شده است و می‌توانی هم‌زمان برای تمرین تکمیلی از بانک تست فصل‌به‌فصل ۸٬۱۲۳ سؤال کنکور (/questions/subjects) استفاده کنی.",
+  },
+  {
+    question: "اگر زمان کمی تا کنکور ارشد ۱۴۰۶ دارم، دوره بگیرم یا فقط تست بزنم؟",
+    answer:
+      "اگر زیر ۴ ماه تا کنکور فرصت داری، روی ۵ تا ۶ درس پربازده‌تر بستهٔ ضریب ۴ تمرکز کن (با کمک ابزار /subject-planner)؛ در درس‌هایی که پایهٔ متوسط داری دورهٔ حل تست و در درس‌های کلیدی ضعیف مثل ساختمان داده یا نظریه، درس‌نامه + حل تست بیشترین جهش رتبه را می‌دهد.",
+  },
+] as const;
 
 export default async function CoursesPage() {
   const result = await loadCatalog();
@@ -108,6 +142,9 @@ export default async function CoursesPage() {
         { "@type": "ListItem", position: 2, name: "دوره‌ها", item: absoluteUrl("/courses") },
       ],
     },
+    ...(faqSchemaFromPairs([...COURSES_FAQS], absoluteUrl("/courses"))
+      ? [faqSchemaFromPairs([...COURSES_FAQS], absoluteUrl("/courses"))!]
+      : []),
   ];
 
   return (
@@ -116,10 +153,10 @@ export default async function CoursesPage() {
       <header className="cl-hero">
         <div className="cl-wrap cl-hero-inner">
           <div>
-            <p className="cl-kicker">ارشد و دکتری کامپیوتر</p>
+            <p className="cl-kicker">ارشد و دکتری کامپیوتر · اول رایگان امتحان کن</p>
             <h1>دوره‌های کنکور ارشد و دکتری کامپیوتر</h1>
             <p className="cl-lede">
-              برای یادگیری از پایه <b>درس‌نامه</b> را انتخاب کن. اگر مفاهیم را بلدی، با <b>حل تست</b> تمرین کن.
+              <b>اول جلسه‌های نمونه را کاملاً رایگان ببین</b> تا با سبک تدریس آشنا شوی؛ بعد اگر راضی بودی با <b>حداقل هزینه</b> فقط دورهٔ <b>درس‌نامه</b> یا <b>حل تست</b> همان درسی را که نیاز داری تهیه کن.
             </p>
             {catalog && catalog.length > 0 && (
               <p className="cl-count">
@@ -199,11 +236,73 @@ export default async function CoursesPage() {
         </section>
       )}
 
+      <section className="cl-wrap cl-sec" aria-labelledby="cl-compare-title">
+        <h2 id="cl-compare-title">مقایسهٔ مسیرهای یادگیری کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</h2>
+        <p style={{ margin: "0.4rem 0 1rem", color: "var(--muted, #475569)" }}>
+          بسته به سطح پایه و زمان باقی‌مانده تا کنکور ۱۶ اردیبهشت ۱۴۰۶ (یا دکتری ۱۶ بهمن)، مسیر مناسب خودت را انتخاب کن:
+        </p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.94rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "2px solid var(--border, #cbd5e1)", textAlign: "right" }}>
+                <th style={{ padding: "0.65rem" }}>مسیر آموزشی</th>
+                <th style={{ padding: "0.65rem" }}>مناسب چه داوطلبی؟</th>
+                <th style={{ padding: "0.65rem" }}>خروجی اصلی</th>
+                <th style={{ padding: "0.65rem" }}>ورود مستقیم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>دوره‌های کامل درس‌نامه</th>
+                <td style={{ padding: "0.6rem" }}>شروع از صفر، تغییر رشته‌ای‌ها یا تقویت عمیق پایهٔ ضریب ۴</td>
+                <td style={{ padding: "0.6rem" }}>یادگیری مفهومی از صفر تا سطح مرجع همراه با جزوه</td>
+                <td style={{ padding: "0.6rem" }}><Link className="text-link" href="/free-videos#course-samples">مشاهدهٔ نمونهٔ رایگان ←</Link></td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>دوره‌های حل تست کنکور</th>
+                <td style={{ padding: "0.6rem" }}>داوطلبان دارای پایهٔ دانشگاهی، جمع‌بندی و جهش درصد به ۶۰٪+</td>
+                <td style={{ padding: "0.6rem" }}>تیپ‌بندی، سرعت تست‌زنی و تحلیل اشتباهات رایج ۱۳۸۶–۱۴۰۵</td>
+                <td style={{ padding: "0.6rem" }}><Link className="text-link" href="/products">مقایسهٔ دوره‌ها و بسته‌ها ←</Link></td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>بانک تست فصل‌به‌فصل (۸٬۱۲۳ تست)</th>
+                <td style={{ padding: "0.6rem" }}>تمرین روزانه و شبیه‌سازی آزمون زمان‌دار هر فصل ۱۴۰۶</td>
+                <td style={{ padding: "0.6rem" }}>پاسخ تشریحی کامل، ردیابی پیشرفت و آزمون‌ساز شخصی</td>
+                <td style={{ padding: "0.6rem" }}><Link className="text-link" href="/questions/subjects">ورود به بانک تست ←</Link></td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>مشاوره و برنامه‌ریزی شخصی</th>
+                <td style={{ padding: "0.6rem" }}>داوطلبان شاغل، دوگانگی انتخاب درس یا رفع افت تراز</td>
+                <td style={{ padding: "0.6rem" }}>نقشهٔ راه اختصاصی تا روز کنکور زیر نظر محمد رستمی</td>
+                <td style={{ padding: "0.6rem" }}><Link className="text-link" href="/consultations">رزرو جلسهٔ مشاوره ←</Link></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="cl-wrap cl-sec" aria-labelledby="cl-faq-title">
+        <h2 id="cl-faq-title">پرسش‌های پرتکرار دربارهٔ کلاس‌ها و دوره‌های کنکور ارشد کامپیوتر</h2>
+        <div style={{ display: "grid", gap: "0.75rem", marginTop: "0.85rem" }}>
+          {COURSES_FAQS.map((item) => (
+            <details
+              key={item.question}
+              open={item === COURSES_FAQS[0]}
+              style={{ border: "1px solid var(--border, #e2e8f0)", borderRadius: "12px", padding: "0.85rem 1rem" }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+              <p style={{ marginTop: "0.5rem", lineHeight: 1.8 }}>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="cl-wrap cl-help" aria-labelledby="cl-help-title">
         <div>
           <h2 id="cl-help-title">نمی‌دانی از کدام دوره شروع کنی؟</h2>
           <p>
             اگر پایه‌ات ضعیف است از درس‌نامه شروع کن؛ اما اگر مفاهیم را بلدی و به سرعت و مهارت تست‌زنی نیاز داری، سراغ دورهٔ حل تست برو. برنامهٔ کامل را در راهنمای شروع از صفر نوشته‌ایم و پیش از انتخاب می‌توانی{" "}
+            <Link className="text-link" href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶</Link>،{" "}
             <Link className="text-link" href="/instructors">صفحهٔ مدرسان</Link>،{" "}
             <Link className="text-link" href="/results">نتایج شاگردان</Link> و{" "}
             <Link className="text-link" href="/products">همهٔ محصولات آموزشی</Link> را هم ببینی.

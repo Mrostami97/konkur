@@ -46,6 +46,13 @@ const HOME_INFOGRAPHICS = [
   },
 ];
 
+const BUDGET_INFOGRAPHICS = [
+  {
+    loc: absoluteUrl("/brand/infographics/doroos-zarayeb-konkur-arshad-computer-1406.png"),
+    title: "اینفوگرافیک دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶ (ضرایب ۱-۲-۴ و ۵ درس حذف‌شده)",
+  },
+];
+
 export async function GET() {
   const [pages, results, lastmods] = await Promise.all([
     withoutEmptyListings(publicPages),
@@ -59,6 +66,7 @@ export async function GET() {
         loc: absoluteUrl(path),
         ...(lastmod ? { lastmod } : {}),
         ...(path === "/" ? { images: HOME_INFOGRAPHICS } : {}),
+        ...(path === "/budget" ? { images: BUDGET_INFOGRAPHICS } : {}),
       };
     }),
     ...results,
