@@ -12,6 +12,26 @@ import { SYLLABUS } from "../../lib/syllabus";
 const title = "۱۱ درس کنکور ارشد کامپیوتر ۱۴۰۶؛ ضرایب ۱-۲-۴، سرفصل و تست";
 const description = "فهرست کامل ۱۱ درس رسمی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۲۷۷)، IT (۱۲۷۶) و علوم کامپیوتر (۱۲۰۹): ضریب ۱-۲-۴، حذف ۵ درس قدیمی، بودجه ۱۷ ساله و بانک تست رایگان.";
 
+const SUBJECTS_1406_QUICK_TABLE: readonly {
+  slug: string;
+  name: string;
+  pack: string;
+  weight: string;
+  status: string;
+}[] = [
+  { slug: "english", name: "زبان عمومی و تخصصی انگلیسی", pack: "زبان", weight: "ضریب ۱ (۱۴٫۳٪)", status: "مشترک در ۱۲۷۷ و ۱۲۷۶" },
+  { slug: "discrete-math", name: "ریاضیات گسسته", pack: "ریاضیات", weight: "ضریب ۲ (بستهٔ ۲۸٫۶٪)", status: "مشترک؛ هم‌افزا با الگوریتم" },
+  { slug: "statistics", name: "آمار و احتمال مهندسی", pack: "ریاضیات", weight: "ضریب ۲", status: "مشترک در ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹" },
+  { slug: "linear-algebra", name: "جبر خطی", pack: "ریاضیات", weight: "ضریب ۲", status: "جدید در ۱۴۰۶ (جایگزین ریاضی عمومی)" },
+  { slug: "programming-fundamentals", name: "مبانی کامپیوتر و برنامه‌سازی", pack: "تخصصی", weight: "ضریب ۴ (بستهٔ ۵۷٫۱٪)", status: "جدید در ۱۴۰۶ (C/C++ و اشاره‌گر)" },
+  { slug: "data-structures-algorithms", name: "داده‌ساختارها و الگوریتم‌ها", pack: "تخصصی", weight: "ضریب ۴", status: "پرتست‌ترین درس ۱۷ ساله" },
+  { slug: "operating-systems", name: "سیستم‌های عامل", pack: "تخصصی", weight: "ضریب ۴", status: "مشترک در ۱۲۷۷ و ۱۲۷۶" },
+  { slug: "computer-architecture", name: "معماری کامپیوتر", pack: "تخصصی", weight: "ضریب ۴", status: "اصلی در ۱۲۷۷ (کش و پایپ‌لاین)" },
+  { slug: "digital-logic", name: "مدارهای منطقی", pack: "تخصصی", weight: "ضریب ۴", status: "کم‌حجم و پربازده در ۱۲۷۷" },
+  { slug: "automata", name: "نظریهٔ زبان‌ها و ماشین‌ها", pack: "تخصصی", weight: "ضریب ۴", status: "مشترک در ۱۲۷۷ و ۱۲۰۹" },
+  { slug: "artificial-intelligence", name: "هوش مصنوعی", pack: "تخصصی", weight: "ضریب ۴", status: "مشترک در ۱۲۷۷ و ۱۲۷۶" },
+];
+
 const SUBJECTS_HUB_FAQS = [
   {
     question: "۱۱ درس رسمی کنکور ارشد مهندسی کامپیوتر ۱۴۰۶ (مجموعه ۱۲۷۷) کدام‌اند؟",
@@ -147,10 +167,38 @@ export default async function SubjectsPage() {
             width={1200}
             height={675}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             style={{ width: "100%", height: "auto", borderRadius: "16px", border: "1px solid var(--border, #e2e8f0)" }}
           />
         </figure>
+        <div style={{ overflowX: "auto", marginTop: "1.25rem", background: "var(--surface, #fff)", border: "1px solid var(--border, #e2e8f0)", borderRadius: "16px", padding: "1rem" }}>
+          <h3 style={{ margin: "0 0 0.65rem", fontSize: "1.05rem" }}>جدول سریع ۱۱ درس رسمی کنکور ارشد کامپیوتر ۱۴۰۶ (کد ۱۲۷۷؛ ضرایب ۱-۲-۴)</h3>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.91rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "2px solid var(--border, #cbd5e1)", textAlign: "right" }}>
+                <th scope="col" style={{ padding: "0.55rem 0.65rem" }}>درس رسمی ۱۴۰۶</th>
+                <th scope="col" style={{ padding: "0.55rem 0.65rem" }}>بسته و ضریب</th>
+                <th scope="col" style={{ padding: "0.55rem 0.65rem" }}>وضعیت ۱۴۰۶</th>
+                <th scope="col" style={{ padding: "0.55rem 0.65rem" }}>سرفصل و تمرین رایگان</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SUBJECTS_1406_QUICK_TABLE.map((row) => (
+                <tr key={row.slug} style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                  <th scope="row" style={{ padding: "0.55rem 0.65rem", textAlign: "right" }}>
+                    <Link href={`/subjects/${row.slug}`}>{row.name}</Link>
+                  </th>
+                  <td style={{ padding: "0.55rem 0.65rem" }}><strong>{row.weight}</strong></td>
+                  <td style={{ padding: "0.55rem 0.65rem" }}>{row.status}</td>
+                  <td style={{ padding: "0.55rem 0.65rem" }}>
+                    <Link className="text-link" href={`/questions/subjects/${row.slug}`}>بانک تست ←</Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="pg-shell pg-sec pg-sec-line" aria-label="خلاصهٔ نقشهٔ دانش">

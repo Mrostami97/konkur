@@ -33,11 +33,26 @@ const loadSubjectArticles = cache(async (): Promise<SubjectBankArticle[]> => {
   }
 });
 
-// Rendered on first request and cached for 60s so Docker builds without the API
-// never bake empty offline shells (zero counts / missing FAQ / default og:image).
-export const revalidate = 60;
+// Rendered on first request and cached for 5 minutes so Docker builds without the API
+// never bake empty offline shells while minimizing repeat SSR latency under crawler bursts.
+export const revalidate = 300;
 export function generateStaticParams() {
   return [];
+}
+
+function subjectBankSeoTitle(subject: string, title: string, total?: number): string {
+  if (subject === "programming-fundamentals") {
+    return total
+      ? `تست مبانی کامپیوتر و برنامه‌سازی کنکور ارشد ۱۴۰۶ (${fa(total)} تست)`
+      : "تست مبانی کامپیوتر و برنامه‌سازی کنکور ارشد ۱۴۰۶ (رایگان)";
+  }
+  if (subject === "linear-algebra") {
+    return total
+      ? `تست جبر خطی کنکور ارشد کامپیوتر ۱۴۰۶ (${fa(total)} تست با پاسخ)`
+      : "تست جبر خطی کنکور ارشد کامپیوتر ۱۴۰۶ (پاسخ تشریحی)";
+  }
+  const with1406 = `تست‌های کنکور ارشد ${title} ۱۴۰۶ (فصل‌به‌فصل)`;
+  return with1406.length <= 58 ? with1406 : `تست‌های فصل‌به‌فصل ${title} ۱۴۰۶`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }) {
@@ -45,15 +60,15 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const title = subjects.find((item) => item.slug === subject)?.title;
   if (!title || !SYLLABUS[subject]) return {};
   // The description carries the real counts when the API answers; the wording people search with
-  // («سوالات … به تفکیک فصل») is in the title either way.
+  // («تست ... کنکور ارشد ۱۴۰۶») is bounded <= 60 chars to avoid SERP truncation.
   const [stats, articles] = await Promise.all([chapterStats(subject), loadSubjectArticles()]);
   const summary = SYLLABUS[subject] ? bankSummary(stats, SYLLABUS[subject]) : null;
   const shareImage = subjectShareImageFor(buildSubjectShareImageMap(articles), subject, title);
   return pageMetadata({
-    title: `تست‌های فصل‌به‌فصل ${title} با پاسخ تشریحی`,
+    title: subjectBankSeoTitle(subject, title, summary?.total),
     description: summary
-      ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، با تمرین تست‌به‌تست و آزمون زمان‌دار از هر فصل.`
-      : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست و آزمون زمان‌دار.`,
+      ? `${fa(summary.total)} تست کنکور ارشد و دکتری ${title} به تفکیک ${fa(summary.chapters.length)} فصل سرفصل ۱۴۰۶؛ ${fa(summary.solved)} تست با پاسخ تشریحی، تمرین رایگان تست‌به‌تست و آزمون زمان‌دار.`
+      : `تست‌های کنکور ارشد و دکتری ${title} به تفکیک فصل‌های سرفصل ۱۴۰۶، با تعداد تست هر فصل، پاسخ تشریحی، تمرین تست‌به‌تست رایگان و آزمون زمان‌دار.`,
     path: `/questions/subjects/${subject}`,
     image: shareImage,
   });

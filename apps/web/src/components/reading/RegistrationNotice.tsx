@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { REGISTRATION_NOTICE } from "../../lib/registration-notice";
+import Link from "next/link";
+import { REGISTRATION_1406_FAQS, REGISTRATION_NOTICE } from "../../lib/registration-notice";
 import { EXAM_DATES, daysUntil } from "../../lib/exam-dates";
 import { toPersianDigits } from "../../lib/format";
 import { Glyph } from "../SubjectIcon";
@@ -70,5 +71,25 @@ export function PreviousCalendar({ children, slug, text }: { children: ReactNode
         </details>
       </div>
     </div>
+  );
+}
+
+export function RegistrationCalendarFaq() {
+  return (
+    <section className="rd-block editorial-faq" id="registration-1406-faq" aria-labelledby="registration-1406-faq-title">
+      <div className="rd-block-head">
+        <span className="eyebrow">تقویم اصلاح‌شدهٔ ۱۴۰۶</span>
+        <h2 id="registration-1406-faq-title">پرسش‌های پرتکرار ثبت‌نام و روزشمار کنکور ارشد ۱۴۰۶</h2>
+      </div>
+      {REGISTRATION_1406_FAQS.map((item) => (
+        <div key={item.question}>
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </div>
+      ))}
+      <p style={{ marginTop: "0.75rem" }}>
+        <Link href="/study-planner" className="text-link">ورود به برنامه‌ریز هوشمند و روزشمار ۱۶ اردیبهشت ۱۴۰۶ ←</Link>
+      </p>
+    </section>
   );
 }

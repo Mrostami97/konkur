@@ -10,16 +10,59 @@ import { StructuredData } from "../../components/StructuredData";
 import { findSubject, subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { BOOKLET_ARCHIVE_PATH, isBookletArchiveResource } from "../../lib/booklet-archive-routes";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { toPersianDigits } from "../../lib/format";
 import { splitResourceTitle } from "../../lib/resource-description";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./resources.css";
 
+const RESOURCES_TITLE = "منابع رایگان کنکور ارشد کامپیوتر ۱۴۰۶؛ جزوه، کتاب و تست";
+const RESOURCES_DESCRIPTION =
+  "منابع رایگان کنکور ارشد کامپیوتر ۱۴۰۶: جزوه‌های درس‌نامه و حل تست، ۳۱۰ دفترچه PDF، ۱۶ فیلم آموزشی و لیست کتاب مرجع ۱۱ درس؛ اول رایگان امتحان کن!";
+
+const RESOURCES_FREE_PACKS: readonly {
+  item: string;
+  scope: string;
+  cost: string;
+  href: string;
+  cta: string;
+}[] = [
+  { item: "لیست کتاب‌های مرجع و جزوهٔ ۱۱ درس ۱۴۰۶", scope: "مجموعهٔ ۱۲۷۷ (ضرایب ۱-۲-۴) + مقایسهٔ کتاب‌های کمک‌درسی", cost: "کاملاً رایگان", href: "/articles/master-computer-references-1406", cta: "جدول کامل منابع ۱۴۰۶" },
+  { item: "آرشیو ۳۱۰ فایل PDF دفترچه و کلید رسمی", scope: "ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر (۱۳۸۴ تا ۱۴۰۵)", cost: "کاملاً رایگان", href: "/guides/booklets-and-answer-keys", cta: "دانلود رایگان PDFها" },
+  { item: "۱۶ ویدیوی آموزشی رایگان دوره‌های ۱۴۰۶", scope: "نظریهٔ زبان‌ها و ساختمان داده و الگوریتم (آپارات و یوتیوب)", cost: "کاملاً رایگان", href: "/free-videos", cta: "تماشای ویدیوها" },
+  { item: "بانک ۸٬۱۲۳ تست فصل‌به‌فصل + ۱۳۷ مبحث پرتکرار", scope: "سرفصل ۱۴۰۶ شامل جبر خطی و مبانی برنامه‌سازی با پاسخ تشریحی", cost: "شروع رایگان / خرید تک‌درس", href: "/questions/subjects", cta: "ورود به بانک تست" },
+  { item: "بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت مرور فاصله‌دار", scope: "مرور روزانهٔ واژگان تخصصی کامپیوتر بدون ثبت‌نام", cost: "کاملاً رایگان", href: "/english-vocab", cta: "تمرین واژگان زبان" },
+  { item: "پوستر چاپی A4 نقشهٔ ۱۴۰۶ + تخمین رتبه و برنامه‌ریز", scope: "فرمول ۱-۲-۴، ۱٬۹۸۲ کارنامه واقعی و روزشمار ۱۶ اردیبهشت", cost: "کاملاً رایگان", href: "/poster-1406", cta: "دانلود پوستر A4" },
+];
+
+const RESOURCES_FAQS = [
+  {
+    question: "کدام منابع کنکور ارشد کامپیوتر ۱۴۰۶ در این سایت کاملاً رایگان هستند؟",
+    answer:
+      "در کنکور کامپیوتر اول رایگان امتحان می‌کنی: ۳۱۰ فایل PDF دفترچه و کلید رسمی، ۱۶ ویدیوی آموزشی، تست‌های نمونهٔ فصل‌به‌فصل، بانک ۱۲۰ واژهٔ زبان، پوستر A4 ضرایب ۱-۲-۴، تخمین رتبه با ۱٬۹۸۲ کارنامه و تمام راهنماهای منابع ۱۱ درس کاملاً رایگان‌اند؛ جزوه‌های فروشی نیز نمونهٔ رایگان دارند تا قبل از خرید با حداقل هزینه کیفیت را بسنجی.",
+  },
+  {
+    question: "تفاوت این صفحه با راهنمای بهترین کتاب‌های مرجع کنکور ارشد کامپیوتر ۱۴۰۶ چیست؟",
+    answer:
+      "این صفحه فهرست جزوه‌های اختصاصی، درس‌نامه‌ها و بسته‌های دانلودی سایت است؛ اگر به‌دنبال مقایسهٔ کتاب‌های مرجع دانشگاهی (کورمن، سیلبرشاتز، مانو، استرنگ، دایتل) و کتاب‌های کمک‌درسی بازار برای هر ۱۱ درس هستی، صفحهٔ /articles/master-computer-references-1406 را ببین.",
+  },
+  {
+    question: "برای دو درس جدید کنکور ارشد ۱۴۰۶ (جبر خطی و مبانی برنامه‌سازی) چه منبع رایگانی هست؟",
+    answer:
+      "در صفحهٔ بانک تست هر دو درس (/questions/subjects/linear-algebra و /questions/subjects/programming-fundamentals) بیش از ۳۱۰ تست کنکور با پاسخ تشریحی و راهنمای فصل‌به‌فصل کتاب‌های گیلبرت استرنگ و دایتل آماده شده است.",
+  },
+  {
+    question: "آیا لازم است برای کنکور ارشد ۱۴۰۶ پکیج گران‌قیمت بخرم؟",
+    answer:
+      "خیر؛ با ترکیب یک کتاب مرجع یا جزوهٔ خلاصه برای هر درس، حل تست‌های کنکور ۱۳۸۹ تا ۱۴۰۵ و استفاده از ابزارهای رایگان سایت می‌توانی بخش عمدهٔ مسیر را رایگان پیش ببری و در صورت نیاز فقط همان تک‌درس یا بانک تستی را که ضعف داری با حداقل هزینه تهیه کنی.",
+  },
+] as const;
+
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
-    description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ رایگان یا با نمونهٔ رایگان.",
+    title: RESOURCES_TITLE,
+    description: RESOURCES_DESCRIPTION,
     path: "/resources",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -109,8 +152,8 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/resources")}#webpage`,
-      name: "جزوه‌ها و منابع رایگان کنکور ارشد کامپیوتر",
-      description: "جزوه‌های درس‌نامه و حل تست کنکور ارشد و دکتری کامپیوتر: ساختمان داده و الگوریتم، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ رایگان یا با نمونهٔ رایگان.",
+      name: RESOURCES_TITLE,
+      description: RESOURCES_DESCRIPTION,
       url: absoluteUrl("/resources"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -130,12 +173,15 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
           }
         : {}),
     },
+    ...(faqSchemaFromPairs([...RESOURCES_FAQS], absoluteUrl("/resources"))
+      ? [faqSchemaFromPairs([...RESOURCES_FAQS], absoluteUrl("/resources"))!]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: "جزوه‌ها و منابع", item: absoluteUrl("/resources") },
+        { "@type": "ListItem", position: 2, name: "منابع رایگان و جزوه‌ها", item: absoluteUrl("/resources") },
       ],
     },
   ];
@@ -151,8 +197,8 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
             {subject ? <Link href="/resources">منابع</Link> : <span aria-current="page">منابع</span>}
             {subject && <><span aria-hidden="true">/</span><span aria-current="page">{subject.shortTitle}</span></>}
           </nav>
-          <p className="rs-kicker">کتابخانهٔ منابع</p>
-          <h1>{subject ? `جزوه‌ها و منابع ${subject.shortTitle}` : "جزوه‌ها و منابع کنکور کامپیوتر"}</h1>
+          <p className="rs-kicker">اول رایگان امتحان کن · کتابخانهٔ منابع ۱۴۰۶</p>
+          <h1>{subject ? `جزوه‌ها و منابع ${subject.shortTitle}` : "منابع رایگان و جزوه‌های کنکور ارشد کامپیوتر ۱۴۰۶"}</h1>
           <p className="rs-lede">
             {subject
               ? `جزوه‌ها و منابعی که برای ${subject.title} در کنکور ارشد و دکتری پیشنهاد می‌کنیم.`
@@ -233,6 +279,37 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
           </div>
         )}
 
+        <section className="rs-panel" aria-labelledby="resources-free-1406-title">
+          <div className="rs-panel-head">
+            <h2 id="resources-free-1406-title">جدول منابع رایگان کنکور ارشد کامپیوتر ۱۴۰۶ (شروع بدون هزینه)</h2>
+            <p>قبل از خرید هر پکیج یا کتابی، این ۶ منبع رایگان و کلیدی ۱۴۰۶ را همین الان بدون ثبت‌نام امتحان کن:</p>
+          </div>
+          <div style={{ overflowX: "auto", marginTop: "0.75rem" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
+              <thead>
+                <tr style={{ borderBottom: "2px solid var(--border, #cbd5e1)", textAlign: "right" }}>
+                  <th scope="col" style={{ padding: "0.6rem 0.7rem" }}>منبع رایگان ۱۴۰۶</th>
+                  <th scope="col" style={{ padding: "0.6rem 0.7rem" }}>پوشش و محتوا</th>
+                  <th scope="col" style={{ padding: "0.6rem 0.7rem" }}>هزینه</th>
+                  <th scope="col" style={{ padding: "0.6rem 0.7rem" }}>ورود مستقیم</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RESOURCES_FREE_PACKS.map((row) => (
+                  <tr key={row.href} style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                    <th scope="row" style={{ padding: "0.6rem 0.7rem", textAlign: "right" }}>{row.item}</th>
+                    <td style={{ padding: "0.6rem 0.7rem" }}>{row.scope}</td>
+                    <td style={{ padding: "0.6rem 0.7rem", fontWeight: 700, color: "#0f766e" }}>{row.cost}</td>
+                    <td style={{ padding: "0.6rem 0.7rem" }}>
+                      <Link className="text-link" href={row.href}>{row.cta} ←</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section className="rs-panel" aria-labelledby="resource-comparison-title">
           <div className="rs-panel-head">
             <h2 id="resource-comparison-title">پنج معیار قبل از انتخاب منبع</h2>
@@ -246,7 +323,30 @@ export default async function ResourcesPage({ searchParams: pendingSearchParams 
               </li>
             ))}
           </ol>
-          <Link className="text-link" href="/articles/how-to-choose-study-resources">راهنمای کامل انتخاب منبع ←</Link>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "0.65rem" }}>
+            <Link className="text-link" href="/articles/master-computer-references-1406">فهرست کتاب‌های مرجع هر ۱۱ درس ۱۴۰۶ ←</Link>
+            <Link className="text-link" href="/guides/master-computer-engineering-subjects-1406">جدول دروس و ضرایب ۱-۲-۴ ←</Link>
+            <Link className="text-link" href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار ←</Link>
+            <Link className="text-link" href="/articles/how-to-choose-study-resources">راهنمای کامل انتخاب منبع ←</Link>
+          </div>
+        </section>
+
+        <section className="rs-panel" id="faq" aria-labelledby="resources-faq-title">
+          <div className="rs-panel-head">
+            <h2 id="resources-faq-title">پرسش‌های پرتکرار دربارهٔ منابع رایگان کنکور ارشد کامپیوتر ۱۴۰۶</h2>
+          </div>
+          <div style={{ display: "grid", gap: "0.7rem", marginTop: "0.75rem" }}>
+            {RESOURCES_FAQS.map((item) => (
+              <details
+                key={item.question}
+                open={item === RESOURCES_FAQS[0]}
+                style={{ border: "1px solid var(--border, #e2e8f0)", borderRadius: "12px", padding: "0.8rem 1rem", background: "var(--surface, #fff)" }}
+              >
+                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+                <p style={{ marginTop: "0.5rem", lineHeight: 1.85 }}>{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section className="rs-cta">
