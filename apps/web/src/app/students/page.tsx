@@ -5,6 +5,7 @@ import { PublicBreadcrumbs } from "../../components/PublicContent";
 import { StructuredData } from "../../components/StructuredData";
 import { phase54Guides } from "../../content/phase54-student-hub";
 import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
+import { phase57Guides } from "../../content/phase57-elite-and-career";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./students.css";
@@ -46,6 +47,12 @@ const STUDENT_TOOLS = [
     badge: "۴ ابزار فنی در ۱ صفحه",
     title: "جعبه ابزار مهندسی کامپیوتر (مبنا، IEEE-754، Subnet و کارنو)",
     desc: "تبدیل مبنا و مکمل ۲، رمزگذار ممیز شناور IEEE-754، محاسبه‌گر زیرشبکه IPv4/CIDR، ساده‌ساز جدول کارنو (K-Map) و جدول پیچیدگی Big-O.",
+  },
+  {
+    href: "/brilliant-talents",
+    badge: "بدون کنکور ارشد · ۲۰٪ برتر",
+    title: "ارزیاب شانس استعداد درخشان ارشد کامپیوتر",
+    desc: "بررسی ۳ شرط وزارت علوم (۲۰٪ برتر، ۳/۴ واحد ترم ۶ و ۸ ترمه)، اعمال ضریب همترازی دانشگاه مبدأ و تخمین شانس قبولی از شریف تا آزاد.",
   },
   {
     href: "/gpa-calculator",
@@ -181,6 +188,7 @@ export default function StudentsHubPage() {
     ...STUDENT_TOOLS.map((t) => ({ name: t.title, url: absoluteUrl(t.href) })),
     ...phase54Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
     ...phase55Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
+    ...phase57Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
   ];
 
   const schemas = [
@@ -243,6 +251,9 @@ export default function StudentsHubPage() {
           </Link>
           <Link href="/cs-tools" className="sth-cta-secondary">
             جعبه ابزار کامپیوتر (IEEE-754، شبکه، کارنو)
+          </Link>
+          <Link href="/brilliant-talents" className="sth-cta-secondary">
+            ارزیاب شانس استعداد درخشان
           </Link>
         </div>
       </header>
@@ -321,6 +332,22 @@ export default function StudentsHubPage() {
         </div>
         <div className="sth-guides-grid">
           {phase55Guides.map((guide) => (
+            <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
+              <span className="sth-guide-cat">{guide.category}</span>
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="sth-sec" aria-labelledby="sth-elite-title">
+        <div className="sth-sec-head">
+          <h2 id="sth-elite-title">استعداد درخشان، المپیاد، ICPC، لپ‌تاپ و ورود به بازار کار</h2>
+          <p>راهنماهای جامع برای دانشجویان نخبه و مسیر شغلی از کارآموزی و پروژهٔ کارشناسی تا مصاحبهٔ فنی:</p>
+        </div>
+        <div className="sth-guides-grid">
+          {phase57Guides.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
               <span className="sth-guide-cat">{guide.category}</span>
               <h3>{guide.title}</h3>

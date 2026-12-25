@@ -28,6 +28,7 @@ import { phase51Guides } from "../content/phase51-final-gaps";
 import { phase52Guides } from "../content/phase52-roi-and-registration";
 import { phase54Guides } from "../content/phase54-student-hub";
 import { phase55Guides } from "../content/phase55-exam-night-and-labs";
+import { phase57Guides } from "../content/phase57-elite-and-career";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits, formatDuration } from "../lib/format";
@@ -126,6 +127,7 @@ const TOOLS: HeroEntry[] = [
   { title: "مرجع جامع دانشجویان مهندسی و علوم کامپیوتر (چارت و ابزارها)", href: "/students", kind: "دانشجویی" },
   { title: "چارت درسی تعاملی و گراف پیش‌نیاز کامپیوتر، CS و IT", href: "/curriculum", kind: "دانشجویی" },
   { title: "جعبه ابزار کامپیوتر (تبدیل مبنا، IEEE-754، Subnet، کارنو و Big-O)", href: "/cs-tools", kind: "دانشجویی" },
+  { title: "ارزیاب شانس استعداد درخشان ارشد کامپیوتر (بدون کنکور)", href: "/brilliant-talents", kind: "استعداد درخشان" },
   { title: "محاسبه‌گر معدل ترم، معدل کل، مشروطی و حذف اضطراری", href: "/term-gpa", kind: "دانشجویی" },
   { title: "تبدیل معدل ایران (از ۲۰) به GPA 4.0، WES و آلمان", href: "/gpa-convert", kind: "اپلای" },
   { title: "دانشگاه‌های کنکور ارشد کامپیوتر ۱۴۰۶؛ رتبه قبولی و مقایسه", href: "/universities", kind: "دانشگاه‌ها" },
@@ -446,7 +448,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,
