@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build-test-deploy:
-    runs-on: ${{ vars.CI_RUNNER || 'self-hosted' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
 
     services:
       postgres:
