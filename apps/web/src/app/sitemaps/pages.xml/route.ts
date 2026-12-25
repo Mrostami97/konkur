@@ -29,6 +29,7 @@ const publicPages = [
   "/study-planner",
   "/subject-planner",
   "/term-gpa",
+  "/topics",
   "/universities",
   "/questions/authored",
   "/rank-calculator/master-computer-engineering",

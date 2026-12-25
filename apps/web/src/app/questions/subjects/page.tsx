@@ -172,6 +172,7 @@ export default async function SubjectsIndexPage() {
 
           <nav className="sb-more" aria-label="مسیرهای مکمل تمرین">
             <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱۱ درس ۱-۲-۴ و ابزارها) ←</Link>
+            <Link href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار کنکور و جدول ۲۰ مبحث پرتست‌ترین ←</Link>
             <Link href="/guides/master-computer-engineering-1406">راهنمای مجموعهٔ ۱۲۷۷ ارشد مهندسی کامپیوتر ۱۴۰۶ (دروس و منابع) ←</Link>
             <Link href="/articles/master-computer-references-1406">بهترین منابع کنکور ارشد کامپیوتر ۱۴۰۶ (مرجع و کمک‌آموزشی) ←</Link>
             <Link href="/study-planner">برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF) ←</Link>

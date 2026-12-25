@@ -7,6 +7,7 @@ const PILLAR_TOOLS = [
   { href: "/selection-simulator", label: "شبیه‌ساز انتخاب رشته ۱۴۰۶ (با رتبه‌ات کجا؟)" },
   { href: "/gpa-calculator", label: "محاسبه‌گر اثر معدل ۲۰٪ و تراز" },
   { href: "/percent-calculator", label: "محاسبهٔ درصد نمرهٔ منفی و زمان‌بندی" },
+  { href: "/topics", label: "نقشهٔ ۱۳۷ مبحث پرتکرار کنکور ۱۴۰۶" },
   { href: "/poster-1406", label: "پوستر چاپی A4 نقشهٔ ۱۴۰۶ (PDF)" },
 ] as const;
 

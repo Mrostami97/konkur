@@ -38,9 +38,9 @@ async function loadOfferings() {
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "مشاورهٔ کنکور کامپیوتر: طرح سالانه و جلسهٔ تکی",
+    title: "مشاوره کنکور ارشد کامپیوتر ۱۴۰۶؛ تک‌جلسه‌ای و سالانه",
     description:
-      "طرح سالانهٔ مشاورهٔ کنکور کامپیوتر: جلسهٔ هفتگی، برنامهٔ هفتگی اختصاصی و بررسی گزارش هفتگی تا روز کنکور؛ یا یک جلسهٔ مشاورهٔ تکی.",
+      "مشاوره تخصصی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ با محمد رستمی (ارشد شریف): جلسه تکی نقشه راه یا همراهی هفتگی؛ اول از ابزارهای رایگان سایت شروع کن.",
     path: "/consultations",
   });
 }
@@ -177,11 +177,10 @@ export default async function ConsultationsPage() {
       <header className="cs-hero">
         <div className="pg-shell cs-hero-inner">
           <div className="cs-hero-text">
-            <p className="pg-eyebrow">مشاورهٔ کنکور کامپیوتر</p>
-            <h1>تا روز کنکور، هر هفته کنارت هستیم</h1>
+            <p className="pg-eyebrow">مشاورهٔ تخصصی کنکور کامپیوتر · زیر نظر دانش‌آموختهٔ شریف</p>
+            <h1>مشاوره کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</h1>
             <p className="cs-lede">
-              مشاوره یعنی کسی که هر هفته وضعیتت را می‌بیند، کمک می‌کند درست تصمیم بگیری و برنامهٔ هفتهٔ بعدت را با تو
-              می‌چیند؛ از ترتیب درس‌ها و منابع تا حجم تست و زمان آزمون‌ها.
+              قبل از هر هزینه‌ای، می‌توانی با <b>برنامه‌ریز رایگان، تخمین رتبه و تست‌های رایگان سایت</b> شروع کنی؛ و هر زمان برای چیدمان شخصی درس‌های ضریب ۱-۲-۴، انتخاب منبع و پیگیری هفتگی تا ۱۶ اردیبهشت نیاز به همراهی مستقیم داشتی، جلسهٔ تکی یا طرح سالانه در دسترس توست.
             </p>
             <div className="cs-hero-actions">
               <a className="ds-btn ds-btn-primary" href="#plans">دیدن طرح‌ها و قیمت</a>
@@ -189,7 +188,7 @@ export default async function ConsultationsPage() {
             </div>
           </div>
           <Link href="/about" className="cs-consultant">
-            <Image src="/brand/mohammad-rostami-avatar.webp" alt="" width={72} height={72} priority unoptimized />
+            <Image src="/brand/mohammad-rostami-avatar.webp" alt="محمد رستمی، مشاور و مدرس کنکور ارشد کامپیوتر" width={72} height={72} priority unoptimized />
             <span>
               <small>مشاور</small>
               <strong>{consultant?.displayName ?? "محمد رستمی"}</strong>
@@ -299,6 +298,45 @@ export default async function ConsultationsPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="pg-shell cs-sec" aria-labelledby="compare-consult-title">
+        <div className="cs-head">
+          <h2 id="compare-consult-title">کدام مسیر برنامه‌ریزی مناسب توست؟ (رایگان در برابر جلسهٔ تکی و سالانه)</h2>
+          <p>شفاف مقایسه کن تا بدون هزینهٔ اضافه دقیقاً متناسب با نیازت تصمیم بگیری:</p>
+        </div>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.93rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "2px solid var(--border, #cbd5e1)", textAlign: "right" }}>
+                <th style={{ padding: "0.65rem" }}>گزینه</th>
+                <th style={{ padding: "0.65rem" }}>مناسب چه کسی است؟</th>
+                <th style={{ padding: "0.65rem" }}>چه چیزی دریافت می‌کنی؟</th>
+                <th style={{ padding: "0.65rem" }}>هزینه</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>ابزارهای هوشمند برنامه‌ریزی سایت</th>
+                <td style={{ padding: "0.6rem" }}>داوطلب منظم که خودش پیگیری هفتگی را انجام می‌دهد</td>
+                <td style={{ padding: "0.6rem" }}>تقسیم ساعت هفتگی (/study-planner)، استراتژی حذف درس (/subject-planner) و تخمین رتبه</td>
+                <td style={{ padding: "0.6rem" }}><strong>کاملاً رایگان</strong> (<Link href="/">شروع از صفحهٔ اصلی ←</Link>)</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>جلسهٔ مشاورهٔ تکی</th>
+                <td style={{ padding: "0.6rem" }}>داوطلب سردرگم در انتخاب درس، منبع، تغییر رشته یا جمع‌بندی ۹۰ روزه</td>
+                <td style={{ padding: "0.6rem" }}>عیب‌یابی کامل وضعیت فعلی، نقشهٔ راه شخصی ۱۱ درس ۱۴۰۶ و پاسخ به همهٔ ابهام‌ها</td>
+                <td style={{ padding: "0.6rem" }}>{formatToman(singlePrice)} (تک‌جلسه)</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border, #e2e8f0)" }}>
+                <th scope="row" style={{ padding: "0.6rem", textAlign: "right" }}>طرح سالانهٔ همراهی تا کنکور</th>
+                <td style={{ padding: "0.6rem" }}>داوطلب هدفمند برای رتبه‌های برتر که نیاز به تعهد، رصد آزمون و بازتنظیم هفتگی دارد</td>
+                <td style={{ padding: "0.6rem" }}>جلسهٔ فردی هفتگی + برنامهٔ روزبه‌روز در پنل + بررسی گزارش و بازخورد مکتوب تا روز آزمون</td>
+                <td style={{ padding: "0.6rem" }}>{formatToman(annualPrice)} (تا روز کنکور)</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

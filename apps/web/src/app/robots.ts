@@ -25,8 +25,11 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "Google-Extended", "ClaudeBot", "PerplexityBot"],
         allow: [
           "/guides/",
+          "/subjects",
           "/subjects/",
+          "/topics",
           "/topics/",
+          "/consultations",
           "/articles/",
           "/lesson-notes",
           "/questions/subjects/",

@@ -59,6 +59,7 @@ export const LEARN_MENU: NavMenu = {
         { href: "/daily", label: "تست امروز", hint: "تمرین روزانهٔ رایگان بدون ثبت‌نام", glyph: "bolt" },
         { href: "/english-vocab", label: "واژگان و فلش‌کارت زبان", hint: "۱۲۰ لغت پرتکرار با مرور فاصله‌دار", glyph: "book" },
         { href: "/questions/subjects", label: "بانک تست", hint: "تست‌های کنکور به تفکیک درس و فصل", glyph: "list" },
+        { href: "/topics", label: "مباحث پرتکرار هر درس", hint: "۱۳۷ مبحث کنکور با آمار تست و تمرین", glyph: "hub" },
         { href: "/exams", label: "آزمون‌ها", hint: "آزمون زمان‌دار با کارنامه", glyph: "target" },
       ],
     },
@@ -224,6 +225,7 @@ const aliases: Record<string, string> = {
   "/cs-tools": "تبدیل مبنا دودویی هگز مکمل دو ieee 754 ممیز شناور سابنت شبکه subnetting cidr جدول کارنو kmap پیچیدگی big o",
   "/brilliant-talents": "استعداد درخشان بدون کنکور ارشد کامپیوتر ۲۰ درصد برتر همترازی معدل شریف تهران امیرکبیر فراخوان",
   "/apply": "اپلای کامپیوتر آمار واقعی پذیرش فاند دانشگاه رایگان fee waiver cold email sop cv شریف بهشتی تافل آیلتس",
+  "/topics": "مباحث پرتکرار کنکور ارشد کامپیوتر تست مبحثی فصل به فصل بودجه بندی مبحثی ۱۳۷ مبحث",
 };
 
 export const searchDestinations = [

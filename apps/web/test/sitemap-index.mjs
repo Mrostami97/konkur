@@ -377,7 +377,7 @@ const ceGuideEntry = guideMap.entries.find((entry) => entry.loc === "https://kun
 assert.equal(ceGuideEntry?.images?.[0]?.loc, "https://kunkurcomputer.ir/api/media/cccc", "static track guides must attach their representative budget chart in guides.xml");
 
 const pagesLastmods = await hubSitemaps.pagesSitemapLastmods();
-assert.equal(pagesLastmods.get("/"), "2026-12-25T17:00:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
+assert.equal(pagesLastmods.get("/"), "2026-12-25T19:45:00.000Z", "pages.xml homepage lastmod must track newest article/course or static homepage edition");
 assert.equal(pagesLastmods.get("/courses"), "2026-12-25T17:00:00.000Z", "pages.xml /courses lastmod must track newest course update");
 
 const topicMap = await hubSitemaps.topicSitemapEntries();
