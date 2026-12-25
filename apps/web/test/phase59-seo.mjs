@@ -85,6 +85,11 @@ for (const rel of [
   assert.ok(!read(rel).includes("دام تستی"), `${rel} must never contain banned wording`);
 }
 const homeTitle = homeSrc.match(/const HOME_PAGE_TITLE = "([^"]+)"/)?.[1] ?? "";
-assert.ok(homeTitle.startsWith("کنکور ارشد کامپیوتر ۱۴۰۶"), `Homepage title must stay anchored on head query: ${homeTitle}`);
+const homeDesc = homeSrc.match(/const HOME_PAGE_DESCRIPTION =\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
+assert.ok(homeTitle.startsWith("کنکور ارشد کامپیوتر ۱۴۰۶") && homeTitle.includes("کنکور کامپیوتر") && homeTitle.includes("رایگان"), `Homepage title must lead with head query + brand + free-first hook: ${homeTitle}`);
+assert.ok(homeDesc.includes("رایگان") && homeDesc.includes("حداقل هزینه"), "Homepage description must highlight free-first then minimal-cost purchase");
 
-console.log("Phase 59 High-Volume Rank-1 Strike tests passed: /report-cards SSR fix, 0 VideoObject/Dataset warnings, 404 fix, 3 infographic pillars, RankCalc/Bank/Budget/Courses/Programs upgrades verified.");
+const productsSrc = read("../src/app/products/page.tsx");
+assert.ok(productsSrc.includes("اول رایگان") && productsSrc.includes("حداقل هزینه"), "/products must highlight free-first then minimal-cost model");
+
+console.log("Phase 59 High-Volume Rank-1 Strike tests passed: /report-cards SSR fix, 0 VideoObject/Dataset warnings, 404 fix, 3 infographic pillars, free-first minimal-cost CTR copy, and RankCalc/Bank/Budget/Courses/Programs upgrades verified.");

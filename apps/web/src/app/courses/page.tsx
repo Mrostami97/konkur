@@ -43,9 +43,14 @@ const loadCatalog = cache(async () => {
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadCatalog();
+  const baseDesc = catalogDescription(result.courses ?? []);
+  const description =
+    baseDesc.length < 115
+      ? `${baseDesc} اول رایگان امتحان کن، بعد با حداقل هزینه تک‌درس یا کامل بخر.`
+      : baseDesc;
   return pageMetadata({
-    title: "دوره‌های کنکور ارشد و دکتری کامپیوتر",
-    description: catalogDescription(result.courses ?? []),
+    title: "دوره‌های کنکور ارشد کامپیوتر؛ اول رایگان، بعد خرید کم‌هزینه",
+    description: description.slice(0, 158),
     path: "/courses",
     // A catalog with nothing in it yet is a "coming soon" page, not one to rank.
     noIndex: result.unavailable || result.courses?.length === 0,
@@ -148,10 +153,10 @@ export default async function CoursesPage() {
       <header className="cl-hero">
         <div className="cl-wrap cl-hero-inner">
           <div>
-            <p className="cl-kicker">ارشد و دکتری کامپیوتر</p>
+            <p className="cl-kicker">ارشد و دکتری کامپیوتر · اول رایگان امتحان کن</p>
             <h1>دوره‌های کنکور ارشد و دکتری کامپیوتر</h1>
             <p className="cl-lede">
-              برای یادگیری از پایه <b>درس‌نامه</b> را انتخاب کن. اگر مفاهیم را بلدی، با <b>حل تست</b> تمرین کن.
+              <b>اول جلسه‌های نمونه را کاملاً رایگان ببین</b> تا با سبک تدریس آشنا شوی؛ بعد اگر راضی بودی با <b>حداقل هزینه</b> فقط دورهٔ <b>درس‌نامه</b> یا <b>حل تست</b> همان درسی را که نیاز داری تهیه کن.
             </p>
             {catalog && catalog.length > 0 && (
               <p className="cl-count">
