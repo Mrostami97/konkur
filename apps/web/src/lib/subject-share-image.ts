@@ -433,6 +433,10 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "best-laptop-for-computer-engineering-students-iran": "computer-architecture",
   "cs-career-roadmaps-connected-to-university-courses": "software-engineering",
   "bs-final-project-internship-resume-and-tech-interview-iran": "software-engineering",
+  "apply-computer-science-checklist-cold-email-sop-cv": "_guide_master_1406_changes",
+  "master-thesis-seminar-proposal-and-isi-paper-guide-cs": "_guide_study_plan",
+  "msrt-tolimo-ielts-toefl-comparison-iran-cs-phd": "english",
+  "military-service-knowledge-based-and-elites-cs-iran": "_guide_study_plan",
 };
 
 export function guideShareImage(

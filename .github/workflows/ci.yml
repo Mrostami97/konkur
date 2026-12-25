@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build-test-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
 
     services:
       postgres:
@@ -41,7 +41,7 @@ jobs:
       SECURITY_TEST_DATABASE: "1"
       DATABASE_URL: postgresql://konkur:konkur@localhost:5432/konkurcom?schema=public
       SECURITY_TEST_DATABASE_URL: postgresql://konkur:konkur@localhost:5432/konkurcom?schema=public
-      S3_ENDPOINT: localhost
+      S3_ENDPOINT: 127.0.0.1
       S3_PORT: "9000"
       S3_USE_SSL: "false"
       S3_ACCESS_KEY: konkur
@@ -202,12 +202,13 @@ jobs:
             sleep $((attempt * 5))
           done
 
-          docker run -d --pull=never --name minio -p 9000:9000 \
+          docker rm -f minio >/dev/null 2>&1 || true
+          docker run -d --pull=never --name minio -p 127.0.0.1:9000:9000 \
             -e MINIO_ROOT_USER=konkur -e MINIO_ROOT_PASSWORD=konkur123 \
             "$MINIO_IMAGE" server /data
 
           for _ in $(seq 1 30); do
-            if curl -sf http://localhost:9000/minio/health/live; then
+            if curl -sf http://127.0.0.1:9000/minio/health/live; then
               exit 0
             fi
             sleep 1
@@ -374,12 +375,17 @@ jobs:
           TLS_MODE: selfsigned
         run: |
           set -euo pipefail
-          docker compose config --quiet
-          docker compose run --rm --no-deps certs-init
-          CERT_REUSE_OUTPUT="$(docker compose run --rm --no-deps certs-init)"
+          CI_COMPOSE_PROJECT="konkur-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup_ci_compose() {
+            docker compose -p "$CI_COMPOSE_PROJECT" down -v --remove-orphans >/dev/null 2>&1 || true
+          }
+          trap cleanup_ci_compose EXIT
+          docker compose -p "$CI_COMPOSE_PROJECT" config --quiet
+          docker compose -p "$CI_COMPOSE_PROJECT" run --rm --no-deps certs-init
+          CERT_REUSE_OUTPUT="$(docker compose -p "$CI_COMPOSE_PROJECT" run --rm --no-deps certs-init)"
           echo "$CERT_REUSE_OUTPUT"
           echo "$CERT_REUSE_OUTPUT" | grep -q 'keeping it'
-          docker compose run --rm --no-deps nginx \
+          docker compose -p "$CI_COMPOSE_PROJECT" run --rm --no-deps nginx \
             /bin/sh -ec '/docker-entrypoint.sh nginx -t'
 
       # Publish the already-tested production images to GHCR. Pulling registry
@@ -986,3 +992,12 @@ jobs:
           printf '%s\n' "$DEPLOY_OUTPUT" | grep -Fxq "Deployment complete for release $GITHUB_SHA." || {
             echo "ERROR: remote deployment did not reach verified release completion." >&2; exit 1;
           }
+
+      - name: Clean up self-hosted runner ephemerals
+        if: always()
+        run: |
+          set +e
+          docker rm -f minio >/dev/null 2>&1 || true
+          rm -f "$HOME/.ssh/deploy_key" \
+            /tmp/prelude.sh /tmp/provision.sh /tmp/clone.sh \
+            /tmp/pull-images.sh /tmp/tunnel-pull.sh /tmp/tag-loaded.sh /tmp/up.sh

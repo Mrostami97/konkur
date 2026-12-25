@@ -6,6 +6,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { phase54Guides } from "../../content/phase54-student-hub";
 import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
 import { phase57Guides } from "../../content/phase57-elite-and-career";
+import { phase58Guides } from "../../content/phase58-postgrad-and-apply";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./students.css";
@@ -53,6 +54,12 @@ const STUDENT_TOOLS = [
     badge: "بدون کنکور ارشد · ۲۰٪ برتر",
     title: "ارزیاب شانس استعداد درخشان ارشد کامپیوتر",
     desc: "بررسی ۳ شرط وزارت علوم (۲۰٪ برتر، ۳/۴ واحد ترم ۶ و ۸ ترمه)، اعمال ضریب همترازی دانشگاه مبدأ و تخمین شانس قبولی از شریف تا آزاد.",
+  },
+  {
+    href: "/apply",
+    badge: "۱٬۱۳۶ تصمیم واقعی · ۵۰ دانشگاه",
+    title: "بانک آمار واقعی اپلای کامپیوتر و قالب Cold Email",
+    desc: "۱۷۲ پروفایل ۱۰۰٪ ناشناس شریف و بهشتی، نرخ پذیرش و فاند ۵۰ دانشگاه دنیا، لیست دانشگاه‌های رایگان/Fee Waiver و قالب آمادهٔ Cold Email و SOP.",
   },
   {
     href: "/gpa-calculator",
@@ -170,9 +177,9 @@ const HUB_FAQS = [
       "صفحهٔ /term-gpa برای محاسبهٔ معدل ترم و مشروطی داخل دانشگاه است، صفحهٔ /gpa-convert معدل از ۲۰ را برای اپلای به GPA 4.0 (WES) و نمرهٔ آلمان تبدیل می‌کند، و صفحهٔ /gpa-calculator اثر ۲۰ درصدی معدل در رتبهٔ کنکور ارشد کامپیوتر را می‌سنجد.",
   },
   {
-    question: "چه بخش‌های جدیدی در مراحل بعدی به مرجع دانشجویان اضافه خواهد شد؟",
+    question: "این مرجع کدام مراحل دوران دانشگاهی دانشجویان کامپیوتر را پوشش می‌دهد؟",
     answer:
-      "جعبه ابزار مهندسی کامپیوتر (تبدیل مبنا و IEEE-754، Subnetting، کارنو و جدول Big-O)، بستهٔ تقلب‌نامه‌های شب امتحان دروس پایه و تخصصی، ارزیاب شانس استعداد درخشان و راهنماهای کارآموزی، پروژهٔ کارشناسی، ICPC و آزمون‌های زبان به‌تدریج به همین هاب اضافه می‌شوند.",
+      "تمام چرخهٔ ۴ تا ۶ سالهٔ دانشجوی کامپیوتر پوشش داده شده است: از چارت درسی ۶ مسیر و انتخاب واحد (/curriculum)، محاسبه‌گر معدل و مشروطی (/term-gpa)، جعبه ابزار فنی (/cs-tools) و تقلب‌نامه‌های شب امتحان تا ارزیاب استعداد درخشان (/brilliant-talents)، المپیاد/ICPC، کارآموزی، پایان‌نامه ارشد، آزمون زبان MSRT، سربازی دانش‌بنیان و بانک آمار واقعی اپلای (/apply).",
   },
 ] as const;
 
@@ -189,6 +196,7 @@ export default function StudentsHubPage() {
     ...phase54Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
     ...phase55Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
     ...phase57Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
+    ...phase58Guides.map((g) => ({ name: g.title, url: absoluteUrl(`/guides/${g.slug}`) })),
   ];
 
   const schemas = [
@@ -254,6 +262,9 @@ export default function StudentsHubPage() {
           </Link>
           <Link href="/brilliant-talents" className="sth-cta-secondary">
             ارزیاب شانس استعداد درخشان
+          </Link>
+          <Link href="/apply" className="sth-cta-secondary">
+            بانک آمار واقعی اپلای (۱٬۱۳۶ تصمیم)
           </Link>
         </div>
       </header>
@@ -348,6 +359,22 @@ export default function StudentsHubPage() {
         </div>
         <div className="sth-guides-grid">
           {phase57Guides.map((guide) => (
+            <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
+              <span className="sth-guide-cat">{guide.category}</span>
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="sth-sec" aria-labelledby="sth-postgrad-title">
+        <div className="sth-sec-head">
+          <h2 id="sth-postgrad-title">پژوهش ارشد، پایان‌نامه، زبان، سربازی هوشمند و اپلای</h2>
+          <p>از انتخاب استاد راهنما و چاپ مقاله ISI تا مقایسهٔ MSRT/آیلتس/تافل، سرباز فناور دانش‌بنیان و چک‌لیست ۱۲ ماههٔ اپلای:</p>
+        </div>
+        <div className="sth-guides-grid">
+          {phase58Guides.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="sth-guide-card">
               <span className="sth-guide-cat">{guide.category}</span>
               <h3>{guide.title}</h3>
