@@ -24,6 +24,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "Google-Extended", "ClaudeBot", "PerplexityBot"],
         allow: [
+          "/",
+          "/llms.txt",
+          "/rss.xml",
+          "/products",
           "/guides/",
           "/subjects",
           "/subjects/",
@@ -32,6 +36,7 @@ export default function robots(): MetadataRoute.Robots {
           "/consultations",
           "/articles/",
           "/lesson-notes",
+          "/questions/subjects",
           "/questions/subjects/",
           "/questions/authored",
           "/budget",
