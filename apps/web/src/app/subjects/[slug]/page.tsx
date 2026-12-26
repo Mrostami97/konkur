@@ -226,18 +226,22 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
 
 const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: string }[]> = {
   "linear-algebra": [
+    { href: "/guides/linear-algebra-orthogonality-svd-and-determinants-1406", label: "جمع‌بندی تعامد، تجزیه SVD، چهار زیرفضا و دترمینان ۱۴۰۶" },
     { href: "/guides/linear-algebra-eigenvalues-matrices-konkur-guide-1406", label: "جمع‌بندی جبر خطی ۱۴۰۶ (ماتریس و مقادیر ویژه)" },
     { href: "/guides/linear-algebra-and-c-programming-textbooks-1406", label: "نقشهٔ منابع مرجع جبر خطی ۱۴۰۶" },
   ],
   "programming-fundamentals": [
+    { href: "/guides/programming-fundamentals-c-memory-structs-and-recursion-1406", label: "جمع‌بندی حافظه پویا، Struct، بیتی و بازگشت C/C++ ۱۴۰۶" },
     { href: "/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406", label: "جمع‌بندی مبانی برنامه‌سازی (اشاره‌گر و بازگشت)" },
     { href: "/guides/linear-algebra-and-c-programming-textbooks-1406", label: "نقشهٔ منابع C/C++ کنکور ۱۴۰۶" },
   ],
   "artificial-intelligence": [
+    { href: "/guides/artificial-intelligence-heuristics-alpha-beta-and-bayesian-1406", label: "جمع‌بندی A*، هرس آلفا-بتا و شبکه‌های بیزین ۱۴۰۶" },
     { href: "/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406", label: "جمع‌بندی هوش مصنوعی (A*، آلفابتا، CSP و ML)" },
     { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل راسل و نورویگ" },
   ],
   "discrete-math": [
+    { href: "/guides/discrete-math-graph-theory-combinatorics-and-recurrences-1406", label: "جمع‌بندی نظریه گراف، ترکیبیات، پریش و بازگشتی ۱۴۰۶" },
     { href: "/guides/discrete-math-and-probability-formulas-konkur-guide-1406", label: "جمع‌بندی فرمول‌های گسسته و گراف ۱۴۰۶" },
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل کتاب کنت روزن" },
   ],
@@ -274,6 +278,7 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل موریس مانو" },
   ],
   automata: [
+    { href: "/guides/automata-turing-machines-decidability-and-rice-theorem-1406", label: "جمع‌بندی ماشین تورینگ، تصمیم‌پذیری و قضیه رایس ۱۴۰۶" },
     { href: "/guides/automata-pumping-lemma-and-chomsky-hierarchy-konkur-1406", label: "جمع‌بندی لم تزریق و سلسله‌مراتب چامسکی ۱۴۰۶" },
     { href: "/guides/automata-cfg-pda-turing-decidability-konkur-guide", label: "جمع‌بندی بستار، CFG، تورینگ و تصمیم‌پذیری" },
     { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل پیتر لینز" },

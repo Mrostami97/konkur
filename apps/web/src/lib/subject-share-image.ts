@@ -451,6 +451,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "computer-architecture-memory-hierarchy-and-virtual-memory-1406": "computer-architecture",
   "digital-logic-combinational-mux-decoder-adders-1406": "digital-logic",
   "master-computer-1406-study-mistakes-and-percentage-recovery": "_guide_study_plan",
+  "automata-turing-machines-decidability-and-rice-theorem-1406": "automata",
+  "artificial-intelligence-heuristics-alpha-beta-and-bayesian-1406": "artificial-intelligence",
+  "discrete-math-graph-theory-combinatorics-and-recurrences-1406": "discrete-math",
+  "linear-algebra-orthogonality-svd-and-determinants-1406": "linear-algebra",
+  "programming-fundamentals-c-memory-structs-and-recursion-1406": "programming-fundamentals",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {

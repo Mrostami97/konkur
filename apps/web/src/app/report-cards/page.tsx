@@ -156,6 +156,9 @@ const RANK_BAND_ARTICLES = [
   { href: "/gpa-calculator", title: "محاسبه‌گر اثر ۲۰٪ معدل، جبران با تست و تراز تقریبی ۱-۲-۴" },
   { href: "/study-planner", title: "برنامه‌ریز هوشمند مطالعه و روزشمار ۱۶ اردیبهشت ۱۴۰۶ (PDF)" },
   { href: "/poster-1406", title: "پوستر یک‌صفحه‌ای A4 نقشهٔ کنکور ارشد کامپیوتر ۱۴۰۶ (چاپی PDF)" },
+  { href: "/guides/master-computer-1406-results-timeline-and-selection-dates", title: "زمان اعلام نتایج، کارنامه اولیه و کارنامه سبز ۱۴۰۶" },
+  { href: "/guides/master-computer-tuition-fees-1406-night-pardis-azad", title: "شهریه ارشد کامپیوتر ۱۴۰۶ (شبانه، پردیس، غیرانتفاعی و آزاد)" },
+  { href: "/guides/master-computer-universities-apply-and-phd-abroad-ranking", title: "بهترین دانشگاه‌های ایران برای اپلای کامپیوتر (۱٬۱۳۶ داده)" },
 ] as const;
 
 const filterKeys = ["examYear", "degree", "field", "quota", "specialization", "university", "rankMin", "rankMax"] as const;

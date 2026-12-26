@@ -314,7 +314,9 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             {catalog.source && (
               <p className="af-source">
                 منبع: <a href={catalog.source.canonicalUrl} target="_blank" rel="noreferrer">{catalog.source.title}</a>، {catalog.source.publisher}.
-                {" "}برای رقابت هر رشته‌محل، <Link href="/articles/admitted-ranks-by-university">رتبه‌های قبولی سال‌های قبل</Link> را ببین و برای تمرین رایگان تا خرید تک‌درس با حداقل هزینه به{" "}
+                {" "}برای رقابت هر رشته‌محل، <Link href="/articles/admitted-ranks-by-university">رتبه‌های قبولی سال‌های قبل</Link>،{" "}
+                <Link href="/guides/master-computer-tuition-fees-1406-night-pardis-azad">جدول شهریهٔ شبانه، پردیس، غیرانتفاعی و آزاد ۱۴۰۶</Link> و{" "}
+                <Link href="/guides/master-computer-1406-results-timeline-and-selection-dates">تقویم اعلام نتایج و کارنامهٔ سبز ۱۴۰۶</Link> را ببین و برای تمرین رایگان تا خرید تک‌درس با حداقل هزینه به{" "}
                 <Link href="/products">صفحهٔ محصولات کنکور کامپیوتر</Link> سر بزن.
               </p>
             )}

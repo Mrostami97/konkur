@@ -161,6 +161,7 @@ export default function ApplyHubPage() {
       <section className="apl-sec" aria-labelledby="apl-guides-title">
         <h2 id="apl-guides-title">راهنماهای تکمیلی اپلای، پژوهش ارشد، آزمون زبان و سربازی هوشمند</h2>
         <div className="apl-inline-links">
+          <Link href="/guides/master-computer-universities-apply-and-phd-abroad-ranking">بهترین دانشگاه‌های ایران برای اپلای کامپیوتر و دکتری خارج (۱٬۱۳۶ داده) ←</Link>
           <Link href="/evidence#bahmani-michigan-tech">ویدیوی همایش اپلای دکتری میشیگان‌تک و شواهد دانشجویان ←</Link>
           <Link href="/guides/apply-computer-science-checklist-cold-email-sop-cv">چک‌لیست ۱۲ ماههٔ اپلای کامپیوتر (SOP، CV و فاند) ←</Link>
           <Link href="/guides/master-thesis-seminar-proposal-and-isi-paper-guide-cs">راهنمای سمینار، پایان‌نامه ارشد و نگارش مقاله ISI ←</Link>

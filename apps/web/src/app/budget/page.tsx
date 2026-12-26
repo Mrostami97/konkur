@@ -297,6 +297,17 @@ export default function BudgetPage() {
             <li><Link href="/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406">جمع‌بندی مبانی برنامه‌سازی ۱۴۰۶ (اشاره‌گر و بازگشت C/C++)</Link></li>
             <li><Link href="/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406">جمع‌بندی هوش مصنوعی ۱۴۰۶ (A*، آلفابتا، CSP و یادگیری ماشین)</Link></li>
             <li><Link href="/guides/discrete-math-and-probability-formulas-konkur-guide-1406">جمع‌بندی فرمول‌های گسسته، گراف و احتمال کنکور ۱۴۰۶</Link></li>
+            <li><Link href="/guides/operating-systems-process-threads-and-synchronization-1406">جمع‌بندی فرآیند، نخ، سمافور و همگام‌سازی سیستم‌عامل ۱۴۰۶</Link></li>
+            <li><Link href="/guides/data-structures-graphs-bfs-dfs-topological-scc-1406">جمع‌بندی گراف، BFS/DFS، ترتیب توپولوژیکی و SCC ۱۴۰۶</Link></li>
+            <li><Link href="/guides/computer-architecture-memory-hierarchy-and-virtual-memory-1406">جمع‌بندی حافظهٔ مجازی، TLB و جدول صفحه معماری ۱۴۰۶</Link></li>
+            <li><Link href="/guides/digital-logic-combinational-mux-decoder-adders-1406">جمع‌بندی مدارهای ترکیبی، MUX، دیکودر و جمع‌کننده ۱۴۰۶</Link></li>
+            <li><Link href="/guides/automata-turing-machines-decidability-and-rice-theorem-1406">جمع‌بندی ماشین تورینگ، تصمیم‌پذیری و قضیهٔ رایس ۱۴۰۶</Link></li>
+            <li><Link href="/guides/artificial-intelligence-heuristics-alpha-beta-and-bayesian-1406">جمع‌بندی A*، هرس آلفا-بتا و شبکه‌های بیزین هوش ۱۴۰۶</Link></li>
+            <li><Link href="/guides/discrete-math-graph-theory-combinatorics-and-recurrences-1406">جمع‌بندی گراف، ترکیبیات، پریش و روابط بازگشتی گسسته ۱۴۰۶</Link></li>
+            <li><Link href="/guides/linear-algebra-orthogonality-svd-and-determinants-1406">جمع‌بندی تعامد، تجزیه SVD، چهار زیرفضا و دترمینان جبر خطی ۱۴۰۶</Link></li>
+            <li><Link href="/guides/programming-fundamentals-c-memory-structs-and-recursion-1406">جمع‌بندی حافظه پویا، Struct، عملگرهای بیتی و بازگشت C/C++ ۱۴۰۶</Link></li>
+            <li><Link href="/guides/master-computer-1406-study-mistakes-and-percentage-recovery">۱۰ اشتباه مرگبار کنکور ارشد کامپیوتر ۱۴۰۶ و راه جبران درصد</Link></li>
+            <li><Link href="/guides/master-computer-registration-card-and-exam-centers-1406">کارت ورود به جلسه، باجهٔ رفع نقص و حوزه‌های امتحان ۱۴۰۶</Link></li>
             <li><Link href="/products">محصولات و بانک تست کنکور کامپیوتر؛ اول رایگان امتحان کن، بعد با حداقل هزینه بخر</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>

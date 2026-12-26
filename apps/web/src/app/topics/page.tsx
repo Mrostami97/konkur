@@ -297,6 +297,9 @@ export default async function TopicsDirectoryPage() {
           <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار ۱۶ اردیبهشت ←</Link>
           <Link href="/articles/master-computer-references-1406">بهترین منابع ۱۱ درس ۱۴۰۶ ←</Link>
           <Link href="/guides/booklets-and-answer-keys">دانلود رایگان ۳۱۰ دفترچه و کلید PDF ←</Link>
+          <Link href="/guides/master-computer-1406-study-mistakes-and-percentage-recovery">۱۰ اشتباه مرگبار کنکور ۱۴۰۶ و راه جبران درصد ←</Link>
+          <Link href="/guides/master-computer-free-courses-and-self-study-1406">نقشهٔ قبولی خودخوان و منابع ۱۰۰٪ رایگان ۱۴۰۶ ←</Link>
+          <Link href="/evidence#bahmani-michigan-tech">شاهد صوتی PhD میشیگان‌تک و همایش رایگان اپلای ←</Link>
           <Link href="/products">محصولات آموزشی (اول رایگان، بعد حداقل هزینه) ←</Link>
         </div>
       </section>
