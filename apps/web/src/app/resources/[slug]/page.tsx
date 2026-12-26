@@ -158,7 +158,27 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   }
   const publishedAt = formatPublicDate(resource.publishedAt);
   const reviewedAt = formatPublicDate(resource.reviewedAt);
-  const faqSchema = faqSchemaFromPairs(about.faq, absoluteUrl(path));
+  const displayFaqs =
+    !isBooklet && about.faq.length < 2
+      ? [
+          ...about.faq,
+          {
+            question: `آیا قبل از تهیهٔ ${name} می‌توانم نمونهٔ رایگان آن را ببینم؟`,
+            answer:
+              "بله؛ سیاست کنکور کامپیوتر «اول کاملاً رایگان استفاده و امتحان کن، بعد اگر راضی بودی با حداقل هزینه بخر» است. فصل‌های نمونهٔ رایگان، ۱۶ فیلم آموزشی رایگان (/free-videos) و بانک تست فصل‌به‌فصل پیش از هر خریدی باز هستند.",
+          },
+          {
+            question: `آیا ${name} با سرفصل و ضرایب ۱-۲-۴ کنکور ۱۴۰۶ سازگار است؟`,
+            answer: `بله؛ این منبع برای پوشش مفاهیم کلیدی ${lead?.title ?? "کنکور ارشد و دکتری کامپیوتر"} مطابق آخرین سرفصل ۱۴۰۶ تنظیم شده است و همراه با تست‌های فصل‌به‌فصل بانک سؤال قابل مطالعه است.`,
+          },
+          {
+            question: "تفاوت تهیهٔ تک‌جزوه در کنکور کامپیوتر با پکیج‌های گران‌قیمت چیست؟",
+            answer:
+              "به‌جای خرید اجباری پکیج‌های پرهزینه، در صفحهٔ محصولات (/products) می‌توانی پس از بررسی نمونه‌های رایگان، دقیقاً همین تک‌جزوه یا تک‌درس مورد نیازت را با حداقل هزینه تهیه کنی.",
+          },
+        ]
+      : about.faq;
+  const faqSchema = faqSchemaFromPairs(displayFaqs, absoluteUrl(path));
   const genuineModifiedTime = articleModifiedTime(resource.publishedAt, resource.reviewedAt);
   const schemas = [
     {
@@ -224,7 +244,7 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
   ];
   const toc = [
     ...sections.flatMap((section, index) => (section.title ? [{ id: `part-${index + 1}`, title: section.title }] : [])),
-    ...(about.faq.length > 0 ? [{ id: "faq", title: "پرسش‌های پرتکرار" }] : []),
+    ...(displayFaqs.length > 0 ? [{ id: "faq", title: "پرسش‌های پرتکرار" }] : []),
   ];
 
   return (
@@ -289,14 +309,14 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
             </div>
           )}
 
-          {about.faq.length > 0 && (
+          {displayFaqs.length > 0 && (
             <section className="rd-block rs-faq" id="faq" aria-labelledby="resource-faq-title">
               <div className="rd-block-head">
                 <span className="eyebrow">قبل از تهیه</span>
                 <h2 id="resource-faq-title">پرسش‌های پرتکرار</h2>
               </div>
               <div className="rs-faq-list">
-                {about.faq.map((item, index) => (
+                {displayFaqs.map((item, index) => (
                   <details key={item.question} open={index === 0}>
                     <summary>{item.question}</summary>
                     <p>{item.answer}</p>

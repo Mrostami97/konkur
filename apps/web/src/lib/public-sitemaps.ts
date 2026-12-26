@@ -187,7 +187,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const publishedTypes = new Map(published.map((article) => [article.slug, article.contentType]));
   const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
   const subjectImages = buildSubjectShareImageMap(published, titleBySlug);
-  const archiveLastmod = "2026-11-23";
+  const archiveLastmod = "2026-12-26";
   const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
@@ -537,44 +537,47 @@ export async function pagesSitemapLastmods(): Promise<Map<string, string>> {
   const latestPhase58 = "2026-12-25T15:30:00.000Z";
   const latestPhase59 = "2026-12-25T17:00:00.000Z";
   const latestPhase60 = "2026-12-25T19:45:00.000Z";
-  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase60]);
-  const latestStore = maxIso([latestCourse, latestResource, latestPhase59]);
+  const latestPhase78 = "2026-12-26T10:00:00.000Z";
+  const latestHome = maxIso([latestArticle, latestCourse, latestResource, latestPhase78]);
+  const latestStore = maxIso([latestCourse, latestResource, latestPhase78]);
   if (latestHome) {
     map.set("/", latestHome);
     map.set("/evidence", latestHome);
   }
-  map.set("/consultations", latestPhase60);
-  map.set("/topics", latestPhase60);
+  map.set("/consultations", latestPhase78);
+  map.set("/topics", latestPhase78);
+  map.set("/about", latestPhase78);
+  map.set("/editorial-policy", latestPhase78);
   map.set("/english-vocab", latestStaticHub);
   map.set("/percent-calculator", latestPhase42Tool);
-  map.set("/phd", latestPhase51);
-  map.set("/study-planner", latestPhase52);
+  map.set("/phd", latestPhase78);
+  map.set("/study-planner", latestPhase78);
   map.set("/subject-planner", latestPhase52);
   map.set("/poster-1406", latestPhase46);
   map.set("/gpa-calculator", latestPhase54);
-  map.set("/students", latestPhase58);
-  map.set("/apply", latestPhase59);
+  map.set("/students", latestPhase78);
+  map.set("/apply", latestPhase78);
   map.set("/brilliant-talents", latestPhase57);
   map.set("/cs-tools", latestPhase55);
   map.set("/curriculum", latestPhase55);
   map.set("/term-gpa", latestPhase54);
   map.set("/gpa-convert", latestPhase58);
-  map.set("/universities", latestPhase51);
+  map.set("/universities", latestPhase78);
   map.set("/selection-simulator", latestPhase51);
   map.set("/rank-calculator/master-computer-engineering", latestPhase59);
   if (latestCourse) {
-    map.set("/courses", maxIso([latestCourse, latestPhase59]) ?? latestCourse);
-    map.set("/instructors", latestCourse);
+    map.set("/courses", maxIso([latestCourse, latestPhase78]) ?? latestCourse);
+    map.set("/instructors", maxIso([latestCourse, latestPhase78]) ?? latestCourse);
   }
   if (latestStore) {
     map.set("/products", latestStore);
   }
-  const latestBudget = maxIso([latestBudgetArticle, latestPhase59]);
+  const latestBudget = maxIso([latestBudgetArticle, latestPhase78]);
   if (latestBudget) {
     map.set("/budget", latestBudget);
   }
   if (latestExam) {
-    map.set("/exams", latestExam);
+    map.set("/exams", maxIso([latestExam, latestPhase78]) ?? latestExam);
   }
   return map;
 }
@@ -591,7 +594,7 @@ export async function withoutEmptyListings(paths: readonly string[]): Promise<st
 export async function reportCardSitemapEntries(): Promise<SitemapEntry[]> {
   // /report-cards always renders the verified 1,982-scorecard (1400-1405) aggregate dataset
   // and 28 university-program admission rank tables even before individual opt-in cards exist.
-  return [{ loc: absoluteUrl("/report-cards"), lastmod: "2026-12-25T17:00:00.000Z" }];
+  return [{ loc: absoluteUrl("/report-cards"), lastmod: "2026-12-26T10:00:00.000Z" }];
 }
 
 /** Deterministic lastmod dates for child sitemaps that include recent static editorial waves. */
@@ -611,17 +614,21 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
       ...phase55Guides.map((g) => g.reviewedAtIso),
       ...phase57Guides.map((g) => g.reviewedAtIso),
       ...phase58Guides.map((g) => g.reviewedAtIso),
-      "2026-12-25T17:00:00.000Z",
+      "2026-12-26T10:00:00.000Z",
     ]);
   }
-  if (sitemapPath === "/sitemaps/pages.xml") {
-    return "2026-12-25T19:45:00.000Z";
-  }
-  if (sitemapPath === "/sitemaps/videos.xml") {
-    return "2026-12-25T17:00:00.000Z";
-  }
-  if (sitemapPath === "/sitemaps/report-cards.xml") {
-    return "2026-12-25T17:00:00.000Z";
+  if (
+    sitemapPath === "/sitemaps/pages.xml" ||
+    sitemapPath === "/sitemaps/videos.xml" ||
+    sitemapPath === "/sitemaps/report-cards.xml" ||
+    sitemapPath === "/sitemaps/articles.xml" ||
+    sitemapPath === "/sitemaps/courses.xml" ||
+    sitemapPath === "/sitemaps/resources.xml" ||
+    sitemapPath === "/sitemaps/subjects.xml" ||
+    sitemapPath === "/sitemaps/topics.xml" ||
+    sitemapPath === "/sitemaps/admissions.xml"
+  ) {
+    return "2026-12-26T10:00:00.000Z";
   }
   return undefined;
 }

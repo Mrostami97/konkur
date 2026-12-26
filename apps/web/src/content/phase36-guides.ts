@@ -921,7 +921,7 @@ export const phase36Guides: readonly Phase36Guide[] = [
     sources: [SANJESH_1406_SOURCE, KONKUR_PROGRAMS_SOURCE],
     relatedLinks: [
       { href: "/guides/master-data-science-and-data-mining-1406", title: "ارشد علم داده و داده‌کاوی ۱۴۰۶", label: "علم داده" },
-      { href: "/guides/phd-computer-science-subjects-1406", title: "ترکیب ۱+۴ بیوانفورماتیک در دکتری ۲۲۴۷", label: "دکتری بیوانفورماتیک" },
+      { href: "/guides/phd-computer-science-1406", title: "ترکیب ۱+۴ بیوانفورماتیک در دکتری ۲۲۴۷", label: "دکتری بیوانفورماتیک" },
       { href: "/guides/master-computer-science-references-1406", title: "منابع ارشد علوم کامپیوتر ۱۴۰۶", label: "منابع ۱۲۰۹" },
       { href: "/programs", title: "جست‌وجوگر ۶۸۵ کد رشته‌محل ارشد", label: "جست‌وجوی کدها" },
     ],

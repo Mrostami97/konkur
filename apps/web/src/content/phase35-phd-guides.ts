@@ -82,7 +82,7 @@ export const phase35PhdGuides: readonly Phase35PhdGuide[] = [
         ],
         links: [
           { label: "محاسبه‌گر رسمی نمرهٔ کتبی و سهم ۵۰/۵۰ دکتری ۱۴۰۶", href: "/phd#calculator" },
-          { label: "جدول کامل مواد ۲۳۵۴ مهندسی و علم کامپیوتر", href: "/guides/phd-computer-engineering-subjects-1406" },
+          { label: "جدول کامل مواد ۲۳۵۴ مهندسی و علم کامپیوتر", href: "/guides/phd-computer-engineering-1406" },
         ],
       },
       {
@@ -176,7 +176,7 @@ export const phase35PhdGuides: readonly Phase35PhdGuide[] = [
         ],
         links: [
           { label: "راهنمای دکتری مهندسی و علم کامپیوتر ۱۴۰۶ (۲۳۵۴)", href: "/guides/phd-computer-engineering-1406" },
-          { label: "راهنمای دکتری علوم کامپیوتر و بیوانفورماتیک (۲۲۴۷)", href: "/guides/phd-computer-science-subjects-1406" },
+          { label: "راهنمای دکتری علوم کامپیوتر و بیوانفورماتیک (۲۲۴۷)", href: "/guides/phd-computer-science-1406" },
         ],
       },
       {
@@ -219,8 +219,8 @@ export const phase35PhdGuides: readonly Phase35PhdGuide[] = [
     relatedLinks: [
       { href: "/phd", title: "مرجع کنکور دکتری کامپیوتر ۱۴۰۶ + محاسبه‌گر نمره", label: "هاب دکتری" },
       { href: "/guides/phd-computer-exam-changes-1406", title: "تغییرات کنکور دکتری کامپیوتر ۱۴۰۶ (حذف استعداد و ضرایب ۵)", label: "تغییرات ۱۴۰۶" },
-      { href: "/guides/phd-computer-engineering-subjects-1406", title: "جدول کامل مواد و ضرایب کد ۲۳۵۴", label: "مواد ۲۳۵۴" },
-      { href: "/guides/phd-computer-science-subjects-1406", title: "جدول ۴ گروه و دو ترکیب کد ۲۲۴۷", label: "مواد ۲۲۴۷" },
+      { href: "/guides/phd-computer-engineering-1406", title: "جدول کامل مواد و ضرایب کد ۲۳۵۴", label: "مواد ۲۳۵۴" },
+      { href: "/guides/phd-computer-science-1406", title: "جدول ۴ گروه و دو ترکیب کد ۲۲۴۷", label: "مواد ۲۲۴۷" },
     ],
   },
 
