@@ -18,7 +18,7 @@ import "./lesson-notes.css";
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
 // made it slow under crawler bursts (2026-10-29).
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
   title: "درس‌نامه‌های کنکور ارشد کامپیوتر، درس‌به‌درس",

@@ -37,7 +37,7 @@ import { SYLLABUS } from "../../../lib/syllabus";
 import { indexableSubjectTopics, type SubjectChapterStats } from "../../../lib/topic-hub";
 import "../resources.css";
 
-export const revalidate = 60;
+export const revalidate = 300;
 export function generateStaticParams() {
   return [];
 }
