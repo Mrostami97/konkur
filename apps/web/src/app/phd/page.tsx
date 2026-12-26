@@ -259,6 +259,7 @@ export default function PhdHubPage() {
           <div className="phd-hero-actions">
             <a className="phd-btn" href="#calculator">محاسبه‌گر نمرهٔ دکتری ۱۴۰۶</a>
             <a className="phd-btn phd-btn-ghost" href="#booklets">دانلود دفترچه‌های ۱۳۹۱–۱۴۰۵</a>
+            <Link className="phd-btn phd-btn-ghost" href="/guides/phd-computer-registration-card-and-results-1406">کارت آزمون ۱۶ بهمن و مصاحبه</Link>
             <Link className="phd-btn phd-btn-ghost" href="/programs?degree=phd">وضعیت رشته‌محل‌های دکتری</Link>
           </div>
         </div>
@@ -392,6 +393,7 @@ export default function PhdHubPage() {
           </div>
           <p className="phd-sub" style={{ marginTop: "0.75rem" }}>
             ابزارهای مکمل ۱۴۰۶:{" "}
+            <Link href="/guides/phd-computer-registration-card-and-results-1406">کارت ورود به جلسه، کارنامه اولیه و مصاحبهٔ دکتری ۱۴۰۶</Link> ·{" "}
             <Link href="/guides/phd-computer-last-45-days-sprint-bahman-1405">برنامهٔ ۴۵ روز جمع‌بندی تا ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
             <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار دکتری ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
             <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و ضرایب ۱-۵-۵ دکتری</Link> ·{" "}

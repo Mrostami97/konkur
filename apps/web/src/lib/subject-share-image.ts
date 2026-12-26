@@ -456,6 +456,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "discrete-math-graph-theory-combinatorics-and-recurrences-1406": "discrete-math",
   "linear-algebra-orthogonality-svd-and-determinants-1406": "linear-algebra",
   "programming-fundamentals-c-memory-structs-and-recursion-1406": "programming-fundamentals",
+  "master-computer-1406-exam-session-time-management-and-order": "_guide_study_plan",
+  "master-computer-registration-edit-and-late-deadline-1406": "_guide_master_1406_changes",
+  "phd-computer-registration-card-and-results-1406": "_guide_master_1406_changes",
+  "it-1276-computer-networks-routing-tcp-and-security-1406": "computer-networks",
+  "it-1276-databases-transactions-acid-indexing-and-sql-1406": "databases",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {

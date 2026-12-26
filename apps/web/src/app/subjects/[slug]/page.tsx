@@ -287,6 +287,14 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/master-computer-english-reading-and-cloze-strategy-1406", label: "روش زدن درک مطلب و کلوزتست زبان ۱۴۰۶" },
     { href: "/guides/master-computer-english-vocabulary-strategy-1406", label: "استراتژی واژگان و مطالعهٔ زبان کنکور" },
   ],
+  "computer-networks": [
+    { href: "/guides/it-1276-computer-networks-routing-tcp-and-security-1406", label: "جمع‌بندی شبکه‌های کامپیوتری ارشد IT (۱۲۷۶) و دکتری ۱۴۰۶" },
+    { href: "/guides/computer-networks-subnetting-and-protocols-cheat-sheet", label: "تقلب‌نامهٔ Subnetting و پروتکل‌های شبکه" },
+  ],
+  databases: [
+    { href: "/guides/it-1276-databases-transactions-acid-indexing-and-sql-1406", label: "جمع‌بندی پایگاه داده‌ها ارشد IT (۱۲۷۶)؛ 2PL، B+ و BCNF" },
+    { href: "/guides/databases-sql-and-normalization-exam-cheat-sheet", label: "تقلب‌نامهٔ SQL و نرمال‌سازی پایگاه داده" },
+  ],
 };
 
 function SubjectAside({
