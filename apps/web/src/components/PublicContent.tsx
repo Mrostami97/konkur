@@ -553,9 +553,12 @@ export function PublicArticleView({
           <ExamToolsRail />
           <div className="rd-side-cta">
             <strong>کانال رسمی کنکور کامپیوتر</strong>
-            <p>خبرها، آموزش‌ها و اصلاحیه‌های کنکور را از کانال رسمی دنبال کن.</p>
+            <p>خبرها، آموزش‌ها و اصلاحیه‌های کنکور را از کانال رسمی دنبال کن؛ اول ابزارها و ویدیوها را رایگان امتحان کن و بعد با حداقل هزینه خرید کن.</p>
             <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
             <Link href="/free-videos">ویدیوی رایگان هر درس</Link>
+            <Link href="/products">محصولات (اول رایگان، بعد حداقل هزینه)</Link>
+            <Link href="/apply">پایگاه ۱٬۱۳۶ دادهٔ اپلای آمریکا و کانادا</Link>
+            <Link href="/evidence#bahmani-michigan-tech">شواهد واقعی و ویس PhD میشیگان‌تک</Link>
           </div>
         </aside>
       </div>
