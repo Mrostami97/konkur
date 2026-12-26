@@ -6,6 +6,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { EvidenceFigures } from "../../components/EvidenceFigures";
 import { evidenceStats, ownerResults } from "../../content/evidence";
 import { EXAM_DATES } from "../../lib/exam-dates";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, OWNER_PERSON_ID, OWNER_SAME_AS, pageMetadata, SITE_NAME } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,6 +20,31 @@ const thesisUrl =
   "https://library.sharif.ir/parvan/resource/503037/%D9%85%D8%B3%D8%A7%DB%8C%D9%84-%D8%A8%D9%87%DB%8C%D9%86%D9%87%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-%D8%B4%D8%A8%DA%A9%D9%87-%D8%B1%D9%88%DB%8C-%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D9%81%D8%B1%D8%A7%D8%B2%D8%B4%D8%AF%D9%87/&from=search&&query=%D9%85%D8%AD%D9%85%D8%AF%20%D8%B1%D8%B3%D8%AA%D9%85%DB%8C&collectionPID=9&count=20&execute=true";
 const telegramUrl = "https://t.me/kunkurcomputer";
 const roleTitle = "کارشناس ارشد مهندسی نرم‌افزار، گرایش الگوریتم و محاسبات، دانشگاه صنعتی شریف";
+
+const ABOUT_FAQS = [
+  {
+    question: "سیاست اصلی کنکور کامپیوتر در ارائهٔ خدمات آموزشی و ابزارها چیست؟",
+    answer:
+      "اصل ما شفاف و بدون ریسک است: اول تمام ابزارها، ۳۱۰ دفترچه PDF، ۱۶ فیلم رایگان، جلسه‌های نمونهٔ دوره‌ها و تست‌های نمونه را کاملاً رایگان استفاده و امتحان کن؛ بعد اگر از کیفیت و شیوهٔ تدریس راضی بودی با حداقل هزینه تک‌درس یا بانک تست را از صفحهٔ محصولات (/products) تهیه کن.",
+  },
+  {
+    question: "آیا دوره‌های محمد رستمی برای داوطلبانی که از صفر یا رشتهٔ غیرمرتبط شروع می‌کنند مناسب است؟",
+    answer:
+      "بله؛ در ابتدای مسیر بیش از ۸ ساعت مباحث پایه (منطق، ریاضیات پایهٔ الگوریتم و مفاهیم مقدماتی) تدریس شده تا داوطلبان تغییررشته‌ای یا کسانی که چند سال از دانشگاه فاصله گرفته‌اند بدون گنگ ماندن مطالب پیش بروند.",
+  },
+  {
+    question: "چطور مطمئن شوم محتوای سایت و دوره‌ها مطابق تغییرات کنکور ۱۴۰۶ است؟",
+    answer:
+      "هر صفحه تاریخ آخرین بررسی و لینک به سند رسمی سازمان سنجش دارد؛ کل نقشهٔ دروس، بانک ۸٬۱۲۳ تست و ابزارهای محاسبه‌گر مطابق ساختار جدید ۱۴۰۶ (ضرایب ۱-۲-۴ و حذف ۵ درس قدیم) به‌روزرسانی شده‌اند.",
+  },
+  {
+    question: "مستندات تدریس و نظر دانشجویان واقعی را کجا ببینم؟",
+    answer:
+      "در صفحهٔ مستندات (/evidence) هم سؤالات تطبیقی کنکور، کارنامهٔ دکتری ۱۴۰۱ و هم ویدیوی همایش اپلای و پیام صوتی دانشجوی دکتری دانشگاه میشیگان‌تک آمریکا (نمرهٔ A بالای ۹۴٪) به‌صورت کامل در دسترس است.",
+  },
+] as const;
+
+const aboutFaqSchema = faqSchemaFromPairs([...ABOUT_FAQS], absoluteUrl("/about"));
 
 // One Person, described once, so search and answer engines resolve the author
 // of every article on the site to the same identity.
@@ -76,6 +102,7 @@ const personJsonLd = [
       { "@type": "ListItem", position: 2, name: "دربارهٔ محمد رستمی", item: absoluteUrl("/about") },
     ],
   },
+  ...(aboutFaqSchema ? [aboutFaqSchema] : []),
 ];
 
 export default function AboutPage() {
@@ -221,6 +248,16 @@ export default function AboutPage() {
           <Link className="button button-light" href="/evidence">دیدن مستندات ←</Link>
           <Link className="button button-light" href="/evidence#bahmani-michigan-tech">همایش دکتری میشیگان‌تک ←</Link>
         </div>
+      </section>
+
+      <section className="surface-card" aria-labelledby="about-faq-title" style={{ display: "grid", gap: "0.75rem" }}>
+        <h2 id="about-faq-title" style={{ margin: 0 }}>پرسش‌های پرتکرار دربارهٔ محمد رستمی و کنکور کامپیوتر</h2>
+        {ABOUT_FAQS.map((item) => (
+          <details key={item.question} open={item === ABOUT_FAQS[0]} style={{ borderBottom: "1px solid var(--border, #e2e8f0)", paddingBottom: "0.65rem" }}>
+            <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+            <p style={{ margin: "0.45rem 0 0", lineHeight: 1.85 }}>{item.answer}</p>
+          </details>
+        ))}
       </section>
 
       <p className="about-footnote" style={{ fontSize: "var(--text-sm)", color: "var(--muted)", textAlign: "center" }}>

@@ -189,6 +189,9 @@ export default function PercentCalculatorPage() {
             <li><Link href="/english-vocab">بانک ۱۲۰ واژهٔ پرتکرار زبان + فلش‌کارت رایگان</Link></li>
             <li><Link href="/guides/master-computer-taraz-and-key-objection">فرمول تراز، نمرهٔ منفی و نحوهٔ اعتراض به کلید سنجش</Link></li>
             <li><Link href="/guides/master-computer-mock-exams-and-analysis-1406">راهنمای آزمون آزمایشی و تحلیل کارنامهٔ ارشد ۱۴۰۶</Link></li>
+            <li><Link href="/guides/master-computer-1406-exam-session-time-management-and-order">مدیریت زمان و ترتیب پاسخگویی دروس کنکور ارشد ۱۴۰۶ (ساختار ۱-۲-۴)</Link></li>
+            <li><Link href="/guides/master-computer-1406-study-mistakes-and-percentage-recovery">۱۰ اشتباه مرگبار کنکور ارشد کامپیوتر ۱۴۰۶ و راه جبران درصد</Link></li>
+            <li><Link href="/products">محصولات و بانک تست کنکور کامپیوتر (اول رایگان، بعد خرید کم‌هزینه)</Link></li>
           </ul>
           <CiteDataBox
             url={url}

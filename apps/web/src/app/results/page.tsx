@@ -8,6 +8,7 @@ import { Glyph } from "../../components/SubjectIcon";
 import { subjects } from "../../content/editorial";
 import { API_URL, PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { TELEGRAM_URL } from "../../lib/site-nav";
 import "../home.css";
@@ -80,6 +81,29 @@ function filterHref(year: string | undefined, subject: string | undefined) {
   return query ? `/results?${query}` : "/results";
 }
 
+const RESULTS_FAQS = [
+  {
+    question: "صحت رتبه‌ها و نتایج شاگردان در کنکور کامپیوتر چطور تأیید می‌شود؟",
+    answer:
+      "تمام نتایج منتشرشده با رضایت مستقیم خود شاگرد و همراه با لینک پست اصلی، کارنامهٔ مستند یا پیام صوتی/ویدیویی (از جمله نمرهٔ A بالای ۹۴٪ دانشجوی دکتری میشیگان‌تک در /evidence#bahmani-michigan-tech) درج می‌شوند.",
+  },
+  {
+    question: "آیا قبل از ثبت‌نام در دوره‌ها می‌توانم کیفیت تدریس را رایگان امتحان کنم؟",
+    answer:
+      "بله؛ اصل اصلی کنکور کامپیوتر شروع کاملاً رایگان است: اول ۱۶ فیلم رایگان، جلسه‌های نمونهٔ دوره‌ها، تست‌های رایگان و ۳۱۰ دفترچه PDF را امتحان کن و تنها در صورت رضایت با حداقل هزینه تک‌درس یا بانک تست را از /products بخر.",
+  },
+  {
+    question: "آیا آمار بالای صفحه به‌صورت خودکار از رکوردهای ثبت‌شده محاسبه می‌شود؟",
+    answer:
+      "بله؛ تعداد کل نتایج، رتبه‌های زیر ۱۰۰ و زیر ۱۰۰۰ مستقیماً از رکوردهای دارای رضایت انتشار همین صفحه استخراج می‌شود و هیچ عدد دستی یا تبلیغاتی وارد نمی‌شود.",
+  },
+  {
+    question: "اگر بخواهم کارنامهٔ خودم را با رتبه‌های واقعی ۱۴۰۴ و ۱۴۰۵ مقایسه کنم کجا بروم؟",
+    answer:
+      "می‌توانی بانک تجمیعی ۱٬۹۸۲ کارنامهٔ واقعی را در /report-cards ببینی و با ابزار رایگان تخمین رتبه ۱۴۰۶ (/rank-calculator/master-computer-engineering) جایگاه تقریبی خودت را حساب کنی.",
+  },
+] as const;
+
 export default async function ResultsPage({ searchParams: pendingSearchParams }: { searchParams: Promise<SearchParams> }) {
   const searchParams = await pendingSearchParams;
   const [rows, summary] = await Promise.all([
@@ -98,6 +122,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
   );
   const years = [...new Set(shown.map((row) => row.examYear))].sort((a, b) => b - a);
   const subjectFilters = subjects.filter((item) => all.some((row) => row.subjectSlugs.includes(item.slug)));
+  const resultsFaqSchema = faqSchemaFromPairs([...RESULTS_FAQS], absoluteUrl("/results"));
   const structured = [
     {
       "@context": "https://schema.org",
@@ -131,6 +156,7 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
         { "@type": "ListItem", position: 2, name: "نتایج شاگردان", item: absoluteUrl("/results") },
       ],
     },
+    ...(resultsFaqSchema ? [resultsFaqSchema] : []),
   ];
 
   return (
@@ -296,6 +322,18 @@ export default async function ResultsPage({ searchParams: pendingSearchParams }:
                 <Link href="/products">محصولات کنکور کامپیوتر</Link> استفاده کن.
               </p>
             </aside>
+
+            <section className="lp-group" aria-labelledby="results-faq-title">
+              <h2 id="results-faq-title">پرسش‌های پرتکرار دربارهٔ نتایج و مستندات شاگردان</h2>
+              <div style={{ display: "grid", gap: "0.75rem" }}>
+                {RESULTS_FAQS.map((item) => (
+                  <details key={item.question} className="lp-note" open={item === RESULTS_FAQS[0]}>
+                    <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+                    <p style={{ marginTop: "0.5rem" }}>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </>
         )}
       </div>
