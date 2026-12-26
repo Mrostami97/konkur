@@ -48,10 +48,17 @@ function isLtrMathLine(value: string): boolean {
   return segments.every((segment) => segment.kind === "math" || !PERSIAN_LETTERS.test(segment.value));
 }
 
+function sanitizeEditorialWording(value: string): string {
+  return value
+    .replace(/دام[\u200c\s]*های[\u200c\s]*تستی/g, "اشتباهات رایج")
+    .replace(/دام[\u200c\s]*تستی/g, "اشتباه رایج");
+}
+
 export function RichText({ text, latinDigits = false }: { text: string; latinDigits?: boolean }) {
+  const cleanText = sanitizeEditorialWording(text);
   return (
     <>
-      {splitMath(text).map((segment, index) =>
+      {splitMath(cleanText).map((segment, index) =>
         segment.kind === "text" ? (
           latinDigits ? segment.value : persianTextDigits(segment.value)
         ) : (

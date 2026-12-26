@@ -94,15 +94,22 @@ const loadContributor = cache(async (slug: string) => {
   }
 });
 
+function authorMetaDescription(contributor: PublicContributor): string {
+  const base =
+    contributor.shortBio ??
+    `${contributor.displayName}${contributor.roleTitle ? `، ${contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`;
+  if (base.length >= 120) return base.slice(0, 158);
+  const padded = `${base.replace(/[.،؛\s]+$/, "")}؛ آموزش رایگان و منابع ۱۴۰۶.`;
+  return padded.length <= 158 ? padded : base;
+}
+
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const result = await loadContributor(params.slug);
   if (!result.contributor) return {};
   return pageMetadata({
     title: `${result.contributor.displayName}؛ مدرس و نویسندهٔ ارشد کامپیوتر`,
-    description:
-      result.contributor.shortBio ??
-      `${result.contributor.displayName}${result.contributor.roleTitle ? `، ${result.contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`,
+    description: authorMetaDescription(result.contributor),
     path: `/authors/${result.contributor.slug}`,
   });
 }

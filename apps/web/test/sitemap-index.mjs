@@ -177,6 +177,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase81-subject-mastery-guides": { phase81Guides: [] },
   "../content/phase82-remaining-subjects-guides": { phase82Guides: [] },
   "../content/phase84-seasonal-and-it-mastery-guides": { phase84Guides: [] },
+  "../content/phase86-advanced-chapters-guides": { phase86Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": calendarApi,
   "./seo": seo,
@@ -207,6 +208,7 @@ const rss = loadTs("../src/app/rss.xml/route.ts", {
   "../../content/phase81-subject-mastery-guides": { phase81Guides: [] },
   "../../content/phase82-remaining-subjects-guides": { phase82Guides: [] },
   "../../content/phase84-seasonal-and-it-mastery-guides": { phase84Guides: [] },
+  "../../content/phase86-advanced-chapters-guides": { phase86Guides: [] },
   "../../lib/merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "../../lib/api": calendarApi,
   "../../lib/seo": seo,
@@ -292,6 +294,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase81-subject-mastery-guides": { phase81Guides: [] },
   "../content/phase82-remaining-subjects-guides": { phase82Guides: [] },
   "../content/phase84-seasonal-and-it-mastery-guides": { phase84Guides: [] },
+  "../content/phase86-advanced-chapters-guides": { phase86Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": {
     apiGetPublic: async (path) => {
