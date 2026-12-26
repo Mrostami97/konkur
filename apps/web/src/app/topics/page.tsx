@@ -315,8 +315,8 @@ export default async function TopicsDirectoryPage() {
         url={url}
         label="نقشهٔ مباحث پرتکرار کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ — کنکور کامپیوتر"
         datasetRepoUrl="https://github.com/Mrostami97/konkur-computer-1406"
-        zenodoUrl="https://zenodo.org/records/25152419"
-        zenodoDoi="10.5281/zenodo.25152419"
+        zenodoUrl="https://zenodo.org/records/25643550"
+        zenodoDoi="10.5281/zenodo.25643550"
         huggingFaceUrl="https://huggingface.co/datasets/error1997/konkur-computer-1406-budget"
         kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405"
       />

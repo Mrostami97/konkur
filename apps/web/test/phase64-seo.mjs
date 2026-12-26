@@ -65,7 +65,27 @@ assert.ok(
   "nginx byte-range streaming regex must include ogg audio for smooth seeking behind CDN",
 );
 
-// 6. Zero banned wording check across modified files.
+// 6. Verify Phase 64 Off-Page Domain Authority citations (Zenodo v1.3.0 DOI + Apply open-data repo).
+const layoutSrc = read("../src/app/layout.tsx");
+for (const uri of [
+  "https://github.com/Mrostami97/iran-cs-apply-1136-open-data",
+  "https://mrostami97.github.io/iran-cs-apply-1136-open-data/",
+  "https://zenodo.org/records/25643550",
+  "https://colab.research.google.com/github/Mrostami97/iran-cs-apply-1136-open-data/blob/main/notebooks/iran_cs_apply_1136_eda.ipynb",
+]) {
+  assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
+}
+assert.ok(
+  read("../src/app/apply/page.tsx").includes("https://zenodo.org/records/25643550") &&
+    read("../src/app/apply/page.tsx").includes("https://github.com/Mrostami97/iran-cs-apply-1136-open-data"),
+  "/apply CiteDataBox must wire the new Zenodo v1.3.0 DOI and standalone Apply open-data repo",
+);
+assert.ok(
+  read("../src/app/topics/page.tsx").includes("https://zenodo.org/records/25643550"),
+  "/topics CiteDataBox must wire the new Zenodo v1.3.0 DOI covering topics-137-frequency-1406.csv",
+);
+
+// 7. Zero banned wording check across modified files.
 for (const rel of [
   "../src/content/evidence.ts",
   "../src/app/evidence/page.tsx",
@@ -77,5 +97,5 @@ for (const rel of [
 }
 
 console.log(
-  "Phase 64 Evidence Media tests passed: Bahmani photo + OGG voice staged, seminar iframe + VideoObject + AudioObject + transcript verified, cross-page bridges wired, nginx byte-range updated.",
+  "Phase 64 Evidence Media & Off-Page Citation tests passed: Bahmani photo + OGG voice staged, seminar iframe + VideoObject + AudioObject + transcript verified, cross-page bridges wired, nginx byte-range updated, Zenodo v1.3.0 DOI & Apply open-data repo wired.",
 );
