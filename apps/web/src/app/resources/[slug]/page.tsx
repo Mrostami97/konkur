@@ -52,12 +52,41 @@ const loadResource = cache(async (slug: string) => {
   }
 });
 
+const RESOURCE_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "atoumata-theory-test": {
+    title: "جزوه حل تست نظریه زبان‌ها و ماشین‌ها ۱۴۰۶ (ارشد و دکتری)",
+    description:
+      "جزوهٔ جامع حل تست نظریهٔ زبان‌ها و ماشین‌ها ویژهٔ کنکور ارشد و دکتری ۱۴۰۶ (ضریب ۴): تست‌های طبقه‌بندی‌شده با پاسخ تشریحی؛ اول نمونهٔ رایگان را ببین.",
+  },
+  "logic-circuits-handout": {
+    title: "جزوه مدار منطقی کنکور ارشد کامپیوتر ۱۴۰۶؛ سرفصل کامل ضریب ۴",
+    description:
+      "جزوهٔ کامل مدارهای منطقی کنکور ارشد کامپیوتر ۱۴۰۶ (سیستم‌های اعداد، کارنو، مدار ترکیبی و ترتیبی): اول فصل اول را رایگان بخوان و سپس با حداقل هزینه بخر.",
+  },
+  "ds-da-handouts-tests": {
+    title: "جزوه حل تست ساختمان داده و الگوریتم ۱۴۰۶ (ارشد و دکتری)",
+    description:
+      "جزوهٔ جامع حل تست داده‌ساختارها و طراحی الگوریتم ویژهٔ کنکور ارشد و دکتری ۱۴۰۶ (ضریب ۴): تست‌های کلیدی فصل‌به‌فصل با پاسخ تشریحی و نکات حل سریع.",
+  },
+  "operating-systems-handout-chapter-2": {
+    title: "جزوه رایگان فصل ۲ سیستم‌عامل کنکور ارشد؛ ساختار سیستم‌عامل",
+    description:
+      "دانلود و مطالعهٔ رایگان فصل ۲ جزوهٔ سیستم‌های عامل کنکور ارشد کامپیوتر ۱۴۰۶ (ساختارهای سیستم‌عامل و فراخوانی سیستم) به‌همراه مثال و تست‌های کنکور.",
+  },
+  "logic-circuits-handout-chapter-1": {
+    title: "جزوه رایگان فصل ۱ مدار منطقی ارشد؛ سیستم‌های اعداد و مبنا",
+    description:
+      "دانلود و مطالعهٔ رایگان فصل ۱ جزوهٔ مدارهای منطقی کنکور ارشد کامپیوتر ۱۴۰۶ (سیستم‌های اعداد، تبدیل مبنا، مکمل ۲ و کدها) به‌عنوان نمونهٔ کامل پیش از خرید.",
+  },
+};
+
 export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await pendingParams;
   const { resource } = await loadResource(params.slug);
   if (!resource) return {};
   const isBooklet = isBookletArchiveResource(resource);
   const name = splitResourceTitle(resource.title).name;
+  const override = RESOURCE_SEO_OVERRIDES[resource.slug];
   const shareImage = isBooklet
     ? undefined
     : resourceShareImage(
@@ -69,8 +98,8 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   // The summary is the short search snippet; the description is the page's
   // full public text, often several paragraphs for a sold handout.
   return pageMetadata({
-    title: name,
-    description: resource.summary,
+    title: override?.title ?? name,
+    description: override?.description ?? resource.summary,
     path: `/resources/${resource.slug}`,
     noIndex: isBooklet,
     image: shareImage,
