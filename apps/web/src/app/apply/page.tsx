@@ -188,8 +188,8 @@ export default function ApplyHubPage() {
         datasetRepoUrl="https://github.com/Mrostami97/iran-cs-apply-1136-open-data"
         zenodoUrl="https://zenodo.org/records/25643550"
         zenodoDoi="10.5281/zenodo.25643550"
-        huggingFaceUrl="https://huggingface.co/datasets/error1997/konkur-computer-1406-budget"
-        kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-computer-engineering-exam-konkur-1386-1405"
+        huggingFaceUrl="https://huggingface.co/datasets/error1997/iran-cs-apply-1136-decisions"
+        kaggleUrl="https://www.kaggle.com/datasets/muhammadrostami/iran-cs-apply-1136-decisions-and-137-konkur-topics"
       />
     </main>
   );

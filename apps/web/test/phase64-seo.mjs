@@ -65,24 +65,33 @@ assert.ok(
   "nginx byte-range streaming regex must include ogg audio for smooth seeking behind CDN",
 );
 
-// 6. Verify Phase 64 Off-Page Domain Authority citations (Zenodo v1.3.0 DOI + Apply open-data repo).
+// 6. Verify Phase 64 Off-Page Domain Authority citations (Zenodo v1.3.0 DOI, Apply repo, Hugging Face & Kaggle).
 const layoutSrc = read("../src/app/layout.tsx");
 for (const uri of [
   "https://github.com/Mrostami97/iran-cs-apply-1136-open-data",
   "https://mrostami97.github.io/iran-cs-apply-1136-open-data/",
   "https://zenodo.org/records/25643550",
   "https://colab.research.google.com/github/Mrostami97/iran-cs-apply-1136-open-data/blob/main/notebooks/iran_cs_apply_1136_eda.ipynb",
+  "https://huggingface.co/datasets/error1997/iran-cs-apply-1136-decisions",
+  "https://www.kaggle.com/datasets/muhammadrostami/iran-cs-apply-1136-decisions-and-137-konkur-topics",
 ]) {
   assert.ok(layoutSrc.includes(uri), `layout.tsx EducationalOrganization.sameAs must include ${uri}`);
 }
+for (const [label, rel] of [
+  ["/apply", "../src/app/apply/page.tsx"],
+  ["/topics", "../src/app/topics/page.tsx"],
+]) {
+  const src = read(rel);
+  assert.ok(
+    src.includes("https://zenodo.org/records/25643550") &&
+      src.includes("https://huggingface.co/datasets/error1997/iran-cs-apply-1136-decisions") &&
+      src.includes("https://www.kaggle.com/datasets/muhammadrostami/iran-cs-apply-1136-decisions-and-137-konkur-topics"),
+    `${label} CiteDataBox must wire Zenodo v1.3.0 DOI, Hugging Face, and Kaggle Apply/Topics mirrors`,
+  );
+}
 assert.ok(
-  read("../src/app/apply/page.tsx").includes("https://zenodo.org/records/25643550") &&
-    read("../src/app/apply/page.tsx").includes("https://github.com/Mrostami97/iran-cs-apply-1136-open-data"),
-  "/apply CiteDataBox must wire the new Zenodo v1.3.0 DOI and standalone Apply open-data repo",
-);
-assert.ok(
-  read("../src/app/topics/page.tsx").includes("https://zenodo.org/records/25643550"),
-  "/topics CiteDataBox must wire the new Zenodo v1.3.0 DOI covering topics-137-frequency-1406.csv",
+  read("../src/app/apply/page.tsx").includes("https://github.com/Mrostami97/iran-cs-apply-1136-open-data"),
+  "/apply CiteDataBox must wire standalone Apply open-data repo",
 );
 
 // 7. Zero banned wording check across modified files.
