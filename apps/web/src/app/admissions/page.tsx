@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "../../components/ui";
 import { AdmissionsJourney } from "../../components/AdmissionsJourney";
 import { StructuredData } from "../../components/StructuredData";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 const decisionGuides = [
@@ -164,19 +165,48 @@ const decisionGuides = [
   },
 ] as const;
 
+const ADMISSIONS_TITLE = "انتخاب رشته کنکور ارشد کامپیوتر ۱۴۰۶؛ راهنمای رایگان و کدها";
+const ADMISSIONS_DESCRIPTION =
+  "راهنمای رایگان انتخاب رشته ارشد و دکتری کامپیوتر ۱۴۰۶: تخمین رتبه از ۱٬۹۸۲ کارنامه، جست‌وجوی ۶۸۵ کد رشته‌محل سنجش، مقایسهٔ دانشگاه‌ها و چیدمان انتخاب‌ها.";
+
+const ADMISSIONS_FAQS = [
+  {
+    question: "چطور برای انتخاب رشته کنکور ارشد کامپیوتر ۱۴۰۶ شروع کنم؟",
+    answer:
+      "در چهار گام مستند پیش برو: ۱) با ابزار رایگان تخمین رتبه (/rank-calculator/master-computer-engineering) درصدت را با ۱٬۹۸۲ کارنامه بسنج، ۲) ۶۸۵ کدرشته‌محل رسمی را در /programs فیلتر کن، ۳) شانس خوش‌بینانه، منطقی و مطمئن را در /selection-simulator ببین، و ۴) فهرست نهایی را در /choices بچین.",
+  },
+  {
+    question: "آیا ابزارهای انتخاب رشته، تخمین رتبه و کارنامه‌ها رایگان هستند؟",
+    answer:
+      "بله؛ همهٔ ابزارهای انتخاب رشته، تخمین رتبه، بانک ۱٬۹۸۲ کارنامه و فهرست ۶۸۵ کدرشته‌محل کاملاً رایگان و بدون ثبت‌نام باز هستند. سیاست کنکور کامپیوتر این است که اول همهٔ ابزارها و نمونه‌ها را رایگان استفاده کنی و تنها در صورت نیاز با حداقل هزینه تک‌درس یا بانک کامل را تهیه کنی.",
+  },
+  {
+    question: "قبولی روزانه، شبانه، پردیس و آزاد چه فرقی در محرومیت سال بعد دارند؟",
+    answer:
+      "تنها قبولی دورهٔ روزانه در صورت انصراف یا عدم ثبت‌نام محرومیت یک‌ساله از کنکور ارشد ایجاد می‌کند؛ قبولی نوبت دوم (شبانه)، پردیس خودگردان، پیام‌نور، غیرانتفاعی، مجازی و دانشگاه آزاد محرومیت روزانه ندارد.",
+  },
+  {
+    question: "برای مقایسهٔ شریف، تهران، امیرکبیر، علم‌وصنعت و دانشگاه‌های استان‌ها چه معیاری ببینیم؟",
+    answer:
+      "به‌جای رتبهٔ تک‌نفره، بازهٔ چارکی (۲۵٪ تا ۷۵٪) رتبه‌های قبولی، هیئت‌علمی فعال گرایش، خوابگاه/شهریه و خروجی اپلای را در صفحهٔ مقایسهٔ دانشگاه‌ها (/universities) بررسی کن.",
+  },
+] as const;
+
 export const metadata: Metadata = pageMetadata({
-  title: "راهنمای انتخاب رشتهٔ کنکور کامپیوتر",
-  description: "مسیر شفاف انتخاب رشتهٔ ارشد و دکتری کامپیوتر: تخمین رتبه، بررسی کد رشته‌محل‌ها و ظرفیت دانشگاه‌ها، و مقایسهٔ رتبه‌های قبولی سال‌های گذشته.",
+  title: ADMISSIONS_TITLE,
+  description: ADMISSIONS_DESCRIPTION,
   path: "/admissions",
 });
+
+const admissionsFaqSchema = faqSchemaFromPairs([...ADMISSIONS_FAQS], absoluteUrl("/admissions"));
 
 const structured = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${absoluteUrl("/admissions")}#webpage`,
-    name: "راهنمای انتخاب رشتهٔ کنکور کامپیوتر",
-    description: "مسیر شفاف انتخاب رشتهٔ ارشد و دکتری کامپیوتر: تخمین رتبه، بررسی کد رشته‌محل‌ها و ظرفیت دانشگاه‌ها، و مقایسهٔ رتبه‌های قبولی سال‌های گذشته.",
+    name: ADMISSIONS_TITLE,
+    description: ADMISSIONS_DESCRIPTION,
     url: absoluteUrl("/admissions"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },
@@ -198,6 +228,7 @@ const structured = [
       ],
     },
   },
+  ...(admissionsFaqSchema ? [admissionsFaqSchema] : []),
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -236,6 +267,26 @@ export default function AdmissionsHubPage() {
             </Link>
           ))}
         </div>
+      </section>
+      <section className="surface-card" aria-labelledby="admissions-faq-title" style={{ marginTop: "2rem" }}>
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">پرسش‌های پرتکرار</span>
+            <h2 id="admissions-faq-title">سؤالات رایج انتخاب رشتهٔ ارشد کامپیوتر ۱۴۰۶</h2>
+          </div>
+        </div>
+        <div className="faq-list">
+          {ADMISSIONS_FAQS.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p style={{ marginTop: "1rem" }}>
+          اگر برای کنکور ارشد ۱۴۰۶ آماده می‌شوی، اول ابزارها و نمونه‌ها را کاملاً رایگان امتحان کن و بعد در صورت رضایت با حداقل هزینه تک‌درس یا بانک تست را از{" "}
+          <Link className="text-link" href="/products">صفحهٔ محصولات کنکور کامپیوتر</Link> تهیه کن.
+        </p>
       </section>
     </main>
   );

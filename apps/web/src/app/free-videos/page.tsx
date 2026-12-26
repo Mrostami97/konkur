@@ -79,8 +79,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const hasSamples = Boolean(courses && courses.some((course) => (course.previewCount ?? 0) > 0));
   const baseDesc = freeVideoDescription(courses ?? [], (videos?.length ?? 0) + OFFICIAL_CHANNEL_VIDEOS.length);
   const description =
-    baseDesc.length < 115
-      ? `${baseDesc} تماشای ۱۶ فیلم رایگان ساختمان داده، الگوریتم و نظریه زبان‌ها در آپارات و یوتیوب بدون ثبت‌نام.`
+    baseDesc.length < 100
+      ? `${baseDesc} اول رایگان ببین، بعد اگر راضی بودی با حداقل هزینه دوره بخر.`
       : baseDesc;
   return pageMetadata({
     title: FREE_VIDEO_TITLE,

@@ -8,7 +8,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { EmptyState, PageHeader, StatCard } from "../../components/ui";
 import budgetJson from "../../content/budget-data.json";
 import modelJson from "../../content/rank-model-1277.json";
-import { apiGetPublic } from "../../lib/api";
+import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { formatPersianNumber, toEnglishDigits, toPersianDigits } from "../../lib/format";
 import type { RankModel } from "../../lib/rank-model";
@@ -258,7 +258,7 @@ const fa = (value: number, digits = 0) => formatPersianNumber(value, { maximumFr
 const loadPageDataByQuery = cache(async (queryString: string) => {
   try {
     return {
-      reportData: await apiGetPublic<PublicReportCardsResponse>(`/report-cards?${queryString}`),
+      reportData: await apiGetPublic<PublicReportCardsResponse>(`/report-cards?${queryString}`, { revalidate: PUBLIC_PAGE_REVALIDATE }),
       reportUnavailable: false,
     };
   } catch {
