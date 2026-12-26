@@ -17,6 +17,8 @@ import { SYLLABUS } from "../../../lib/syllabus";
 import "../questions.css";
 import "../../../components/samples/sample-questions.css";
 
+export const revalidate = 300;
+
 interface AuthoredCounts {
   subjects: Record<string, number>;
   solved?: Record<string, number>;
@@ -81,14 +83,16 @@ const STUDY_GUIDES: { slug: string; title: string; subject: string }[] = [
   { slug: "tehran-university-cs-exams-solved-problems", title: "تست‌های تألیفی دروس هسته کامپیوتر (سیستم‌عامل، معماری و پایگاه داده)", subject: "دروس تخصصی کامپیوتر" },
 ];
 
+const AUTHORED_TITLE = "تست‌های تألیفی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ با پاسخ";
+
 export async function generateMetadata() {
   const counts = await authoredCounts();
   const total = sumCounts(counts?.subjects);
   return pageMetadata({
-    title: "تست‌های تألیفی نزدیک به کنکور کامپیوتر با پاسخ تشریحی (ارشد و دکتری ۱۴۰۶)",
+    title: AUTHORED_TITLE,
     description: total
-      ? `${toPersianDigits(total)} تست تألیفی هم‌سطح طراحان کنکور ارشد و دکتری کامپیوتر (منطبق با سرفصل ۱۴۰۶ و الهام‌گرفته از دانشگاه شریف و دانشگاه‌های برتر) همراه با سرنخ، روش سریع و پاسخ تشریحی کامل.`
-      : "بانک تست‌های تألیفی نزدیک به کنکور ارشد و دکتری کامپیوتر، منطبق با سرفصل ۱۴۰۶ و سبک طراحان کنکور، همراه با پاسخ تشریحی کامل و نمونه تست‌های رایگان.",
+      ? `${toPersianDigits(total)} تست تألیفی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ (سبک شریف، MIT و برکلی) با پاسخ تشریحی؛ اول رایگان تمرین کن، بعد با حداقل هزینه کامل بخر.`
+      : "بانک تست‌های تألیفی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ (سبک شریف و دانشگاه‌های برتر) با پاسخ تشریحی؛ اول رایگان تمرین کن، بعد با حداقل هزینه کامل بخر.",
     path: "/questions/authored",
   });
 }
@@ -130,8 +134,8 @@ export default async function AuthoredQuestionsHubPage() {
       question: "چه تعدادی از تست‌های تألیفی به صورت رایگان قابل حل هستند؟",
       answer:
         counts?.samples
-          ? `هم‌اکنون ${toPersianDigits(counts.samples)} تست تألیفی با پاسخ تشریحی کامل به‌صورت کاملاً رایگان برای تمرین آزاد و ارزیابی سطح سؤالات در دسترس است.`
-          : "بخش قابل توجهی از تست‌های تألیفی هر درس به‌عنوان نمونهٔ رایگان همراه با پاسخ تشریحی کامل در دسترس همهٔ داوطلبان است.",
+          ? `هم‌اکنون ${toPersianDigits(counts.samples)} تست تألیفی با پاسخ تشریحی کامل به‌صورت کاملاً رایگان برای تمرین آزاد در دسترس است؛ اول رایگان امتحان کن و بعد در صورت رضایت با حداقل هزینه بانک کامل را از صفحهٔ محصولات (/products) تهیه کن.`
+          : "بخش قابل توجهی از تست‌های تألیفی هر درس به‌عنوان نمونهٔ رایگان همراه با پاسخ تشریحی کامل در دسترس است؛ اول رایگان تمرین کن و بعد با حداقل هزینه بانک کامل را از صفحهٔ محصولات (/products) تهیه کن.",
     },
   ];
 

@@ -222,6 +222,10 @@ export default function StudyPlannerPage() {
               <strong>دانلود رایگان ۳۱۰ دفترچه و کلید رسمی ←</strong>
               <span>آرشیو PDF سال‌های ۱۳۸۴ تا ۱۴۰۵ برای شبیه‌سازی فاز جمع‌بندی.</span>
             </Link>
+            <Link className="sp-handoff-card" href="/products">
+              <strong>محصولات و دوره‌های تک‌درس (شروع رایگان) ←</strong>
+              <span>اول همهٔ ابزارها، ویدیوهای نمونه و تست‌ها را رایگان امتحان کن، بعد اگر راضی بودی با حداقل هزینه بخر.</span>
+            </Link>
           </div>
         </section>
 

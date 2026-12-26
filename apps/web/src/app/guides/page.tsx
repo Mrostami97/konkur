@@ -21,15 +21,43 @@ import { phase58Guides } from "../../content/phase58-postgrad-and-apply";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { loadGuideReviews, withReview } from "../../lib/guide-reviews";
 import { isMergedGuide, withoutMergedGuides } from "../../lib/merged-pages";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { guidePaths } from "../../lib/guide-paths";
 import styles from "./guides.module.css";
 
+const GUIDES_HUB_TITLE = "راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶؛ برنامه و منابع";
+const GUIDES_HUB_DESCRIPTION =
+  "فهرست جامع راهنماهای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: جدول ۱۱ درس و ضرایب ۱-۲-۴، تغییرات، منابع، انتخاب رشته و ۳۱۰ دفترچه رایگان؛ اول رایگان شروع کن.";
+
+const GUIDES_HUB_FAQS = [
+  {
+    question: "از کدام راهنما برای شروع کنکور ارشد کامپیوتر ۱۴۰۶ استفاده کنم؟",
+    answer:
+      "بهترین ترتیب شروع برای داوطلب ۱۴۰۶ این سه گام است: ۱) جدول ۱۱ درس و ضرایب ۱-۲-۴ (/guides/master-computer-engineering-subjects-1406)، ۲) تغییرات و ۵ درس حذف‌شده (/guides/master-exam-changes-1406)، و ۳) انتخاب منابع و برنامه‌ریز هفتگی رایگان (/study-planner).",
+  },
+  {
+    question: "آیا همهٔ راهنماهای ارشد و دکتری ۱۴۰۶ مطابق دفترچهٔ جدید سازمان سنجش هستند؟",
+    answer:
+      "بله؛ تمامی راهنماهای مجموعهٔ ۱۲۷۷ (مهندسی کامپیوتر)، ۱۲۷۶ (فناوری اطلاعات)، ۱۲۰۹ (علوم کامپیوتر) و دکتری ۲۳۵۴/۲۳۵۸/۲۲۴۷ بر پایهٔ آخرین دفترچه و اطلاعیه‌های رسمی سازمان سنجش نوشته و تاریخ بررسی هر صفحه ثبت شده است.",
+  },
+  {
+    question: "آیا استفاده از راهنماها، ۳۱۰ دفترچه PDF و ابزارهای برنامه‌ریزی رایگان است؟",
+    answer:
+      "بله؛ بیش از ۲۰۰ راهنمای تخصصی، ۳۱۰ دفترچه PDF، بانک کارنامه‌ها و همهٔ ابزارهای محاسبه‌گر کاملاً رایگان و بدون ثبت‌نام باز هستند. سیاست کنکور کامپیوتر شروع رایگان و سپس خرید اختیاری تک‌درس یا بانک کامل با حداقل هزینه در صورت رضایت است.",
+  },
+  {
+    question: "برای مقایسهٔ دانشگاه‌ها و گرایش‌های ارشد کامپیوتر کدام راهنماها را بخوانم؟",
+    answer:
+      "از دایرکتوری دانشگاه‌ها (/universities)، راهنمای رتبه قبولی شریف، تهران و امیرکبیر (/guides/master-computer-rank-needed-for-sharif-tehran-amirkabir-1406) و شبیه‌ساز انتخاب رشته (/selection-simulator) استفاده کن.",
+  },
+] as const;
+
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ و برنامه‌ریزی درسی",
-    description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
+    title: GUIDES_HUB_TITLE,
+    description: GUIDES_HUB_DESCRIPTION,
     path: "/guides",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -83,13 +111,14 @@ export default async function GuidesPage() {
   })).filter((path) => path.links.length > 0);
   const otherGuides = Array.from(remaining.values());
   const guideItems = [...paths.flatMap((path) => path.links), ...otherGuides];
+  const guidesFaqSchema = faqSchemaFromPairs([...GUIDES_HUB_FAQS], absoluteUrl("/guides"));
   const structured = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/guides")}#webpage`,
-      name: "راهنمای کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ و برنامه‌ریزی درسی",
-      description: "راهنماهای عملی برنامه‌ریزی، مرور، جمع‌بندی، دفترچه و کلید آزمون‌ها و اطلاعات رسمی کنکور ارشد و دکتری مهندسی کامپیوتر، IT و علوم کامپیوتر.",
+      name: GUIDES_HUB_TITLE,
+      description: GUIDES_HUB_DESCRIPTION,
       url: absoluteUrl("/guides"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -109,6 +138,7 @@ export default async function GuidesPage() {
           }
         : {}),
     },
+    ...(guidesFaqSchema ? [guidesFaqSchema] : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -177,6 +207,26 @@ export default async function GuidesPage() {
           </div>
         </section>
       )}
+
+      <section className="pg-shell pg-sec" aria-labelledby="guides-faq-title">
+        <div className="pg-head">
+          <div>
+            <h2 id="guides-faq-title">پرسش‌های پرتکرار راهنماهای کنکور کامپیوتر ۱۴۰۶</h2>
+            <p>
+              ابتدا همهٔ راهنماها، ۳۱۰ دفترچه PDF و ابزارهای سایت را کاملاً رایگان استفاده کن و بعد اگر راضی بودی با حداقل هزینه تک‌درس یا بانک تست را از{" "}
+              <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
+            </p>
+          </div>
+        </div>
+        <div className="faq-list">
+          {GUIDES_HUB_FAQS.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
