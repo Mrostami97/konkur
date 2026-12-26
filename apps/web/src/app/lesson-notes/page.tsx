@@ -8,6 +8,7 @@ import { EmptyState } from "../../components/ui";
 import { subjects } from "../../content/editorial";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { isLessonNote, LESSON_NOTE_TAGS, LESSON_NOTES_LABEL, LESSON_NOTES_PATH, readingMinutes } from "../../lib/lesson-notes";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
@@ -20,9 +21,36 @@ import "./lesson-notes.css";
 // made it slow under crawler bursts (2026-10-29).
 export const revalidate = 300;
 
+const LESSON_NOTES_TITLE = "درس‌نامه‌های رایگان کنکور ارشد کامپیوتر ۱۴۰۶ (درس‌به‌درس)";
+const LESSON_NOTES_DESCRIPTION =
+  "درس‌نامه‌های رایگان کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ (ساختمان داده، الگوریتم، نظریه زبان‌ها و سیستم‌عامل) با مثال و تست کنکور؛ اول رایگان بخوان، بعد کم‌هزینه.";
+
+const LESSON_NOTES_FAQS = [
+  {
+    question: "درس‌نامه‌های کنکور ارشد کامپیوتر این صفحه شامل چه درس‌هایی هستند؟",
+    answer:
+      "درس‌نامه‌ها به‌صورت مبحث‌به‌مبحث و منطبق بر سرفصل رسمی ۱۴۰۶ (مجموعه ۱۲۷۷) برای دروس هسته‌ای مثل داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها، سیستم‌های عامل، مدار منطقی، معماری و هوش مصنوعی همراه با مثال و تست کنکور منتشر می‌شوند.",
+  },
+  {
+    question: "آیا مطالعهٔ همهٔ درس‌نامه‌ها و حل مثال‌ها رایگان و بدون ثبت‌نام است؟",
+    answer:
+      "بله؛ تمام درس‌نامه‌های این صفحه کاملاً رایگان و بدون نیاز به ثبت‌نام قابل مطالعه‌اند. سیاست کنکور کامپیوتر این است که اول رایگان بخوانی و امتحان کنی و تنها در صورت رضایت با حداقل هزینه تک‌درس یا جزوهٔ کامل را از /products تهیه کنی.",
+  },
+  {
+    question: "بعد از خواندن هر درس‌نامه چطور تست‌های کنکور همان مبحث را بزنم؟",
+    answer:
+      "در پایان هر درس‌نامه لینک مستقیم به مبحث متناظر در بانک تست ۸٬۱۲۳ سؤالی (/questions/subjects) و نقشهٔ ۱۳۷ مبحث پرتکرار (/topics) قرار دارد تا بلافاصله تست‌های واقعی سال‌های قبل را با پاسخ تشریحی حل کنی.",
+  },
+  {
+    question: "تفاوت درس‌نامه‌های متنی با دوره‌های ویدیویی و جزوه‌های کامل چیست؟",
+    answer:
+      "درس‌نامه‌های متنی برای مرور سریع، رفع اشکال مفهومی و یادگیری رایگان مبحثی عالی‌اند؛ دوره‌های ویدیویی (/courses) و جزوه‌های کامل (/resources) پوشش ۱۰۰٪ فصل‌به‌فصل، حل تشریحی کامل تست‌های ۱۳۸۶ تا ۱۴۰۵ و مسیر منظم تا روز آزمون را ارائه می‌دهند.",
+  },
+] as const;
+
 export const metadata: Metadata = pageMetadata({
-  title: "درس‌نامه‌های کنکور ارشد کامپیوتر، درس‌به‌درس",
-  description: "درس‌نامه‌های داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها و سیستم‌عامل؛ هر مبحث با مثال، تست کنکور و پاسخ تشریحی.",
+  title: LESSON_NOTES_TITLE,
+  description: LESSON_NOTES_DESCRIPTION,
   path: LESSON_NOTES_PATH,
 });
 
@@ -79,12 +107,13 @@ export default async function LessonNotesPage() {
   const other = notes.filter((note) => !known.has(leadSubjectOf(note))).map(card);
   if (other.length > 0) shelves.push({ slug: "other", title: "درس‌های دیگر", notes: other });
 
+  const notesFaqSchema = faqSchemaFromPairs([...LESSON_NOTES_FAQS], absoluteUrl(LESSON_NOTES_PATH));
   const listSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${absoluteUrl(LESSON_NOTES_PATH)}#webpage`,
-    name: LESSON_NOTES_LABEL,
-    description: "درس‌نامه‌های رایگان و موضوعی کنکور ارشد و دکتری کامپیوتر با فرمول‌ها، مثال‌های حل‌شده و تست‌های کنکور به تفکیک هر درس.",
+    name: LESSON_NOTES_TITLE,
+    description: LESSON_NOTES_DESCRIPTION,
     url: absoluteUrl(LESSON_NOTES_PATH),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },
@@ -181,14 +210,28 @@ export default async function LessonNotesPage() {
             <span className="ln-subject-icon"><Glyph name="book" /></span>
             <div>
               <h2 id="ln-companions-title">جزوه‌های کامل و بانک تست همراه درس‌نامه‌ها</h2>
-              <p>برای مرور عمیق‌تر هر درس و تمرین فصل‌به‌فصل تست‌های کنکور</p>
+              <p>اول درس‌نامه‌ها و نمونه‌ها را رایگان بخوان، بعد در صورت رضایت با حداقل هزینه جزوه یا دورهٔ کامل را تهیه کن.</p>
             </div>
             <span className="ln-subject-links">
               <Link href="/resources/automata-theory-handouts">جزوهٔ نظریهٔ زبان‌ها و ماشین‌ها</Link>
               <Link href="/resources/operating-systems-handout">جزوهٔ سیستم‌عامل</Link>
               <Link href="/questions/subjects">بانک تست فصل‌به‌فصل همهٔ درس‌ها</Link>
+              <Link href="/products">محصولات کنکور کامپیوتر (شروع رایگان)</Link>
             </span>
           </header>
+        </section>
+
+        <section className="ln-subject" aria-labelledby="ln-faq-title">
+          {notesFaqSchema && <StructuredData data={notesFaqSchema} />}
+          <h2 id="ln-faq-title" style={{ marginBottom: "0.75rem" }}>پرسش‌های پرتکرار درس‌نامه‌های کنکور ارشد کامپیوتر ۱۴۰۶</h2>
+          <div className="faq-list">
+            {LESSON_NOTES_FAQS.map((item) => (
+              <details key={item.question} className="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </div>
     </main>

@@ -12,9 +12,13 @@ import "./daily.css";
 
 // The day changes at Tehran midnight. Only the public sample pools are cached.
 export const dynamic = "force-dynamic";
+const DAILY_TITLE = "تست امروز کنکور ارشد کامپیوتر ۱۴۰۶؛ تمرین روزانه رایگان";
+const DAILY_DESCRIPTION =
+  "هر روز تست‌های واقعی کنکور ارشد کامپیوتر ۱۴۰۶ را رایگان و بدون ثبت‌نام با پاسخ تشریحی حل کن؛ اول رایگان تمرین کن، بعد اگر راضی بودی با حداقل هزینه کامل بخر.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "تست امروز کنکور ارشد کامپیوتر با پاسخ تشریحی",
-  description: "هر روز چند تست واقعی از کنکورهای گذشته را رایگان و بدون ثبت‌نام حل کن. راه‌حل را همان لحظه بخوان و با تست‌های بیشتر هر درس تمرین کن.",
+  title: DAILY_TITLE,
+  description: DAILY_DESCRIPTION,
   path: "/daily",
 });
 
@@ -33,8 +37,8 @@ export default async function DailyPage() {
       "@type": "WebPage",
       "@id": `${dailyUrl}#webpage`,
       url: dailyUrl,
-      name: "تست امروز کنکور ارشد کامپیوتر با پاسخ تشریحی",
-      description: "هر روز چند تست واقعی از کنکورهای گذشته را رایگان و بدون ثبت‌نام حل کن. راه‌حل را همان لحظه بخوان و با تست‌های بیشتر هر درس تمرین کن.",
+      name: DAILY_TITLE,
+      description: DAILY_DESCRIPTION,
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
     },
@@ -58,6 +62,7 @@ export default async function DailyPage() {
           <p>گزینه‌ات را انتخاب کن تا پاسخ تشریحی را ببینی. بعد از هر سؤال می‌توانی به سراغ سؤال بعدی بروی یا راه‌حل را مرور کنی.</p>
           <p className="dq-tip">اگر ذخیره‌سازی مرورگر فعال باشد، تا آخر امروز می‌توانی از همین دستگاه ادامه بدهی. سؤال‌ها نیمه‌شب به وقت تهران عوض می‌شوند.</p>
           <Link href="/questions/subjects">بانک تست به تفکیک درس ←</Link>
+          <p className="dq-tip">اول تست‌های روزانه و نمونه‌ها را رایگان تمرین کن؛ بعد در صورت رضایت با حداقل هزینه بانک کامل را از <Link href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.</p>
         </header>
         {questions.length > 0 ? (
           <DailyQuiz key={day} day={day} dateLabel={dateLabel} questions={questions} web />

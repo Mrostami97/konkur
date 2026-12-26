@@ -23,6 +23,7 @@ import {
   OWNER_PERSON_ID,
   OWNER_PHOTO_URL,
   OWNER_PROFILE_SLUG,
+  OWNER_SAME_AS,
   absoluteMediaUrl,
   absoluteUrl,
   pageMetadata,
@@ -160,7 +161,11 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
   } else if (contributor.slug === OWNER_PROFILE_SLUG) {
     personEntity.image = absoluteUrl(OWNER_PHOTO_URL);
   }
-  if (contributor.sameAs.length > 0) personEntity.sameAs = contributor.sameAs;
+  const mergedSameAs =
+    contributor.slug === OWNER_PROFILE_SLUG
+      ? [...new Set([...OWNER_SAME_AS, ...contributor.sameAs])]
+      : contributor.sameAs;
+  if (mergedSameAs.length > 0) personEntity.sameAs = mergedSameAs;
   if (contributor.thesisUrl) {
     personEntity.subjectOf = {
       "@type": "CreativeWork",
