@@ -130,12 +130,12 @@ server {
         include /etc/nginx/templates/security-headers.conf;
     }
 
-    # Video is streamed in byte ranges. The CDN caches a whole file and then
-    # answers every range request with all of it (200, not 206), so each
-    # seek or rebuffer restarts the download from the first byte. "private"
+    # Video and audio are streamed in byte ranges. The CDN caches a whole file
+    # and then answers every range request with all of it (200, not 206), so
+    # each seek or rebuffer restarts the download from the first byte. "private"
     # keeps the CDN out of it: ranges reach Next, which answers them properly,
     # and the browser still keeps its own copy for a day.
-    location ~* \.(mp4|webm|m4v)$ {
+    location ~* \.(mp4|webm|m4v|ogg|mp3|m4a)$ {
         set $upstream http://web:3000;
         proxy_pass $upstream;
         proxy_set_header Host $host;

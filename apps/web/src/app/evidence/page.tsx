@@ -5,7 +5,16 @@ import { StructuredData } from "../../components/StructuredData";
 import { EvidenceScorecard } from "../../components/EvidenceScorecard";
 import { Glyph } from "../../components/SubjectIcon";
 import { VideoPlayer } from "../../components/video/VideoPlayer";
-import { alignmentEvidence, evidenceStats, matchedQuestions, questionDesignEvidence, studentResults, studentVideo, type EvidenceDocument } from "../../content/evidence";
+import {
+  alignmentEvidence,
+  bahmaniEvidence,
+  evidenceStats,
+  matchedQuestions,
+  questionDesignEvidence,
+  studentResults,
+  studentVideo,
+  type EvidenceDocument,
+} from "../../content/evidence";
 import { toEnglishDigits, toPersianDigits } from "../../lib/format";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./evidence.css";
@@ -13,7 +22,7 @@ import "./evidence.css";
 export const metadata: Metadata = pageMetadata({
   title: "نتایج شاگردان و تطبیق کلاس با کنکور همراه با سند",
   description:
-    "سؤال تألیفی محمد رستمی در کنکور ۱۴۰۱، تطبیق ۹ از ۱۲ تست داده‌ساختار و الگوریتم ۱۴۰۵ با کلاس و کارنامهٔ شاگردان؛ هرکدام همراه با تصویر سند اصلی.",
+    "سؤال تألیفی ۱۴۰۱، تطبیق ۹ از ۱۲ تست ۱۴۰۵، کارنامهٔ رتبه‌برترها، نظر صوتی دانشجوی دکتری میشیگان‌تک دربارهٔ نظریه و ویدیوی همایش اپلای.",
   path: "/evidence",
 });
 
@@ -94,6 +103,36 @@ const jsonLd = [
   },
   {
     "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${absoluteUrl("/evidence")}#bahmani-seminar-video`,
+    name: bahmaniEvidence.seminar.title,
+    description: bahmaniEvidence.seminar.description,
+    thumbnailUrl: [absoluteUrl(bahmaniEvidence.photo.src)],
+    embedUrl: bahmaniEvidence.seminar.embedUrl,
+    url: bahmaniEvidence.seminar.watchUrl,
+    duration: bahmaniEvidence.seminar.isoDuration,
+    uploadDate: "2026-12-26T00:00:00+03:30",
+    inLanguage: "fa-IR",
+    isAccessibleForFree: true,
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "AudioObject",
+    "@id": `${absoluteUrl("/evidence")}#bahmani-toc-voice`,
+    name: bahmaniEvidence.voice.title,
+    description: bahmaniEvidence.voice.description,
+    contentUrl: absoluteUrl(bahmaniEvidence.voice.src),
+    encodingFormat: "audio/ogg",
+    duration: bahmaniEvidence.voice.isoDuration,
+    transcript: bahmaniEvidence.voice.transcript,
+    uploadDate: "2026-12-26T00:00:00+03:30",
+    inLanguage: "fa-IR",
+    isAccessibleForFree: true,
+    publisher: { "@id": absoluteUrl("/#organization") },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
@@ -154,6 +193,10 @@ export default function EvidencePage() {
       </aside>
 
       <nav className="ev-years" aria-label="پرش به سال">
+        <a href={`#${bahmaniEvidence.id}`}>
+          <b>دکتری آمریکا</b>
+          <span>ویس + همایش</span>
+        </a>
         {timeline.map((group) => (
           <a href={`#year-${group.year === "—" ? "undated" : toEnglishDigits(group.year)}`} key={group.year}>
             <b>{group.year === "—" ? "بدون سال" : group.year}</b>
@@ -161,6 +204,95 @@ export default function EvidencePage() {
           </a>
         ))}
       </nav>
+
+      <section className="ev-intl" id={bahmaniEvidence.id} aria-labelledby="bahmani-title">
+        <header className="ev-intl-head">
+          <div className="ev-intl-profile">
+            <Image
+              src={bahmaniEvidence.photo.src}
+              alt={bahmaniEvidence.photo.alt}
+              width={bahmaniEvidence.photo.width}
+              height={bahmaniEvidence.photo.height}
+              className="ev-intl-photo"
+            />
+            <div className="ev-intl-meta">
+              <span className="ev-eyebrow"><Glyph name="trophy" />شاهد صوتی و ویدیویی · دکتری آمریکا</span>
+              <h2 id="bahmani-title">{bahmaniEvidence.name} — {bahmaniEvidence.gradeBadge}</h2>
+              <p className="ev-intl-cred">{bahmaniEvidence.credential}</p>
+              <p className="ev-intl-course">
+                منبع مورد استفاده: <strong>{bahmaniEvidence.courseUsed}</strong>
+              </p>
+              <div className="ev-intl-links">
+                <Link href="/subjects/automata">درس نظریه زبان‌ها و ماشین‌ها ←</Link>
+                <Link href="/apply">بانک آمار واقعی اپلای ←</Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="ev-voice-box">
+            <div className="ev-voice-head">
+              <strong>{bahmaniEvidence.voice.title}</strong>
+              <span>{bahmaniEvidence.voice.duration}</span>
+            </div>
+            <p className="ev-voice-lead">{bahmaniEvidence.voice.description}</p>
+            <audio controls preload="metadata" className="ev-audio" aria-label={bahmaniEvidence.voice.title}>
+              <source src={bahmaniEvidence.voice.src} type="audio/ogg; codecs=opus" />
+              <source src={bahmaniEvidence.voice.src} type="audio/ogg" />
+              مرورگر شما از پخش مستقیم فایل صوتی پشتیبانی نمی‌کند؛{" "}
+              <a href={bahmaniEvidence.voice.src} download>دانلود فایل صوتی</a>.
+            </audio>
+            <blockquote className="ev-transcript">
+              <span className="ev-transcript-label">متن کامل پیام صوتی</span>
+              <p>«{bahmaniEvidence.voice.transcript}»</p>
+            </blockquote>
+            <div className="ev-voice-foot">
+              <a href={bahmaniEvidence.voice.src} download>دانلود فایل صوتی (OGG) ↓</a>
+              <Link href="/courses">اول رایگان دوره را امتحان کن ←</Link>
+            </div>
+          </div>
+        </header>
+
+        <div className="ev-seminar">
+          <div className="ev-seminar-copy">
+            <span className="ev-eyebrow"><Glyph name="play" />ویدیوی کامل همایش · {bahmaniEvidence.seminar.duration}</span>
+            <h3>{bahmaniEvidence.seminar.title}</h3>
+            <p>{bahmaniEvidence.seminar.description}</p>
+            <div className="ev-seminar-outline">
+              <strong>رئوس مطالب همایش:</strong>
+              <ol>
+                {bahmaniEvidence.seminar.topics.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ol>
+            </div>
+            <div className="ev-seminar-actions">
+              <a
+                className="button button-light"
+                href={bahmaniEvidence.seminar.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                مشاهده یا دانلود در گوگل درایو ↗
+              </a>
+              <Link className="button evidence-cta-secondary" href="/apply">
+                آمار ۱٬۱۳۶ تصمیم اپلای
+              </Link>
+            </div>
+          </div>
+
+          <div className="ev-embed-wrap">
+            <iframe
+              className="ev-embed-frame"
+              src={bahmaniEvidence.seminar.embedUrl}
+              title={bahmaniEvidence.seminar.title}
+              allow="autoplay; fullscreen"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </div>
+      </section>
 
       <div className="ev-timeline">
         {timeline.map((group) => {
@@ -209,8 +341,8 @@ export default function EvidencePage() {
       <section className="about-cta">
         <div>
           <span className="eyebrow eyebrow-dark">قدم بعدی</span>
-          <h2>به‌جای عددها، خود کلاس را امتحان کن</h2>
-          <p>ویدیوهای رایگان هر درس را ببین، یا اگر نمی‌دانی از کجا شروع کنی، یک جلسهٔ مشاوره بگذار.</p>
+          <h2>به‌جای عددها، اول کاملاً رایگان خود کلاس را امتحان کن</h2>
+          <p>ویدیوها و بخش‌های رایگان هر درس را ببین و اگر راضی بودی با حداقل هزینه تهیه کن، یا یک جلسهٔ مشاوره بگذار.</p>
         </div>
         <div className="evidence-cta-actions">
           <Link className="button button-light" href="/free-videos">ویدیوهای رایگان</Link>
