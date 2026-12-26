@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ComingSoon } from "../../components/ComingSoon";
 import { StructuredData } from "../../components/StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata, personReference, publicBio } from "../../lib/seo";
 
 export const revalidate = 300;
@@ -41,8 +42,32 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const INSTRUCTORS_FAQS = [
+  {
+    question: "سوابق تحصیلی و تدریس مدرسان کنکور کامپیوتر چیست؟",
+    answer:
+      "تدریس و تألیف محتوا توسط محمد رستمی (کارشناس ارشد مهندسی نرم‌افزار گرایش الگوریتم و محاسبات از دانشگاه صنعتی شریف و دستیار آموزشی اسبق شریف) با مستندات شفاف پایان‌نامه، کارنامهٔ دکتری و تطبیق کلاس با سؤالات کنکور انجام می‌شود.",
+  },
+  {
+    question: "چطور پیش از ثبت‌نام سبک تدریس مدرس را رایگان بررسی کنم؟",
+    answer:
+      "کافی است وارد /free-videos شوی و ۱۶ فیلم آموزشی رایگان یا جلسه‌های نمونهٔ هر دوره را بدون ثبت‌نام ببینی؛ بعد اگر با شیوهٔ تدریس ارتباط گرفتی، با حداقل هزینه همان تک‌درس را از /products تهیه کنی.",
+  },
+  {
+    question: "آیا دانشجویان دانشگاه‌های خارج از ایران هم از دوره‌های مدرسان استفاده کرده‌اند؟",
+    answer:
+      "بله؛ به‌عنوان نمونه سرکار خانم بهمنی (دانشجوی دکتری هوش مصنوعی دانشگاه Michigan Tech آمریکا) با استفاده از دورهٔ نظریهٔ زبان‌ها و ماشین‌های همین مجموعه نمرهٔ A (بالای ۹۴ از ۱۰۰) در درس PhD TOC کسب کردند که نظر صوتی و ویدیوی همایششان در /evidence#bahmani-michigan-tech منتشر شده است.",
+  },
+  {
+    question: "آیا امکان رزرو جلسهٔ مشاورهٔ مستقیم با مدرس وجود دارد؟",
+    answer:
+      "بله؛ از صفحهٔ /consultations می‌توانی مشاورهٔ تک‌جلسه‌ای برنامه‌ریزی، رفع اشکال یا انتخاب رشته رزرو کنی و همچنین قبل از آن تمام ابزارهای برنامه‌ریزی و تخمین رتبه را رایگان امتحان کنی.",
+  },
+] as const;
+
 export default async function InstructorsPage() {
   const instructors = await loadInstructors();
+  const instructorsFaqSchema = faqSchemaFromPairs([...INSTRUCTORS_FAQS], absoluteUrl("/instructors"));
   const structured = [
     {
       "@context": "https://schema.org",
@@ -75,6 +100,7 @@ export default async function InstructorsPage() {
         { "@type": "ListItem", position: 2, name: "مدرسان", item: absoluteUrl("/instructors") },
       ],
     },
+    ...(instructorsFaqSchema ? [instructorsFaqSchema] : []),
   ];
 
   return (
@@ -160,6 +186,20 @@ export default async function InstructorsPage() {
               <Link className="text-link" href="/editorial-policy">سیاست تحریریه</Link> قابل بررسی است.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section className="pg-shell pg-sec" aria-labelledby="instructors-faq-title">
+        <div className="pg-head">
+          <h2 id="instructors-faq-title">پرسش‌های پرتکرار دربارهٔ مدرسان و شیوهٔ تدریس</h2>
+        </div>
+        <div style={{ display: "grid", gap: "0.75rem" }}>
+          {INSTRUCTORS_FAQS.map((item) => (
+            <details key={item.question} className="pg-card" open={item === INSTRUCTORS_FAQS[0]}>
+              <summary style={{ cursor: "pointer", fontWeight: 700 }}>{item.question}</summary>
+              <p style={{ marginTop: "0.5rem" }}>{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>

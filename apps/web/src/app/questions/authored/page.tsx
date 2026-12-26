@@ -348,6 +348,9 @@ export default async function AuthoredQuestionsHubPage() {
                 تمرین همهٔ تست‌های تألیفی در بانک سؤال ←
               </Link>
               <Link href="/questions/subjects">بانک تست‌های رسمی کنکور (فصل‌به‌فصل)</Link>
+              <Link href="/products">اول رایگان امتحان کن، بعد با حداقل هزینه بخر (محصولات)</Link>
+              <Link href="/guides/master-computer-1406-study-mistakes-and-percentage-recovery">۱۰ اشتباه مرگبار کنکور ۱۴۰۶ و راه جبران درصد</Link>
+              <Link href="/evidence#bahmani-michigan-tech">شواهد دانشجویان (دکتری میشیگان‌تک)</Link>
             </div>
           </section>
         )}
