@@ -343,6 +343,10 @@ export default async function ConsultationsPage() {
       <section className="pg-shell cs-sec" aria-labelledby="faq-title">
         <div className="cs-head">
           <h2 id="faq-title">پرسش‌های رایج</h2>
+          <p>
+            اصل ما شروع بدون ریسک است: اول ابزارهای برنامه‌ریزی و جلسه‌های نمونه را رایگان امتحان کن و بعد در صورت نیاز با حداقل هزینه تک‌درس یا بانک تست را از{" "}
+            <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
+          </p>
         </div>
         <div className="cs-faq">
           {FAQ.map((item) => (
