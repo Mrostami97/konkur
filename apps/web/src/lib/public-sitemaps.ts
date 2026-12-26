@@ -15,6 +15,7 @@ import { phase55Guides } from "../content/phase55-exam-night-and-labs";
 import { phase57Guides } from "../content/phase57-elite-and-career";
 import { phase58Guides } from "../content/phase58-postgrad-and-apply";
 import { phase80Guides } from "../content/phase80-high-intent-guides";
+import { phase81Guides } from "../content/phase81-subject-mastery-guides";
 import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGuides } from "./merged-pages";
 import { apiGetPublic } from "./api";
 import { isSupersededCalendarImage } from "./registration-notice";
@@ -192,7 +193,7 @@ export async function guideSitemapEntries(): Promise<SitemapCollection> {
   const items: SitemapEntry[] = [
     { loc: absoluteUrl(BOOKLET_ARCHIVE_PATH), lastmod: archiveLastmod },
     ...indexableBookletArchiveSubpages().map(({ path }) => ({ loc: absoluteUrl(path), lastmod: archiveLastmod })),
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides])
+    ...withoutMergedGuides([...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides])
       .filter((guide) => !publishedTypes.has(guide.slug) || publishedTypes.get(guide.slug) === "GUIDE")
       .map((guide) => {
         const share = guideShareImage(guide.slug, subjectImages, guide.title);
@@ -616,6 +617,7 @@ export function staticSitemapIndexLastmod(sitemapPath: string): string | undefin
       ...phase57Guides.map((g) => g.reviewedAtIso),
       ...phase58Guides.map((g) => g.reviewedAtIso),
       ...phase80Guides.map((g) => g.reviewedAtIso),
+      ...phase81Guides.map((g) => g.reviewedAtIso),
       "2026-12-26T10:00:00.000Z",
     ]);
   }

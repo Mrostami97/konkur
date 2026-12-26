@@ -17,6 +17,7 @@ import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
 import { phase57Guides } from "../../content/phase57-elite-and-career";
 import { phase58Guides } from "../../content/phase58-postgrad-and-apply";
 import { phase80Guides } from "../../content/phase80-high-intent-guides";
+import { phase81Guides } from "../../content/phase81-subject-mastery-guides";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { isSupersededCalendarImage } from "../../lib/registration-notice";
@@ -77,6 +78,7 @@ export async function GET() {
     ...phase57Guides,
     ...phase58Guides,
     ...phase80Guides,
+    ...phase81Guides,
   ];
   const entries: FeedEntry[] = [
     ...withoutMergedGuides(allStaticGuides)

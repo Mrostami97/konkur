@@ -446,6 +446,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-computer-tuition-fees-1406-night-pardis-azad": "_guide_master_1406_changes",
   "master-computer-free-courses-and-self-study-1406": "_guide_study_plan",
   "master-computer-universities-apply-and-phd-abroad-ranking": "_guide_master_1406_changes",
+  "operating-systems-process-threads-and-synchronization-1406": "operating-systems",
+  "data-structures-graphs-bfs-dfs-topological-scc-1406": "data-structures-algorithms",
+  "computer-architecture-memory-hierarchy-and-virtual-memory-1406": "computer-architecture",
+  "digital-logic-combinational-mux-decoder-adders-1406": "digital-logic",
+  "master-computer-1406-study-mistakes-and-percentage-recovery": "_guide_study_plan",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {
