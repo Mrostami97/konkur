@@ -499,6 +499,13 @@ export default async function BookletArchivePage({ params }: PageProps) {
                 </div>
                 <Link href="/report-cards" className="button button-secondary">مشاهدهٔ کارنامه‌ها ←</Link>
               </li>
+              <li className="ba-source">
+                <div>
+                  <strong>دوره‌ها و بانک ۸٬۱۲۳ تست تشریحی (اول رایگان، بعد حداقل هزینه)</strong>
+                  <small>دفترچه‌ها و نمونهٔ تست‌ها کاملاً رایگان‌اند؛ اگر راضی بودی فقط همان درس مورد نیازت را با حداقل هزینه فعال کن</small>
+                </div>
+                <Link href="/products" className="button button-secondary">مشاهدهٔ محصولات ←</Link>
+              </li>
             </ul>
           </section>
         )}

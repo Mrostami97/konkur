@@ -680,7 +680,8 @@ export default async function ReportCardsPage({ searchParams: pendingSearchParam
                 <strong>ثبت کارنامه‌های فردی با رضایت داوطلب</strong>
                 <p>
                   کارنامه‌های فردی (با درصد تک‌تک دروس و نتیجهٔ نهایی پذیرش) پس از ثبت رضایت صاحب کارنامه در این بخش اضافه می‌شوند. تا آن زمان، تمام جداول تجمیعی ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۰ تا ۱۴۰۵ در بالای همین صفحه و در{" "}
-                  <Link href="/rank-calculator/master-computer-engineering">تخمین رتبهٔ ارشد کامپیوتر ۱۴۰۶</Link> در دسترس است.
+                  <Link href="/rank-calculator/master-computer-engineering">تخمین رتبهٔ ارشد کامپیوتر ۱۴۰۶</Link> رایگان در دسترس است؛ بعد اگر خواستی برای رسیدن به درصدهای بالا روی تک‌درس‌ها کار کنی، از{" "}
+                  <Link href="/products">محصولات و بانک تست کنکور کامپیوتر (اول رایگان امتحان کن، بعد با حداقل هزینه بخر)</Link> استفاده کن.
                 </p>
               </aside>
             )}

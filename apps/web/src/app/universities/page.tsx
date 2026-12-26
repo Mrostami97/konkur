@@ -336,8 +336,9 @@ export default function UniversitiesHubPage() {
         برای دیدن نقشهٔ یکپارچهٔ دروس و ضرایب ۱-۲-۴، بانک ۸٬۱۲۳ تست و ابزارهای رایگان، به{" "}
         <Link href="/">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶</Link> برگرد یا همین الان{" "}
         <Link href="/selection-simulator">شبیه‌ساز انتخاب رشته با رتبه</Link>،{" "}
-        <Link href="/gpa-calculator">اثر ۲۰٪ معدل و تراز تقریبی</Link> و{" "}
-        <Link href="/study-planner">برنامهٔ مطالعهٔ هفتگی تا ۱۶ اردیبهشت</Link> خودت را محاسبه کن.
+        <Link href="/gpa-calculator">اثر ۲۰٪ معدل و تراز تقریبی</Link>،{" "}
+        <Link href="/study-planner">برنامهٔ مطالعهٔ هفتگی تا ۱۶ اردیبهشت</Link> و{" "}
+        <Link href="/products">دوره‌ها و بانک تست (اول رایگان امتحان کن، بعد با حداقل هزینه بخر)</Link> را ببین.
       </aside>
 
       <CiteDataBox

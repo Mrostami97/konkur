@@ -22,6 +22,18 @@ export function subjectSearch(slug: string, name: string, lead?: string | null) 
     };
   }
   const path = tracks.length === 1 ? tracks[0] : tracks.slice(0, -1).join("، ") + " و " + tracks.at(-1);
+  if (slug === "programming-fundamentals") {
+    return {
+      title: "مبانی کامپیوتر و برنامه‌سازی کنکور ارشد ۱۴۰۶ (ضریب ۴ و تست)",
+      description: `راهنمای کامل ${name} در کنکور ارشد ${path} ۱۴۰۶ (بستهٔ تخصصی با ضریب ۴): سرفصل C/C++، اشاره‌گر و بازگشت، منابع مرجع و تمرین رایگان.`,
+    };
+  }
+  if (slug === "linear-algebra") {
+    return {
+      title: "جبر خطی کنکور ارشد کامپیوتر ۱۴۰۶؛ سرفصل، ضریب ۲ و تست رایگان",
+      description: `راهنمای کامل ${name} در کنکور ارشد ${path} ۱۴۰۶ (بستهٔ ریاضی با ضریب ۲ و ۳): ماتریس، فضای برداری، مقادیر ویژه، منابع مرجع و تمرین رایگان.`,
+    };
+  }
   const title = `سرفصل و ضریب ${name} ارشد ${tracks[0]} ۱۴۰۶`;
   const description = `جایگاه ${name} در کنکور ارشد ${path} ۱۴۰۶ را ببین. ضریب بستهٔ امتحانی، سرفصل‌ها و ترتیب مطالعه را برای برنامه‌ریزی بررسی کن.`;
   return {
