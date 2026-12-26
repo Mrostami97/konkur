@@ -319,6 +319,7 @@ function SubjectAside({
           <Link href="/free-videos">ویدیوهای رایگان</Link>
         )}
         {learning.course ? <Link href={`/courses/${learning.course.slug}`}>دورهٔ کامل این درس</Link> : <Link href="/courses">دوره‌ها</Link>}
+        <Link href="/products">محصولات (اول رایگان، بعد حداقل هزینه)</Link>
         <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار ۱۴۰۶</Link>
         <Link href="/subject-planner">استراتژی حذف درس و ترکیب درصد ۱۴۰۶</Link>
         <Link href="/gpa-calculator">محاسبهٔ اثر معدل و تراز ۱۴۰۶</Link>

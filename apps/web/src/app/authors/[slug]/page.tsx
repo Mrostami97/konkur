@@ -99,7 +99,7 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const result = await loadContributor(params.slug);
   if (!result.contributor) return {};
   return pageMetadata({
-    title: `${result.contributor.displayName}؛ نویسندهٔ کنکور کامپیوتر`,
+    title: `${result.contributor.displayName}؛ مدرس و نویسندهٔ ارشد کامپیوتر`,
     description:
       result.contributor.shortBio ??
       `${result.contributor.displayName}${result.contributor.roleTitle ? `، ${result.contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`,
@@ -177,7 +177,7 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${absoluteUrl(path)}#webpage`,
-    name: `${contributor.displayName}؛ نویسندهٔ کنکور کامپیوتر`,
+    name: `${contributor.displayName}؛ مدرس و نویسندهٔ ارشد کامپیوتر`,
     description:
       contributor.shortBio ??
       `${contributor.displayName}${contributor.roleTitle ? `، ${contributor.roleTitle}` : ""}؛ مقاله‌ها، درس‌نامه‌ها، جزوه‌ها و دوره‌های او برای کنکور ارشد و دکتری کامپیوتر.`,
@@ -263,7 +263,10 @@ export default async function AuthorPage({ params: pendingParams }: { params: Pr
           <div className="section-heading">
             <div>
               <h2 id="author-courses">دوره‌هایی که تدریس می‌کند</h2>
-              <p>فهرست دوره‌های منتشرشده با تدریس این مدرس روی کنکور کامپیوتر.</p>
+              <p>
+                اول جلسه‌های نمونه و ابزارهای <Link className="text-link" href="/">کنکور ارشد کامپیوتر ۱۴۰۶</Link> را رایگان ببین، بعد اگر راضی بودی با حداقل هزینه از{" "}
+                <Link className="text-link" href="/products">صفحهٔ محصولات</Link> تهیه کن.
+              </p>
             </div>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
               <Link href="/instructors">فهرست مدرسان ←</Link>
