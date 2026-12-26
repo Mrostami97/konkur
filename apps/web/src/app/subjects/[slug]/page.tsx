@@ -247,24 +247,28 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل شلدون راس" },
   ],
   "data-structures-algorithms": [
+    { href: "/guides/data-structures-graphs-bfs-dfs-topological-scc-1406", label: "جمع‌بندی گراف، BFS/DFS، ترتیب توپولوژیکی و SCC ۱۴۰۶" },
     { href: "/guides/algorithms-greedy-mst-shortest-path-and-np-complete-1406", label: "جمع‌بندی حریصانه، MST، کوتاه‌ترین مسیر و NP-کامل" },
     { href: "/guides/trees-heaps-hashing-and-recurrences-konkur-guide", label: "جمع‌بندی درخت، هیپ، هش و روابط بازگشتی" },
     { href: "/guides/dynamic-programming-and-dijkstra-konkur-guide", label: "جمع‌بندی برنامه‌ریزی پویا (DP) و دایکسترا" },
     { href: "/guides/clrs-algorithms-and-data-structures-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل کتاب CLRS (کورمن)" },
   ],
   "operating-systems": [
+    { href: "/guides/operating-systems-process-threads-and-synchronization-1406", label: "جمع‌بندی فرآیند، نخ (Thread)، سمافور و همگام‌سازی ۱۴۰۶" },
     { href: "/guides/operating-systems-deadlock-and-bankers-algorithm-konkur-1406", label: "جمع‌بندی بن‌بست، الگوریتم بانکدار و ایمنی سیستم" },
     { href: "/guides/cpu-scheduling-deadlock-synchronization-konkur-guide", label: "جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست" },
     { href: "/guides/virtual-memory-paging-and-cache-konkur-guide", label: "جمع‌بندی حافظهٔ مجازی و صفحه‌بندی" },
     { href: "/guides/silberschatz-operating-systems-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل سیلبرشاتز" },
   ],
   "computer-architecture": [
+    { href: "/guides/computer-architecture-memory-hierarchy-and-virtual-memory-1406", label: "جمع‌بندی حافظهٔ مجازی، TLB و جدول صفحه ۱۴۰۶" },
     { href: "/guides/computer-architecture-pipeline-hazards-and-speedup-1406", label: "جمع‌بندی خط لوله (Pipeline)، مخاطرات و شتاب ۱۴۰۶" },
     { href: "/guides/computer-architecture-cache-mapping-and-amat-formulas-1406", label: "جمع‌بندی نگاشت حافظهٔ نهان (Cache) و فرمول AMAT" },
     { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی پایپ‌لاین، مخاطرات و مدار منطقی" },
     { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل مانو و پترسون-هنسی" },
   ],
   "digital-logic": [
+    { href: "/guides/digital-logic-combinational-mux-decoder-adders-1406", label: "جمع‌بندی مدارهای ترکیبی، MUX، دیکودر و جمع‌کننده ۱۴۰۶" },
     { href: "/guides/digital-logic-sequential-circuits-counters-and-fsm-1406", label: "جمع‌بندی مدارهای ترتیبی، شمارنده‌ها و FSM ۱۴۰۶" },
     { href: "/guides/boolean-algebra-karnaugh-flipflops-pipeline-konkur-guide", label: "جمع‌بندی جبر بول، کارنو و فلیپ‌فلاپ‌ها" },
     { href: "/guides/mano-and-patterson-architecture-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل موریس مانو" },
