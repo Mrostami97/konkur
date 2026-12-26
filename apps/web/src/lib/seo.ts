@@ -83,6 +83,18 @@ export const OWNER_PROFILE_SLUG = "mohammad-rostami";
 export const OWNER_PERSON_ID = absoluteUrl("/about#mohammad-rostami");
 export const OWNER_AVATAR_URL = "/brand/mohammad-rostami-avatar.webp";
 export const OWNER_PHOTO_URL = "/brand/mohammad-rostami.png";
+export const OWNER_SAME_AS = [
+  "https://t.me/kunkurcomputer",
+  "https://github.com/Mrostami97",
+  "https://www.youtube.com/@kunkurcomputer",
+  "https://www.aparat.com/kunkurcomputer",
+  "https://www.kaggle.com/muhammadrostami",
+  "https://huggingface.co/error1997",
+  "https://dev.to/mrostami97",
+  "https://kunkurcomputer.hashnode.dev",
+  "https://pypi.org/project/konkur-computer-rank-1406/",
+  "https://zenodo.org/records/25643550",
+] as const;
 
 export function personReference(profile: { slug: string; displayName: string }) {
   return {

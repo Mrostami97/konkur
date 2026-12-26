@@ -6,7 +6,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { EvidenceFigures } from "../../components/EvidenceFigures";
 import { evidenceStats, ownerResults } from "../../content/evidence";
 import { EXAM_DATES } from "../../lib/exam-dates";
-import { absoluteUrl, OWNER_PERSON_ID, pageMetadata, SITE_NAME } from "../../lib/seo";
+import { absoluteUrl, OWNER_PERSON_ID, OWNER_SAME_AS, pageMetadata, SITE_NAME } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "محمد رستمی، مدرس کنکور ارشد کامپیوتر از دانشگاه شریف",
@@ -62,7 +62,7 @@ const personJsonLd = [
       name: "مسایل بهینه‌سازی شبکه روی منابع افرازشده",
       url: thesisUrl,
     },
-    sameAs: [telegramUrl],
+    sameAs: [...OWNER_SAME_AS],
     // Points at the Organization the root layout already publishes on every
     // page, so the person and the site resolve as one connected entity.
     worksFor: { "@id": `${absoluteUrl("/")}#organization`, name: SITE_NAME },
@@ -209,16 +209,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-cta">
+        <section className="about-cta">
         <div>
           <span className="eyebrow">سند، نه ادعا</span>
-          <h2>نتایج دانشجویان و سؤال‌هایی که در کلاس کار شده بود</h2>
+          <h2>نتایج دانشجویان، همایش میشیگان‌تک و سؤال‌هایی که در کلاس کار شده بود</h2>
           <p>
-            از جمله سؤالی که خودم تألیف کرده بودم و در کنکور ۱۴۰۱ آمد. همه با تصویر سند اصلی، تا خودت
-            ببینی و قضاوت کنی.
+            از جمله سؤالی که خودم تألیف کرده بودم و در کنکور ۱۴۰۱ آمد و نظر صوتی دانشجوی دکتری میشیگان‌تک آمریکا دربارهٔ دورهٔ نظریهٔ زبان‌ها. سیاست ما شفاف است: اول همهٔ ابزارها و جلسه‌های نمونه را رایگان امتحان کن، بعد اگر راضی بودی با حداقل هزینه از <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
           </p>
         </div>
-        <Link className="button button-light" href="/evidence">دیدن مستندات ←</Link>
+        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+          <Link className="button button-light" href="/evidence">دیدن مستندات ←</Link>
+          <Link className="button button-light" href="/evidence#bahmani-michigan-tech">همایش دکتری میشیگان‌تک ←</Link>
+        </div>
       </section>
 
       <p className="about-footnote" style={{ fontSize: "var(--text-sm)", color: "var(--muted)", textAlign: "center" }}>
