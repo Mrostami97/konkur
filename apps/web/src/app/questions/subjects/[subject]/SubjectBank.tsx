@@ -451,6 +451,8 @@ export function SubjectBank({
           <Link href="/report-cards">بانک ۱٬۹۸۲ کارنامهٔ واقعی ۱۴۰۴ و ۱۴۰۵ ←</Link>
           <Link href={`/questions/build?subject=${encodeURIComponent(code)}`}>آزمون‌ساز: آزمون دلخواه از چند فصل ←</Link>
           <Link href="/questions/subjects">بانک فصل‌به‌فصل درس‌های دیگر ←</Link>
+          <Link href="/products">اول رایگان امتحان کن، بعد با حداقل هزینه بخر ←</Link>
+          <Link href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶ (جدول ۱-۲-۴ و ابزارها) ←</Link>
         </nav>
         </aside>
       </div>

@@ -51,6 +51,12 @@ function subjectBankSeoTitle(subject: string, title: string, total?: number): st
       ? `تست جبر خطی کنکور ارشد کامپیوتر ۱۴۰۶ (${fa(total)} تست با پاسخ)`
       : "تست جبر خطی کنکور ارشد کامپیوتر ۱۴۰۶ (پاسخ تشریحی)";
   }
+  if (total && total > 0) {
+    const withCount = `تست کنکور ارشد ${title} ۱۴۰۶ (${fa(total)} تست)`;
+    if (withCount.length <= 60) return withCount;
+    const shortCount = `تست ${title} کنکور ارشد ۱۴۰۶ (${fa(total)} تست)`;
+    if (shortCount.length <= 60) return shortCount;
+  }
   const with1406 = `تست‌های کنکور ارشد ${title} ۱۴۰۶ (فصل‌به‌فصل)`;
   return with1406.length <= 58 ? with1406 : `تست‌های فصل‌به‌فصل ${title} ۱۴۰۶`;
 }
@@ -105,6 +111,11 @@ export default async function SubjectBankPage({ params }: { params: Promise<{ su
     faq.push({
       question: "چطور فقط از یک فصل تست بزنم؟",
       answer: "زیر هر فصل سه راه هست: دیدن همهٔ تست‌های آن فصل، «تمرین تست‌به‌تست» که بعد از هر تست پاسخ را نشان می‌دهد، و «آزمون زمان‌دار» از همان فصل. برای آزمون از چند فصل با هم، آزمون‌ساز را باز کن.",
+    });
+    faq.push({
+      question: `آیا می‌توانم اول تست‌های ${subject.title} را رایگان تمرین کنم؟`,
+      answer:
+        "بله؛ در کنکور کامپیوتر اول تست‌های نمونهٔ هر فصل، ۱۶ فیلم رایگان و ابزارهای تخمین رتبه را کاملاً رایگان امتحان می‌کنی و تنها در صورت رضایت با حداقل هزینه تک‌درس یا بانک کامل ۸٬۱۲۳ تست را از صفحهٔ محصولات (/products) تهیه می‌کنی.",
     });
   }
   const budget = articles.find((article) => article.slug === `${code}-questions-per-year`);

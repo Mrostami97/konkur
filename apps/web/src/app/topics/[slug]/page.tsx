@@ -660,6 +660,14 @@ function SyllabusTopicView({
                   <span>←</span>
                 </Link>
               )}
+              <Link href="/products">
+                <span>اول رایگان، بعد با حداقل هزینه بخر</span>
+                <span>←</span>
+              </Link>
+              <Link href="/">
+                <span>مرجع کنکور ارشد کامپیوتر ۱۴۰۶</span>
+                <span>←</span>
+              </Link>
             </div>
           </div>
           <ExamToolsRail variant="topic" />
