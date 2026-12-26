@@ -173,6 +173,7 @@ const publicSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase55-exam-night-and-labs": { phase55Guides: [] },
   "../content/phase57-elite-and-career": { phase57Guides: [] },
   "../content/phase58-postgrad-and-apply": { phase58Guides: [] },
+  "../content/phase80-high-intent-guides": { phase80Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": calendarApi,
   "./seo": seo,
@@ -199,6 +200,7 @@ const rss = loadTs("../src/app/rss.xml/route.ts", {
   "../../content/phase55-exam-night-and-labs": { phase55Guides: [] },
   "../../content/phase57-elite-and-career": { phase57Guides: [] },
   "../../content/phase58-postgrad-and-apply": { phase58Guides: [] },
+  "../../content/phase80-high-intent-guides": { phase80Guides: [] },
   "../../lib/merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "../../lib/api": calendarApi,
   "../../lib/seo": seo,
@@ -280,6 +282,7 @@ const hubSitemaps = loadTs("../src/lib/public-sitemaps.ts", {
   "../content/phase55-exam-night-and-labs": { phase55Guides: [] },
   "../content/phase57-elite-and-career": { phase57Guides: [] },
   "../content/phase58-postgrad-and-apply": { phase58Guides: [] },
+  "../content/phase80-high-intent-guides": { phase80Guides: [] },
   "./merged-pages": { isMergedArticle: () => false, isMergedGuide: () => false, withoutMergedArticles: (x) => x, withoutMergedGuides: (x) => x },
   "./api": {
     apiGetPublic: async (path) => {

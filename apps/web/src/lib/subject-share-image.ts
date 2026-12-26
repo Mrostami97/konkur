@@ -441,6 +441,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "master-thesis-seminar-proposal-and-isi-paper-guide-cs": "_guide_study_plan",
   "msrt-tolimo-ielts-toefl-comparison-iran-cs-phd": "english",
   "military-service-knowledge-based-and-elites-cs-iran": "_guide_study_plan",
+  "master-computer-registration-card-and-exam-centers-1406": "_guide_master_1406_changes",
+  "master-computer-1406-results-timeline-and-selection-dates": "_guide_master_1406_changes",
+  "master-computer-tuition-fees-1406-night-pardis-azad": "_guide_master_1406_changes",
+  "master-computer-free-courses-and-self-study-1406": "_guide_study_plan",
+  "master-computer-universities-apply-and-phd-abroad-ranking": "_guide_master_1406_changes",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {
