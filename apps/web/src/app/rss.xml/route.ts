@@ -21,6 +21,7 @@ import { phase81Guides } from "../../content/phase81-subject-mastery-guides";
 import { phase82Guides } from "../../content/phase82-remaining-subjects-guides";
 import { phase84Guides } from "../../content/phase84-seasonal-and-it-mastery-guides";
 import { phase86Guides } from "../../content/phase86-advanced-chapters-guides";
+import { phase88Guides } from "../../content/phase88-msc-life-and-cs1209-guides";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { isSupersededCalendarImage } from "../../lib/registration-notice";
@@ -85,6 +86,7 @@ export async function GET() {
     ...phase82Guides,
     ...phase84Guides,
     ...phase86Guides,
+    ...phase88Guides,
   ];
   const entries: FeedEntry[] = [
     ...withoutMergedGuides(allStaticGuides)

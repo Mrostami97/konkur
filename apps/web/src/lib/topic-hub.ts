@@ -232,6 +232,11 @@ export function topicSeoDescription(
   if (summary && summary.total > 0) {
     const recentPart = summary.recentTotal > 0 ? ` و ${fa(summary.recentTotal)} تست در ۵ سال اخیر` : "";
     const full = `${fa(summary.total)} تست کنکور ارشد و دکتری مبحث «${shortTopic}» از ${subjectTitle} (${fa(summary.solved)} حل تشریحی${recentPart})؛ بودجه‌بندی سال‌به‌سال و تمرین مستقیم.`;
+    if (full.length >= 120 && full.length <= 158) return full;
+    if (full.length < 120) {
+      const padded = `${full.slice(0, -1)} و رایگان در کنکور کامپیوتر.`;
+      if (padded.length <= 158) return padded;
+    }
     if (full.length <= 158) return full;
     const compact = `${fa(summary.total)} تست کنکور مبحث «${shortTopic}» (${subjectTitle}) با ${fa(summary.solved)} پاسخ تشریحی، روند سال‌به‌سال و لینک تمرین مستقیم.`;
     if (compact.length <= 158) return compact;

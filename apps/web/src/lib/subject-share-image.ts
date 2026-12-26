@@ -466,6 +466,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "operating-systems-disk-scheduling-and-inode-file-systems-1406": "operating-systems",
   "computer-architecture-addressing-modes-interrupts-and-dma-1406": "computer-architecture",
   "master-computer-english-grammar-and-cs-terms-1406": "english",
+  "master-computer-dormitory-scholarship-and-living-costs-tehran-1406": "_guide_master_1406_changes",
+  "master-computer-working-while-studying-and-class-schedules-1406": "_guide_study_plan",
+  "master-computer-changing-orientation-and-transfer-rules-1406": "_guide_master_1406_changes",
+  "computer-science-1209-mathematical-logic-and-computability-1406": "discrete-math",
+  "master-computer-interview-and-portfolio-for-ta-and-labs-1406": "_guide_study_plan",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {
