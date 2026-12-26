@@ -27,12 +27,15 @@ const loadInstructors = cache(async () => {
   }
 });
 
+const INSTRUCTORS_TITLE = "مدرسان کنکور ارشد کامپیوتر ۱۴۰۶؛ سوابق، شریف و دوره‌ها";
+const INSTRUCTORS_DESCRIPTION =
+  "آشنایی با مدرسان کنکور ارشد و دکتری کامپیوتر ۱۴۰۶ (کارشناسی ارشد دانشگاه شریف): سوابق تدریس، مستندات، همایش میشیگان‌تک و شروع رایگان پیش از خرید کم‌هزینه.";
+
 export async function generateMetadata(): Promise<Metadata> {
   const instructors = await loadInstructors();
   return pageMetadata({
-    title: "مدرسان کنکور کامپیوتر",
-    description:
-      "آشنایی با مدرسان دوره‌های کنکور ارشد و دکتری کامپیوتر: سوابق تحصیلی و تدریس، دوره‌های منتشرشده و امکان رزرو مشاوره.",
+    title: INSTRUCTORS_TITLE,
+    description: INSTRUCTORS_DESCRIPTION,
     path: "/instructors",
     noIndex: instructors === null || instructors.length === 0,
   });
@@ -45,8 +48,8 @@ export default async function InstructorsPage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/instructors")}#webpage`,
-      name: "مدرسان کنکور کامپیوتر",
-      description: "آشنایی با مدرسان دوره‌های کنکور ارشد و دکتری کامپیوتر: سوابق تحصیلی و تدریس، دوره‌های منتشرشده و امکان رزرو مشاوره.",
+      name: INSTRUCTORS_TITLE,
+      description: INSTRUCTORS_DESCRIPTION,
       url: absoluteUrl("/instructors"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -143,14 +146,16 @@ export default async function InstructorsPage() {
             <h3>نمونهٔ رایگان پیش از تصمیم‌گیری</h3>
             <p>
               پیش از ثبت‌نام می‌توانی جلسه‌های نمونهٔ رایگان هر دوره را بدون نیاز به خرید در{" "}
-              <Link className="text-link" href="/free-videos">صفحهٔ ویدیوهای رایگان</Link> ببینی و شیوهٔ بیان و
-              جزوه‌نویسی مدرس را بسنجی.
+              <Link className="text-link" href="/free-videos">صفحهٔ ویدیوهای رایگان</Link> ببینی، با ابزارهای{" "}
+              <Link className="text-link" href="/">کنکور ارشد کامپیوتر ۱۴۰۶</Link> شروع کنی و تنها در صورت رضایت با حداقل هزینه تک‌درس را از{" "}
+              <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کنی.
             </p>
           </article>
           <article className="pg-card">
             <h3>مستندات واقعی، بدون ادعای بی‌پشتوانه</h3>
             <p>
-              سوابق تحصیلی، پایان‌نامه و مستندات تطبیق کلاس با سؤالات کنکور به‌همراه کارنامهٔ شاگردان در{" "}
+              سوابق تحصیلی، پایان‌نامه و مستندات تطبیق کلاس با سؤالات کنکور به‌همراه{" "}
+              <Link className="text-link" href="/evidence#bahmani-michigan-tech">نظر صوتی دانشجوی دکتری میشیگان‌تک</Link> در{" "}
               <Link className="text-link" href="/evidence">صفحهٔ مستندات تدریس</Link> و{" "}
               <Link className="text-link" href="/editorial-policy">سیاست تحریریه</Link> قابل بررسی است.
             </p>

@@ -16,6 +16,7 @@ import {
   type EvidenceDocument,
 } from "../../content/evidence";
 import { toEnglishDigits, toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import "./evidence.css";
 
@@ -62,6 +63,31 @@ function summaryOf(items: EvidenceDocument[]) {
 
 const headline = studentResults.filter((item) => item.student && item.hero && item.category === "کارنامه");
 const orderedDocuments = timeline.flatMap((group) => group.items);
+
+const EVIDENCE_FAQS = [
+  {
+    question: "آیا مستندات تطبیق سؤالات کنکور و کارنامه‌های این صفحه همراه با سند اصلی هستند؟",
+    answer:
+      "بله؛ کنار هر ادعا (از سؤال تألیفی سال ۱۴۰۱ و تطبیق ۹ از ۱۲ تست داده‌ساختار و الگوریتم کنکور ۱۴۰۵ تا کارنامه‌های شاگردان)، تصویر سند اصلی و ارجاع دقیق سال و شمارهٔ سؤال منتشر شده است تا خود داوطلب مستقلاً بررسی کند.",
+  },
+  {
+    question: "نظر دانشجوی دکتری دانشگاه میشیگان‌تک دربارهٔ دورهٔ نظریهٔ زبان‌ها و ویدیوی همایش اپلای کجاست؟",
+    answer:
+      "در همین صفحه (بخش #bahmani-michigan-tech) پیام صوتی ۵۰ ثانیه‌ای سرکار خانم بهمنی (دانشجوی دکتری علوم کامپیوتر و هوش مصنوعی میشیگان‌تک آمریکا، کسب نمرهٔ A با ۹۴+ از ۱۰۰ در درس دکتری TOC) به‌همراه متن کامل ویس و ویدیوی ۷۵ دقیقه‌ای همایش اپلای هوش مصنوعی به‌صورت رایگان قابل پخش است.",
+  },
+  {
+    question: "چطور پیش از خرید دوره یا بانک تست، کیفیت تدریس را رایگان امتحان کنم؟",
+    answer:
+      "سیاست کنکور کامپیوتر «اول کاملاً رایگان استفاده و امتحان کن، بعد اگر راضی بودی با حداقل هزینه بخر» است: ابتدا ۱۶ فیلم رایگان (/free-videos)، درس‌نامه‌ها، ۳۱۰ دفترچه PDF و تست‌های نمونه را بدون ثبت‌نام امتحان کن و تنها در صورت رضایت تک‌درس یا بانک کامل را از /products تهیه کن.",
+  },
+  {
+    question: "نتایج شاگردان در این صفحه و صفحهٔ نتایج چگونه ثبت می‌شوند؟",
+    answer:
+      "نتایج تنها با رضایت خود شاگرد و بدون افشای اطلاعات غیرضروری منتشر می‌شوند و هیچ عددی به‌عنوان تضمین رتبه ارائه نمی‌شود؛ فهرست کامل نتایج به تفکیک سال در /results در دسترس است.",
+  },
+] as const;
+
+const evidenceFaqSchema = faqSchemaFromPairs([...EVIDENCE_FAQS], absoluteUrl("/evidence"));
 
 const jsonLd = [
   {
@@ -139,6 +165,7 @@ const jsonLd = [
       { "@type": "ListItem", position: 2, name: "مستندات و نتایج", item: absoluteUrl("/evidence") },
     ],
   },
+  ...(evidenceFaqSchema ? [evidenceFaqSchema] : []),
 ];
 
 export default function EvidencePage() {
@@ -338,14 +365,30 @@ export default function EvidencePage() {
         <Link className="text-link" href="/about">بیشتر دربارهٔ من ←</Link>
       </section>
 
+      <section className="surface-card" aria-labelledby="evidence-faq-title" style={{ marginTop: "1.5rem" }}>
+        <h2 id="evidence-faq-title" style={{ marginBottom: "0.75rem" }}>پرسش‌های رایج دربارهٔ مستندات تدریس و نتایج شاگردان</h2>
+        <div className="faq-list">
+          {EVIDENCE_FAQS.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="about-cta">
         <div>
           <span className="eyebrow eyebrow-dark">قدم بعدی</span>
           <h2>به‌جای عددها، اول کاملاً رایگان خود کلاس را امتحان کن</h2>
-          <p>ویدیوها و بخش‌های رایگان هر درس را ببین و اگر راضی بودی با حداقل هزینه تهیه کن، یا یک جلسهٔ مشاوره بگذار.</p>
+          <p>
+            ویدیوها، ابزارهای <Link className="text-link" href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link> و بخش‌های رایگان هر درس را ببین و اگر راضی بودی با حداقل هزینه از{" "}
+            <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن، یا یک جلسهٔ مشاوره بگذار.
+          </p>
         </div>
         <div className="evidence-cta-actions">
           <Link className="button button-light" href="/free-videos">ویدیوهای رایگان</Link>
+          <Link className="button evidence-cta-secondary" href="/products">محصولات (شروع رایگان)</Link>
           <Link className="button evidence-cta-secondary" href="/results">جدول رتبه‌های شاگردان</Link>
           <Link className="button evidence-cta-secondary" href="/consultations">مشاوره با من</Link>
         </div>
