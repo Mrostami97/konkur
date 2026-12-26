@@ -416,6 +416,19 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                     </Link>
                   </li>
                 )}
+                {subject === "automata" && (
+                  <li>
+                    <Link href="/evidence#bahmani-michigan-tech" className="cr-handout">
+                      <span className="cr-handout-icon" aria-hidden="true">
+                        <Glyph name="shield" />
+                      </span>
+                      <span className="cr-handout-text">
+                        <strong>نظر صوتی دانشجوی دکتری آمریکا (نمرهٔ A در PhD TOC) و همایش اپلای</strong>
+                        <small>سرکار خانم بهمنی (Michigan Tech) با فیلم‌های همین دوره بالای ۹۴ از ۱۰۰ گرفت — شنیدن ویس و تماشای همایش</small>
+                      </span>
+                    </Link>
+                  </li>
+                )}
               </ul>
             </section>
           )}

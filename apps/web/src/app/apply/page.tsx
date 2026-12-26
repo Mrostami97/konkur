@@ -143,9 +143,25 @@ export default function ApplyHubPage() {
 
       <ApplyHubClient summary={summary} topUniversities={topUniversities} profiles={profiles} />
 
+      <section className="apl-card" aria-labelledby="apl-seminar-title">
+        <div className="apl-card-head">
+          <div>
+            <h2 id="apl-seminar-title">ویدیوی کامل همایش اپلای و هوش مصنوعی (دکتری دانشگاه میشیگان‌تک آمریکا)</h2>
+            <p>
+              همایش رایگان ۷۵ دقیقه‌ای با حضور <strong>سرکار خانم بهمنی</strong> (دانشجوی دکتری هوش مصنوعی دانشگاه Michigan Tech آمریکا)
+              شامل ادامه تحصیل، اپلای کامپیوتر، بررسی گرایش هوش مصنوعی و پرسش‌وپاسخ؛ همراه با پیام صوتی ایشان دربارهٔ کسب نمرهٔ A (بالای ۹۴ از ۱۰۰) در درس PhD TOC.
+            </p>
+          </div>
+          <Link className="apl-tab apl-tab-active" href="/evidence#bahmani-michigan-tech">
+            تماشای همایش و شنیدن ویس ←
+          </Link>
+        </div>
+      </section>
+
       <section className="apl-sec" aria-labelledby="apl-guides-title">
         <h2 id="apl-guides-title">راهنماهای تکمیلی اپلای، پژوهش ارشد، آزمون زبان و سربازی هوشمند</h2>
         <div className="apl-inline-links">
+          <Link href="/evidence#bahmani-michigan-tech">ویدیوی همایش اپلای دکتری میشیگان‌تک و شواهد دانشجویان ←</Link>
           <Link href="/guides/apply-computer-science-checklist-cold-email-sop-cv">چک‌لیست ۱۲ ماههٔ اپلای کامپیوتر (SOP، CV و فاند) ←</Link>
           <Link href="/guides/master-thesis-seminar-proposal-and-isi-paper-guide-cs">راهنمای سمینار، پایان‌نامه ارشد و نگارش مقاله ISI ←</Link>
           <Link href="/guides/msrt-tolimo-ielts-toefl-comparison-iran-cs-phd">مقایسهٔ MSRT، تولیمو، MHLE، آیلتس و تافل ←</Link>

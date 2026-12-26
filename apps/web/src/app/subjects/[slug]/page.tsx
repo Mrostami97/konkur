@@ -209,6 +209,15 @@ function LearnBlock({ title, learning }: { title: string; learning: SubjectLearn
           <p>مشاورت برایت برنامه می‌چیند و انجام هر کار را در پنلت می‌بیند.</p>
           <span className="rd-learn-go">مشاوره ←</span>
         </Link>
+        {learning.slug === "automata" && (
+          <Link className="rd-learn-card rd-learn-free" href="/evidence#bahmani-michigan-tech">
+            <span className="rd-learn-icon"><Glyph name="shield" /></span>
+            <small>شاهد صوتی و ویدیویی · PhD آمریکا</small>
+            <strong>نمرهٔ A (بالای ۹۴٪) در PhD TOC میشیگان‌تک</strong>
+            <p>نظر صوتی سرکار خانم بهمنی (دانشجوی دکتری هوش مصنوعی آمریکا) دربارهٔ دورهٔ نظریه و ویدیوی همایش اپلای را ببین.</p>
+            <span className="rd-learn-go">شنیدن ویس و تماشای همایش ←</span>
+          </Link>
+        )}
       </div>
     </section>
     </>

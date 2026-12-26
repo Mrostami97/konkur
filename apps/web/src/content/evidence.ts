@@ -46,6 +46,33 @@ export interface EvidenceVideo {
   telegramUrl: string;
 }
 
+export interface InternationalStudentEvidence {
+  id: string;
+  name: string;
+  credential: string;
+  university: string;
+  courseUsed: string;
+  gradeBadge: string;
+  photo: EvidenceImage;
+  voice: {
+    src: string;
+    title: string;
+    description: string;
+    duration: string;
+    isoDuration: string;
+    transcript: string;
+  };
+  seminar: {
+    title: string;
+    description: string;
+    duration: string;
+    isoDuration: string;
+    embedUrl: string;
+    watchUrl: string;
+    topics: readonly string[];
+  };
+}
+
 export interface EvidenceStat {
   label: string;
   value: string;
@@ -310,6 +337,51 @@ export const studentVideo: EvidenceVideo = {
   description: "آرش ذوالفقاری، همان شاگردی که در دکتری ۱۶ تست ساختمان داده و الگوریتم را درست زد و حالا دانشجوی دکتری هوش مصنوعی شریف است، دربارهٔ منابعی که خواند می‌گوید.",
   duration: "۱:۳۰",
   telegramUrl: "https://t.me/Konkur_answer/4828",
+};
+
+/**
+ * Supplied by the owner with the student's consent on 2026-12-26:
+ * voice testimonial (.ogg), photo (.jpg), and public seminar video (Google Drive).
+ */
+export const bahmaniEvidence: InternationalStudentEvidence = {
+  id: "bahmani-michigan-tech",
+  name: "سرکار خانم بهمنی",
+  credential: "دانشجوی دکتری هوش مصنوعی و علوم کامپیوتر · دانشگاه میشیگان‌تک (Michigan Tech) آمریکا",
+  university: "Michigan Technological University (USA)",
+  courseUsed: "دورهٔ نظریه زبان‌ها و ماشین‌ها (Theory of Computation)",
+  gradeBadge: "نمرهٔ A (بالای ۹۴ از ۱۰۰) در PhD TOC",
+  photo: {
+    src: "/evidence/bahmani-michigan-tech.jpg",
+    alt: "سرکار خانم بهمنی، دانشجوی دکتری هوش مصنوعی دانشگاه میشیگان‌تک آمریکا و شاگرد دورهٔ نظریه زبان‌ها و ماشین‌ها",
+    width: 640,
+    height: 640,
+  },
+  voice: {
+    src: "/evidence/bahmani-michigan-tech-toc-voice.ogg",
+    title: "نظر صوتی سرکار خانم بهمنی دربارهٔ دورهٔ نظریه زبان‌ها و ماشین‌ها",
+    description:
+      "سرکار خانم بهمنی، دانشجوی دکتری دپارتمان علوم کامپیوتر دانشگاه میشیگان‌تک آمریکا، توضیح می‌دهد چطور فیلم‌های کلاس نظریه زبان‌ها و ماشین‌های محمد رستمی به او کمک کرد در درس PhD Theory of Computation نمرهٔ A (شروع بازهٔ A از ۹۴ از ۱۰۰) بگیرد.",
+    duration: "۰:۵۰",
+    isoDuration: "PT50S",
+    transcript:
+      "سلام دوستان وقتتون بخیر. من PhD دپارتمان CS میشیگان‌تک هستم. برای ترم اسپرینگ پارسال درس TOC رو داشتم که همون نظریهٔ زبان‌های پیشرفتهٔ خودمون می‌شه تو ایران. از طریق یکی از دوستان با کانال و آقای رستمی آشنا شدم؛ ازشون کمک گرفتم، فیلم‌هاشون رو دیدم — فیلم‌هایی که در واقع مال کلاسشون هست رو برام فرستادن — واقعاً کمک‌کننده بود. مرسی از زحماتشون و خداروشکر تونستم که نمرهٔ A هم بگیرم، چون از ۱۰۰ در واقع Aمون از ۹۴ شروع می‌شد. می‌خواستم ازشون تشکر کنم و واقعاً بگم خیلی ساپورتیو بودند و کمک کردند. مرسی از کمکاتون و توضیح‌های خوبتون آقای رستمی، ممنون.",
+  },
+  seminar: {
+    title: "ویدیوی کامل همایش اپلای، ادامه تحصیل و گرایش هوش مصنوعی با حضور خانم بهمنی",
+    description:
+      "ضبط کامل همایش آموزشی و پرسش‌وپاسخ با حضور سرکار خانم بهمنی (دکتری هوش مصنوعی دانشگاه میشیگان‌تک آمریکا) دربارهٔ مسیر ادامه تحصیل، اپلای کامپیوتر، بررسی گرایش هوش مصنوعی و ایجاد انگیزه برای دانشجویان.",
+    duration: "۱:۱۴:۳۳",
+    isoDuration: "PT1H14M33S",
+    embedUrl: "https://drive.google.com/file/d/1PirnyE4xPpnOgLhPxiJRPdR4QqjODipL/preview",
+    watchUrl: "https://drive.google.com/file/d/1PirnyE4xPpnOgLhPxiJRPdR4QqjODipL/view",
+    topics: [
+      "بحث‌های مربوط به ادامه تحصیل در کارشناسی ارشد و دکتری",
+      "بحث‌های مربوط به اپلای و تجربهٔ تحصیل دکتری در آمریکا",
+      "بررسی تخصصی گرایش هوش مصنوعی",
+      "ایجاد انگیزه و جهت‌دهی مسیر برای دانشجویان کامپیوتر",
+      "پرسش و پاسخ مستقیم با دانشجویان",
+    ],
+  },
 };
 
 /** The owner's own konkur results, shown on /about. */
