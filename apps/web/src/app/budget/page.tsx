@@ -11,7 +11,7 @@ import "./budget.css";
 
 const BUDGET_PAGE_TITLE = "بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ | جدول هر درس در ۱۷ سال";
 const BUDGET_PAGE_DESCRIPTION =
-  "در دفترچهٔ ۱۴۰۵، از ۱۱۵ سؤال مهندسی کامپیوتر، ۸۴ سؤال از درس‌های مشترک با ۱۴۰۶ بود. تعداد سؤال هر درس از ۱۳۸۹ تا ۱۴۰۵، پاسخ تشریحی و فایل CSV را ببین.";
+  "جدول رایگان بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (۱۷ سال): از ۱۱۵ سؤال مهندسی کامپیوتر، ۸۴ سؤال مشترک با ۱۴۰۶ است؛ تعداد تست هر درس و CSV رایگان.";
 const CE_CSV = "https://mrostami97.github.io/konkur-computer-1406/data/budget-ce-1277-1389-1405.csv";
 
 const BUDGET_FAQS = [
@@ -297,6 +297,7 @@ export default function BudgetPage() {
             <li><Link href="/guides/c-cpp-pointers-recursion-programming-konkur-guide-1406">جمع‌بندی مبانی برنامه‌سازی ۱۴۰۶ (اشاره‌گر و بازگشت C/C++)</Link></li>
             <li><Link href="/guides/ai-search-csp-games-bayesian-ml-konkur-guide-1406">جمع‌بندی هوش مصنوعی ۱۴۰۶ (A*، آلفابتا، CSP و یادگیری ماشین)</Link></li>
             <li><Link href="/guides/discrete-math-and-probability-formulas-konkur-guide-1406">جمع‌بندی فرمول‌های گسسته، گراف و احتمال کنکور ۱۴۰۶</Link></li>
+            <li><Link href="/products">محصولات و بانک تست کنکور کامپیوتر؛ اول رایگان امتحان کن، بعد با حداقل هزینه بخر</Link></li>
           </ul>
           <p className="bd-note">تعداد تست‌ها از بانک سؤال کنکور کامپیوتر است که دفترچه‌ها را سؤال‌به‌سؤال با کلید تطبیق داده؛ سؤال‌های حذف‌شده هم شمرده شده‌اند. درصدها میانهٔ کارنامه‌های منتشرشدهٔ قبولی سهمیهٔ آزاد مهندسی کامپیوترند و فقط گروه‌های دست‌کم ۱۰ نفره آمده‌اند. آمار سال‌های گذشته پیش‌بینی قطعی برای کنکور ۱۴۰۶ نیست.</p>
           <CiteDataBox

@@ -26,7 +26,7 @@ interface Offering {
 const ANNUAL_PRICE_RIAL = 150_000_000;
 const SESSION_PRICE_RIAL = 3_000_000;
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 async function loadOfferings() {
   try {

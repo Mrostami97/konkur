@@ -6,7 +6,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { absoluteUrl, pageMetadata, personReference, publicBio } from "../../lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 interface Instructor {
   id: string;

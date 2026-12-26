@@ -38,7 +38,7 @@ import {
 import "../../questions/questions.css";
 import "./topic.css";
 
-export const revalidate = 60;
+export const revalidate = 300;
 export function generateStaticParams() {
   return [];
 }

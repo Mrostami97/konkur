@@ -163,7 +163,7 @@
 
 /* ---------------------------------------------------------------- timeline */
 .ev-timeline { position: relative; margin-top: 1rem; }
-.ev-year { position: relative; padding-top: 2.4rem; scroll-margin-top: 185px; }
+.ev-year { position: relative; padding-top: 2.4rem; scroll-margin-top: 185px; content-visibility: auto; contain-intrinsic-size: 1px 650px; }
 .ev-year-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.3rem; }
 .ev-year-num {
   font-size: clamp(3rem, 7vw, 4.6rem);

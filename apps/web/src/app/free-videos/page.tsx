@@ -29,7 +29,7 @@ import "../landing.css";
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
 // once by /internal/revalidate after an edit or a deploy. Rendering this page on every request
 // made it slow under crawler bursts (2026-10-29).
-export const revalidate = 60;
+export const revalidate = 300;
 
 type Course = Pick<CatalogCourse, "slug" | "title" | "subject" | "previewCount" | "hasVideo">;
 
@@ -461,6 +461,7 @@ export default async function FreeVideosPage() {
           </div>
           <div className="lp-channel-bar" style={{ marginTop: "1rem" }}>
             <Link href="/" className="lp-jump-chip">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
+            <Link href="/products" className="lp-jump-chip">اول رایگان ببین، بعد با حداقل هزینه تک‌درس بخر ←</Link>
             <Link href="/courses" className="lp-jump-chip">مشاهدهٔ دوره‌های کامل کنکور ←</Link>
             <Link href="/questions/subjects" className="lp-jump-chip">بانک ۸٬۱۲۳ تست تشریحی ←</Link>
             <Link href="/articles/master-computer-references-1406" className="lp-jump-chip">منابع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>

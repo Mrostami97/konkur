@@ -9,6 +9,8 @@ import { StructuredData } from "../../../components/StructuredData";
 import { toPersianDigits } from "../../../lib/format";
 import "../questions.css";
 
+export const revalidate = 300;
+
 const bankCounts = cache(async (): Promise<BankCounts | null> => {
   try {
     return await apiGetPublic<BankCounts>("/questions/counts", { revalidate: 600 });
@@ -184,7 +186,7 @@ export default async function SubjectsIndexPage() {
             <Link href="/budget">بودجه‌بندی کنکور ارشد کامپیوتر ۱۴۰۶ (تعداد سؤالات ۱۳۸۹ تا ۱۴۰۵) ←</Link>
             <Link href="/guides/booklets-and-answer-keys">آرشیو PDF دفترچه و کلید رسمی کنکور ارشد و دکتری ←</Link>
             <Link href="/lesson-notes">درس‌نامه‌ها و تمرین‌های حل‌شده به تفکیک درس ←</Link>
-            <Link href="/products">مشاهدهٔ بسته‌های بانک تست، جزوه‌ها و دوره‌های ویدیویی ←</Link>
+            <Link href="/products">محصولات آموزشی و بانک تست؛ اول رایگان امتحان کن، بعد با حداقل هزینه بخر ←</Link>
           </nav>
         </section>
       </SubjectsIndex>

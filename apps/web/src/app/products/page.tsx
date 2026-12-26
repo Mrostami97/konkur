@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { formatToman, toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { TELEGRAM_URL } from "../../lib/site-nav";
 import { subjects as EDITORIAL_SUBJECTS } from "../../content/editorial";
@@ -23,7 +24,30 @@ import {
 import { ProductsFilterShell, type ProductTabMeta } from "./ProductsFilterShell";
 import "./products.css";
 
-export const revalidate = 60;
+export const revalidate = 300;
+
+const PRODUCTS_FAQS = [
+  {
+    question: "آیا قبل از خرید محصولات کنکور کامپیوتر می‌توانم اول رایگان امتحان کنم؟",
+    answer:
+      "بله؛ سیاست اصلی سایت کنکور کامپیوتر این است که اول کاملاً رایگان استفاده و امتحان کنی: جلسه‌های نمونهٔ دوره‌های ویدیویی، ۱۶ فیلم رایگان، فصل نمونهٔ جزوه‌ها، ۳۱۰ دفترچه PDF و تست‌های نمونه رایگان‌اند و بعد در صورت رضایت با حداقل هزینه تهیه می‌کنی.",
+  },
+  {
+    question: "آیا مجبور به خرید پکیج‌های گران و کامل هستم یا امکان خرید تک‌درس وجود دارد؟",
+    answer:
+      "خیر؛ هیچ اجباری به خرید پکیج‌های چندمیلیونی نیست. هر درس (مثل داده‌ساختارها و الگوریتم‌ها، نظریهٔ زبان‌ها و ماشین‌ها یا جزوهٔ سیستم‌عامل و بانک تست تک‌درس) جداگانه و با حداقل هزینه قابل تهیه است.",
+  },
+  {
+    question: "آیا دوره‌ها، جزوه‌ها و بانک تست مطابق سرفصل و ضرایب جدید ۱۴۰۶ هستند؟",
+    answer:
+      "بله؛ تمام بانک ۸٬۱۲۳ تست تشریحی، جزوه‌ها و دوره‌های تخصصی دقیقاً بر اساس سرفصل رسمی ۱۴۰۶ (مجموعه‌های ۱۲۷۷ با ضرایب ۱-۲-۴، ۱۲۷۶، ۱۲۰۹ و دکتری ۲۳۵۴/۲۳۵۸) دسته‌بندی شده‌اند.",
+  },
+  {
+    question: "پس از خرید، دسترسی به دوره یا بانک تست چطور فعال می‌شود؟",
+    answer:
+      "بلافاصله پس از ثبت سفارش و تأیید پرداخت، دسترسی دائمی یا دوره‌ای محصول در پنل کاربری سایت فعال می‌شود و در صورت نیاز پشتیبانی تلگرام (@kunkurcomputer) همراهت است.",
+  },
+] as const;
 
 interface PublicTrialSummary {
   enabled: boolean;
@@ -136,6 +160,8 @@ export default async function ProductsPage() {
     ...catalog.mixedBundles.map((item) => ({ name: item.product.title, url: absoluteUrl("/products") })),
   ];
 
+  const productsFaqSchema = faqSchemaFromPairs([...PRODUCTS_FAQS], absoluteUrl("/products"));
+
   const structured = [
     {
       "@context": "https://schema.org",
@@ -171,6 +197,7 @@ export default async function ProductsPage() {
         { "@type": "ListItem", position: 2, name: "محصولات", item: absoluteUrl("/products") },
       ],
     },
+    ...(productsFaqSchema ? [productsFaqSchema] : []),
   ];
 
   const tabs: ProductTabMeta[] = [
@@ -581,7 +608,17 @@ export default async function ProductsPage() {
         />
       )}
 
-      <div className="pr-wrap" style={{ paddingBottom: "clamp(2.5rem, 5vw, 4rem)" }}>
+      <div className="pr-wrap" style={{ paddingBottom: "clamp(2.5rem, 5vw, 4rem)", display: "grid", gap: "1.25rem" }}>
+        <section className="pr-help" aria-labelledby="pr-faq-title" style={{ display: "grid", gap: "0.75rem" }}>
+          <h2 id="pr-faq-title" style={{ margin: 0 }}>پرسش‌های پرتکرار دربارهٔ خرید و استفادهٔ رایگان از محصولات</h2>
+          {PRODUCTS_FAQS.map((item) => (
+            <details key={item.question} open={item === PRODUCTS_FAQS[0]} style={{ borderBottom: "1px solid var(--border, #e2e8f0)", paddingBottom: "0.65rem" }}>
+              <summary style={{ cursor: "pointer", fontWeight: 700, lineHeight: 1.8 }}>{item.question}</summary>
+              <p style={{ margin: "0.45rem 0 0", lineHeight: 1.9 }}>{item.answer}</p>
+            </details>
+          ))}
+        </section>
+
         <section className="pr-help" aria-labelledby="pr-help-title">
           <div>
             <h2 id="pr-help-title">سؤالی دربارهٔ انتخاب یا فعال‌سازی محصول داری؟</h2>
