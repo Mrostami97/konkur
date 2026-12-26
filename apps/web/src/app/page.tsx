@@ -358,6 +358,11 @@ const HOME_QUICK_WIN_CLUSTERS: readonly { href: string; label: string; tag: stri
   { href: "/guides/working-candidate-study-plan", label: "برنامهٔ کنکور ارشد برای داوطلبان شاغل", tag: "شاغلین" },
   { href: "/consultations", label: "مشاورهٔ تخصصی کنکور ارشد کامپیوتر (تک‌جلسه‌ای)", tag: "مشاوره" },
   { href: "/students", label: "مرجع دانشجویان کامپیوتر (چارت، معدل ترم و ابزار فنی)", tag: "دانشجویی" },
+  { href: "/apply", label: "پایگاه ۱٬۱۳۶ دادهٔ واقعی اپلای کامپیوتر (۵۰ دانشگاه)", tag: "اپلای" },
+  { href: "/evidence#bahmani-michigan-tech", label: "شواهد واقعی، ویس PhD میشیگان‌تک و همایش اپلای", tag: "سند واقعی" },
+  { href: "/products", label: "محصولات (اول رایگان امتحان کن، بعد حداقل هزینه)", tag: "شروع رایگان" },
+  { href: "/questions/subjects/programming-fundamentals", label: "بانک تست رایگان مبانی برنامه‌سازی ۱۴۰۶ (ضریب ۴)", tag: "درس جدید" },
+  { href: "/questions/subjects/linear-algebra", label: "بانک تست رایگان جبر خطی ۱۴۰۶ (ضریب ۲ ریاضی)", tag: "درس جدید" },
 ];
 
 const HOME_FEATURED_VIDEO_IDS = new Set([

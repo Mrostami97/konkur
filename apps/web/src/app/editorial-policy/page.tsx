@@ -6,7 +6,7 @@ import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد",
-  description: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد، عددها و حل تست‌ها از چه منبعی می‌آیند و اگر خطایی دیدی چگونه گزارش دهی.",
+  description: "مطالب کنکور کامپیوتر را محمد رستمی (ارشد شریف) می‌نویسد؛ منبع اعداد رسمی سنجش و ۱٬۹۸۲ کارنامه، روش حل تست‌ها و گزارش اصلاح خطاها را ببین.",
   path: "/editorial-policy",
 });
 
@@ -16,7 +16,7 @@ const structured = [
     "@type": "WebPage",
     "@id": `${absoluteUrl("/editorial-policy")}#webpage`,
     name: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد",
-    description: "مطالب کنکور کامپیوتر را چه کسی می‌نویسد، عددها و حل تست‌ها از چه منبعی می‌آیند و اگر خطایی دیدی چگونه گزارش دهی.",
+    description: "مطالب کنکور کامپیوتر را محمد رستمی (ارشد شریف) می‌نویسد؛ منبع اعداد رسمی سنجش و ۱٬۹۸۲ کارنامه، روش حل تست‌ها و گزارش اصلاح خطاها را ببین.",
     url: absoluteUrl("/editorial-policy"),
     inLanguage: "fa-IR",
     isPartOf: { "@id": absoluteUrl("/#website") },

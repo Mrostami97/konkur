@@ -90,7 +90,7 @@ const PHD_SETS_TABLE = [
     language: "گروه ۱: زبان انگلیسی",
     math: "گروه ۴ (بخش ریاضی/الگوریتم): آمار و احتمال، ریاضیات گسسته، ساختمان داده و الگوریتم",
     specialized: "گروه ۴ (بخش زیستی): زیست‌شناسی سلولی و مولکولی",
-    href: "/guides/phd-computer-science-subjects-1406",
+    href: "/guides/phd-computer-science-1406",
   },
 ] as const;
 

@@ -114,8 +114,8 @@ function copyFor({ year, entry, track, path }: ArchiveSelection) {
   const yearLabel = toPersianDigits(year);
   if (path === BOOKLET_ARCHIVE_PATH) return { title, description };
   if (!entry) return {
-    title: `دفترچه‌های کنکور کامپیوتر ${yearLabel}`,
-    description: `مجموعهٔ آزمون ${yearLabel} را انتخاب کن تا دفترچهٔ سؤال و کلید همان سال را روی سایت ببینی یا دانلود کنی.`,
+    title: `دانلود دفترچه و کلید کنکور کامپیوتر ${yearLabel} (ارشد و دکتری)`,
+    description: `دانلود رایگان PDF دفترچهٔ سؤالات و کلید نهایی سنجش کنکور ارشد و دکتری کامپیوتر، IT و علوم کامپیوتر سال ${yearLabel} با مشاهدهٔ آنلاین و تطبیق سرفصل ۱۴۰۶.`,
   };
   const prefix = entry.collection.slug === "phd" ? "دکتری " : `${entry.collection.label}، `;
   const label = track ? prefix + track.label : entry.collection.label;

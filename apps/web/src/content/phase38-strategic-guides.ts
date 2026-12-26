@@ -89,7 +89,7 @@ export const phase38StrategicGuides: readonly Phase38StrategicGuide[] = [
           "بررسی عدم وجود «محرومیت یک‌سالهٔ روزانه» در صورت قبولی روزانه در کنکور ارشد ۱۴۰۵ و عدم انصراف یا ثبت‌نام.",
         ],
         links: [
-          { label: "تقویم رسمی ثبت‌نام و برگزاری ارشد ۱۴۰۶", href: "/articles/registration-calendar-1406" },
+          { label: "تقویم رسمی ثبت‌نام و برگزاری ارشد ۱۴۰۶", href: "/guides/registration-calendar-1406" },
           { label: "قانون رشتهٔ شناور ارشد کامپیوتر ۱۴۰۶ (۱۲۷۷ و ۱۲۷۶)", href: "/guides/master-floating-majors-1406" },
         ],
       },
