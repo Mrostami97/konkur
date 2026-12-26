@@ -123,7 +123,7 @@ export function articleModifiedTime(publishedTime?: string | null, reviewedAt?: 
  * the result. A title that is long on its own stands alone; a short one keeps
  * the brand.
  */
-const TITLE_WITH_BRAND_MAX = 62;
+const TITLE_WITH_BRAND_MAX = 60;
 export function documentTitle(title: string): NonNullable<Metadata["title"]> {
   const withBrand = `${title} | ${SITE_NAME}`;
   return withBrand.length > TITLE_WITH_BRAND_MAX ? { absolute: title } : title;

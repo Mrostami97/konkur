@@ -125,6 +125,8 @@ function cleanLatexFragment(raw: string): string {
 /** Converts inline/display LaTeX and Markdown markers into clean readable plain text for JSON-LD. */
 export function plainMathText(value: string): string {
   return value
+    .replace(/دام[\u200c\s]*های[\u200c\s]*تستی/g, "اشتباهات رایج")
+    .replace(/دام[\u200c\s]*تستی/g, "اشتباه رایج")
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
     .replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g, (_, display, inline) => cleanLatexFragment(String(display ?? inline ?? "")))
     .replace(/\s+/g, " ")

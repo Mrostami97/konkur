@@ -246,11 +246,13 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل کتاب کنت روزن" },
   ],
   statistics: [
+    { href: "/guides/statistics-joint-distributions-clt-and-estimation-1406", label: "جمع‌بندی توزیع توأم، قضیه حد مرکزی و برآورد MLE ۱۴۰۶" },
     { href: "/guides/probability-bayes-distributions-and-expectation-konkur-1406", label: "جمع‌بندی بیز، توزیع‌ها و امید ریاضی آمار ۱۴۰۶" },
     { href: "/guides/discrete-math-and-probability-formulas-konkur-guide-1406", label: "جمع‌بندی توزیع‌ها و فرمول‌های احتمال ۱۴۰۶" },
     { href: "/guides/rosen-discrete-math-and-ross-probability-roadmap-1406", label: "نقشهٔ فصل‌به‌فصل شلدون راس" },
   ],
   "data-structures-algorithms": [
+    { href: "/guides/data-structures-avl-red-black-btree-and-sorting-1406", label: "جمع‌بندی درخت AVL، سرخ-سیاه، B-Tree و مرتب‌سازی‌ها ۱۴۰۶" },
     { href: "/guides/data-structures-graphs-bfs-dfs-topological-scc-1406", label: "جمع‌بندی گراف، BFS/DFS، ترتیب توپولوژیکی و SCC ۱۴۰۶" },
     { href: "/guides/algorithms-greedy-mst-shortest-path-and-np-complete-1406", label: "جمع‌بندی حریصانه، MST، کوتاه‌ترین مسیر و NP-کامل" },
     { href: "/guides/trees-heaps-hashing-and-recurrences-konkur-guide", label: "جمع‌بندی درخت، هیپ، هش و روابط بازگشتی" },
@@ -258,6 +260,7 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/clrs-algorithms-and-data-structures-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل کتاب CLRS (کورمن)" },
   ],
   "operating-systems": [
+    { href: "/guides/operating-systems-disk-scheduling-and-inode-file-systems-1406", label: "جمع‌بندی زمان‌بندی دیسک، سیستم فایل i-node و I/O ۱۴۰۶" },
     { href: "/guides/operating-systems-process-threads-and-synchronization-1406", label: "جمع‌بندی فرآیند، نخ (Thread)، سمافور و همگام‌سازی ۱۴۰۶" },
     { href: "/guides/operating-systems-deadlock-and-bankers-algorithm-konkur-1406", label: "جمع‌بندی بن‌بست، الگوریتم بانکدار و ایمنی سیستم" },
     { href: "/guides/cpu-scheduling-deadlock-synchronization-konkur-guide", label: "جمع‌بندی زمان‌بندی CPU، همگام‌سازی و بن‌بست" },
@@ -265,6 +268,7 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/silberschatz-operating-systems-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل سیلبرشاتز" },
   ],
   "computer-architecture": [
+    { href: "/guides/computer-architecture-addressing-modes-interrupts-and-dma-1406", label: "جمع‌بندی مدهای آدرس‌دهی، فرمت دستور، وقفه و DMA ۱۴۰۶" },
     { href: "/guides/computer-architecture-memory-hierarchy-and-virtual-memory-1406", label: "جمع‌بندی حافظهٔ مجازی، TLB و جدول صفحه ۱۴۰۶" },
     { href: "/guides/computer-architecture-pipeline-hazards-and-speedup-1406", label: "جمع‌بندی خط لوله (Pipeline)، مخاطرات و شتاب ۱۴۰۶" },
     { href: "/guides/computer-architecture-cache-mapping-and-amat-formulas-1406", label: "جمع‌بندی نگاشت حافظهٔ نهان (Cache) و فرمول AMAT" },
@@ -284,6 +288,7 @@ const SUBJECT_CONCEPTUAL_GUIDES: Record<string, readonly { href: string; label: 
     { href: "/guides/russell-norvig-ai-and-linz-automata-konkur-roadmap", label: "نقشهٔ فصل‌به‌فصل پیتر لینز" },
   ],
   english: [
+    { href: "/guides/master-computer-english-grammar-and-cs-terms-1406", label: "جمع‌بندی گرامر، کلوزتست و واژگان زبان تخصصی ۱۴۰۶" },
     { href: "/guides/master-computer-english-reading-and-cloze-strategy-1406", label: "روش زدن درک مطلب و کلوزتست زبان ۱۴۰۶" },
     { href: "/guides/master-computer-english-vocabulary-strategy-1406", label: "استراتژی واژگان و مطالعهٔ زبان کنکور" },
   ],

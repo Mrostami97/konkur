@@ -461,6 +461,11 @@ const GUIDE_SHARE_SUBJECT_SLUGS: Record<string, string> = {
   "phd-computer-registration-card-and-results-1406": "_guide_master_1406_changes",
   "it-1276-computer-networks-routing-tcp-and-security-1406": "computer-networks",
   "it-1276-databases-transactions-acid-indexing-and-sql-1406": "databases",
+  "statistics-joint-distributions-clt-and-estimation-1406": "statistics",
+  "data-structures-avl-red-black-btree-and-sorting-1406": "data-structures-algorithms",
+  "operating-systems-disk-scheduling-and-inode-file-systems-1406": "operating-systems",
+  "computer-architecture-addressing-modes-interrupts-and-dma-1406": "computer-architecture",
+  "master-computer-english-grammar-and-cs-terms-1406": "english",
 };
 
 const STATIC_GUIDE_INFOGRAPHIC_IMAGES: Record<string, { path: string; alt: string }> = {

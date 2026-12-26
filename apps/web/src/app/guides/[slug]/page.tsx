@@ -35,6 +35,7 @@ import { findPhase80Guide, phase80Guides, phase80RelatedLinks } from "../../../c
 import { findPhase81Guide, phase81Guides, phase81RelatedLinks } from "../../../content/phase81-subject-mastery-guides";
 import { findPhase82Guide, phase82Guides, phase82RelatedLinks } from "../../../content/phase82-remaining-subjects-guides";
 import { findPhase84Guide, phase84Guides, phase84RelatedLinks } from "../../../content/phase84-seasonal-and-it-mastery-guides";
+import { findPhase86Guide, phase86Guides, phase86RelatedLinks } from "../../../content/phase86-advanced-chapters-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../../lib/api";
 import { loadGuideReviews, withReview } from "../../../lib/guide-reviews";
 import { canonicalHref, isMergedGuide, withoutMergedGuides } from "../../../lib/merged-pages";
@@ -145,6 +146,26 @@ const STATIC_GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: s
     title: "برنامه کنکور ارشد کامپیوتر ۱۴۰۶ برای داوطلبان شاغل و سرباز",
     description:
       "برنامهٔ مطالعهٔ واقع‌بینانهٔ کنکور ارشد کامپیوتر ۱۴۰۶ با ۱۵ تا ۲۵ ساعت مطالعه در هفته: اولویت‌بندی درس‌های پربازده ضریب ۴ و استفاده از آخرهفته‌ها برای تست.",
+  },
+  "computer-it-cs-comparison": {
+    title: "مقایسهٔ ارشد کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶",
+    description:
+      "مقایسهٔ سه مجموعهٔ ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹ در کنکور ارشد ۱۴۰۶ از نظر مواد رسمی، ضرایب ۱-۲-۴، عمق ریاضی و معیار عملی انتخاب بهترین مسیر مطالعه.",
+  },
+  "computer-science-specializations-research": {
+    title: "گرایش‌ها و مسیر پژوهشی ارشد علوم کامپیوتر ۱۴۰۶ (۱۲۰۹)",
+    description:
+      "شناخت شاخه‌های نظری، الگوریتمی و محاسباتی ارشد علوم کامپیوتر ۱۲۰۹، مقایسهٔ دو کد ضریب ۱۴۰۶، دانشگاه‌های برتر و معیار دقیق انتخاب گروه پژوهشی.",
+  },
+  "historical-budget-computer-science": {
+    title: "بودجه‌بندی تاریخی ارشد علوم کامپیوتر ۱۲۰۹ (۱۳۸۶ تا ۱۴۰۵)",
+    description:
+      "تعداد تست ساختمان داده، الگوریتم و نظریهٔ محاسبه در ارشد علوم کامپیوتر (۱۲۰۹) از ۱۳۸۶ تا ۱۴۰۵، ساختار کامل دفترچهٔ ۱۴۰۴ و ۱۴۰۵ و ارزش هر تست در دو کد ضریب.",
+  },
+  "master-computer-science-1406": {
+    title: "راهنمای کنکور ارشد علوم کامپیوتر ۱۴۰۶ (مجموعه ۱۲۰۹)",
+    description:
+      "مواد و ضرایب رسمی مجموعهٔ ۱۲۰۹ در کنکور ۱۴۰۶، تفاوت ساختمان داده و طراحی الگوریتم با مجموعهٔ ۱۲۷۷، ظرفیت دانشگاه‌ها و نقشهٔ شروع مطالعهٔ رایگان.",
   },
 };
 
@@ -263,6 +284,26 @@ const DB_GUIDE_SEO_OVERRIDES: Record<string, { seoTitle: string; seoDescription:
     seoTitle: "اثر ۲۰٪ معدل، سهمیه ۵٪ و شبانه در ارشد کامپیوتر ۱۴۰۶",
     seoDescription:
       "راهنمای جامع اثر ۲۰٪ معدل کارشناسی، سهمیهٔ ۵٪ و ۲۵٪، دورهٔ شبانه و پردیس و ارشد بدون کنکور کامپیوتر ۱۴۰۶ با آمار کارنامه‌های واقعی و محاسبه‌گر رایگان.",
+  },
+  "computer-it-cs-comparison": {
+    seoTitle: "مقایسهٔ ارشد کامپیوتر، IT و علوم کامپیوتر ۱۴۰۶",
+    seoDescription:
+      "مقایسهٔ سه مجموعهٔ ۱۲۷۷، ۱۲۷۶ و ۱۲۰۹ در کنکور ارشد ۱۴۰۶ از نظر مواد رسمی، ضرایب ۱-۲-۴، عمق ریاضی و معیار عملی انتخاب بهترین مسیر مطالعه.",
+  },
+  "computer-science-specializations-research": {
+    seoTitle: "گرایش‌ها و مسیر پژوهشی ارشد علوم کامپیوتر ۱۴۰۶ (۱۲۰۹)",
+    seoDescription:
+      "شناخت شاخه‌های نظری، الگوریتمی و محاسباتی ارشد علوم کامپیوتر ۱۲۰۹، مقایسهٔ دو کد ضریب ۱۴۰۶، دانشگاه‌های برتر و معیار دقیق انتخاب گروه پژوهشی.",
+  },
+  "historical-budget-computer-science": {
+    seoTitle: "بودجه‌بندی تاریخی ارشد علوم کامپیوتر ۱۲۰۹ (۱۳۸۶ تا ۱۴۰۵)",
+    seoDescription:
+      "تعداد تست ساختمان داده، الگوریتم و نظریهٔ محاسبه در ارشد علوم کامپیوتر (۱۲۰۹) از ۱۳۸۶ تا ۱۴۰۵، ساختار کامل دفترچهٔ ۱۴۰۴ و ۱۴۰۵ و ارزش هر تست در دو کد ضریب.",
+  },
+  "master-computer-science-1406": {
+    seoTitle: "راهنمای کنکور ارشد علوم کامپیوتر ۱۴۰۶ (مجموعه ۱۲۰۹)",
+    seoDescription:
+      "مواد و ضرایب رسمی مجموعهٔ ۱۲۰۹ در کنکور ۱۴۰۶، تفاوت ساختمان داده و طراحی الگوریتم با مجموعهٔ ۱۲۷۷، ظرفیت دانشگاه‌ها و نقشهٔ شروع مطالعهٔ رایگان.",
   },
 };
 
@@ -728,13 +769,14 @@ export async function generateMetadata({ params: pendingParams }: { params: Prom
   const phase81Guide = findPhase81Guide(params.slug);
   const phase82Guide = findPhase82Guide(params.slug);
   const phase84Guide = findPhase84Guide(params.slug);
-  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide ?? phase47Guide ?? phase51Guide ?? phase52Guide ?? phase54Guide ?? phase55Guide ?? phase57Guide ?? phase58Guide ?? phase80Guide ?? phase81Guide ?? phase82Guide ?? phase84Guide;
-  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...phase82Guides, ...phase84Guides].some((item) => item.slug === params.slug)) {
+  const phase86Guide = findPhase86Guide(params.slug);
+  const staticGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide ?? phase47Guide ?? phase51Guide ?? phase52Guide ?? phase54Guide ?? phase55Guide ?? phase57Guide ?? phase58Guide ?? phase80Guide ?? phase81Guide ?? phase82Guide ?? phase84Guide ?? phase86Guide;
+  if (staticGuide && [...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...phase82Guides, ...phase84Guides, ...phase86Guides].some((item) => item.slug === params.slug)) {
     const shareImage = guideShareImage(staticGuide.slug, await loadSubjectShareImages(), staticGuide.title);
     const seoOverride = staticGuide.slug === REGISTRATION_SLUG && priorSchedule(staticGuide.slug, staticGuide.quickAnswer ?? "")
       ? REGISTRATION_NOTICE : STATIC_GUIDE_SEO_OVERRIDES[staticGuide.slug];
     return pageMetadata({
-      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? phase35Guide?.seoTitle ?? phase36Guide?.seoTitle ?? phase37Guide?.seoTitle ?? phase38Guide?.seoTitle ?? phase41Guide?.seoTitle ?? phase47Guide?.seoTitle ?? phase51Guide?.seoTitle ?? phase52Guide?.seoTitle ?? phase54Guide?.seoTitle ?? phase55Guide?.seoTitle ?? phase57Guide?.seoTitle ?? phase58Guide?.seoTitle ?? phase80Guide?.seoTitle ?? phase81Guide?.seoTitle ?? phase82Guide?.seoTitle ?? phase84Guide?.seoTitle ?? staticGuide.title,
+      title: seoOverride?.title ?? phase33Guide?.seoTitle ?? phase35Guide?.seoTitle ?? phase36Guide?.seoTitle ?? phase37Guide?.seoTitle ?? phase38Guide?.seoTitle ?? phase41Guide?.seoTitle ?? phase47Guide?.seoTitle ?? phase51Guide?.seoTitle ?? phase52Guide?.seoTitle ?? phase54Guide?.seoTitle ?? phase55Guide?.seoTitle ?? phase57Guide?.seoTitle ?? phase58Guide?.seoTitle ?? phase80Guide?.seoTitle ?? phase81Guide?.seoTitle ?? phase82Guide?.seoTitle ?? phase84Guide?.seoTitle ?? phase86Guide?.seoTitle ?? staticGuide.title,
       description: seoOverride?.description ?? staticGuide.description,
       path: `/guides/${staticGuide.slug}`,
       type: "article",
@@ -1160,9 +1202,10 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
   const phase81Guide = findPhase81Guide(params.slug);
   const phase82Guide = findPhase82Guide(params.slug);
   const phase84Guide = findPhase84Guide(params.slug);
-  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide ?? phase47Guide ?? phase51Guide ?? phase52Guide ?? phase54Guide ?? phase55Guide ?? phase57Guide ?? phase58Guide ?? phase80Guide ?? phase81Guide ?? phase82Guide ?? phase84Guide;
+  const phase86Guide = findPhase86Guide(params.slug);
+  const baseGuide = findEditorialPage(params.slug) ?? findPhase12EditorialPage(params.slug) ?? phase33Guide ?? phase35Guide ?? phase36Guide ?? phase37Guide ?? phase38Guide ?? phase41Guide ?? phase47Guide ?? phase51Guide ?? phase52Guide ?? phase54Guide ?? phase55Guide ?? phase57Guide ?? phase58Guide ?? phase80Guide ?? phase81Guide ?? phase82Guide ?? phase84Guide ?? phase86Guide;
   const staticGuide = baseGuide && withReview(baseGuide, (await loadGuideReviews(cached)).get(baseGuide.slug));
-  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...phase82Guides, ...phase84Guides].some((item) => item.slug === params.slug)) {
+  if (!staticGuide || ![...guides, ...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...phase82Guides, ...phase84Guides, ...phase86Guides].some((item) => item.slug === params.slug)) {
     if (result.unavailable) throw new Error("Public content service is unavailable");
     notFound();
   }
@@ -1202,7 +1245,9 @@ export default async function GuidePage({ params: pendingParams }: { params: Pro
                                   ? phase82RelatedLinks(phase82Guide.slug)
                                   : phase84Guide
                                     ? phase84RelatedLinks(phase84Guide.slug)
-                                    : staticGuideRelated(enrichedStaticGuide.slug, phase12);
+                                    : phase86Guide
+                                      ? phase86RelatedLinks(phase86Guide.slug)
+                                      : staticGuideRelated(enrichedStaticGuide.slug, phase12);
   const view = (
     <EditorialPageView
       page={enrichedStaticGuide}
