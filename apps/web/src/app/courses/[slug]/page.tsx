@@ -10,6 +10,7 @@ import { VideoLicensePanel } from "../../../components/VideoLicensePanel";
 import { CourseProgressPanel } from "../../../components/CourseProgressPanel";
 import { StructuredData } from "../../../components/StructuredData";
 import { SHARE_IMAGE, absoluteMediaUrl, absoluteUrl, pageMetadata, personReference } from "../../../lib/seo";
+import { faqSchemaFromPairs } from "../../../lib/faq-schema";
 import { SYLLABUS } from "../../../lib/syllabus";
 import { CourseCover } from "../../../components/CourseCover";
 import { Glyph } from "../../../components/SubjectIcon";
@@ -165,6 +166,30 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
       ...(description ? { description } : {}),
     };
   });
+  const shortName = courseShortTitle(course.title);
+  const courseFaqs = [
+    {
+      question: `آیا قبل از خرید دورهٔ ${shortName} می‌توانم جلسه‌های نمونه را رایگان ببینم؟`,
+      answer:
+        "بله؛ سیاست کنکور کامپیوتر «اول کاملاً رایگان استفاده و امتحان کن، بعد اگر راضی بودی با حداقل هزینه بخر» است. جلسه‌های نمونهٔ همین دوره و ۱۶ فیلم آموزشی رایگان کانال در /free-videos بدون نیاز به خرید و ثبت‌نام باز هستند.",
+    },
+    {
+      question: `آیا سرفصل دورهٔ ${shortName} مطابق کنکور ارشد و دکتری ۱۴۰۶ است؟`,
+      answer:
+        "بله؛ تمام فصل‌ها بر پایهٔ آخرین سرفصل رسمی مجموعهٔ ۱۲۷۷ ارشد (ضریب ۴ تخصصی) و دکتری ۱۴۰۶ تنظیم شده‌اند و مفاهیم از پایه تا حل تشریحی تست‌های کنکور پوشش داده می‌شوند.",
+    },
+    {
+      question: "چطور در کنار این دوره، تست‌های کنکور سال‌های قبل را تمرین کنم؟",
+      answer:
+        "بلافاصله پس از پایان هر فصل از دوره، وارد بانک تست فصل‌به‌فصل (/questions/subjects) شو و تست‌های کنکور ادوار گذشتهٔ همان فصل را با پاسخ تشریحی و آزمون زمان‌دار تمرین کن.",
+    },
+    {
+      question: "آیا می‌توانم فقط همین تک‌درس را بدون خرید پکیج‌های گران‌قیمت تهیه کنم؟",
+      answer:
+        "بله؛ برخلاف پکیج‌های اجباری، در صفحهٔ محصولات (/products) می‌توانی دقیقاً همان تک‌درس یا بانک تست مورد نیازت را با حداقل هزینه جداگانه تهیه کنی.",
+    },
+  ] as const;
+  const courseFaqSchema = faqSchemaFromPairs([...courseFaqs], absoluteUrl(path));
   const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -228,6 +253,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
         { "@type": "ListItem", position: 3, name: course.title, item: absoluteUrl(path) },
       ],
     },
+    ...(courseFaqSchema ? [courseFaqSchema] : []),
   ];
 
   let lessonNumber = 0;
@@ -432,6 +458,25 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
               </ul>
             </section>
           )}
+
+          <section className="cr-section" aria-labelledby="course-faq-title">
+            <div className="cr-head">
+              <h2 id="course-faq-title">پرسش‌های رایج دربارهٔ دورهٔ {shortName}</h2>
+              <span>شروع رایگان، خرید کم‌هزینه</span>
+            </div>
+            <div className="faq-list">
+              {courseFaqs.map((item) => (
+                <details key={item.question} className="faq-item">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+            <p className="cr-note" style={{ marginTop: "0.75rem" }}>
+              مقایسهٔ همهٔ تک‌درس‌ها و بانک تست در <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> و ابزارهای رایگان در{" "}
+              <Link className="text-link" href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link>.
+            </p>
+          </section>
         </section>
 
         {/* -------------------------------------------------------- access */}
@@ -463,6 +508,7 @@ export default async function CoursePage({ params: pendingParams }: { params: Pr
                   </Link>
                 )}
                 <ul className="cr-includes">
+                  <li>اول جلسه‌های نمونه را رایگان ببین؛ سپس در صورت رضایت با حداقل هزینه تهیه کن</li>
                   <li>همهٔ درس‌های دوره، به ترتیب فصل</li>
                   {materials.length > 0 && <li>{toPersianDigits(materials.length)} جزوهٔ دوره، برای مطالعه در پنل</li>}
                   <li>ثبت پیشرفت و ادامه از آخرین درس</li>

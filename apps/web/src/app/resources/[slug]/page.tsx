@@ -352,9 +352,11 @@ export default async function ResourcePage({ params: pendingParams }: { params: 
           )}
           <div className="rd-side-cta">
             <strong>کانال رسمی کنکور کامپیوتر</strong>
-            <p>نسخه‌های تازه و اصلاحیه‌های جزوه‌ها در کانال اعلام می‌شوند.</p>
+            <p>نسخه‌های تازه و اصلاحیه‌های جزوه‌ها در کانال اعلام می‌شوند؛ اول ابزارها و نمونه‌ها را رایگان امتحان کن و بعد در صورت رضایت با حداقل هزینه تهیه کن.</p>
             <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
             <Link href="/resources">همهٔ جزوه‌ها و منابع</Link>
+            <Link href="/products">محصولات (شروع رایگان)</Link>
+            <Link href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶</Link>
           </div>
         </aside>
       </div>
