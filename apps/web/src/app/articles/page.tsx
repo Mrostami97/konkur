@@ -10,6 +10,7 @@ import { isMergedArticle, withoutMergedArticles } from "../../lib/merged-pages";
 const legacyArticles = withoutMergedArticles(allLegacyArticles);
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 import { StructuredData } from "../../components/StructuredData";
 import { OWNER_NAME } from "../../components/OwnerByline";
@@ -19,11 +20,38 @@ import Link from "next/link";
 import { isLessonNote, LESSON_NOTES_PATH, readingMinutes } from "../../lib/lesson-notes";
 import "./articles.css";
 
+const ARTICLES_HUB_TITLE = "مقاله‌های کنکور ارشد کامپیوتر ۱۴۰۶؛ کارنامه، درصد و منابع";
+const ARTICLES_HUB_DESCRIPTION =
+  "بیش از ۱۸۰ مقالهٔ تحلیلی کنکور ارشد و دکتری کامپیوتر ۱۴۰۶: تحلیل کارنامهٔ دانشگاه‌ها، پاسخ تشریحی ۱۴۰۵، بودجه‌بندی ۱۷ ساله و آموزش مفهومی دروس رایگان.";
+
+const ARTICLES_HUB_FAQS = [
+  {
+    question: "کدام مقاله‌های کنکور کامپیوتر بیشترین کمک را به برنامه‌ریزی ۱۴۰۶ می‌کنند؟",
+    answer:
+      "مقاله‌های تحلیل کنکور ۱۴۰۵ (/articles/exam-1405-analysis)، منابع کنکور ارشد ۱۴۰۶ (/articles/master-computer-references-1406)، مقایسهٔ شریف و تهران و امیرکبیر (/articles/sharif-tehran-amirkabir-comparison) و جدول رتبه قبولی دانشگاه‌ها (/articles/admitted-ranks-by-university) پرتکرارترین نقطهٔ شروع داوطلبان هستند.",
+  },
+  {
+    question: "آیا آمار درصد و رتبه قبولی در مقاله‌ها بر پایهٔ کارنامه‌های واقعی است؟",
+    answer:
+      "بله؛ تمامی جداول درصد و رتبهٔ قبولی از تحلیل ۱٬۹۸۲ کارنامهٔ واقعی کنکور ارشد کامپیوتر سال‌های ۱۴۰۰ تا ۱۴۰۵ و دفترچهٔ رسمی ۶۸۵ کدرشته‌محل سازمان سنجش استخراج شده‌اند.",
+  },
+  {
+    question: "تفاوت بخش مقاله‌ها با بخش درس‌نامه‌ها و راهنماها چیست؟",
+    answer:
+      "مقاله‌ها تحلیل‌های داده‌محور (کارنامه، درصد، پاسخ تشریحی و حل تمرین) هستند؛ درس‌نامه‌ها (/lesson-notes) آموزش مبحث‌به‌مبحث دروس، و راهنماها (/guides) نقشه‌های جامع تصمیم‌گیری و مقررات ۱۴۰۶ را پوشش می‌دهند.",
+  },
+  {
+    question: "آیا مطالعهٔ همهٔ مقاله‌ها و پاسخ‌های تشریحی رایگان است؟",
+    answer:
+      "بله؛ تمامی مقاله‌های تحلیلی، پاسخ‌های تشریحی و ابزارهای سایت بدون ثبت‌نام رایگان‌اند. سیاست ما این است که اول رایگان استفاده و امتحان کنی و تنها در صورت رضایت با حداقل هزینه تک‌درس یا بانک تست را از صفحهٔ محصولات (/products) تهیه کنی.",
+  },
+] as const;
+
 export async function generateMetadata({ searchParams: pendingSearchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const searchParams = await pendingSearchParams;
   return pageMetadata({
-    title: "مقاله‌ها و راهنماهای کنکور کامپیوتر",
-    description: "مقاله‌های مستند دربارهٔ برنامه‌ریزی، انتخاب منابع، تحلیل کارنامه‌ها، ظرفیت دانشگاه‌ها و تغییرات کنکور ارشد و دکتری کامپیوتر.",
+    title: ARTICLES_HUB_TITLE,
+    description: ARTICLES_HUB_DESCRIPTION,
     path: "/articles",
     noIndex: Object.keys(searchParams).length > 0,
   });
@@ -69,13 +97,14 @@ export default async function ArticlesPage() {
     })),
   ];
 
+  const articlesFaqSchema = faqSchemaFromPairs([...ARTICLES_HUB_FAQS], absoluteUrl("/articles"));
   const structured = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/articles")}#webpage`,
-      name: "مقاله‌ها و راهنماهای کنکور کامپیوتر",
-      description: "مقاله‌های مستند دربارهٔ برنامه‌ریزی، انتخاب منابع، تحلیل کارنامه‌ها، ظرفیت دانشگاه‌ها و تغییرات کنکور ارشد و دکتری کامپیوتر.",
+      name: ARTICLES_HUB_TITLE,
+      description: ARTICLES_HUB_DESCRIPTION,
       url: absoluteUrl("/articles"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -95,6 +124,7 @@ export default async function ArticlesPage() {
           }
         : {}),
     },
+    ...(articlesFaqSchema ? [articlesFaqSchema] : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -141,6 +171,22 @@ export default async function ArticlesPage() {
           </Link>
         ) : null}
       />
+
+      <section className="al-wrap" aria-labelledby="articles-faq-title" style={{ marginTop: "2rem", marginBottom: "2.5rem" }}>
+        <h2 id="articles-faq-title">پرسش‌های پرتکرار کتابخانهٔ مقاله‌های کنکور کامپیوتر ۱۴۰۶</h2>
+        <p>
+          اول همهٔ مقاله‌ها، پاسخ‌های تشریحی و ابزارهای سایت را کاملاً رایگان استفاده کن و بعد در صورت رضایت با حداقل هزینه تک‌درس یا بانک تست را از{" "}
+          <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
+        </p>
+        <div className="faq-list">
+          {ARTICLES_HUB_FAQS.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

@@ -264,7 +264,10 @@ export default async function SubjectsPage() {
         <div className="pg-head">
           <div>
             <h2 id="subjects-faq-title">پرسش‌های پرتکرار دربارهٔ دروس و ضرایب کنکور ارشد کامپیوتر ۱۴۰۶</h2>
-            <p>پاسخ خلاصه به مهم‌ترین سؤال‌ها پیش از انتخاب منبع و چیدن برنامهٔ هفتگی:</p>
+            <p>
+              پاسخ خلاصه به مهم‌ترین سؤال‌ها؛ اول از درس‌نامه‌ها، ۱۶ فیلم رایگان و تست‌های نمونه شروع کن و بعد در صورت رضایت با حداقل هزینه تک‌درس یا بانک تست را از{" "}
+              <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
+            </p>
           </div>
           <Link className="text-link" href="/topics">نقشهٔ ۱۳۷ مبحث پرتکرار ←</Link>
         </div>
