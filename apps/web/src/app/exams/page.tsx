@@ -9,6 +9,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { EmptyState } from "../../components/ui";
 import { Glyph, type GlyphName } from "../../components/SubjectIcon";
 import { toPersianDigits } from "../../lib/format";
+import { faqSchemaFromPairs } from "../../lib/faq-schema";
 import { absoluteUrl, pageMetadata } from "../../lib/seo";
 
 // Cached like the article pages: rendered once, served from cache for a minute, and dropped at
@@ -24,11 +25,38 @@ const loadExams = cache(async () => {
   }
 });
 
+const EXAMS_TITLE = "آزمون آزمایشی رایگان کنکور ارشد کامپیوتر ۱۴۰۶ (شبیه‌ساز)";
+const EXAMS_DESCRIPTION =
+  "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر ۱۴۰۶ با سؤال‌های واقعی سنجش: زمان‌بندی استاندارد، کارنامه و تخمین رتبه؛ اول رایگان امتحان کن، بعد خرید کم‌هزینه.";
+
+const EXAMS_FAQS = [
+  {
+    question: "سؤالات آزمون آزمایشی کنکور ارشد کامپیوتر این صفحه از کجا می‌آیند؟",
+    answer:
+      "سؤالات شبیه‌ساز از دفترچه‌های رسمی کنکور ارشد و دکتری مهندسی کامپیوتر سازمان سنجش با کلید نهایی و پاسخ تشریحی استخراج شده‌اند تا سطح دشواری و تیپ تست‌ها دقیقاً منطبق با جلسهٔ واقعی باشد.",
+  },
+  {
+    question: "آیا می‌توانم پیش از خرید، آزمون آزمایشی و بانک تست را رایگان امتحان کنم؟",
+    answer:
+      "بله؛ در کنکور کامپیوتر اول تست‌های نمونه، آزمون روزانه (/daily)، ۱۶ فیلم آموزشی و ابزارهای تخمین رتبه را کاملاً رایگان امتحان می‌کنی و تنها در صورت رضایت با حداقل هزینه بانک کامل ۸٬۱۲۳ تست یا تک‌درس را از صفحهٔ محصولات (/products) تهیه می‌کنی.",
+  },
+  {
+    question: "چطور درصد آزمون آزمایشی را به رتبهٔ تخمینی کنکور ارشد ۱۴۰۶ تبدیل کنم؟",
+    answer:
+      "پس از پایان آزمون و دیدن درصد زبان، ریاضیات و بستهٔ تخصصی، اعدادت را در ابزار رایگان تخمین رتبه (/rank-calculator/master-computer-engineering) وارد کن تا با ضرایب ۱-۲-۴ و ۱٬۹۸۲ کارنامهٔ واقعی مقایسه شود.",
+  },
+  {
+    question: "اگر فقط چند فصل را خوانده‌ام، آیا می‌توانم آزمون مبحثی زمان‌دار بسازم؟",
+    answer:
+      "بله؛ از بخش «ساختن آزمون شخصی» (/questions/build) یا بانک فصل‌به‌فصل (/questions/subjects) می‌توانی دقیقاً از همان فصل‌هایی که خوانده‌ای یک آزمون زمان‌دار بسازی.",
+  },
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const exams = await loadExams();
   return pageMetadata({
-    title: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
-    description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های واقعی کنکور: آزمون زمان‌دار با ساختار دفترچه، کارنامه با درصد کنکوری، تراز و رتبه بین شرکت‌کنندگان.",
+    title: EXAMS_TITLE,
+    description: EXAMS_DESCRIPTION,
     path: "/exams",
     // Until an exam is published this is a "coming soon" page, not one to rank.
     noIndex: exams === null || exams.length === 0,
@@ -46,13 +74,14 @@ export default async function ExamsPage() {
   const exams = await loadExams();
   const questions = (exams ?? []).reduce((sum, exam) => sum + (exam.itemCount ?? 0), 0);
   const years = new Set((exams ?? []).map((exam) => exam.simulatesYear).filter(Boolean)).size;
+  const examsFaqSchema = faqSchemaFromPairs([...EXAMS_FAQS], absoluteUrl("/exams"));
   const structured = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${absoluteUrl("/exams")}#webpage`,
-      name: "آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر",
-      description: "شبیه‌ساز کنکور ارشد کامپیوتر با سؤال‌های واقعی کنکور: آزمون زمان‌دار با ساختار دفترچه، کارنامه با درصد کنکوری، تراز و رتبه بین شرکت‌کنندگان.",
+      name: EXAMS_TITLE,
+      description: EXAMS_DESCRIPTION,
       url: absoluteUrl("/exams"),
       inLanguage: "fa-IR",
       isPartOf: { "@id": absoluteUrl("/#website") },
@@ -72,6 +101,7 @@ export default async function ExamsPage() {
           }
         : {}),
     },
+    ...(examsFaqSchema ? [examsFaqSchema] : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -182,6 +212,26 @@ export default async function ExamsPage() {
             </p>
             <Link className="text-link" href="/rank-calculator/master-computer-engineering">تخمین رتبه از روی درصدها ←</Link>
           </article>
+        </div>
+      </section>
+
+      <section className="pg-shell pg-sec" aria-labelledby="exams-faq-title">
+        <div className="section-heading">
+          <div>
+            <h2 id="exams-faq-title">پرسش‌های متداول آزمون آزمایشی و شبیه‌ساز کنکور ارشد کامپیوتر</h2>
+            <p>
+              اول آزمون‌ها و تست‌های نمونه را کاملاً رایگان امتحان کن و در صورت رضایت با حداقل هزینه بانک کامل ۸٬۱۲۳ تست یا تک‌درس را از{" "}
+              <Link className="text-link" href="/products">محصولات کنکور کامپیوتر</Link> تهیه کن.
+            </p>
+          </div>
+        </div>
+        <div className="faq-list">
+          {EXAMS_FAQS.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>
