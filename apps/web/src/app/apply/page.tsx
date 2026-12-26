@@ -168,6 +168,7 @@ export default function ApplyHubPage() {
           <Link href="/guides/military-service-knowledge-based-and-elites-cs-iran">راهنمای سربازی دانش‌بنیان (سرباز فناور) و نخبگان ←</Link>
           <Link href="/gpa-convert">مبدل معدل ۲۰ به GPA 4.0، WES و آلمان ←</Link>
           <Link href="/students">مرجع جامع دانشجویان کامپیوتر ←</Link>
+          <Link href="/products">تقویت پایه برای ارشد و دکتری (اول رایگان، بعد خرید با حداقل هزینه) ←</Link>
           <Link href="/">مرجع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
         </div>
       </section>

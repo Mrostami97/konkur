@@ -314,7 +314,8 @@ export default async function ProgramsPage({ searchParams: pending }: { searchPa
             {catalog.source && (
               <p className="af-source">
                 منبع: <a href={catalog.source.canonicalUrl} target="_blank" rel="noreferrer">{catalog.source.title}</a>، {catalog.source.publisher}.
-                {" "}برای رقابت هر رشته‌محل، <Link href="/articles/admitted-ranks-by-university">رتبه‌های قبولی سال‌های قبل</Link> را هم ببین.
+                {" "}برای رقابت هر رشته‌محل، <Link href="/articles/admitted-ranks-by-university">رتبه‌های قبولی سال‌های قبل</Link> را ببین و برای تمرین رایگان تا خرید تک‌درس با حداقل هزینه به{" "}
+                <Link href="/products">صفحهٔ محصولات کنکور کامپیوتر</Link> سر بزن.
               </p>
             )}
           </>

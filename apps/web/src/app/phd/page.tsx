@@ -396,6 +396,7 @@ export default function PhdHubPage() {
             <Link href="/study-planner">برنامه‌ریز مطالعه و روزشمار دکتری ۱۶ بهمن ۱۴۰۵</Link> ·{" "}
             <Link href="/percent-calculator">ماشین‌حساب درصد نمرهٔ منفی و ضرایب ۱-۵-۵ دکتری</Link> ·{" "}
             <Link href="/universities">مقایسهٔ دانشگاه‌های برتر کامپیوتر</Link> ·{" "}
+            <Link href="/products">دوره‌ها و بانک تست دکتری (اول رایگان، بعد خرید با حداقل هزینه)</Link> ·{" "}
             <Link href="/">مرجع جامع کنکور ارشد و دکتری کامپیوتر ۱۴۰۶</Link>
           </p>
           <CiteDataBox
