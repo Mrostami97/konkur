@@ -154,10 +154,34 @@ export default async function ProductsPage() {
   const trialHint = trialSummaryLabel(state.trial);
 
   const listItems = [
-    ...catalog.handouts.map((item) => ({ name: item.product.title, url: absoluteUrl(item.href) })),
-    ...catalog.questionBanks.map((item) => ({ name: item.product.title, url: absoluteUrl(item.href) })),
-    ...catalog.videoCourses.map((item) => ({ name: item.course.title, url: absoluteUrl(item.href) })),
-    ...catalog.mixedBundles.map((item) => ({ name: item.product.title, url: absoluteUrl("/products") })),
+    ...catalog.handouts.map((item) => ({
+      name: item.product.title,
+      description: item.product.description,
+      url: absoluteUrl(item.href),
+      schemaType: "Product" as const,
+      amountRial: item.amountRial,
+    })),
+    ...catalog.questionBanks.map((item) => ({
+      name: item.product.title,
+      description: item.product.description,
+      url: absoluteUrl(item.href),
+      schemaType: "Product" as const,
+      amountRial: item.amountRial,
+    })),
+    ...catalog.videoCourses.map((item) => ({
+      name: item.course.title,
+      description: item.course.description,
+      url: absoluteUrl(item.href),
+      schemaType: "Course" as const,
+      amountRial: item.product?.prices?.[0]?.amountRial ?? null,
+    })),
+    ...catalog.mixedBundles.map((item) => ({
+      name: item.product.title,
+      description: item.product.description,
+      url: absoluteUrl("/products"),
+      schemaType: "Product" as const,
+      amountRial: item.amountRial,
+    })),
   ];
 
   const productsFaqSchema = faqSchemaFromPairs([...PRODUCTS_FAQS], absoluteUrl("/products"));
@@ -184,6 +208,26 @@ export default async function ProductsPage() {
                 position: index + 1,
                 name: entry.name,
                 url: entry.url,
+                item: {
+                  "@type": entry.schemaType,
+                  name: entry.name,
+                  ...(entry.description ? { description: entry.description } : {}),
+                  url: entry.url,
+                  ...(entry.schemaType === "Course"
+                    ? { provider: { "@id": absoluteUrl("/#organization") } }
+                    : { brand: { "@id": absoluteUrl("/#organization") } }),
+                  ...(entry.amountRial !== null
+                    ? {
+                        offers: {
+                          "@type": "Offer",
+                          price: String(entry.amountRial),
+                          priceCurrency: "IRR",
+                          availability: "https://schema.org/InStock",
+                          url: entry.url,
+                        },
+                      }
+                    : {}),
+                },
               })),
             },
           }
@@ -609,6 +653,29 @@ export default async function ProductsPage() {
       )}
 
       <div className="pr-wrap" style={{ paddingBottom: "clamp(2.5rem, 5vw, 4rem)", display: "grid", gap: "1.25rem" }}>
+        <section className="pr-help" aria-labelledby="pr-free-first-title" style={{ display: "grid", gap: "0.75rem" }}>
+          <div>
+            <h2 id="pr-free-first-title" style={{ margin: 0 }}>قبل از خرید، اول کاملاً رایگان امتحان کن و شواهد واقعی را ببین</h2>
+            <p style={{ margin: "0.4rem 0 0", lineHeight: 1.8 }}>
+              نمی‌خواهی ریسک کنی؟ اول ویدیوهای رایگان، تست‌های نمونه و نظر صوتی دانشجوی دکتری میشیگان‌تک آمریکا (نمرهٔ A بالای ۹۴٪ از دورهٔ نظریهٔ زبان‌ها) را ببین و اگر راضی بودی فقط تک‌درس مورد نیازت را با حداقل هزینه بخر.
+            </p>
+          </div>
+          <div className="pr-help-actions" style={{ flexWrap: "wrap" }}>
+            <Link className="ds-btn ds-btn-secondary" href="/evidence#bahmani-michigan-tech">
+              شاهد صوتی PhD میشیگان‌تک و همایش اپلای
+            </Link>
+            <Link className="ds-btn ds-btn-secondary" href="/guides/master-computer-free-courses-and-self-study-1406">
+              راهنمای قبولی خودخوان و منابع ۱۰۰٪ رایگان ۱۴۰۶
+            </Link>
+            <Link className="ds-btn ds-btn-secondary" href="/free-videos">
+              ۱۶ فیلم رایگان و جلسه‌های نمونه
+            </Link>
+            <Link className="ds-btn ds-btn-secondary" href="/questions/subjects">
+              تمرین رایگان تست‌های کنکور
+            </Link>
+          </div>
+        </section>
+
         <section className="pr-help" aria-labelledby="pr-faq-title" style={{ display: "grid", gap: "0.75rem" }}>
           <h2 id="pr-faq-title" style={{ margin: 0 }}>پرسش‌های پرتکرار دربارهٔ خرید و استفادهٔ رایگان از محصولات</h2>
           {PRODUCTS_FAQS.map((item) => (

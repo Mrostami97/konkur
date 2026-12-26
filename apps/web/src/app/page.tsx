@@ -32,6 +32,7 @@ import { phase57Guides } from "../content/phase57-elite-and-career";
 import { phase58Guides } from "../content/phase58-postgrad-and-apply";
 import { phase80Guides } from "../content/phase80-high-intent-guides";
 import { phase81Guides } from "../content/phase81-subject-mastery-guides";
+import { phase82Guides } from "../content/phase82-remaining-subjects-guides";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../lib/api";
 import { canonicalHref, isMergedArticle, withoutMergedGuides } from "../lib/merged-pages";
 import { toPersianDigits, formatDuration } from "../lib/format";
@@ -463,7 +464,7 @@ export default async function HomePage() {
   const publishedGuideSlugs = new Set(publishedGuides.map((guide) => guide.slug));
   const doctoralLinks = guidePaths.find((path) => path.id === "phd")!.links
     .filter(([slug]) => publishedGuideSlugs.has(slug) || Boolean(findPhase35PhdGuide(slug)));
-  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...guides])];
+  const guideList = [...publishedGuides, ...withoutMergedGuides([...phase12EditorialPages, ...phase33Guides, ...phase35PhdGuides, ...phase36Guides, ...phase37UniversityGuides, ...phase38StrategicGuides, ...phase41Guides, ...phase47Guides, ...phase51Guides, ...phase52Guides, ...phase54Guides, ...phase55Guides, ...phase57Guides, ...phase58Guides, ...phase80Guides, ...phase81Guides, ...phase82Guides, ...guides])];
   const guideEntries: HeroEntry[] = guideList.map((page) => ({
     title: page.title,
     href: `/guides/${page.slug}`,

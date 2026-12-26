@@ -462,6 +462,9 @@ export default async function FreeVideosPage() {
           <div className="lp-channel-bar" style={{ marginTop: "1rem" }}>
             <Link href="/" className="lp-jump-chip">مرجع جامع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
             <Link href="/products" className="lp-jump-chip">اول رایگان ببین، بعد با حداقل هزینه تک‌درس بخر ←</Link>
+            <Link href="/evidence#bahmani-michigan-tech" className="lp-jump-chip">همایش ویدیویی اپلای و شاهد صوتی دکتری میشیگان‌تک ←</Link>
+            <Link href="/guides/master-computer-free-courses-and-self-study-1406" className="lp-jump-chip">راهنمای قبولی خودخوان و منابع ۱۰۰٪ رایگان ۱۴۰۶ ←</Link>
+            <Link href="/guides/master-computer-1406-study-mistakes-and-percentage-recovery" className="lp-jump-chip">۱۰ اشتباه مرگبار کنکور ۱۴۰۶ و راه جبران درصد ←</Link>
             <Link href="/courses" className="lp-jump-chip">مشاهدهٔ دوره‌های کامل کنکور ←</Link>
             <Link href="/questions/subjects" className="lp-jump-chip">بانک ۸٬۱۲۳ تست تشریحی ←</Link>
             <Link href="/articles/master-computer-references-1406" className="lp-jump-chip">منابع کنکور ارشد کامپیوتر ۱۴۰۶ ←</Link>
