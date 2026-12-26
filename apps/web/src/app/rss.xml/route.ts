@@ -3,11 +3,24 @@ import { isMergedArticle, isMergedGuide, withoutMergedArticles, withoutMergedGui
 
 const articles = withoutMergedArticles(allArticles);
 import { phase12EditorialPages } from "../../content/phase12";
+import { phase33Guides } from "../../content/phase33-guides";
+import { phase35PhdGuides } from "../../content/phase35-phd-guides";
+import { phase36Guides } from "../../content/phase36-guides";
+import { phase37UniversityGuides } from "../../content/phase37-university-guides";
+import { phase38StrategicGuides } from "../../content/phase38-strategic-guides";
+import { phase41Guides } from "../../content/phase41-textbooks-and-blueprints";
+import { phase47Guides } from "../../content/phase47-conceptual-and-decisions";
+import { phase51Guides } from "../../content/phase51-final-gaps";
+import { phase52Guides } from "../../content/phase52-roi-and-registration";
+import { phase54Guides } from "../../content/phase54-student-hub";
+import { phase55Guides } from "../../content/phase55-exam-night-and-labs";
+import { phase57Guides } from "../../content/phase57-elite-and-career";
+import { phase58Guides } from "../../content/phase58-postgrad-and-apply";
 import { articleShareImage, type PublicAsset, type PublicContentBlock } from "../../components/PublicContent";
 import { PUBLIC_PAGE_REVALIDATE, apiGetPublic } from "../../lib/api";
 import { isSupersededCalendarImage } from "../../lib/registration-notice";
 import { absoluteUrl, SITE_DESCRIPTION, type PageShareImage } from "../../lib/seo";
-import { buildSubjectShareImageMap, resolveArticleFallbackShareImage } from "../../lib/subject-share-image";
+import { buildSubjectShareImageMap, guideShareImage, resolveArticleFallbackShareImage } from "../../lib/subject-share-image";
 import { effectiveArticleSubjectCodes } from "../../lib/topic-hub";
 
 function xml(value: string) { return value.replace(/[<>&'\"]/g, (character) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[character] ?? character); }
@@ -46,8 +59,33 @@ export async function GET() {
   const publishedSlugs = new Set(apiArticles.map((item) => item.slug));
   const titleBySlug = new Map(subjects.map((subject) => [subject.slug, subject.title]));
   const subjectImages = buildSubjectShareImageMap(apiArticles, titleBySlug);
+  const allStaticGuides = [
+    ...guides,
+    ...phase12EditorialPages,
+    ...phase33Guides,
+    ...phase35PhdGuides,
+    ...phase36Guides,
+    ...phase37UniversityGuides,
+    ...phase38StrategicGuides,
+    ...phase41Guides,
+    ...phase47Guides,
+    ...phase51Guides,
+    ...phase52Guides,
+    ...phase54Guides,
+    ...phase55Guides,
+    ...phase57Guides,
+    ...phase58Guides,
+  ];
   const entries: FeedEntry[] = [
-    ...withoutMergedGuides([...guides, ...phase12EditorialPages]).filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/guides/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
+    ...withoutMergedGuides(allStaticGuides)
+      .filter((item) => !publishedSlugs.has(item.slug))
+      .map((item) => ({
+        title: item.title,
+        description: item.description,
+        path: `/guides/${item.slug}`,
+        publishedAt: editorialDateIso(item.publishedAt),
+        image: guideShareImage(item.slug, subjectImages, item.title),
+      })),
     ...articles.filter((item) => !publishedSlugs.has(item.slug)).map((item) => ({ title: item.title, description: item.description, path: `/articles/${item.slug}`, publishedAt: editorialDateIso(item.publishedAt) })),
     // A published article or guide can share a slug with a merged one; its URL redirects too.
     ...apiArticles.filter((item) => !(item.contentType === "GUIDE" ? isMergedGuide(item.slug) : isMergedArticle(item.slug))).map((item) => ({

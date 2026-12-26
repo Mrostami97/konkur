@@ -312,9 +312,12 @@ export function EditorialPageView({
           <ExamToolsRail />
           <div className="rd-side-cta">
             <strong>خبرها و اصلاحیه‌های کنکور را از دست نده</strong>
-            <p>خبرهای رسمی، تحلیل‌ها و اصلاحیه‌ها در کانال رسمی کنکور کامپیوتر منتشر می‌شوند.</p>
+            <p>خبرهای رسمی، تحلیل‌ها و اصلاحیه‌ها در کانال رسمی کنکور کامپیوتر منتشر می‌شوند؛ اول ابزارها و نمونه‌ها را رایگان امتحان کن و بعد با حداقل هزینه خرید کن.</p>
             <a href="https://t.me/kunkurcomputer" target="_blank" rel="noreferrer">عضویت در @kunkurcomputer</a>
             <Link href="/free-videos">ویدیوی رایگان هر درس</Link>
+            <Link href="/products">محصولات (اول رایگان، بعد حداقل هزینه)</Link>
+            <Link href="/apply">پایگاه ۱٬۱۳۶ دادهٔ اپلای آمریکا و کانادا</Link>
+            <Link href="/evidence#bahmani-michigan-tech">شواهد واقعی و ویس PhD میشیگان‌تک</Link>
           </div>
         </aside>
       </div>
